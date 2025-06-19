@@ -1,0 +1,115 @@
+# Tarot Reading Application
+
+## Overview
+
+This is a full-stack web application for tarot card readings, featuring an interactive 4-card spread with Korean interpretations. The application allows users to select cards intuitively and receive detailed interpretations based on traditional tarot reading methods from the Korean Soul Tarot Association.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Routing**: Wouter for client-side routing
+- **Styling**: Tailwind CSS with custom mystical theme variables
+- **UI Components**: Radix UI primitives with shadcn/ui components
+- **Animations**: Framer Motion for smooth transitions and interactions
+- **State Management**: React hooks with TanStack Query for server state
+- **Build Tool**: Vite with custom configuration for monorepo structure
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **Language**: TypeScript with ES modules
+- **API**: RESTful endpoints for tarot readings
+- **Development**: Hot reload with Vite middleware integration
+- **Error Handling**: Centralized error middleware with structured responses
+
+### Data Storage Solutions
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Database**: PostgreSQL (configured but using in-memory storage for development)
+- **Schema**: Shared schema definitions between client and server
+- **Migrations**: Drizzle-kit for database migrations
+- **Development Storage**: In-memory storage implementation for rapid development
+
+## Key Components
+
+### Tarot Reading System
+- **Card Data**: Comprehensive tarot deck with Major Arcana cards
+- **Reading Logic**: 4-card spread (Current Situation, Obstacle, Advice, Future Outcome)
+- **Interpretation Engine**: Korean-language interpretations with upright/reversed meanings
+- **Card Selection**: Intuitive card selection with visual feedback
+
+### User Interface Components
+- **Welcome Section**: Animated introduction with mystical theming
+- **Card Selection**: Interactive card grid with hover effects
+- **Reading Results**: Detailed card interpretations with position context
+- **Responsive Design**: Mobile-first approach with adaptive layouts
+
+### API Endpoints
+- `POST /api/tarot/reading` - Create new tarot reading
+- `GET /api/tarot/readings` - Retrieve tarot readings (optionally filtered by user)
+
+## Data Flow
+
+1. **Card Selection Flow**:
+   - User starts reading from welcome screen
+   - Deck is shuffled and presented
+   - User selects 4 cards intuitively
+   - Each card is assigned a position and random orientation
+
+2. **Reading Generation**:
+   - Selected cards are processed with position context
+   - Interpretations are generated based on card meaning and position
+   - Overall reading summary is created
+   - Results are displayed with animations
+
+3. **Data Persistence**:
+   - Readings can be saved to database (when connected)
+   - In-memory storage used for development
+   - Schema supports user association for future authentication
+
+## External Dependencies
+
+### Frontend Dependencies
+- **UI Framework**: React ecosystem with Radix UI components
+- **Styling**: Tailwind CSS with PostCSS processing
+- **Animation**: Framer Motion for interactive animations
+- **HTTP Client**: Native fetch with TanStack Query wrapper
+- **Icons**: Lucide React icon library
+- **Date Handling**: date-fns for temporal operations
+
+### Backend Dependencies
+- **Database**: Neon Database serverless driver
+- **Session Management**: connect-pg-simple for PostgreSQL sessions
+- **Validation**: Zod with Drizzle-Zod integration
+- **Development**: tsx for TypeScript execution
+
+### Development Tools
+- **Build**: Vite with React plugin and esbuild for server
+- **TypeScript**: Strict mode with path mapping
+- **Linting**: ESLint configuration (implicit)
+- **Git**: Standard .gitignore for Node.js projects
+
+## Deployment Strategy
+
+### Replit Configuration
+- **Environment**: Node.js 20, Web, PostgreSQL 16 modules
+- **Development**: `npm run dev` with hot reload
+- **Production Build**: Vite build + esbuild server bundling
+- **Deployment**: Autoscale deployment target
+- **Port Configuration**: Internal port 5000, external port 80
+
+### Build Process
+1. Frontend: Vite builds React application to `dist/public`
+2. Backend: esbuild bundles server to `dist/index.js`
+3. Static files: Served from `dist/public` in production
+4. Database: Drizzle migrations applied via `npm run db:push`
+
+### Environment Variables
+- `DATABASE_URL`: PostgreSQL connection string (required for production)
+- `NODE_ENV`: Environment mode (development/production)
+
+## Changelog
+- June 19, 2025. Initial setup
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
