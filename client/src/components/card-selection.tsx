@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TarotCard, SelectedCard } from "@shared/schema";
@@ -18,6 +19,7 @@ export default function CardSelection({
   onRevealCards 
 }: CardSelectionProps) {
   const positionNames = ['현재 상황', '장애물', '조언', '미래 결과'];
+  const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
 
   return (
     <section className="mb-12">
@@ -56,28 +58,80 @@ export default function CardSelection({
         animate={{ opacity: 1 }}
         transition={{ delay: 0.6 }}
       >
-        {shuffledDeck.slice(0, 24).map((card, index) => (
-          <motion.div
-            key={`${card.id}-${index}`}
-            className="card-container cursor-pointer transform transition-all duration-300"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => onSelectCard(card, index)}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8 + index * 0.05 }}
-          >
-            <div className="card-back rounded-xl aspect-[3/4] shadow-xl border border-purple-400/50 hover:border-cosmic-gold/70 hover:shadow-cosmic-gold/25 hover:shadow-lg flex items-center justify-center relative overflow-hidden group">
-              <motion.div 
-                className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                initial={false}
-                animate={{ backgroundPosition: ['0% 0%', '100% 0%'] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              />
-              <Star className="text-cosmic-gold text-2xl relative z-10" />
-            </div>
-          </motion.div>
-        ))}
+        {shuffledDeck.slice(0, 24).map((card, index) => {
+          const isFlipped = flippedCards.has(index);
+          
+          return (
+            <motion.div
+              key={`${card.id}-${index}`}
+              className="card-container cursor-pointer transform transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => {
+                if (!isFlipped) {
+                  setFlippedCards(prev => new Set(Array.from(prev).concat([index])));
+                  setTimeout(() => {
+                    onSelectCard(card, index);
+                  }, 300);
+                }
+              }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8 + index * 0.05 }}
+            >
+              <div className="relative rounded-xl aspect-[3/4] shadow-xl border border-purple-400/50 hover:border-cosmic-gold/70 hover:shadow-cosmic-gold/25 hover:shadow-lg overflow-hidden group"
+                   style={{ perspective: "1000px" }}>
+                
+                {/* Card Front (Image) */}
+                <motion.div
+                  className="absolute inset-0 w-full h-full backface-hidden"
+                  style={{ 
+                    backfaceVisibility: "hidden",
+                    transform: isFlipped ? "rotateY(0deg)" : "rotateY(180deg)"
+                  }}
+                  animate={{ 
+                    rotateY: isFlipped ? 0 : 180 
+                  }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <img 
+                    src={card.imageUrl} 
+                    alt={card.nameKo}
+                    className="w-full h-full object-cover rounded-xl"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl">
+                    <div className="absolute bottom-2 left-2 right-2">
+                      <p className="text-white text-xs font-semibold text-center drop-shadow-lg">
+                        {card.nameKo}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Card Back */}
+                <motion.div
+                  className="absolute inset-0 w-full h-full card-back rounded-xl flex items-center justify-center backface-hidden"
+                  style={{ 
+                    backfaceVisibility: "hidden",
+                    transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)"
+                  }}
+                  animate={{ 
+                    rotateY: isFlipped ? 180 : 0 
+                  }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <motion.div 
+                    className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    initial={false}
+                    animate={{ backgroundPosition: ['0% 0%', '100% 0%'] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                  />
+                  <Star className="text-cosmic-gold text-2xl relative z-10" />
+                </motion.div>
+              </div>
+            </motion.div>
+          );
+        })}
       </motion.div>
 
       {/* Selected Cards Display */}
@@ -97,12 +151,22 @@ export default function CardSelection({
               transition={{ delay: index * 0.2 }}
             >
               <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-4 border border-purple-500/30 backdrop-blur-sm">
-                <div className="card-back rounded-xl aspect-[3/4] shadow-lg mb-3 flex items-center justify-center">
-                  <Star className="text-cosmic-gold text-xl" />
+                <div className="rounded-xl aspect-[3/4] shadow-lg mb-3 overflow-hidden">
+                  <img 
+                    src={card.imageUrl} 
+                    alt={card.nameKo}
+                    className="w-full h-full object-cover rounded-xl"
+                    style={{ 
+                      transform: card.position === 'reversed' ? 'rotate(180deg)' : 'none'
+                    }}
+                  />
                 </div>
-                <h4 className="text-sm font-semibold text-cosmic-gold">
+                <h4 className="text-sm font-semibold text-cosmic-gold mb-1">
                   {positionNames[index]}
                 </h4>
+                <p className="text-xs text-gray-300">
+                  {card.nameKo}
+                </p>
               </div>
             </motion.div>
           ))}

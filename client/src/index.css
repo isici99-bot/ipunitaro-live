@@ -189,6 +189,11 @@
   }
 }
 
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
