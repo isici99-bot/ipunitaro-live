@@ -54,7 +54,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "풍요롭고 창조적인 에너지가 흐르는 시기입니다. 새로운 아이디어나 프로젝트가 성공적으로 결실을 맺을 가능성이 높습니다.",
     reversedInterpretation: "창조적 에너지가 막히거나 과도한 보호본능으로 인해 성장이 저해될 수 있습니다. 균형을 찾고 독립성을 키우는 것이 중요합니다.",
     keywords: ["풍요", "창조성", "모성", "번영", "자연"],
-    imageUrl: "attached_assets/the empress_1750392854134.png"
+    imageUrl: theEmpressImage
   },
   {
     id: 4,
@@ -66,7 +66,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "강력한 리더십과 안정된 기반을 바탕으로 목표를 달성할 수 있는 시기입니다. 체계적이고 논리적인 접근이 성공의 열쇠가 될 것입니다.",
     reversedInterpretation: "과도한 통제욕이나 경직된 사고방식이 문제를 일으킬 수 있습니다. 유연성을 갖고 다른 사람의 의견도 수용하는 자세가 필요합니다.",
     keywords: ["권위", "리더십", "안정성", "통제", "구조"],
-    imageUrl: "attached_assets/the emperor_1750392854132.png"
+    imageUrl: theEmperorImage
   },
   {
     id: 5,
@@ -78,7 +78,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "전통적인 방법과 기존의 시스템을 따르는 것이 도움이 될 것입니다. 멘토나 선배의 조언을 구하거나 정해진 규칙을 따르는 것이 현명합니다.",
     reversedInterpretation: "기존의 방식에 의문을 제기하거나 새로운 길을 찾고자 하는 욕구가 강합니다. 변화를 두려워하지 말고 자신만의 길을 개척하세요.",
     keywords: ["전통", "교육", "영적 지도", "제도", "규범"],
-    imageUrl: "attached_assets/the hierophat_1750392854135.png"
+    imageUrl: theHierophantImage
   },
   {
     id: 6,
