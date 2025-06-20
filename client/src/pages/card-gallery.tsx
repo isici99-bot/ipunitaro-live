@@ -41,7 +41,7 @@ export default function CardGallery() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
-          {TAROT_CARDS.map((card, index) => (
+          {TAROT_CARDS.filter(card => card.type === 'major').map((card, index) => (
             <motion.div
               key={card.id}
               className="card-container"
@@ -85,11 +85,10 @@ export default function CardGallery() {
         >
           <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-6 border border-purple-500/30 backdrop-blur-sm inline-block">
             <p className="text-gray-300">
-              총 <span className="text-cosmic-gold font-semibold">{TAROT_CARDS.length}</span>장의 타로 카드
+              총 <span className="text-cosmic-gold font-semibold">{TAROT_CARDS.filter(c => c.type === 'major').length}</span>장의 고양이 타로 카드
             </p>
             <p className="text-sm text-gray-400 mt-2">
-              메이저 아르카나 {TAROT_CARDS.filter(c => c.type === 'major').length}장 • 
-              마이너 아르카나 {TAROT_CARDS.filter(c => c.type === 'minor').length}장
+              메이저 아르카나 전체 컬렉션
             </p>
           </div>
         </motion.div>
