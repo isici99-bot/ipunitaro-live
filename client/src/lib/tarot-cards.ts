@@ -5,13 +5,28 @@ import theHighPriestessImage from "@assets/the high priestess_1750392854136.png"
 import theEmpressImage from "@assets/the empress_1750392854134.png";
 import theEmperorImage from "@assets/the emperor_1750392854132.png";
 import theHierophantImage from "@assets/the hierophat_1750392854135.png";
+import theLoversImage from "@assets/The Lovers_1750395623252.png";
+import theChariotImage from "@assets/The Chariot_1750395623251.png";
+import theHermitImage from "@assets/the hermit_1750395623251.png";
+import wheelOfFortuneImage from "@assets/wheel of fortune_1750395623256.png";
+import justiceImage from "@assets/justice_1750395623250.png";
+import theHangedManImage from "@assets/the manged man_1750395623252.png";
+import deathImage from "@assets/death_1750395623250.png";
+import temperanceImage from "@assets/temperance_1750395623250.png";
+import theDevilImage from "@assets/the devil_1750395623251.png";
+import theTowerImage from "@assets/the tower_1750395623255.png";
+import theStarImage from "@assets/the star_1750395623253.png";
+import theMoonImage from "@assets/the moon_1750395623252.png";
+import theSunImage from "@assets/the sun_1750395623254.png";
+import judgementImage from "@assets/the judgement_1750395623252.png";
+import theWorldImage from "@assets/the world_1750395623255.png";
 
 export const TAROT_CARDS: TarotCard[] = [
-  // Major Arcana
+  // Major Arcana - Cat themed
   {
     id: 0,
     name: "The Fool",
-    nameKo: "더 풀",
+    nameKo: "바보",
     type: "major",
     uprightMeaning: "새로운 시작, 순수함, 모험",
     reversedMeaning: "경솔함, 무모함, 미숙함",
@@ -23,7 +38,7 @@ export const TAROT_CARDS: TarotCard[] = [
   {
     id: 1,
     name: "The Magician",
-    nameKo: "더 매지션",
+    nameKo: "마법사",
     type: "major",
     uprightMeaning: "의지력, 집중력, 창조력",
     reversedMeaning: "의지 부족, 조작, 속임수",
@@ -35,7 +50,7 @@ export const TAROT_CARDS: TarotCard[] = [
   {
     id: 2,
     name: "The High Priestess",
-    nameKo: "더 하이 프리스티스",
+    nameKo: "여교황",
     type: "major",
     uprightMeaning: "직감, 내면의 지혜, 신비",
     reversedMeaning: "직감 무시, 비밀, 내면의 혼란",
@@ -47,7 +62,7 @@ export const TAROT_CARDS: TarotCard[] = [
   {
     id: 3,
     name: "The Empress",
-    nameKo: "더 엠프레스",
+    nameKo: "황후",
     type: "major",
     uprightMeaning: "풍요로움, 창조성, 모성",
     reversedMeaning: "창조성 부족, 과잉보호, 의존",
@@ -59,7 +74,7 @@ export const TAROT_CARDS: TarotCard[] = [
   {
     id: 4,
     name: "The Emperor",
-    nameKo: "더 엠퍼러",
+    nameKo: "황제",
     type: "major",
     uprightMeaning: "권위, 리더십, 안정성",
     reversedMeaning: "독재, 경직성, 권위 남용",
@@ -71,7 +86,7 @@ export const TAROT_CARDS: TarotCard[] = [
   {
     id: 5,
     name: "The Hierophant",
-    nameKo: "더 하이어로펀트",
+    nameKo: "교황",
     type: "major",
     uprightMeaning: "전통, 교육, 영적 지도",
     reversedMeaning: "반항, 비순응, 독단",
@@ -83,31 +98,31 @@ export const TAROT_CARDS: TarotCard[] = [
   {
     id: 6,
     name: "The Lovers",
-    nameKo: "더 러버스",
+    nameKo: "연인",
     type: "major",
     uprightMeaning: "사랑, 선택, 조화",
     reversedMeaning: "불화, 잘못된 선택, 관계 문제",
     uprightInterpretation: "중요한 선택의 순간이 다가오고 있습니다. 사랑과 관계에서 긍정적인 발전이 예상되며, 마음의 조화를 이룰 수 있을 것입니다.",
     reversedInterpretation: "관계에서 갈등이나 어려움을 겪을 수 있습니다. 잘못된 선택을 하지 않도록 신중하게 생각하고 감정보다는 이성적 판단이 필요합니다.",
     keywords: ["사랑", "선택", "조화", "관계", "결합"],
-    imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theLoversImage
   },
   {
     id: 7,
     name: "The Chariot",
-    nameKo: "더 채리엇",
+    nameKo: "전차",
     type: "major",
     uprightMeaning: "승리, 의지력, 자제력",
     reversedMeaning: "패배, 방향성 상실, 무질서",
     uprightInterpretation: "강한 의지력과 결단력으로 목표를 향해 나아갈 수 있는 시기입니다. 장애물이 있더라도 끝까지 포기하지 않으면 승리를 거둘 수 있을 것입니다.",
     reversedInterpretation: "방향성을 잃거나 자제력이 부족하여 목표 달성이 어려울 수 있습니다. 다시 한 번 목표를 점검하고 계획을 재정비하는 것이 필요합니다.",
     keywords: ["승리", "의지력", "자제력", "전진", "성공"],
-    imageUrl: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theChariotImage
   },
   {
     id: 8,
     name: "Strength",
-    nameKo: "스트렝스",
+    nameKo: "힘",
     type: "major",
     uprightMeaning: "내면의 힘, 용기, 인내",
     reversedMeaning: "약함, 자제력 부족, 두려움",
@@ -119,14 +134,14 @@ export const TAROT_CARDS: TarotCard[] = [
   {
     id: 9,
     name: "The Hermit",
-    nameKo: "더 허밋",
+    nameKo: "은둔자",
     type: "major",
     uprightMeaning: "내적 탐구, 지혜, 고독",
     reversedMeaning: "고립, 거부, 내적 혼란",
     uprightInterpretation: "자신을 돌아보고 내면의 지혜를 찾는 시간이 필요합니다. 혼자만의 시간을 통해 진정한 자아를 발견하고 올바른 길을 찾을 수 있을 것입니다.",
     reversedInterpretation: "지나친 고립이나 내적 혼란으로 인해 올바른 방향을 찾지 못하고 있습니다. 다른 사람의 도움을 받거나 새로운 시각이 필요합니다.",
     keywords: ["내적 탐구", "지혜", "고독", "성찰", "깨달음"],
-    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theHermitImage
   },
   {
     id: 10,
@@ -138,169 +153,140 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "긍정적인 변화와 행운이 찾아올 것입니다. 운명의 흐름에 순응하며 새로운 기회를 잡을 준비를 하세요.",
     reversedInterpretation: "예상치 못한 변화나 불운이 닥칠 수 있습니다. 하지만 이는 일시적인 것이니 인내하며 기다리는 자세가 필요합니다.",
     keywords: ["운명", "변화", "행운", "순환", "기회"],
-    imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: wheelOfFortuneImage
   },
   {
     id: 11,
     name: "Justice",
-    nameKo: "저스티스",
+    nameKo: "정의",
     type: "major",
     uprightMeaning: "정의, 균형, 공정성",
     reversedMeaning: "불공정, 편견, 불균형",
     uprightInterpretation: "공정하고 균형 잡힌 판단이 중요한 시기입니다. 진실이 밝혀지고 정의로운 결과를 얻을 수 있을 것입니다.",
     reversedInterpretation: "불공정한 대우를 받거나 편견에 사로잡혀 올바른 판단을 내리지 못할 수 있습니다. 객관적인 시각을 유지하려 노력하세요.",
     keywords: ["정의", "균형", "공정성", "진실", "판단"],
-    imageUrl: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: justiceImage
   },
   {
     id: 12,
     name: "The Hanged Man",
-    nameKo: "더 행드 맨",
+    nameKo: "매달린 사람",
     type: "major",
     uprightMeaning: "희생, 새로운 관점, 정지",
     reversedMeaning: "무의미한 희생, 지연, 저항",
     uprightInterpretation: "잠시 멈춰서 상황을 다른 관점에서 바라볼 필요가 있습니다. 작은 희생이 큰 깨달음과 성장을 가져다줄 것입니다.",
     reversedInterpretation: "불필요한 지연이나 무의미한 희생을 하고 있을 수 있습니다. 현재 상황에서 벗어나 적극적인 행동을 취할 때입니다.",
     keywords: ["희생", "새로운 관점", "정지", "깨달음", "수용"],
-    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theHangedManImage
   },
   {
     id: 13,
     name: "Death",
-    nameKo: "데스",
+    nameKo: "죽음",
     type: "major",
     uprightMeaning: "변화, 끝과 시작, 재생",
     reversedMeaning: "변화 저항, 정체, 두려움",
     uprightInterpretation: "중요한 변화의 시기가 다가오고 있습니다. 기존의 것이 끝나고 새로운 시작이 기다리고 있으니 변화를 두려워하지 마세요.",
     reversedInterpretation: "변화를 거부하거나 두려워하여 성장의 기회를 놓치고 있습니다. 변화는 자연스러운 것임을 받아들이고 새로운 가능성에 열린 마음을 가지세요.",
     keywords: ["변화", "끝과 시작", "재생", "변혁", "새로운 삶"],
-    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: deathImage
   },
   {
     id: 14,
     name: "Temperance",
-    nameKo: "템퍼런스",
+    nameKo: "절제",
     type: "major",
     uprightMeaning: "절제, 조화, 균형",
     reversedMeaning: "불균형, 과잉, 부조화",
     uprightInterpretation: "절제와 균형이 중요한 시기입니다. 극단적인 선택보다는 중도의 길을 택하고 조화로운 해결책을 찾으세요.",
     reversedInterpretation: "균형을 잃고 극단적인 행동을 할 위험이 있습니다. 감정을 조절하고 안정을 찾기 위해 노력하세요.",
     keywords: ["절제", "조화", "균형", "중도", "통합"],
-    imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: temperanceImage
   },
   {
     id: 15,
     name: "The Devil",
-    nameKo: "더 데빌",
+    nameKo: "악마",
     type: "major",
     uprightMeaning: "유혹, 속박, 물질주의",
     reversedMeaning: "해방, 깨달음, 자유",
     uprightInterpretation: "물질적 욕망이나 유혹에 빠져 있을 수 있습니다. 진정으로 중요한 것이 무엇인지 되돌아보고 균형을 찾으세요.",
     reversedInterpretation: "기존의 속박에서 벗어나 자유를 찾을 수 있는 시기입니다. 자신을 제한하던 것들을 극복하고 새로운 가능성을 발견하세요.",
     keywords: ["유혹", "속박", "물질주의", "중독", "제약"],
-    imageUrl: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theDevilImage
   },
   {
     id: 16,
     name: "The Tower",
-    nameKo: "더 타워",
+    nameKo: "탑",
     type: "major",
     uprightMeaning: "파괴, 급변, 깨달음",
     reversedMeaning: "내적 변화, 회피, 지연된 변화",
     uprightInterpretation: "예상치 못한 급격한 변화가 일어날 수 있습니다. 이는 새로운 시작을 위한 필수적인 과정이니 받아들이고 적응하세요.",
     reversedInterpretation: "급격한 변화에 대한 두려움이 당신의 발목을 잡고 있습니다. 기존의 안전한 틀을 벗어나는 것에 대한 저항감이 새로운 기회를 놓치게 만들 수 있습니다.",
     keywords: ["파괴", "급변", "깨달음", "충격", "해방"],
-    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theTowerImage
   },
   {
     id: 17,
     name: "The Star",
-    nameKo: "더 스타",
+    nameKo: "별",
     type: "major",
     uprightMeaning: "희망, 영감, 평온",
     reversedMeaning: "절망, 실망, 방향성 상실",
     uprightInterpretation: "희망을 잃지 마십시오. 어둠 속에서도 별빛이 길을 밝혀줄 것입니다. 내면의 직감을 믿고 꾸준히 노력한다면 원하는 목표에 도달할 수 있을 것입니다.",
     reversedInterpretation: "희망을 잃고 절망감에 빠져 있을 수 있습니다. 하지만 이는 일시적인 것이니 다시 희망을 찾고 긍정적인 마음가짐을 가지세요.",
     keywords: ["희망", "영감", "평온", "치유", "신뢰"],
-    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theStarImage
   },
   {
     id: 18,
     name: "The Moon",
-    nameKo: "더 문",
+    nameKo: "달",
     type: "major",
     uprightMeaning: "환상, 직감, 무의식",
     reversedMeaning: "진실 발견, 명확성, 현실 인식",
     uprightInterpretation: "불분명하고 애매한 상황에 처해 있을 수 있습니다. 직감을 믿되 감정에 휩쓸리지 않도록 주의하세요.",
     reversedInterpretation: "숨겨진 진실이 드러나거나 혼란스러웠던 상황이 명확해질 것입니다. 현실을 직시하고 객관적인 판단을 내리세요.",
     keywords: ["환상", "직감", "무의식", "혼란", "신비"],
-    imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theMoonImage
   },
   {
     id: 19,
     name: "The Sun",
-    nameKo: "더 선",
+    nameKo: "태양",
     type: "major",
     uprightMeaning: "성공, 기쁨, 생명력",
     reversedMeaning: "지연된 성공, 과도한 자신감, 실망",
     uprightInterpretation: "밝고 긍정적인 결과가 기다리고 있습니다. 현재의 노력과 인내심이 결실을 맺어 큰 성공과 행복을 가져다줄 것입니다.",
     reversedInterpretation: "성공이 지연되거나 과도한 자신감으로 인해 실수를 범할 수 있습니다. 겸손함을 잃지 않고 꾸준히 노력하세요.",
     keywords: ["성공", "기쁨", "생명력", "활력", "낙관"],
-    imageUrl: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theSunImage
   },
   {
     id: 20,
     name: "Judgement",
-    nameKo: "저지먼트",
+    nameKo: "심판",
     type: "major",
     uprightMeaning: "심판, 부활, 깨달음",
     reversedMeaning: "자기 비판, 회피, 두려움",
     uprightInterpretation: "과거를 돌아보고 새로운 시작을 준비할 시간입니다. 자신의 행동에 대한 책임을 지고 더 나은 미래를 위해 변화하세요.",
     reversedInterpretation: "과도한 자기 비판이나 과거에 대한 죄책감이 앞으로 나아가는 것을 방해하고 있습니다. 자신을 용서하고 새로운 기회를 받아들이세요.",
     keywords: ["심판", "부활", "깨달음", "재생", "각성"],
-    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: judgementImage
   },
   {
     id: 21,
     name: "The World",
-    nameKo: "더 월드",
+    nameKo: "세계",
     type: "major",
     uprightMeaning: "완성, 성취, 총합",
     reversedMeaning: "미완성, 지연, 목표 상실",
     uprightInterpretation: "모든 것이 완성되고 성취되는 시기입니다. 장기간의 노력이 결실을 맺어 원하던 목표를 달성할 수 있을 것입니다.",
     reversedInterpretation: "목표 달성이 지연되거나 미완성 상태에 머물 수 있습니다. 마지막까지 포기하지 말고 끝까지 완주하려는 의지가 필요합니다.",
     keywords: ["완성", "성취", "총합", "성공", "달성"],
-    imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
-  },
-
-  // Minor Arcana - Wands (일부만 포함, 실제로는 56장 더 필요)
-  {
-    id: 22,
-    name: "Ace of Wands",
-    nameKo: "완드 에이스",
-    suit: "Wands",
-    type: "minor",
-    uprightMeaning: "새로운 시작, 창조적 에너지, 영감",
-    reversedMeaning: "지연, 좌절, 창조적 막힘",
-    uprightInterpretation: "새로운 프로젝트나 아이디어에 대한 강한 영감이 찾아올 것입니다. 창조적 에너지가 넘치는 시기이니 적극적으로 행동하세요.",
-    reversedInterpretation: "계획했던 일이 지연되거나 창조적 에너지가 막힐 수 있습니다. 다른 접근 방법을 시도해보거나 잠시 휴식을 취하세요.",
-    keywords: ["새로운 시작", "창조적 에너지", "영감", "열정", "잠재력"],
-    imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
-  },
-  {
-    id: 23,
-    name: "Two of Wands",
-    nameKo: "완드 투",
-    suit: "Wands",
-    type: "minor",
-    uprightMeaning: "계획, 미래 전망, 개인적 권력",
-    reversedMeaning: "계획 부족, 두려움, 제한된 시야",
-    uprightInterpretation: "장기적인 계획을 세우고 미래를 준비할 좋은 시기입니다. 개인적인 권력과 영향력이 확대될 가능성이 있습니다.",
-    reversedInterpretation: "계획이 부족하거나 미래에 대한 두려움으로 인해 행동을 취하지 못하고 있습니다. 더 넓은 시야를 갖고 구체적인 계획을 세우세요.",
-    keywords: ["계획", "미래 전망", "개인적 권력", "선택", "결정"],
-    imageUrl: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: theWorldImage
   }
-  // ... 나머지 75장의 카드들도 유사한 형태로 구현
 ];
 
 export function shuffleCards(cards: TarotCard[]): TarotCard[] {
