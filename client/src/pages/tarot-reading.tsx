@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
 import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
@@ -12,6 +14,7 @@ export default function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
+  const [, setLocation] = useLocation();
 
   const startReading = () => {
     const shuffled = shuffleCards(TAROT_CARDS);
@@ -52,14 +55,31 @@ export default function TarotReading() {
       <header className="relative p-6 text-center border-b border-gray-700/50">
         <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/20 to-royal-purple/20"></div>
         <div className="relative">
-          <motion.h1 
-            className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cosmic-gold to-warm-amber bg-clip-text text-transparent"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            Soul Tarot
-          </motion.h1>
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-20"></div>
+            <motion.h1 
+              className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cosmic-gold to-warm-amber bg-clip-text text-transparent"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              Soul Tarot
+            </motion.h1>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <Button 
+                onClick={() => setLocation('/gallery')}
+                variant="outline"
+                className="border-cosmic-gold text-cosmic-gold hover:bg-cosmic-gold hover:text-mystic-purple"
+                size="sm"
+              >
+                카드 갤러리
+              </Button>
+            </motion.div>
+          </div>
           <motion.p 
             className="text-gray-300 mt-2"
             initial={{ opacity: 0 }}

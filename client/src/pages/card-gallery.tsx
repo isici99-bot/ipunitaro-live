@@ -1,0 +1,99 @@
+import { motion } from "framer-motion";
+import { TAROT_CARDS } from "@/lib/tarot-cards";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import { useLocation } from "wouter";
+
+export default function CardGallery() {
+  const [, setLocation] = useLocation();
+
+  return (
+    <div className="mystical-bg min-h-screen text-white">
+      {/* Header */}
+      <header className="relative p-6 text-center border-b border-gray-700/50">
+        <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/20 to-royal-purple/20"></div>
+        <div className="relative">
+          <div className="flex items-center justify-between mb-4">
+            <Button 
+              onClick={() => setLocation('/')}
+              variant="outline"
+              className="border-cosmic-gold text-cosmic-gold hover:bg-cosmic-gold hover:text-mystic-purple"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              돌아가기
+            </Button>
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cosmic-gold to-warm-amber bg-clip-text text-transparent">
+              타로 카드 갤러리
+            </h1>
+            <div className="w-20"></div>
+          </div>
+          <p className="text-gray-300">
+            모든 타로 카드를 한 눈에 확인해보세요
+          </p>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-8 max-w-7xl">
+        <motion.div 
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          {TAROT_CARDS.map((card, index) => (
+            <motion.div
+              key={card.id}
+              className="card-container"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05, duration: 0.5 }}
+              whileHover={{ scale: 1.05 }}
+            >
+              <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-4 border border-purple-500/30 backdrop-blur-sm">
+                <div className="rounded-xl aspect-[3/4] shadow-lg mb-3 overflow-hidden">
+                  <img 
+                    src={card.imageUrl} 
+                    alt={card.nameKo}
+                    className="w-full h-full object-cover rounded-xl hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="text-center">
+                  <h3 className="text-sm font-semibold text-cosmic-gold mb-1">
+                    {card.nameKo}
+                  </h3>
+                  <p className="text-xs text-gray-300 mb-2">
+                    {card.name}
+                  </p>
+                  <div className="text-xs text-gray-400">
+                    {card.type === 'major' ? '메이저 아르카나' : '마이너 아르카나'}
+                    {card.suit && ` • ${card.suit}`}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Cards Count */}
+        <motion.div 
+          className="text-center mt-12"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        >
+          <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-6 border border-purple-500/30 backdrop-blur-sm inline-block">
+            <p className="text-gray-300">
+              총 <span className="text-cosmic-gold font-semibold">{TAROT_CARDS.length}</span>장의 타로 카드
+            </p>
+            <p className="text-sm text-gray-400 mt-2">
+              메이저 아르카나 {TAROT_CARDS.filter(c => c.type === 'major').length}장 • 
+              마이너 아르카나 {TAROT_CARDS.filter(c => c.type === 'minor').length}장
+            </p>
+          </div>
+        </motion.div>
+      </main>
+    </div>
+  );
+}
