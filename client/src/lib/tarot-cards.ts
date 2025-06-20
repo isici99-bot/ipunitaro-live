@@ -300,7 +300,7 @@ export function shuffleCards(cards: TarotCard[]): TarotCard[] {
 }
 
 export function generateRandomPosition(): 'upright' | 'reversed' {
-  return Math.random() < 0.5 ? 'upright' : 'reversed';
+  return 'upright'; // 항상 정방향으로 설정
 }
 
 export function getCardInterpretation(card: TarotCard, position: 'upright' | 'reversed'): string {
@@ -308,25 +308,56 @@ export function getCardInterpretation(card: TarotCard, position: 'upright' | 're
 }
 
 export function generateOverallReading(cards: any[]): string {
-  const themes = [];
+  const cardNames = cards.map(c => c.nameKo);
+  const cardMeanings = cards.map(c => c.uprightMeaning);
   
-  // Analyze the selected cards for common themes
-  const uprightCount = cards.filter(c => c.position === 'upright').length;
-  const majorCount = cards.filter(c => c.type === 'major').length;
+  // 카드별 위치 의미
+  const positions = ["현재 상황", "장애물", "조언", "미래 결과"];
   
-  if (uprightCount >= 3) {
-    themes.push("긍정적인 에너지가 강하게 나타나고 있습니다.");
-  } else {
-    themes.push("도전적인 상황이지만 성장의 기회가 숨어 있습니다.");
+  // 개별 카드 분석
+  let analysis = `🔮 **종합 타로 해석** 🔮\n\n`;
+  
+  // 현재 상황 분석
+  analysis += `**${positions[0]} - ${cardNames[0]}**\n`;
+  analysis += `당신의 현재 상황은 "${cardMeanings[0]}"의 에너지로 둘러싸여 있습니다. ${cards[0].uprightInterpretation}\n\n`;
+  
+  // 장애물 분석
+  analysis += `**${positions[1]} - ${cardNames[1]}**\n`;
+  analysis += `앞길을 가로막고 있는 장애물은 "${cardMeanings[1]}"와 관련되어 있습니다. 하지만 이는 극복 가능한 도전이며, 오히려 성장의 기회가 될 수 있습니다. ${cards[1].uprightInterpretation}\n\n`;
+  
+  // 조언 분석
+  analysis += `**${positions[2]} - ${cardNames[2]}**\n`;
+  analysis += `우주가 당신에게 주는 조언은 "${cardMeanings[2]}"의 지혜를 따르라는 것입니다. ${cards[2].uprightInterpretation}\n\n`;
+  
+  // 미래 결과 분석
+  analysis += `**${positions[3]} - ${cardNames[3]}**\n`;
+  analysis += `이 모든 과정을 거쳐 당신이 도달하게 될 미래는 "${cardMeanings[3]}"로 가득할 것입니다. ${cards[3].uprightInterpretation}\n\n`;
+  
+  // 전체적인 메시지
+  analysis += `**✨ 전체적인 메시지 ✨**\n\n`;
+  analysis += `이번 리딩에서 나타난 카드들은 당신의 인생에서 중요한 전환점을 의미합니다. `;
+  
+  // 카드들의 공통 테마 분석
+  const allKeywords = cards.flatMap(c => c.keywords);
+  const uniqueKeywords = Array.from(new Set(allKeywords));
+  
+  if (uniqueKeywords.includes("새로운 시작") || uniqueKeywords.includes("변화")) {
+    analysis += `새로운 시작과 변화의 바람이 불고 있으며, 이는 당신에게 큰 기회가 될 것입니다. `;
   }
   
-  if (majorCount >= 2) {
-    themes.push("인생의 중요한 전환점에 서 있으며, 운명적인 변화가 예상됩니다.");
+  if (uniqueKeywords.includes("사랑") || uniqueKeywords.includes("조화")) {
+    analysis += `사랑과 조화의 에너지가 당신을 둘러싸고 있어, 인간관계에서 긍정적인 발전이 예상됩니다. `;
   }
   
-  return `이번 리딩은 ${themes.join(" ")} 현재 당신은 변화의 기로에 서 있으며, 비록 두려움과 불안감이 있을 수 있지만 이는 성장을 위한 자연스러운 과정입니다. 
-
-장애물로 나타난 카드는 내면의 저항과 변화에 대한 두려움을 의미합니다. 하지만 조언 카드가 말하듯이, 희망을 잃지 않고 꾸준히 노력한다면 밝은 미래가 당신을 기다리고 있습니다.
-
-전체적으로 매우 긍정적인 에너지가 흐르고 있으며, 현재의 도전들은 더 큰 성공을 위한 디딤돌이 될 것입니다.`;
+  if (uniqueKeywords.includes("성공") || uniqueKeywords.includes("성취")) {
+    analysis += `성공과 성취의 기운이 매우 강하게 나타나고 있습니다. `;
+  }
+  
+  analysis += `\n현재의 어려움은 일시적인 것이며, 조언 카드가 제시하는 방향을 따른다면 반드시 원하는 결과를 얻을 수 있을 것입니다. `;
+  analysis += `우주는 당신이 올바른 길을 걷고 있다는 신호를 보내고 있으니, 자신을 믿고 용기를 내어 앞으로 나아가시기 바랍니다.\n\n`;
+  
+  analysis += `**🌟 핵심 키워드:** ${uniqueKeywords.slice(0, 5).join(", ")}\n`;
+  analysis += `**🙏 감사의 마음으로 이 메시지를 받아들이시고, 밝은 미래를 향해 한 걸음씩 나아가시길 바랍니다.**`;
+  
+  return analysis;
 }
