@@ -1,4 +1,10 @@
 import { TarotCard } from "@shared/schema";
+import theFoolImage from "@assets/the fool_1750392854135.png";
+import theMagicianImage from "@assets/the magician_1750392854136.png";
+import theHighPriestessImage from "@assets/the high priestess_1750392854136.png";
+import theEmpressImage from "@assets/the empress_1750392854134.png";
+import theEmperorImage from "@assets/the emperor_1750392854132.png";
+import theHierophantImage from "@assets/the hierophat_1750392854135.png";
 
 export const TAROT_CARDS: TarotCard[] = [
   // Major Arcana
@@ -12,7 +18,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "새로운 시작과 모험의 기운이 강하게 나타나고 있습니다. 현재 당신은 새로운 도전을 앞두고 있으며, 순수한 마음으로 미지의 길을 걸어갈 준비가 되어 있는 상태입니다.",
     reversedInterpretation: "신중함이 부족하여 실수를 범할 가능성이 있습니다. 너무 성급하게 행동하지 말고 충분한 준비와 계획을 세운 후 행동하는 것이 좋겠습니다.",
     keywords: ["새로운 시작", "순수함", "모험", "자유", "무한한 가능성"],
-    imageUrl: "/attached_assets/the fool_1750392854135.png"
+    imageUrl: theFoolImage
   },
   {
     id: 1,
@@ -24,7 +30,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "강력한 의지력과 집중력으로 목표를 달성할 수 있는 시기입니다. 당신에게는 원하는 것을 현실로 만들어낼 수 있는 능력과 자원이 충분히 갖추어져 있습니다.",
     reversedInterpretation: "의지력이 분산되거나 목적을 위해 부정직한 방법을 사용할 위험이 있습니다. 진정한 목표에 집중하고 정직한 방법으로 접근하세요.",
     keywords: ["의지력", "집중력", "창조", "현실화", "능력"],
-    imageUrl: "/attached_assets/the magician_1750392854136.png"
+    imageUrl: theMagicianImage
   },
   {
     id: 2,
@@ -36,7 +42,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "내면의 목소리에 귀를 기울이고 직감을 믿어야 할 때입니다. 겉으로 드러나지 않은 진실과 숨겨진 지혜를 발견할 수 있는 시기입니다.",
     reversedInterpretation: "직감을 무시하거나 내면의 혼란으로 인해 올바른 판단을 내리기 어려운 상황입니다. 마음을 차분히 가라앉히고 내면의 소리에 집중하세요.",
     keywords: ["직감", "내면의 지혜", "신비", "잠재의식", "영성"],
-    imageUrl: "/attached_assets/the high priestess_1750392854136.png"
+    imageUrl: theHighPriestessImage
   },
   {
     id: 3,
@@ -48,7 +54,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "풍요롭고 창조적인 에너지가 흐르는 시기입니다. 새로운 아이디어나 프로젝트가 성공적으로 결실을 맺을 가능성이 높습니다.",
     reversedInterpretation: "창조적 에너지가 막히거나 과도한 보호본능으로 인해 성장이 저해될 수 있습니다. 균형을 찾고 독립성을 키우는 것이 중요합니다.",
     keywords: ["풍요", "창조성", "모성", "번영", "자연"],
-    imageUrl: "/attached_assets/the empress_1750392854134.png"
+    imageUrl: "attached_assets/the empress_1750392854134.png"
   },
   {
     id: 4,
@@ -60,7 +66,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "강력한 리더십과 안정된 기반을 바탕으로 목표를 달성할 수 있는 시기입니다. 체계적이고 논리적인 접근이 성공의 열쇠가 될 것입니다.",
     reversedInterpretation: "과도한 통제욕이나 경직된 사고방식이 문제를 일으킬 수 있습니다. 유연성을 갖고 다른 사람의 의견도 수용하는 자세가 필요합니다.",
     keywords: ["권위", "리더십", "안정성", "통제", "구조"],
-    imageUrl: "/attached_assets/the emperor_1750392854132.png"
+    imageUrl: "attached_assets/the emperor_1750392854132.png"
   },
   {
     id: 5,
@@ -72,7 +78,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "전통적인 방법과 기존의 시스템을 따르는 것이 도움이 될 것입니다. 멘토나 선배의 조언을 구하거나 정해진 규칙을 따르는 것이 현명합니다.",
     reversedInterpretation: "기존의 방식에 의문을 제기하거나 새로운 길을 찾고자 하는 욕구가 강합니다. 변화를 두려워하지 말고 자신만의 길을 개척하세요.",
     keywords: ["전통", "교육", "영적 지도", "제도", "규범"],
-    imageUrl: "/attached_assets/the hierophat_1750392854135.png"
+    imageUrl: "attached_assets/the hierophat_1750392854135.png"
   },
   {
     id: 6,
