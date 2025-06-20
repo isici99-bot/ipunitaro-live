@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import TarotReading from "@/pages/tarot-reading";
 import CardGallery from "@/pages/card-gallery";
+import ReadingHistory from "@/pages/reading-history";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -12,6 +13,7 @@ function Router() {
     <Switch>
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
+      <Route path="/history" component={ReadingHistory} />
       <Route component={NotFound} />
     </Switch>
   );

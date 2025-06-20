@@ -97,6 +97,7 @@ export default function TarotReading() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
+              className="flex gap-2"
             >
               <Button 
                 onClick={() => setLocation('/gallery')}
@@ -105,6 +106,14 @@ export default function TarotReading() {
                 size="sm"
               >
                 카드 갤러리
+              </Button>
+              <Button 
+                onClick={() => setLocation('/history')}
+                variant="outline"
+                className="border-mystical-violet text-mystical-violet hover:bg-mystical-violet hover:text-white"
+                size="sm"
+              >
+                리딩 기록
               </Button>
             </motion.div>
           </div>

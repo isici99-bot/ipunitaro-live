@@ -15,6 +15,8 @@ export default function ReadingHistory() {
     queryFn: getQueryFn({ on401: "returnNull" }),
   });
 
+  const readingsArray = Array.isArray(readings) ? readings : [];
+
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('ko-KR', {
       year: 'numeric',
@@ -62,14 +64,14 @@ export default function ReadingHistory() {
             />
             <p className="mt-4 text-gray-300">리딩 기록을 불러오는 중...</p>
           </div>
-        ) : readings && readings.length > 0 ? (
+        ) : readingsArray.length > 0 ? (
           <motion.div 
             className="space-y-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
-            {readings.map((reading: TarotReading, index: number) => {
+            {readingsArray.map((reading: TarotReading, index: number) => {
               const cards = Array.isArray(reading.cards) ? reading.cards : [];
               
               return (

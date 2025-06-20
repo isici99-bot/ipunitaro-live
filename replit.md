@@ -109,6 +109,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
 
 ## Changelog
 - June 19, 2025. Initial setup
+- June 20, 2025. Added PostgreSQL database with full persistence
+  - Created database configuration with Neon serverless connection
+  - Replaced MemStorage with DatabaseStorage implementation
+  - Added automatic saving of tarot readings to database
+  - Created reading history page to view past readings
+  - Successfully deployed database schema with users and tarot_readings tables
 
 ## User Preferences
 
