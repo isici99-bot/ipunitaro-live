@@ -20,6 +20,7 @@ import theMoonImage from "@assets/the moon_1750395623252.png";
 import theSunImage from "@assets/the sun_1750395623254.png";
 import judgementImage from "@assets/the judgement_1750395623252.png";
 import theWorldImage from "@assets/the world_1750395623255.png";
+import strengthImage from "@assets/strength_1750396327737.png";
 
 export const TAROT_CARDS: TarotCard[] = [
   // Major Arcana - Cat themed
@@ -129,7 +130,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "내면의 힘과 용기로 어려운 상황을 극복할 수 있습니다. 인내심을 갖고 꾸준히 노력한다면 원하는 결과를 얻을 수 있을 것입니다.",
     reversedInterpretation: "자신감이 부족하거나 두려움에 사로잡혀 제대로 된 행동을 취하지 못할 수 있습니다. 내면의 힘을 믿고 용기를 내어 보세요.",
     keywords: ["내면의 힘", "용기", "인내", "자제력", "극복"],
-    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+    imageUrl: strengthImage
   },
   {
     id: 9,
