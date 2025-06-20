@@ -38,7 +38,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
-          한국 소울타로협회의 전통적인 해석법을 바탕으로 4장의 타로카드를 뽑아 
+          sw tarot의 전통적인 해석법을 바탕으로 4장의 타로카드를 뽑아 
           현재 상황, 장애물, 조언, 그리고 미래의 결과를 알아보세요.
         </motion.p>
         

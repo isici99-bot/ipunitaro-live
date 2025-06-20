@@ -181,8 +181,8 @@ export default function TarotReading() {
       {/* Footer */}
       <footer className="mt-16 py-8 border-t border-gray-700/50 text-center text-gray-400">
         <div className="container mx-auto px-4">
-          <p className="mb-2">한국 소울타로협회 공식 앱</p>
-          <p className="text-sm">© 2024 Soul Tarot. 모든 해석은 전통적인 타로 의미를 바탕으로 합니다.</p>
+          <p className="mb-2">sw tarot</p>
+          <p className="text-sm">© since2025 Soul Tarot. 모든 해석은 전통적인 타로 의미를 바탕으로 합니다.</p>
         </div>
       </footer>
     </div>

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack web application for tarot card readings, featuring an interactive 4-card spread with Korean interpretations. The application allows users to select cards intuitively and receive detailed interpretations based on traditional tarot reading methods from the Korean Soul Tarot Association.
+This is a full-stack web application for tarot card readings, featuring an interactive 4-card spread with Korean interpretations. The application allows users to select cards intuitively and receive detailed interpretations using sw tarot's traditional reading methods.
 
 ## System Architecture
 
@@ -115,6 +115,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added automatic saving of tarot readings to database
   - Created reading history page to view past readings
   - Successfully deployed database schema with users and tarot_readings tables
+- June 20, 2025. Updated branding and enhanced interpretations
+  - Removed "한국 소울타로협회 공식앱" and replaced with "sw tarot" branding
+  - Changed copyright year from "2024" to "since2025"
+  - Eliminated reversed card interpretations - all cards now show upright only
+  - Enhanced comprehensive readings with detailed position-based analysis
+  - Improved markdown-style interpretation rendering
 
 ## User Preferences
 
