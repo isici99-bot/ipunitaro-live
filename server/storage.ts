@@ -1,4 +1,6 @@
 import { users, tarotReadings, type User, type InsertUser, type TarotReading, type InsertTarotReading } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -8,50 +10,39 @@ export interface IStorage {
   getTarotReadings(userId?: number): Promise<TarotReading[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private tarotReadings: Map<number, TarotReading>;
-  private currentUserId: number;
-  private currentReadingId: number;
-
-  constructor() {
-    this.users = new Map();
-    this.tarotReadings = new Map();
-    this.currentUserId = 1;
-    this.currentReadingId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
     return user;
   }
 
   async createTarotReading(insertReading: InsertTarotReading): Promise<TarotReading> {
-    const id = this.currentReadingId++;
-    const reading: TarotReading = { ...insertReading, id };
-    this.tarotReadings.set(id, reading);
+    const [reading] = await db
+      .insert(tarotReadings)
+      .values(insertReading)
+      .returning();
     return reading;
   }
 
   async getTarotReadings(userId?: number): Promise<TarotReading[]> {
-    const readings = Array.from(this.tarotReadings.values());
     if (userId) {
-      return readings.filter(reading => reading.userId === userId);
+      return await db.select().from(tarotReadings).where(eq(tarotReadings.userId, userId));
     }
-    return readings;
+    return await db.select().from(tarotReadings);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

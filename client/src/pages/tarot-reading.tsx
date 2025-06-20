@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
+import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
+import { apiRequest } from "@/lib/queryClient";
 
 type AppStep = 'welcome' | 'selection' | 'results';
 
@@ -37,8 +39,34 @@ export default function TarotReading() {
     setSelectedCards(prev => [...prev, selectedCard]);
   };
 
+  const saveReadingMutation = useMutation({
+    mutationFn: async (readingData: any) => {
+      const response = await fetch("/api/tarot/reading", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(readingData),
+      });
+      if (!response.ok) {
+        throw new Error("Failed to save reading");
+      }
+      return response.json();
+    },
+  });
+
   const revealCards = () => {
     setCurrentStep('results');
+    
+    // Save the reading to database
+    const readingData = {
+      userId: null, // For now, no user authentication
+      cards: selectedCards,
+      interpretation: generateOverallReading(selectedCards),
+      createdAt: new Date().toISOString(),
+    };
+    
+    saveReadingMutation.mutate(readingData);
   };
 
   const resetReading = () => {

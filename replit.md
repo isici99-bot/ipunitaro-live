@@ -24,10 +24,10 @@ This is a full-stack web application for tarot card readings, featuring an inter
 
 ### Data Storage Solutions
 - **ORM**: Drizzle ORM with PostgreSQL dialect
-- **Database**: PostgreSQL (configured but using in-memory storage for development)
+- **Database**: PostgreSQL with Neon serverless connection
 - **Schema**: Shared schema definitions between client and server
 - **Migrations**: Drizzle-kit for database migrations
-- **Development Storage**: In-memory storage implementation for rapid development
+- **Production Storage**: DatabaseStorage implementation with full persistence
 
 ## Key Components
 
@@ -62,9 +62,9 @@ This is a full-stack web application for tarot card readings, featuring an inter
    - Results are displayed with animations
 
 3. **Data Persistence**:
-   - Readings can be saved to database (when connected)
-   - In-memory storage used for development
-   - Schema supports user association for future authentication
+   - Readings are automatically saved to PostgreSQL database
+   - Full persistence with DatabaseStorage implementation
+   - Schema supports user association and reading history
 
 ## External Dependencies
 

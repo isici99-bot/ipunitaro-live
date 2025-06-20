@@ -1,0 +1,166 @@
+import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ArrowLeft, Calendar, Eye } from "lucide-react";
+import { useLocation } from "wouter";
+import { getQueryFn } from "@/lib/queryClient";
+import { TarotReading } from "@shared/schema";
+
+export default function ReadingHistory() {
+  const [, setLocation] = useLocation();
+  
+  const { data: readings, isLoading } = useQuery({
+    queryKey: ['/api/tarot/readings'],
+    queryFn: getQueryFn({ on401: "returnNull" }),
+  });
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('ko-KR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  return (
+    <div className="mystical-bg min-h-screen text-white">
+      {/* Header */}
+      <header className="relative p-6 text-center border-b border-gray-700/50">
+        <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/20 to-royal-purple/20"></div>
+        <div className="relative">
+          <div className="flex items-center justify-between mb-4">
+            <Button 
+              onClick={() => setLocation('/')}
+              variant="outline"
+              className="border-cosmic-gold text-cosmic-gold hover:bg-cosmic-gold hover:text-mystic-purple"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              돌아가기
+            </Button>
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cosmic-gold to-warm-amber bg-clip-text text-transparent">
+              리딩 기록
+            </h1>
+            <div className="w-20"></div>
+          </div>
+          <p className="text-gray-300">
+            지금까지의 타로 리딩 기록을 확인해보세요
+          </p>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-8 max-w-6xl">
+        {isLoading ? (
+          <div className="text-center py-12">
+            <motion.div
+              className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-cosmic-gold border-r-transparent"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            />
+            <p className="mt-4 text-gray-300">리딩 기록을 불러오는 중...</p>
+          </div>
+        ) : readings && readings.length > 0 ? (
+          <motion.div 
+            className="space-y-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+          >
+            {readings.map((reading: TarotReading, index: number) => {
+              const cards = Array.isArray(reading.cards) ? reading.cards : [];
+              
+              return (
+                <motion.div
+                  key={reading.id}
+                  className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-3xl p-6 border border-purple-500/30 backdrop-blur-sm"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1, duration: 0.5 }}
+                  whileHover={{ scale: 1.02 }}
+                >
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="text-lg font-semibold text-cosmic-gold mb-2">
+                        리딩 #{reading.id}
+                      </h3>
+                      <div className="flex items-center text-sm text-gray-300">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        {formatDate(reading.createdAt)}
+                      </div>
+                    </div>
+                    <Badge variant="secondary" className="bg-ethereal-blue/20 text-ethereal-blue">
+                      {cards.length}장의 카드
+                    </Badge>
+                  </div>
+
+                  {/* Cards Preview */}
+                  {cards.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                      {cards.slice(0, 4).map((card: any, cardIndex: number) => (
+                        <div key={cardIndex} className="text-center">
+                          <div className="bg-gray-800/50 rounded-lg p-2 mb-2">
+                            <div className="text-xs text-cosmic-gold font-medium">
+                              {['현재 상황', '장애물', '조언', '미래 결과'][cardIndex]}
+                            </div>
+                            <div className="text-xs text-gray-300 mt-1">
+                              {card.nameKo || card.name}
+                            </div>
+                            <div className="text-xs mt-1">
+                              <Badge 
+                                variant={card.position === 'upright' ? 'default' : 'destructive'}
+                                className={
+                                  card.position === 'upright' 
+                                    ? 'bg-green-500/20 text-green-300' 
+                                    : 'bg-red-500/20 text-red-300'
+                                }
+                              >
+                                {card.position === 'upright' ? '정방향' : '역방향'}
+                              </Badge>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Interpretation Preview */}
+                  <div className="bg-black/20 rounded-lg p-4">
+                    <h4 className="text-sm font-semibold text-warm-amber mb-2">종합 해석</h4>
+                    <p className="text-sm text-gray-300 line-clamp-3">
+                      {reading.interpretation}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        ) : (
+          <motion.div 
+            className="text-center py-12"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
+            <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-3xl p-8 border border-purple-500/30 backdrop-blur-sm inline-block">
+              <Eye className="h-12 w-12 text-cosmic-gold mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-white mb-2">
+                아직 리딩 기록이 없습니다
+              </h3>
+              <p className="text-gray-300 mb-6">
+                첫 번째 타로 리딩을 시작해보세요
+              </p>
+              <Button 
+                onClick={() => setLocation('/')}
+                className="bg-gradient-to-r from-cosmic-gold to-warm-amber text-mystic-purple px-6 py-2 font-semibold hover:from-warm-amber hover:to-cosmic-gold transition-all duration-300"
+              >
+                타로 리딩 시작하기
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </main>
+    </div>
+  );
+}
