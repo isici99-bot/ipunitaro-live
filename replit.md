@@ -121,6 +121,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Eliminated reversed card interpretations - all cards now show upright only
   - Enhanced comprehensive readings with detailed position-based analysis
   - Improved markdown-style interpretation rendering
+- June 23, 2025. Integrated Jung Hoe-do tarot master interpretation style
+  - Applied professional tarot master methodology for higher accuracy
+  - Added deeper psychological insights and spiritual guidance
+  - Implemented structured 4-position analysis with detailed explanations
+  - Added practical action guides with specific timeframes
+  - Enhanced card combination analysis for more meaningful readings
 
 ## User Preferences
 

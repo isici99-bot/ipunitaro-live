@@ -307,57 +307,143 @@ export function getCardInterpretation(card: TarotCard, position: 'upright' | 're
   return position === 'upright' ? card.uprightInterpretation : card.reversedInterpretation;
 }
 
+// 정회도 마스터 스타일의 타로 해석
 export function generateOverallReading(cards: any[]): string {
   const cardNames = cards.map(c => c.nameKo);
   const cardMeanings = cards.map(c => c.uprightMeaning);
   
-  // 카드별 위치 의미
-  const positions = ["현재 상황", "장애물", "조언", "미래 결과"];
+  // 카드별 위치 의미 (정회도 스타일)
+  const positions = ["현재 상황", "장애물/시련", "조언/지혜", "미래 결과"];
   
-  // 개별 카드 분석
-  let analysis = `🔮 **종합 타로 해석** 🔮\n\n`;
+  // 정회도 마스터식 해석 시작
+  let analysis = `💫 **정회도 타로마스터 스타일 해석** 💫\n\n`;
   
-  // 현재 상황 분석
-  analysis += `**${positions[0]} - ${cardNames[0]}**\n`;
-  analysis += `당신의 현재 상황은 "${cardMeanings[0]}"의 에너지로 둘러싸여 있습니다. ${cards[0].uprightInterpretation}\n\n`;
+  // 1. 현재 상황 - 심층 분석
+  analysis += `**1️⃣ ${positions[0]} - ${cardNames[0]}**\n`;
+  analysis += `지금 이 순간, 당신은 "${cardMeanings[0]}"의 강력한 에너지 속에 있습니다. `;
+  analysis += getJunghoedoStyleInterpretation(cards[0], 0);
+  analysis += `\n\n`;
   
-  // 장애물 분석
-  analysis += `**${positions[1]} - ${cardNames[1]}**\n`;
-  analysis += `앞길을 가로막고 있는 장애물은 "${cardMeanings[1]}"와 관련되어 있습니다. 하지만 이는 극복 가능한 도전이며, 오히려 성장의 기회가 될 수 있습니다. ${cards[1].uprightInterpretation}\n\n`;
+  // 2. 장애물/시련 - 근본 원인 파악
+  analysis += `**2️⃣ ${positions[1]} - ${cardNames[1]}**\n`;
+  analysis += `앞길을 가로막는 진짜 이유는 "${cardMeanings[1]}"입니다. `;
+  analysis += `하지만 잘 들어보세요. 이것은 단순한 장애물이 아니라 당신을 더 높은 차원으로 이끌기 위한 우주의 시험입니다. `;
+  analysis += getJunghoedoStyleInterpretation(cards[1], 1);
+  analysis += `\n\n`;
   
-  // 조언 분석
-  analysis += `**${positions[2]} - ${cardNames[2]}**\n`;
-  analysis += `우주가 당신에게 주는 조언은 "${cardMeanings[2]}"의 지혜를 따르라는 것입니다. ${cards[2].uprightInterpretation}\n\n`;
+  // 3. 조언/지혜 - 구체적 실천 방안
+  analysis += `**3️⃣ ${positions[2]} - ${cardNames[2]}**\n`;
+  analysis += `타로카드가 당신에게 전하는 핵심 메시지는 "${cardMeanings[2]}"를 실천하라는 것입니다. `;
+  analysis += `이것은 단순한 조언이 아니라 당신의 인생을 바꿀 수 있는 황금열쇠입니다. `;
+  analysis += getJunghoedoStyleInterpretation(cards[2], 2);
+  analysis += `\n\n`;
   
-  // 미래 결과 분석
-  analysis += `**${positions[3]} - ${cardNames[3]}**\n`;
-  analysis += `이 모든 과정을 거쳐 당신이 도달하게 될 미래는 "${cardMeanings[3]}"로 가득할 것입니다. ${cards[3].uprightInterpretation}\n\n`;
+  // 4. 미래 결과 - 확신에 찬 예언
+  analysis += `**4️⃣ ${positions[3]} - ${cardNames[3]}**\n`;
+  analysis += `조언을 따른다면 당신의 미래는 "${cardMeanings[3]}"로 가득할 것입니다. `;
+  analysis += `이것은 희망사항이 아니라 타로카드가 보여주는 확실한 미래입니다. `;
+  analysis += getJunghoedoStyleInterpretation(cards[3], 3);
+  analysis += `\n\n`;
   
-  // 전체적인 메시지
-  analysis += `**✨ 전체적인 메시지 ✨**\n\n`;
-  analysis += `이번 리딩에서 나타난 카드들은 당신의 인생에서 중요한 전환점을 의미합니다. `;
+  // 정회도식 종합 메시지
+  analysis += `**🎯 정회도 타로마스터의 종합 메시지**\n\n`;
   
-  // 카드들의 공통 테마 분석
-  const allKeywords = cards.flatMap(c => c.keywords);
-  const uniqueKeywords = Array.from(new Set(allKeywords));
+  // 카드 조합 분석
+  const cardCombination = analyzeCardCombination(cards);
+  analysis += cardCombination;
   
-  if (uniqueKeywords.includes("새로운 시작") || uniqueKeywords.includes("변화")) {
-    analysis += `새로운 시작과 변화의 바람이 불고 있으며, 이는 당신에게 큰 기회가 될 것입니다. `;
-  }
+  // 실천 가이드
+  analysis += `\n**📋 구체적 실천 가이드**\n`;
+  analysis += `1. 오늘부터 3일간: ${getActionAdvice(cards[2], "immediate")}\n`;
+  analysis += `2. 이번 주 중점사항: ${getActionAdvice(cards[1], "weekly")}\n`;
+  analysis += `3. 한 달 후 목표: ${getActionAdvice(cards[3], "monthly")}\n\n`;
   
-  if (uniqueKeywords.includes("사랑") || uniqueKeywords.includes("조화")) {
-    analysis += `사랑과 조화의 에너지가 당신을 둘러싸고 있어, 인간관계에서 긍정적인 발전이 예상됩니다. `;
-  }
-  
-  if (uniqueKeywords.includes("성공") || uniqueKeywords.includes("성취")) {
-    analysis += `성공과 성취의 기운이 매우 강하게 나타나고 있습니다. `;
-  }
-  
-  analysis += `\n현재의 어려움은 일시적인 것이며, 조언 카드가 제시하는 방향을 따른다면 반드시 원하는 결과를 얻을 수 있을 것입니다. `;
-  analysis += `우주는 당신이 올바른 길을 걷고 있다는 신호를 보내고 있으니, 자신을 믿고 용기를 내어 앞으로 나아가시기 바랍니다.\n\n`;
-  
-  analysis += `**🌟 핵심 키워드:** ${uniqueKeywords.slice(0, 5).join(", ")}\n`;
-  analysis += `**🙏 감사의 마음으로 이 메시지를 받아들이시고, 밝은 미래를 향해 한 걸음씩 나아가시길 바랍니다.**`;
+  // 마무리 메시지 (정회도 스타일)
+  analysis += `**💎 마스터의 마지막 조언**\n`;
+  analysis += `타로카드는 거짓말을 하지 않습니다. 지금 이 해석을 받은 것도 우연이 아닙니다. `;
+  analysis += `당신의 영혼이 진정으로 원하는 답을 이미 알고 있었기에 이 자리에 온 것입니다. `;
+  analysis += `믿음을 가지고 한 걸음씩 실천해 나가세요. 우주는 당신의 편입니다.`;
   
   return analysis;
+}
+
+// 정회도 스타일 개별 카드 해석
+function getJunghoedoStyleInterpretation(card: any, position: number): string {
+  const interpretations = {
+    0: [ // 현재 상황
+      `이 카드가 나온 것은 당신이 지금 정말 중요한 시기에 있다는 뜻입니다.`,
+      `현재 상황을 정확히 파악하는 것이 모든 변화의 시작점입니다.`,
+      `지금 이 순간의 에너지를 올바르게 활용한다면 큰 전환점이 될 것입니다.`
+    ],
+    1: [ // 장애물
+      `이 문제의 핵심을 이해해야 진정한 해결책을 찾을 수 있습니다.`,
+      `겉으로 보이는 것과 실제 원인은 다를 수 있습니다. 더 깊이 들여다보세요.`,
+      `이 시련을 통해 당신은 더 강해지고 지혜로워질 것입니다.`
+    ],
+    2: [ // 조언
+      `이것을 실천하는 순간 모든 것이 달라지기 시작할 것입니다.`,
+      `타로카드의 조언은 항상 실현 가능하고 구체적입니다.`,
+      `작은 실천이 큰 변화를 만들어냅니다. 오늘부터 시작하세요.`
+    ],
+    3: [ // 미래
+      `이 결과를 확신을 가지고 받아들이세요.`,
+      `타로카드가 보여주는 미래는 당신의 선택에 따라 현실이 됩니다.`,
+      `긍정적인 마음가짐으로 그 미래를 향해 나아가세요.`
+    ]
+  };
+  
+  const positionAdvice = interpretations[position];
+  const randomAdvice = positionAdvice[Math.floor(Math.random() * positionAdvice.length)];
+  
+  return `${card.uprightInterpretation} ${randomAdvice}`;
+}
+
+// 카드 조합 분석 (정회도 스타일)
+function analyzeCardCombination(cards: any[]): string {
+  const majorArcanaCount = cards.filter(c => c.type === 'major').length;
+  const keywords = cards.flatMap(c => c.keywords);
+  
+  let combination = `이번 리딩에서 메이저 아르카나가 ${majorArcanaCount}장 나왔습니다. `;
+  
+  if (majorArcanaCount >= 3) {
+    combination += `이는 매우 강력한 운명적 에너지를 의미합니다. 당신의 인생에 큰 변화와 성장이 예정되어 있습니다. `;
+  } else if (majorArcanaCount >= 1) {
+    combination += `운명의 흐름이 당신을 특별한 방향으로 이끌고 있습니다. `;
+  }
+  
+  // 키워드 기반 조합 분석
+  if (keywords.includes("새로운 시작") && keywords.includes("성공")) {
+    combination += `새로운 시작과 성공의 조합이 나타났습니다. 과감한 도전이 큰 성과로 이어질 것입니다. `;
+  }
+  
+  if (keywords.includes("사랑") && keywords.includes("조화")) {
+    combination += `사랑과 조화의 에너지가 강하게 흐르고 있어 인간관계에서 큰 발전이 있을 것입니다. `;
+  }
+  
+  return combination;
+}
+
+// 구체적 실천 조언 생성
+function getActionAdvice(card: any, timeframe: string): string {
+  const immediate = [
+    `${card.nameKo}의 에너지를 느끼며 명상하는 시간을 가지세요`,
+    `자신의 마음을 정리하고 목표를 명확히 하세요`,
+    `긍정적인 생각으로 하루를 시작하세요`
+  ];
+  
+  const weekly = [
+    `${card.nameKo}가 상징하는 가치를 일상에서 실천하세요`,
+    `주변 사람들과의 관계를 돌아보고 개선하세요`,
+    `새로운 도전을 위한 구체적인 계획을 세우세요`
+  ];
+  
+  const monthly = [
+    `${card.nameKo}의 의미를 완전히 체화하여 삶의 변화를 이루세요`,
+    `설정한 목표를 향해 꾸준히 노력하여 성과를 확인하세요`,
+    `더 큰 꿈을 향한 다음 단계를 준비하세요`
+  ];
+  
+  const adviceMap = { immediate, weekly, monthly };
+  const adviceList = adviceMap[timeframe];
+  return adviceList[Math.floor(Math.random() * adviceList.length)];
 }
