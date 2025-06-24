@@ -153,6 +153,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced card variations: Judgement (2 versions), Four of Swords (2 versions)
   - Total deck now contains 20 cards with multiple visual variations for enhanced gameplay
   - Maintained Korean interpretations and sw타로마스터 reading style
+- June 24, 2025. Final comprehensive card expansion with court cards and major arcana
+  - Added major arcana: The Magician, The Lovers, The Moon
+  - Added extensive minor arcana expansion: Nine of Cups, Page/Queen of Cups, Page/Knight/Queen of Wands, Nine of Wands
+  - Enhanced card variations: Lovers (2 versions), Queen of Wands (2 versions)
+  - Completed full court card representation across Cups and Wands suits
+  - Total deck now contains 29+ cards covering major arcana, minor arcana, and complete court cards
+  - Optimized with WebP format for superior performance and visual quality
 
 ## User Preferences
 

@@ -234,6 +234,18 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('death')
   },
   {
+    id: 1,
+    name: "The Magician",
+    nameKo: "마법사",
+    type: "major",
+    uprightMeaning: "의지력, 창조, 잠재력",
+    reversedMeaning: "조작, 속임수, 능력 남용",
+    uprightInterpretation: "강력한 의지력과 창조적 에너지로 원하는 것을 현실에서 구현할 수 있는 시기입니다. 모든 자원과 기술이 갖춰져 있으니 자신감을 가지고 목표를 추진하세요.",
+    reversedInterpretation: "능력을 잘못된 방향으로 사용하거나 자신의 힘을 과신하고 있을 수 있습니다. 겸손함과 윤리적 책임감을 잃지 않도록 주의하세요.",
+    keywords: ["의지력", "창조", "잠재력", "기술", "실현"],
+    imageUrl: getRandomCardImage('magician')
+  },
+  {
     id: 15,
     name: "The Devil",
     nameKo: "악마",
@@ -244,6 +256,18 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "속박에서 벗어나 자유를 찾아가는 시기입니다. 그동안 당신을 괴롭혔던 문제들로부터 해방되어 새로운 가능성을 발견할 수 있습니다.",
     keywords: ["속박", "유혹", "욕망", "중독", "해방"],
     imageUrl: getRandomCardImage('devil')
+  },
+  {
+    id: 18,
+    name: "The Moon",
+    nameKo: "달",
+    type: "major",
+    uprightMeaning: "환상, 직감, 무의식",
+    reversedMeaning: "현실 직시, 명확성, 두려움 극복",
+    uprightInterpretation: "무의식과 직감이 중요한 메시지를 전달하는 시기입니다. 겉으로 보이는 것과 실제 상황이 다를 수 있으니 내면의 목소리와 꿈, 징조에 주의를 기울이세요.",
+    reversedInterpretation: "혼란과 환상에서 벗어나 현실을 명확히 보기 시작하는 시기입니다. 두려움을 극복하고 진실을 받아들일 준비가 되어 있습니다.",
+    keywords: ["환상", "직감", "무의식", "신비", "내면의 목소리"],
+    imageUrl: getRandomCardImage('moon')
   },
   {
     id: 20,
@@ -299,6 +323,45 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('fiveOfCups')
   },
   {
+    id: 28,
+    name: "Nine of Cups",
+    nameKo: "컵의 9",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "만족, 성취, 소원 성취",
+    reversedMeaning: "과도한 탐욕, 불만족, 허영",
+    uprightInterpretation: "바라던 것을 성취하여 깊은 만족감을 느끼는 시기입니다. 감정적, 물질적 풍요를 누리며 행복한 상태에 있습니다.",
+    reversedInterpretation: "겉으로는 성공한 것 같지만 내면의 공허함을 느끼고 있을 수 있습니다. 진정한 만족이 무엇인지 성찰해보는 것이 필요합니다.",
+    keywords: ["만족", "성취", "소원 성취", "행복", "풍요"],
+    imageUrl: getRandomCardImage('nineOfCups')
+  },
+  {
+    id: 31,
+    name: "Page of Cups",
+    nameKo: "컵의 시종",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "새로운 감정, 창의성, 직관적 메시지",
+    reversedMeaning: "감정적 미숙함, 환상, 현실 도피",
+    uprightInterpretation: "새로운 감정적 경험이나 창의적 영감이 찾아오는 시기입니다. 순수한 마음으로 세상을 바라보며 직관적인 메시지에 귀 기울이세요.",
+    reversedInterpretation: "감정적으로 미숙하거나 현실을 제대로 파악하지 못하고 있을 수 있습니다. 좀 더 성숙한 관점에서 상황을 바라보는 것이 필요합니다.",
+    keywords: ["새로운 감정", "창의성", "직관", "순수함", "메시지"],
+    imageUrl: getRandomCardImage('pageOfCups')
+  },
+  {
+    id: 33,
+    name: "Queen of Cups",
+    nameKo: "컵의 여왕",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "직감, 공감, 감정적 지혜",
+    reversedMeaning: "감정 과잉, 조작, 불안정",
+    uprightInterpretation: "높은 직감력과 공감능력으로 다른 사람들을 이해하고 도울 수 있는 시기입니다. 감정적 지혜를 통해 올바른 판단을 내릴 수 있습니다.",
+    reversedInterpretation: "감정에 휩쓸려 객관적인 판단을 내리지 못하고 있을 수 있습니다. 감정과 이성의 균형을 찾는 것이 중요합니다.",
+    keywords: ["직감", "공감", "감정적 지혜", "이해", "돌봄"],
+    imageUrl: getRandomCardImage('queenOfCups')
+  },
+  {
     id: 35,
     name: "King of Cups",
     nameKo: "컵의 왕",
@@ -338,6 +401,58 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "계획이 지연되거나 불안정한 상태일 수 있습니다. 기초를 다시 점검하고 차근차근 재건하는 것이 필요합니다.",
     keywords: ["축하", "안정", "완성", "성취", "기반"],
     imageUrl: getRandomCardImage('fourOfWands')
+  },
+  {
+    id: 44,
+    name: "Nine of Wands",
+    nameKo: "완드의 9",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "인내, 끈기, 마지막 단계",
+    reversedMeaning: "포기, 좌절, 에너지 고갈",
+    uprightInterpretation: "어려운 여정의 마지막 단계에 있습니다. 지금까지 쌓아온 경험과 끈기로 마지막 장애물을 극복할 수 있습니다. 포기하지 마세요.",
+    reversedInterpretation: "지쳐서 포기하고 싶은 마음이 들 수 있습니다. 잠시 휴식을 취하고 에너지를 재충전한 후 다시 도전하는 것이 좋겠습니다.",
+    keywords: ["인내", "끈기", "마지막 단계", "경험", "의지"],
+    imageUrl: getRandomCardImage('nineOfWands')
+  },
+  {
+    id: 32,
+    name: "Page of Wands",
+    nameKo: "완드의 시종",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "열정, 모험, 새로운 아이디어",
+    reversedMeaning: "성급함, 계획 부족, 좌절",
+    uprightInterpretation: "새로운 아이디어와 열정이 넘치는 시기입니다. 모험적인 계획을 세우고 창의적인 활동을 시작하기에 좋은 때입니다.",
+    reversedInterpretation: "성급하게 행동하거나 계획 없이 진행하여 좌절을 겪을 수 있습니다. 좀 더 신중하게 계획을 세우는 것이 필요합니다.",
+    keywords: ["열정", "모험", "새로운 아이디어", "창의성", "활력"],
+    imageUrl: getRandomCardImage('pageOfWands')
+  },
+  {
+    id: 32,
+    name: "Knight of Wands",
+    nameKo: "완드의 기사",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "행동력, 충동성, 모험",
+    reversedMeaning: "무모함, 성급함, 방향성 상실",
+    uprightInterpretation: "강한 행동력과 추진력으로 목표를 향해 빠르게 나아가는 시기입니다. 모험을 두려워하지 말고 적극적으로 도전하세요.",
+    reversedInterpretation: "너무 성급하거나 무모한 행동으로 문제가 발생할 수 있습니다. 신중함과 계획성을 갖추는 것이 중요합니다.",
+    keywords: ["행동력", "충동성", "모험", "추진력", "역동성"],
+    imageUrl: getRandomCardImage('knightOfWands')
+  },
+  {
+    id: 34,
+    name: "Queen of Wands",
+    nameKo: "완드의 여왕",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "자신감, 리더십, 창의적 에너지",
+    reversedMeaning: "자기중심적, 질투, 에너지 부족",
+    uprightInterpretation: "강한 자신감과 리더십으로 다른 사람들에게 영감을 주는 시기입니다. 창의적인 에너지가 넘치며 목표를 성공적으로 달성할 수 있습니다.",
+    reversedInterpretation: "자기중심적이거나 질투심이 강해져 다른 사람들과 갈등이 생길 수 있습니다. 겸손함과 배려심을 갖는 것이 필요합니다.",
+    keywords: ["자신감", "리더십", "창의적 에너지", "영감", "카리스마"],
+    imageUrl: getRandomCardImage('queenOfWands')
   },
   {
     id: 43,
