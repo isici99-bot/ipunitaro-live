@@ -686,25 +686,32 @@ export function getCardInterpretation(card: TarotCard, position: 'upright' | 're
   return position === 'upright' ? card.uprightInterpretation : card.reversedInterpretation;
 }
 
-export function generateOverallReading(cards: any[]): string {
-  const masterInterpretation = getSwTarotMasterStyleInterpretation(cards);
-  const cardCombination = analyzeCardCombination(cards);
-  const actionAdvice = getActionAdvice(cards, "다음 3개월");
 
-  return `
-## sw타로마스터 스타일 해석
 
-${masterInterpretation}
+export function generateOverallReading(cards: any[], isPremium: boolean = false): string {
+  if (isPremium) {
+    return getSwTarotMasterStyleInterpretation(cards);
+  } else {
+    return getSimpleInterpretation(cards);
+  }
+}
 
-### 카드 조합 분석
-${cardCombination}
-
-### 실천 가이드
-${actionAdvice}
-
----
-*sw tarot의 전문적인 해석을 통해 더 깊은 통찰을 얻어보세요.*
-  `.trim();
+function getSimpleInterpretation(cards: any[]): string {
+  const situations = ['현재 상황', '장애물', '조언', '미래'];
+  
+  let interpretation = "## 🔮 간단한 타로 해석\n\n";
+  
+  cards.forEach((card, index) => {
+    interpretation += `**${situations[index]}**: ${card.name}\n`;
+    interpretation += `${card.uprightMeaning}\n\n`;
+  });
+  
+  interpretation += "### 💡 전체적인 메시지\n";
+  interpretation += "카드들이 보여주는 흐름을 따라가며 긍정적인 변화를 위해 노력해보세요. ";
+  interpretation += "더 자세한 해석을 원하시면 프리미엄 서비스를 이용해보세요.\n\n";
+  interpretation += "✨ *sw타로마스터의 간단 리딩*";
+  
+  return interpretation;
 }
 
 function getSwTarotMasterStyleInterpretation(cards: any[]): string {

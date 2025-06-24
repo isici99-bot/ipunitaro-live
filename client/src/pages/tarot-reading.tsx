@@ -94,7 +94,7 @@ export default function TarotReading() {
     setCurrentStep('results');
     
     const timestamp = new Date().toISOString();
-    const interpretation = generateOverallReading(selectedCards);
+    const interpretation = generateOverallReading(selectedCards, subscriptionStatus.isSubscribed);
     
     // Save the reading to database
     const readingData = {
@@ -216,6 +216,21 @@ export default function TarotReading() {
               transition={{ duration: 0.5 }}
             >
               <WelcomeSection onStart={startReading} />
+            </motion.div>
+          )}
+
+          {currentStep === 'question' && (
+            <motion.div
+              key="question"
+              initial={{ opacity: 0, x: -100 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 100 }}
+              transition={{ duration: 0.5 }}
+            >
+              <QuestionInput 
+                onSubmitQuestion={handleQuestionSubmit}
+                onSkip={skipQuestion}
+              />
             </motion.div>
           )}
 
