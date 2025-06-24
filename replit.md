@@ -222,6 +222,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced card variations with multiple images for Wheel of Fortune and The World
   - Now supporting full traditional tarot deck structure for comprehensive readings
   - Total deck contains 40+ cards with complete major arcana representation
+- June 24, 2025. Progressive Web App (PWA) implementation for mobile installation
+  - Added manifest.json with app metadata and Korean localization
+  - Implemented service worker for offline functionality and caching
+  - Created install prompt component with native-like installation experience
+  - Added mobile-optimized meta tags and touch icons
+  - Enhanced HTML structure for standalone app mode
+  - Users can now install the app on their phones via "Add to Home Screen"
 
 ## User Preferences
 

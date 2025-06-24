@@ -1,0 +1,41 @@
+{
+  "name": "SW Tarot - 영혼을 위한 타로",
+  "short_name": "SW Tarot",
+  "description": "당신의 영혼을 위한 타로 가이드. 상황별 맞춤 리딩과 개인 분석을 제공합니다.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1b4b",
+  "theme_color": "#4c1d95",
+  "orientation": "portrait",
+  "scope": "/",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "categories": ["lifestyle", "entertainment"],
+  "screenshots": [
+    {
+      "src": "/screenshots/mobile-1.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/screenshots/desktop-1.png", 
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ]
+}

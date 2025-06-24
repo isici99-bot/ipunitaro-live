@@ -9,6 +9,7 @@ import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
 import DailyTarotNotice from "@/components/daily-tarot-notice";
 import SituationSelector from "@/components/situation-selector";
+import InstallPrompt from "@/components/install-prompt";
 import { TarotCard, SelectedCard, ReadingSituation } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
