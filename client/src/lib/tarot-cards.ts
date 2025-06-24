@@ -38,28 +38,42 @@ import hierophantNew from "@assets/hierophant_1750736827426.png";
 import highPriestessNew from "@assets/high priestess_1750736827427.png";
 import judgementNew from "@assets/judgement_1750736827427.png";
 
+// Latest batch of cat-themed cards
+import loversNew from "@assets/lovers_1750737251587.png";
+import lovers2New from "@assets/lovers2_1750737251588.png";
+import magicianNew from "@assets/magician_1750737251588.png";
+import moonNew from "@assets/moon_1750737251589.png";
+import starNew from "@assets/star_1750737251589.png";
+import star2New from "@assets/star2_1750737251589.png";
+import sunNew from "@assets/sun_1750737251590.png";
+import sun2New from "@assets/sun2_1750737251590.png";
+import temperanceNew from "@assets/temperance_1750737251591.png";
+import temperance2New from "@assets/temperance2_1750737251591.png";
+import towerNew from "@assets/tower_1750737251592.png";
+import wheelOfFortuneNew from "@assets/wheel of fortune_1750737251592.png";
+
 // Card variations - each major arcana can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [theFoolImage, foolNew, fool2New],
-  magician: [theMagicianImage],
+  magician: [theMagicianImage, magicianNew],
   highPriestess: [theHighPriestessImage, highPriestessNew],
   empress: [theEmpressImage, empressNew],
   emperor: [theEmperorImage, emperorNew],
   hierophant: [theHierophantImage, hierophantNew],
-  lovers: [theLoversImage],
+  lovers: [theLoversImage, loversNew, lovers2New],
   chariot: [theChariotImage, chariotNew],
   strength: [strengthImage],
   hermit: [theHermitImage, hermitNew],
-  wheelOfFortune: [wheelOfFortuneImage],
+  wheelOfFortune: [wheelOfFortuneImage, wheelOfFortuneNew],
   justice: [justiceImage],
   hangedMan: [theHangedManImage, hangedManNew],
   death: [deathImage, deathNew],
-  temperance: [temperanceImage],
+  temperance: [temperanceImage, temperanceNew, temperance2New],
   devil: [theDevilImage, devilNew],
-  tower: [theTowerImage],
-  star: [theStarImage],
-  moon: [theMoonImage],
-  sun: [theSunImage],
+  tower: [theTowerImage, towerNew],
+  star: [theStarImage, starNew, star2New],
+  moon: [theMoonImage, moonNew],
+  sun: [theSunImage, sunNew, sun2New],
   judgement: [judgementImage, judgementNew],
   world: [theWorldImage]
 };
