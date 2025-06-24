@@ -501,46 +501,46 @@ export function getCardInterpretation(card: TarotCard, position: 'upright' | 're
   return position === 'upright' ? card.uprightInterpretation : card.reversedInterpretation;
 }
 
-// 정회도 마스터 스타일의 타로 해석
+// sw 타로마스터 스타일의 타로 해석
 export function generateOverallReading(cards: any[]): string {
   const cardNames = cards.map(c => c.nameKo);
   const cardMeanings = cards.map(c => c.uprightMeaning);
   
-  // 카드별 위치 의미 (정회도 스타일)
+  // 카드별 위치 의미 (sw타로마스터 스타일)
   const positions = ["현재 상황", "장애물/시련", "조언/지혜", "미래 결과"];
   
-  // 정회도 마스터식 해석 시작
-  let analysis = `💫 **정회도 타로마스터 스타일 해석** 💫\n\n`;
+  // sw타로마스터식 해석 시작
+  let analysis = `💫 **sw타로마스터 스타일 해석** 💫\n\n`;
   
   // 1. 현재 상황 - 심층 분석
   analysis += `**1️⃣ ${positions[0]} - ${cardNames[0]}**\n`;
   analysis += `지금 이 순간, 당신은 "${cardMeanings[0]}"의 강력한 에너지 속에 있습니다. `;
-  analysis += getJunghoedoStyleInterpretation(cards[0], 0);
+  analysis += getSwTarotMasterStyleInterpretation(cards[0], 0);
   analysis += `\n\n`;
   
   // 2. 장애물/시련 - 근본 원인 파악
   analysis += `**2️⃣ ${positions[1]} - ${cardNames[1]}**\n`;
   analysis += `앞길을 가로막는 진짜 이유는 "${cardMeanings[1]}"입니다. `;
   analysis += `하지만 잘 들어보세요. 이것은 단순한 장애물이 아니라 당신을 더 높은 차원으로 이끌기 위한 우주의 시험입니다. `;
-  analysis += getJunghoedoStyleInterpretation(cards[1], 1);
+  analysis += getSwTarotMasterStyleInterpretation(cards[1], 1);
   analysis += `\n\n`;
   
   // 3. 조언/지혜 - 구체적 실천 방안
   analysis += `**3️⃣ ${positions[2]} - ${cardNames[2]}**\n`;
   analysis += `타로카드가 당신에게 전하는 핵심 메시지는 "${cardMeanings[2]}"를 실천하라는 것입니다. `;
   analysis += `이것은 단순한 조언이 아니라 당신의 인생을 바꿀 수 있는 황금열쇠입니다. `;
-  analysis += getJunghoedoStyleInterpretation(cards[2], 2);
+  analysis += getSwTarotMasterStyleInterpretation(cards[2], 2);
   analysis += `\n\n`;
   
   // 4. 미래 결과 - 확신에 찬 예언
   analysis += `**4️⃣ ${positions[3]} - ${cardNames[3]}**\n`;
   analysis += `조언을 따른다면 당신의 미래는 "${cardMeanings[3]}"로 가득할 것입니다. `;
   analysis += `이것은 희망사항이 아니라 타로카드가 보여주는 확실한 미래입니다. `;
-  analysis += getJunghoedoStyleInterpretation(cards[3], 3);
+  analysis += getSwTarotMasterStyleInterpretation(cards[3], 3);
   analysis += `\n\n`;
   
-  // 정회도식 종합 메시지
-  analysis += `**🎯 정회도 타로마스터의 종합 메시지**\n\n`;
+  // sw타로마스터식 종합 메시지
+  analysis += `**🎯 sw타로마스터의 종합 메시지**\n\n`;
   
   // 카드 조합 분석
   const cardCombination = analyzeCardCombination(cards);
@@ -552,8 +552,8 @@ export function generateOverallReading(cards: any[]): string {
   analysis += `2. 이번 주 중점사항: ${getActionAdvice(cards[1], "weekly")}\n`;
   analysis += `3. 한 달 후 목표: ${getActionAdvice(cards[3], "monthly")}\n\n`;
   
-  // 마무리 메시지 (정회도 스타일)
-  analysis += `**💎 마스터의 마지막 조언**\n`;
+  // 마무리 메시지 (sw타로마스터 스타일)
+  analysis += `**💎 sw타로마스터의 마지막 조언**\n`;
   analysis += `타로카드는 거짓말을 하지 않습니다. 지금 이 해석을 받은 것도 우연이 아닙니다. `;
   analysis += `당신의 영혼이 진정으로 원하는 답을 이미 알고 있었기에 이 자리에 온 것입니다. `;
   analysis += `믿음을 가지고 한 걸음씩 실천해 나가세요. 우주는 당신의 편입니다.`;
@@ -561,8 +561,8 @@ export function generateOverallReading(cards: any[]): string {
   return analysis;
 }
 
-// 정회도 스타일 개별 카드 해석
-function getJunghoedoStyleInterpretation(card: any, position: number): string {
+// sw타로마스터 스타일 개별 카드 해석
+function getSwTarotMasterStyleInterpretation(card: any, position: number): string {
   const interpretations = {
     0: [ // 현재 상황
       `이 카드가 나온 것은 당신이 지금 정말 중요한 시기에 있다는 뜻입니다.`,
@@ -592,7 +592,7 @@ function getJunghoedoStyleInterpretation(card: any, position: number): string {
   return `${card.uprightInterpretation} ${randomAdvice}`;
 }
 
-// 카드 조합 분석 (정회도 스타일)
+// 카드 조합 분석 (sw타로마스터 스타일)
 function analyzeCardCombination(cards: any[]): string {
   const majorArcanaCount = cards.filter(c => c.type === 'major').length;
   const keywords = cards.flatMap(c => c.keywords);
