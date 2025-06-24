@@ -7,6 +7,7 @@ import TarotReading from "@/pages/tarot-reading";
 import CardGallery from "@/pages/card-gallery";
 import ReadingHistory from "@/pages/reading-history";
 import PersonalizedReading from "@/pages/personalized-reading";
+import Analytics from "@/pages/analytics";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -14,8 +15,9 @@ function Router() {
     <Switch>
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
-      <Route path="/history" component={ReadingHistory} />
-      <Route path="/personalized" component={PersonalizedReading} />
+      <Route path="/reading-history" component={ReadingHistory} />
+      <Route path="/personalized-reading" component={PersonalizedReading} />
+      <Route path="/analytics" component={Analytics} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -13,6 +13,7 @@ export const tarotReadings = pgTable("tarot_readings", {
   userId: integer("user_id"),
   cards: jsonb("cards").notNull(), // Array of selected card data
   interpretation: text("interpretation").notNull(),
+  situation: text("situation").notNull(), // 연애, 직장, 건강, 일반 등
   createdAt: text("created_at").notNull(),
 });
 
@@ -24,6 +25,19 @@ export const insertUserSchema = createInsertSchema(users).pick({
 export const insertTarotReadingSchema = createInsertSchema(tarotReadings).omit({
   id: true,
 });
+
+// Reading situations enum
+export const READING_SITUATIONS = {
+  LOVE: "연애",
+  CAREER: "직장/진로", 
+  HEALTH: "건강",
+  MONEY: "금전/재물",
+  FAMILY: "가족/인간관계",
+  STUDY: "학업/성장",
+  GENERAL: "일반운세"
+} as const;
+
+export type ReadingSituation = keyof typeof READING_SITUATIONS;
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;

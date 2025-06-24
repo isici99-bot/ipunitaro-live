@@ -202,16 +202,24 @@ export default function TarotReading() {
               <Button 
                 onClick={() => setLocation('/gallery')}
                 variant="outline"
-                className="border-cosmic-gold text-cosmic-gold hover:bg-cosmic-gold hover:text-mystic-purple"
                 size="sm"
+                className="border-purple-400 text-purple-300 hover:bg-purple-400/20"
               >
                 카드 갤러리
               </Button>
               <Button 
-                onClick={() => setLocation('/history')}
+                onClick={() => setLocation('/analytics')}
                 variant="outline"
-                className="border-mystical-violet text-mystical-violet hover:bg-mystical-violet hover:text-white"
                 size="sm"
+                className="border-green-400 text-green-300 hover:bg-green-400/20"
+              >
+                통계
+              </Button>
+              <Button 
+                onClick={() => setLocation('/reading-history')}
+                variant="outline"
+                size="sm"
+                className="border-indigo-400 text-indigo-300 hover:bg-indigo-400/20"
               >
                 리딩 기록
               </Button>
@@ -229,17 +237,42 @@ export default function TarotReading() {
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-8 max-w-6xl">
+      <main className="container mx-auto px-4 pb-8">
+        {/* Daily Tarot Notice */}
+        <DailyTarotNotice
+          hasReadToday={dailyStatus.hasReadToday}
+          timeUntilNext={getTimeUntilNextReading()}
+          daysSinceFirstVisit={getDaysSinceFirstVisit()}
+          isReturningUser={isReturningUser()}
+          onStartReading={dailyStatus.canReadToday ? startReading : undefined}
+        />
+
         <AnimatePresence mode="wait">
-          {currentStep === 'welcome' && (
+          {currentStep === 'welcome' && !dailyStatus.hasReadToday && (
             <motion.div
               key="welcome"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.1 }}
+              initial={{ opacity: 0, x: -100 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 100 }}
               transition={{ duration: 0.5 }}
             >
               <WelcomeSection onStart={startReading} />
+            </motion.div>
+          )}
+
+          {currentStep === 'situation' && (
+            <motion.div
+              key="situation"
+              initial={{ opacity: 0, x: -100 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 100 }}
+              transition={{ duration: 0.5 }}
+            >
+              <SituationSelector
+                selectedSituation={selectedSituation}
+                onSelectSituation={setSelectedSituation}
+                onContinue={proceedWithSituation}
+              />
             </motion.div>
           )}
 
