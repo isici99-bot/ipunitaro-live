@@ -7,14 +7,14 @@ import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
-import DailyTarotNotice from "@/components/daily-tarot-notice";
+
 import SituationSelector from "@/components/situation-selector";
 import InstallPrompt from "@/components/install-prompt";
 import { TarotCard, SelectedCard, ReadingSituation } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
 import { useSubscription } from "@/hooks/use-subscription";
-import { useDailyTarot } from "@/hooks/use-daily-tarot";
+
 import { useReadingAnalytics } from "@/hooks/use-reading-analytics";
 import { useToast } from "@/hooks/use-toast";
 
@@ -28,33 +28,10 @@ export default function TarotReading() {
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
-  const { dailyStatus, recordDailyReading, getTimeUntilNextReading, getDaysSinceFirstVisit, isReturningUser } = useDailyTarot();
   const { addReading } = useReadingAnalytics();
   const { toast } = useToast();
 
   const startReading = () => {
-    // Check daily tarot limit first
-    if (dailyStatus.hasReadToday) {
-      const timeUntil = getTimeUntilNextReading();
-      toast({
-        title: "오늘의 타로 완료",
-        description: `오늘의 타로 리딩을 이미 받으셨습니다. ${timeUntil.hours}시간 ${timeUntil.minutes}분 후에 새로운 리딩이 가능합니다.`,
-        variant: "destructive"
-      });
-      return;
-    }
-
-    // Check subscription reading limits
-    if (!canPerformReading()) {
-      toast({
-        title: "일일 리딩 제한",
-        description: `오늘의 무료 리딩 ${subscriptionStatus.usage.maxDailyReadings}회를 모두 사용하셨습니다. 프리미엄으로 업그레이드하여 무제한 리딩을 즐겨보세요.`,
-        variant: "destructive"
-      });
-      setShowSubscriptionModal(true);
-      return;
-    }
-
     setCurrentStep('situation');
   };
 
@@ -100,10 +77,6 @@ export default function TarotReading() {
   const revealCards = () => {
     if (!selectedSituation) return;
     
-    // Record both daily and subscription usage
-    recordDailyReading();
-    recordReading();
-    
     setCurrentStep('results');
     
     const timestamp = new Date().toISOString();
@@ -129,28 +102,6 @@ export default function TarotReading() {
   };
 
   const resetReading = () => {
-    // Check daily tarot limit first
-    if (dailyStatus.hasReadToday) {
-      const timeUntil = getTimeUntilNextReading();
-      toast({
-        title: "오늘의 타로 완료",
-        description: `오늘의 타로 리딩을 이미 받으셨습니다. ${timeUntil.hours}시간 ${timeUntil.minutes}분 후에 새로운 리딩이 가능합니다.`,
-        variant: "destructive"
-      });
-      return;
-    }
-
-    // Check subscription reading limits
-    if (!canPerformReading()) {
-      toast({
-        title: "일일 리딩 제한",
-        description: `오늘의 무료 리딩 ${subscriptionStatus.usage.maxDailyReadings}회를 모두 사용하셨습니다. 프리미엄으로 업그레이드하여 무제한 리딩을 즐겨보세요.`,
-        variant: "destructive"
-      });
-      setShowSubscriptionModal(true);
-      return;
-    }
-
     setCurrentStep('welcome');
     setSelectedCards([]);
     setShuffledDeck([]);
@@ -239,17 +190,8 @@ export default function TarotReading() {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 pb-8">
-        {/* Daily Tarot Notice */}
-        <DailyTarotNotice
-          hasReadToday={dailyStatus.hasReadToday}
-          timeUntilNext={getTimeUntilNextReading()}
-          daysSinceFirstVisit={getDaysSinceFirstVisit()}
-          isReturningUser={isReturningUser()}
-          onStartReading={dailyStatus.canReadToday ? startReading : undefined}
-        />
-
         <AnimatePresence mode="wait">
-          {currentStep === 'welcome' && !dailyStatus.hasReadToday && (
+          {currentStep === 'welcome' && (
             <motion.div
               key="welcome"
               initial={{ opacity: 0, x: -100 }}

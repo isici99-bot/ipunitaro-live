@@ -229,6 +229,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added mobile-optimized meta tags and touch icons
   - Enhanced HTML structure for standalone app mode
   - Users can now install the app on their phones via "Add to Home Screen"
+- June 24, 2025. Removed daily reading limitations for unlimited access
+  - Disabled daily tarot notice and time-based restrictions
+  - Removed all reading frequency limitations and countdown timers
+  - Users can now perform unlimited tarot readings anytime
+  - Simplified reading flow without subscription or usage barriers
+  - Focused on pure tarot reading experience without monetization constraints
 
 ## User Preferences
 
