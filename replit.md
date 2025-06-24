@@ -194,6 +194,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added priority loading for first visible cards in gallery and results
   - Created image optimization utilities with quality and format controls
   - Enhanced performance for large card collections with smart loading strategies
+- June 24, 2025. Premium subscription system with usage limits and payment integration
+  - Implemented free user limits (3 daily readings) with usage tracking
+  - Created subscription modal with monthly/yearly pricing tiers and benefits comparison
+  - Added premium upgrade button after free usage limit reached
+  - Built comprehensive subscription management hook with localStorage persistence
+  - Integrated payment flow preparation for Stripe integration
+  - Added subscription status display and premium feature differentiation
 
 ## User Preferences
 

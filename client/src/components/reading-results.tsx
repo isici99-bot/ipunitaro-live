@@ -11,12 +11,16 @@ interface ReadingResultsProps {
   selectedCards: SelectedCard[];
   overallReading: string;
   onNewReading: () => void;
+  subscriptionStatus?: any;
+  onUpgrade?: () => void;
 }
 
 export default function ReadingResults({ 
   selectedCards, 
   overallReading, 
-  onNewReading 
+  onNewReading,
+  subscriptionStatus,
+  onUpgrade
 }: ReadingResultsProps) {
   const positionNames = ['현재 상황', '장애물', '조언', '미래 결과'];
   const [revealedCards, setRevealedCards] = useState<number[]>([]);

@@ -6,9 +6,12 @@ import { Button } from "@/components/ui/button";
 import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
+import SubscriptionModal from "@/components/subscription-modal";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
+import { useSubscription } from "@/hooks/use-subscription";
+import { useToast } from "@/hooks/use-toast";
 
 type AppStep = 'welcome' | 'selection' | 'results';
 
@@ -16,9 +19,23 @@ export default function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
+  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [, setLocation] = useLocation();
+  const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
+  const { toast } = useToast();
 
   const startReading = () => {
+    // Check if user can perform reading
+    if (!canPerformReading()) {
+      toast({
+        title: "일일 리딩 제한",
+        description: `오늘의 무료 리딩 ${subscriptionStatus.usage.maxDailyReadings}회를 모두 사용하셨습니다. 프리미엄으로 업그레이드하여 무제한 리딩을 즐겨보세요.`,
+        variant: "destructive"
+      });
+      setShowSubscriptionModal(true);
+      return;
+    }
+
     const shuffled = shuffleCards(TAROT_CARDS);
     setShuffledDeck(shuffled);
     setCurrentStep('selection');
