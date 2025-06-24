@@ -216,6 +216,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added useReadingAnalytics hook for tracking card combinations, situation preferences, and usage patterns
   - Built statistical analysis including favorite cards, situation distribution, monthly trends, and personalized insights
   - Updated database storage interface to support situation-based queries for advanced analytics
+- June 24, 2025. Completed major arcana deck with missing cards
+  - Added 3 missing major arcana cards: The Tower (16), Wheel of Fortune (10), The World (21)
+  - Implemented complete 22-card major arcana deck with Korean interpretations
+  - Enhanced card variations with multiple images for Wheel of Fortune and The World
+  - Now supporting full traditional tarot deck structure for comprehensive readings
+  - Total deck contains 40+ cards with complete major arcana representation
 
 ## User Preferences
 

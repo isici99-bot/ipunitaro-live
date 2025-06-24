@@ -64,6 +64,13 @@ import tenOfSwordsImage2 from "@assets/ten3_1750756185944.webp";
 import chariotImage2 from "@assets/The Chariot_1750756185944.webp";
 import devilImage2 from "@assets/the devil_1750756185944.webp";
 
+// Missing major arcana cards
+import towerImage from "@assets/the tower_1750756404175.webp";
+import wheelOfFortuneImage1 from "@assets/wheel of fortune_1750756404178.webp";
+import wheelOfFortuneImage2 from "@assets/wheel-of-fortune_1750756404178.webp";
+import worldImage1 from "@assets/world_1750756404179.webp";
+import worldImage2 from "@assets/world2_1750756404179.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [foolImage1, foolImage2],
@@ -81,10 +88,13 @@ const CARD_VARIATIONS = {
   death: [deathImage],
   temperance: [temperanceImage1, temperanceImage2],
   devil: [devilImage, devilImage2],
+  tower: [towerImage],
   star: [starImage1, starImage2],
   moon: [moonImage],
   sun: [sunImage1, sunImage2],
   judgement: [judgementImage1, judgementImage2],
+  world: [worldImage1, worldImage2],
+  wheelOfFortune: [wheelOfFortuneImage1, wheelOfFortuneImage2],
   // Minor Arcana - Cups
   aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3],
   fourOfCups: [fourOfCupsImage],
@@ -218,6 +228,18 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('hermit')
   },
   {
+    id: 10,
+    name: "Wheel of Fortune",
+    nameKo: "운명의 바퀴",
+    type: "major",
+    uprightMeaning: "운명, 변화, 행운의 순환",
+    reversedMeaning: "불운, 통제 부족, 외부 압력",
+    uprightInterpretation: "운명의 전환점에 서 있으며, 긍정적인 변화와 새로운 기회가 찾아오는 시기입니다. 우주의 흐름에 맞춰 자연스럽게 받아들이면 좋은 결과를 얻을 수 있습니다.",
+    reversedInterpretation: "불운한 시기이거나 외부 상황에 의해 통제력을 잃고 있을 수 있습니다. 인내심을 갖고 기다리며, 자신이 할 수 있는 부분에 집중하는 것이 중요합니다.",
+    keywords: ["운명", "변화", "순환", "기회", "전환점"],
+    imageUrl: getRandomCardImage('wheelOfFortune')
+  },
+  {
     id: 11,
     name: "Justice",
     nameKo: "정의",
@@ -290,6 +312,18 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('devil')
   },
   {
+    id: 16,
+    name: "The Tower",
+    nameKo: "탑",
+    type: "major",
+    uprightMeaning: "급작스러운 변화, 파괴, 깨달음",
+    reversedMeaning: "변화 회피, 내적 변화, 점진적 변화",
+    uprightInterpretation: "급작스럽고 예상치 못한 변화가 일어나는 시기입니다. 기존의 구조나 믿음이 무너질 수 있지만, 이는 새로운 시작을 위한 필요한 과정입니다. 변화를 받아들이고 새로운 기반을 만들어가세요.",
+    reversedInterpretation: "변화를 회피하거나 내적으로 변화가 일어나고 있는 상태입니다. 급작스러운 외적 변화 대신 점진적이고 내면적인 변화를 통해 성장할 수 있습니다.",
+    keywords: ["급작스러운 변화", "파괴", "깨달음", "해방", "새로운 시작"],
+    imageUrl: getRandomCardImage('tower')
+  },
+  {
     id: 14,
     name: "Temperance",
     nameKo: "절제",
@@ -348,6 +382,18 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "과거의 실수에 대한 후회나 자기 비판에 빠져 있을 수 있습니다. 자신을 용서하고 앞으로 나아가는 것이 중요합니다.",
     keywords: ["재생", "각성", "새로운 시작", "판단", "부활"],
     imageUrl: getRandomCardImage('judgement')
+  },
+  {
+    id: 21,
+    name: "The World",
+    nameKo: "세계",
+    type: "major",
+    uprightMeaning: "완성, 성취, 통합",
+    reversedMeaning: "미완성, 지연, 부족한 마무리",
+    uprightInterpretation: "모든 것이 완성되고 통합되는 최고의 성취를 나타내는 카드입니다. 긴 여정의 끝에서 원하던 모든 것을 이루어 내고, 진정한 만족과 완전함을 경험하게 됩니다. 새로운 사이클의 시작을 준비하세요.",
+    reversedInterpretation: "목표에 거의 도달했지만 아직 완전히 성취하지 못한 상태입니다. 조금 더 인내하고 마지막 단계에 집중하면 원하는 결과를 얻을 수 있습니다.",
+    keywords: ["완성", "성취", "통합", "완전함", "새로운 사이클"],
+    imageUrl: getRandomCardImage('world')
   },
 
   // Minor Arcana - Cups Suit
