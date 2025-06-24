@@ -22,20 +22,45 @@ import foolImage1 from "@assets/fool_1750753399569.webp";
 import foolImage2 from "@assets/fool2_1750753399570.webp";
 import sevenOfPentaclesImage from "@assets/7_1750753399565.webp";
 
+// New batch of cards
+import fourOfCupsImage from "@assets/four of cups_1750753546932.webp";
+import fourOfWandsImage from "@assets/four_1750753546933.webp";
+import fourOfSwordsImage1 from "@assets/four2_1750753546934.webp";
+import fourOfSwordsImage2 from "@assets/four3_1750753546934.webp";
+import hangedManImage from "@assets/hanged man_1750753546934.webp";
+import hermitImage from "@assets/hermit_1750753546935.webp";
+import hierophantImage from "@assets/hierophant_1750753546935.webp";
+import highPriestessImage from "@assets/high priestess_1750753546935.webp";
+import judgementImage1 from "@assets/judgement_1750753546935.webp";
+import judgementImage2 from "@assets/judgement2_1750753546935.webp";
+import justiceImage from "@assets/justice_1750753546936.webp";
+import kingOfCupsImage from "@assets/king of cups_1750753546936.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [foolImage1, foolImage2],
-  emperor: [emperorImage],
+  highPriestess: [highPriestessImage],
   empress: [empressImage],
+  emperor: [emperorImage],
+  hierophant: [hierophantImage],
   chariot: [chariotImage],
+  hermit: [hermitImage],
+  justice: [justiceImage],
+  hangedMan: [hangedManImage],
   death: [deathImage],
   devil: [devilImage],
+  judgement: [judgementImage1, judgementImage2],
   // Minor Arcana - Cups
   aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3],
+  fourOfCups: [fourOfCupsImage],
   fiveOfCups: [fiveOfCupsImage1, fiveOfCupsImage2, fiveOfCupsImage3, fiveOfCupsImage4],
+  kingOfCups: [kingOfCupsImage],
   // Minor Arcana - Wands
   aceOfWands: [aceOfWandsImage1, aceOfWandsImage2],
+  fourOfWands: [fourOfWandsImage],
   eightOfWands: [eightOfWandsImage1, eightOfWandsImage2],
+  // Minor Arcana - Swords
+  fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2],
   // Minor Arcana - Pentacles
   aceOfPentacles: [aceOfPentaclesImage],
   sevenOfPentacles: [sevenOfPentaclesImage]
@@ -65,6 +90,18 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('fool')
   },
   {
+    id: 2,
+    name: "The High Priestess",
+    nameKo: "여교황",
+    type: "major",
+    uprightMeaning: "직관, 신비, 내면의 지혜",
+    reversedMeaning: "혼란, 무지, 직관 부족",
+    uprightInterpretation: "직관과 내면의 지혜가 중요한 시기입니다. 겉으로 드러나지 않은 진실을 파악할 수 있는 능력이 높아져 있으며, 명상이나 성찰을 통해 깊은 깨달음을 얻을 수 있습니다.",
+    reversedInterpretation: "직관력이 흐려져 있거나 내면의 소리를 듣지 못하고 있는 상태입니다. 마음을 차분히 가라앉히고 내면의 목소리에 귀 기울여보세요.",
+    keywords: ["직관", "신비", "내면", "지혜", "영성"],
+    imageUrl: getRandomCardImage('highPriestess')
+  },
+  {
     id: 3,
     name: "The Empress",
     nameKo: "여황제",
@@ -89,6 +126,18 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('emperor')
   },
   {
+    id: 5,
+    name: "The Hierophant",
+    nameKo: "교황",
+    type: "major",
+    uprightMeaning: "전통, 교육, 영적 지도",
+    reversedMeaning: "반항, 비순응, 독단",
+    uprightInterpretation: "전통적인 방법과 기존의 시스템을 따르는 것이 도움이 될 것입니다. 멘토나 선배의 조언을 구하거나 정해진 규칙을 따르는 것이 현명합니다.",
+    reversedInterpretation: "기존의 방식에 의문을 제기하거나 새로운 길을 찾고자 하는 욕구가 강합니다. 변화를 두려워하지 말고 자신만의 길을 개척하세요.",
+    keywords: ["전통", "교육", "영적 지도", "규칙", "체계"],
+    imageUrl: getRandomCardImage('hierophant')
+  },
+  {
     id: 7,
     name: "The Chariot",
     nameKo: "전차",
@@ -99,6 +148,42 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "방향을 잃거나 통제력을 상실한 상태일 수 있습니다. 목표를 다시 명확히 하고 차근차근 계획을 세워 나아가는 것이 필요합니다.",
     keywords: ["승리", "의지력", "전진", "통제", "결단"],
     imageUrl: getRandomCardImage('chariot')
+  },
+  {
+    id: 9,
+    name: "The Hermit",
+    nameKo: "은둔자",
+    type: "major",
+    uprightMeaning: "내적 탐구, 지혜, 영적 안내",
+    reversedMeaning: "고립, 외로움, 방향성 상실",
+    uprightInterpretation: "내면의 목소리에 귀를 기울이고 혼자만의 시간을 통해 깊은 깨달음을 얻는 시기입니다. 진정한 자아를 발견하고 영적 성장을 이룰 수 있습니다.",
+    reversedInterpretation: "과도한 고립이나 외로움을 느끼고 있을 수 있습니다. 다른 사람들과의 소통을 통해 균형을 찾는 것이 필요합니다.",
+    keywords: ["내적 탐구", "지혜", "영적 안내", "성찰", "깨달음"],
+    imageUrl: getRandomCardImage('hermit')
+  },
+  {
+    id: 11,
+    name: "Justice",
+    nameKo: "정의",
+    type: "major",
+    uprightMeaning: "공정함, 균형, 진실",
+    reversedMeaning: "불공정, 편견, 책임 회피",
+    uprightInterpretation: "공정하고 균형잡힌 판단이 필요한 시기입니다. 진실을 바탕으로 한 올바른 결정을 내리면 좋은 결과를 얻을 수 있습니다.",
+    reversedInterpretation: "편견이나 불공정한 대우를 받고 있거나 자신이 그런 행동을 하고 있을 수 있습니다. 객관적인 시각으로 상황을 재평가해보세요.",
+    keywords: ["공정함", "균형", "진실", "책임", "도덕"],
+    imageUrl: getRandomCardImage('justice')
+  },
+  {
+    id: 12,
+    name: "The Hanged Man",
+    nameKo: "매달린 남자",
+    type: "major",
+    uprightMeaning: "희생, 인내, 새로운 관점",
+    reversedMeaning: "무의미한 희생, 지연, 저항",
+    uprightInterpretation: "현재의 상황을 다른 관점에서 바라보고 인내하는 것이 필요한 시기입니다. 일시적인 정체나 희생이 더 큰 깨달음으로 이어질 것입니다.",
+    reversedInterpretation: "불필요한 희생을 하고 있거나 변화에 저항하고 있을 수 있습니다. 현실을 받아들이고 유연한 자세를 취하는 것이 중요합니다.",
+    keywords: ["희생", "인내", "새로운 관점", "정체", "깨달음"],
+    imageUrl: getRandomCardImage('hangedMan')
   },
   {
     id: 13,
@@ -124,6 +209,18 @@ export const TAROT_CARDS: TarotCard[] = [
     keywords: ["속박", "유혹", "욕망", "중독", "해방"],
     imageUrl: getRandomCardImage('devil')
   },
+  {
+    id: 20,
+    name: "Judgement",
+    nameKo: "심판",
+    type: "major",
+    uprightMeaning: "재생, 각성, 새로운 시작",
+    reversedMeaning: "후회, 자기 비판, 거부",
+    uprightInterpretation: "과거를 돌아보고 새로운 시작을 준비하는 중요한 전환점입니다. 내면의 목소리에 따라 올바른 방향으로 나아갈 수 있는 기회가 주어집니다.",
+    reversedInterpretation: "과거의 실수에 대한 후회나 자기 비판에 빠져 있을 수 있습니다. 자신을 용서하고 앞으로 나아가는 것이 중요합니다.",
+    keywords: ["재생", "각성", "새로운 시작", "판단", "부활"],
+    imageUrl: getRandomCardImage('judgement')
+  },
 
   // Minor Arcana - Cups Suit
   {
@@ -140,6 +237,19 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('aceOfCups')
   },
   {
+    id: 25,
+    name: "Four of Cups",
+    nameKo: "컵의 4",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "냉담, 무관심, 새로운 기회",
+    reversedMeaning: "관심 회복, 동기 부여, 새로운 시작",
+    uprightInterpretation: "현재 상황에 만족하지 못하고 무관심한 상태입니다. 하지만 새로운 기회가 다가오고 있으니 마음을 열고 받아들이는 것이 중요합니다.",
+    reversedInterpretation: "무관심에서 벗어나 새로운 관심사를 찾아가는 시기입니다. 동기를 회복하고 새로운 시작을 위한 준비를 하는 것이 좋겠습니다.",
+    keywords: ["냉담", "무관심", "새로운 기회", "성찰", "각성"],
+    imageUrl: getRandomCardImage('fourOfCups')
+  },
+  {
     id: 26,
     name: "Five of Cups",
     nameKo: "컵의 5",
@@ -151,6 +261,19 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "슬픔에서 벗어나 회복의 길을 찾아가고 있습니다. 과거의 상처를 치유하고 새로운 희망을 품을 수 있는 시기입니다.",
     keywords: ["실망", "슬픔", "상실", "치유", "희망"],
     imageUrl: getRandomCardImage('fiveOfCups')
+  },
+  {
+    id: 35,
+    name: "King of Cups",
+    nameKo: "컵의 왕",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "감정의 성숙, 지혜, 균형",
+    reversedMeaning: "감정적 불안정, 조작, 억압",
+    uprightInterpretation: "감정적으로 성숙하고 균형잡힌 상태에 도달한 시기입니다. 지혜로운 판단력과 따뜻한 마음으로 다른 사람들을 도울 수 있습니다.",
+    reversedInterpretation: "감정적으로 불안정하거나 다른 사람을 조작하려는 경향이 있을 수 있습니다. 자신의 감정을 먼저 다스리는 것이 중요합니다.",
+    keywords: ["감정적 성숙", "지혜", "균형", "리더십", "배려"],
+    imageUrl: getRandomCardImage('kingOfCups')
   },
 
   // Minor Arcana - Wands Suit
@@ -168,6 +291,19 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('aceOfWands')
   },
   {
+    id: 39,
+    name: "Four of Wands",
+    nameKo: "완드의 4",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "축하, 안정, 완성",
+    reversedMeaning: "불안정, 지연, 갈등",
+    uprightInterpretation: "목표를 달성하고 축하할 만한 성과를 이룬 시기입니다. 안정적인 기반 위에서 더 큰 계획을 세울 수 있는 좋은 때입니다.",
+    reversedInterpretation: "계획이 지연되거나 불안정한 상태일 수 있습니다. 기초를 다시 점검하고 차근차근 재건하는 것이 필요합니다.",
+    keywords: ["축하", "안정", "완성", "성취", "기반"],
+    imageUrl: getRandomCardImage('fourOfWands')
+  },
+  {
     id: 43,
     name: "Eight of Wands",
     nameKo: "완드의 8",
@@ -179,6 +315,21 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "진행이 지연되거나 소통에 문제가 있을 수 있습니다. 성급하게 행동하지 말고 차근차근 문제를 해결해 나가는 것이 좋겠습니다.",
     keywords: ["빠른 진전", "의사소통", "행동", "속도", "움직임"],
     imageUrl: getRandomCardImage('eightOfWands')
+  },
+
+  // Minor Arcana - Swords Suit
+  {
+    id: 53,
+    name: "Four of Swords",
+    nameKo: "검의 4",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "휴식, 명상, 회복",
+    reversedMeaning: "불안, 스트레스, 번아웃",
+    uprightInterpretation: "정신적 휴식과 회복이 필요한 시기입니다. 명상이나 조용한 성찰을 통해 마음의 평화를 찾고 에너지를 재충전할 수 있습니다.",
+    reversedInterpretation: "과도한 스트레스나 불안감으로 고생하고 있을 수 있습니다. 적극적으로 휴식을 취하고 정신적 건강을 돌보는 것이 중요합니다.",
+    keywords: ["휴식", "명상", "회복", "평화", "성찰"],
+    imageUrl: getRandomCardImage('fourOfSwords')
   },
 
   // Minor Arcana - Pentacles Suit

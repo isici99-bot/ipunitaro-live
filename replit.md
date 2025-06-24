@@ -146,6 +146,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Removed unused cards to improve app performance and loading speed
   - Maintained random image selection system for visual diversity
   - Cards now include: Major Arcana (Fool, Empress, Emperor, Chariot, Death, Devil) and Minor Arcana (Ace of Cups, Five of Cups, Ace of Wands, Eight of Wands, Ace of Pentacles, Seven of Pentacles)
+- June 24, 2025. Expanded card collection with comprehensive tarot deck
+  - Added 11 new major arcana cards: High Priestess, Hierophant, Hermit, Justice, Hanged Man, Judgement
+  - Added 4 new minor arcana cards: Four of Cups, King of Cups, Four of Wands, Four of Swords  
+  - Introduced Swords suit for the first time
+  - Enhanced card variations: Judgement (2 versions), Four of Swords (2 versions)
+  - Total deck now contains 20 cards with multiple visual variations for enhanced gameplay
+  - Maintained Korean interpretations and sw타로마스터 reading style
 
 ## User Preferences
 
