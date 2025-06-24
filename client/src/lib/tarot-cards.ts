@@ -52,6 +52,12 @@ import temperance2New from "@assets/temperance2_1750737251591.png";
 import towerNew from "@assets/tower_1750737251592.png";
 import wheelOfFortuneNew from "@assets/wheel of fortune_1750737251592.png";
 
+// Third batch of cat-themed cards
+import wheelOfFortune3 from "@assets/wheel of fortune_1750737413827.png";
+import wheelOfFortune4 from "@assets/wheel of fortune2_1750737413828.png";
+import world3 from "@assets/world_1750737413828.png";
+import world4 from "@assets/world2_1750737413828.png";
+
 // Card variations - each major arcana can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [theFoolImage, foolNew, fool2New],
@@ -64,7 +70,7 @@ const CARD_VARIATIONS = {
   chariot: [theChariotImage, chariotNew],
   strength: [strengthImage],
   hermit: [theHermitImage, hermitNew],
-  wheelOfFortune: [wheelOfFortuneImage, wheelOfFortuneNew],
+  wheelOfFortune: [wheelOfFortuneImage, wheelOfFortuneNew, wheelOfFortune3, wheelOfFortune4],
   justice: [justiceImage],
   hangedMan: [theHangedManImage, hangedManNew],
   death: [deathImage, deathNew],
@@ -75,7 +81,7 @@ const CARD_VARIATIONS = {
   moon: [theMoonImage, moonNew],
   sun: [theSunImage, sunNew, sun2New],
   judgement: [judgementImage, judgementNew],
-  world: [theWorldImage]
+  world: [theWorldImage, world3, world4]
 };
 
 // Function to randomly select a card variation

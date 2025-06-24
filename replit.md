@@ -128,11 +128,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added practical action guides with specific timeframes
   - Enhanced card combination analysis for more meaningful readings
 - June 24, 2025. Expanded tarot card collection with multiple variations
-  - Added 24 new cat-themed major arcana card variations across two batches
+  - Added 28 new cat-themed major arcana card variations across three batches
   - Implemented random card image selection system for visual diversity
   - Created card variation pools allowing multiple designs per arcana
   - Enhanced user experience with varied visual representations
-  - Now supports up to 3 different visual designs per major arcana card
+  - Now supports up to 4 different visual designs per major arcana card
+  - Latest additions: 2 new Wheel of Fortune variations and 2 new World variations
 
 ## User Preferences
 
