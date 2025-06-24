@@ -241,6 +241,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added subscription upgrade prompts for enhanced interpretation access
   - Maintained unlimited reading access for all users while differentiating content quality
   - Updated subscription modal to highlight professional analysis benefits
+- June 24, 2025. Added question-based tarot reading system with pricing tiers
+  - Implemented QuestionInput component for users to ask specific questions
+  - Added multiple pricing options: ₩990 per question, ₩5,000 unlimited questions, ₩19,000 monthly, ₩150,000 yearly, ₩990,000 lifetime
+  - Enhanced subscription modal with comprehensive pricing structure
+  - Added question categorization (love, career, money, relationships, growth, general)
+  - Integrated question flow into existing tarot reading workflow
 
 ## User Preferences
 

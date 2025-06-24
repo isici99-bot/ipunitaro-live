@@ -7,7 +7,7 @@ import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
-
+import QuestionInput from "@/components/question-input";
 import SituationSelector from "@/components/situation-selector";
 import InstallPrompt from "@/components/install-prompt";
 import { TarotCard, SelectedCard, ReadingSituation } from "@shared/schema";
@@ -18,13 +18,15 @@ import { useSubscription } from "@/hooks/use-subscription";
 import { useReadingAnalytics } from "@/hooks/use-reading-analytics";
 import { useToast } from "@/hooks/use-toast";
 
-type AppStep = 'welcome' | 'situation' | 'selection' | 'results';
+type AppStep = 'welcome' | 'question' | 'situation' | 'selection' | 'results';
 
 export default function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
   const [selectedSituation, setSelectedSituation] = useState<ReadingSituation | null>(null);
+  const [userQuestion, setUserQuestion] = useState<string>('');
+  const [questionCategory, setQuestionCategory] = useState<string>('');
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
@@ -32,6 +34,18 @@ export default function TarotReading() {
   const { toast } = useToast();
 
   const startReading = () => {
+    setCurrentStep('question');
+  };
+
+  const handleQuestionSubmit = (question: string, category: string) => {
+    setUserQuestion(question);
+    setQuestionCategory(category);
+    setCurrentStep('situation');
+  };
+
+  const skipQuestion = () => {
+    setUserQuestion('');
+    setQuestionCategory('');
     setCurrentStep('situation');
   };
 
@@ -106,6 +120,8 @@ export default function TarotReading() {
     setSelectedCards([]);
     setShuffledDeck([]);
     setSelectedSituation(null);
+    setUserQuestion('');
+    setQuestionCategory('');
   };
 
   const handleSubscribe = async (plan: 'monthly' | 'yearly') => {
