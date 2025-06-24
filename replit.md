@@ -208,6 +208,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added "내일 또 찾아주세요" message with countdown timer for users who already read today
   - Enhanced user engagement with returning visitor recognition and journey tracking
   - Integrated daily limits with existing subscription system for comprehensive usage control
+- June 24, 2025. Situation-based reading categorization and analytics system
+  - Added SituationSelector component with 7 categories (연애, 직장/진로, 건강, 금전/재물, 가족/인간관계, 학업/성장, 일반운세)
+  - Enhanced database schema to include 'situation' field for reading categorization
+  - Implemented comprehensive analytics system with localStorage and backend storage capability
+  - Created Analytics page showing personalized insights like "60% 연애운에 이 카드 조합을 자주 뽑아요"
+  - Added useReadingAnalytics hook for tracking card combinations, situation preferences, and usage patterns
+  - Built statistical analysis including favorite cards, situation distribution, monthly trends, and personalized insights
+  - Updated database storage interface to support situation-based queries for advanced analytics
 
 ## User Preferences
 

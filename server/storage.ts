@@ -1,6 +1,6 @@
 import { users, tarotReadings, type User, type InsertUser, type TarotReading, type InsertTarotReading } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -8,6 +8,7 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   createTarotReading(reading: InsertTarotReading): Promise<TarotReading>;
   getTarotReadings(userId?: number): Promise<TarotReading[]>;
+  getTarotReadingsByUserAndSituation(userId?: number, situation?: string): Promise<TarotReading[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -35,6 +36,20 @@ export class DatabaseStorage implements IStorage {
       .values(insertReading)
       .returning();
     return reading;
+  }
+
+  async getTarotReadingsByUserAndSituation(userId?: number, situation?: string): Promise<TarotReading[]> {
+    let query = db.select().from(tarotReadings).orderBy(desc(tarotReadings.createdAt));
+    
+    if (userId) {
+      query = query.where(eq(tarotReadings.userId, userId));
+    }
+    
+    if (situation) {
+      query = query.where(eq(tarotReadings.situation, situation));
+    }
+    
+    return await query;
   }
 
   async getTarotReadings(userId?: number): Promise<TarotReading[]> {

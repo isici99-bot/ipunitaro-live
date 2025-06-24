@@ -8,23 +8,27 @@ import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
 import DailyTarotNotice from "@/components/daily-tarot-notice";
-import { TarotCard, SelectedCard } from "@shared/schema";
+import SituationSelector from "@/components/situation-selector";
+import { TarotCard, SelectedCard, ReadingSituation } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
 import { useSubscription } from "@/hooks/use-subscription";
 import { useDailyTarot } from "@/hooks/use-daily-tarot";
+import { useReadingAnalytics } from "@/hooks/use-reading-analytics";
 import { useToast } from "@/hooks/use-toast";
 
-type AppStep = 'welcome' | 'selection' | 'results';
+type AppStep = 'welcome' | 'situation' | 'selection' | 'results';
 
 export default function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
+  const [selectedSituation, setSelectedSituation] = useState<ReadingSituation | null>(null);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
   const { dailyStatus, recordDailyReading, getTimeUntilNextReading, getDaysSinceFirstVisit, isReturningUser } = useDailyTarot();
+  const { addReading } = useReadingAnalytics();
   const { toast } = useToast();
 
   const startReading = () => {
@@ -50,6 +54,12 @@ export default function TarotReading() {
       return;
     }
 
+    setCurrentStep('situation');
+  };
+
+  const proceedWithSituation = () => {
+    if (!selectedSituation) return;
+    
     const shuffled = shuffleCards(TAROT_CARDS);
     setShuffledDeck(shuffled);
     setCurrentStep('selection');
@@ -87,19 +97,32 @@ export default function TarotReading() {
   });
 
   const revealCards = () => {
+    if (!selectedSituation) return;
+    
     // Record both daily and subscription usage
     recordDailyReading();
     recordReading();
     
     setCurrentStep('results');
     
+    const timestamp = new Date().toISOString();
+    const interpretation = generateOverallReading(selectedCards);
+    
     // Save the reading to database
     const readingData = {
       userId: null, // For now, no user authentication
       cards: selectedCards,
-      interpretation: generateOverallReading(selectedCards),
-      createdAt: new Date().toISOString(),
+      interpretation,
+      situation: selectedSituation,
+      createdAt: timestamp,
     };
+    
+    // Add to analytics
+    addReading({
+      cards: selectedCards,
+      situation: selectedSituation,
+      timestamp
+    });
     
     saveReadingMutation.mutate(readingData);
   };
@@ -130,6 +153,7 @@ export default function TarotReading() {
     setCurrentStep('welcome');
     setSelectedCards([]);
     setShuffledDeck([]);
+    setSelectedSituation(null);
   };
 
   const handleSubscribe = async (plan: 'monthly' | 'yearly') => {
