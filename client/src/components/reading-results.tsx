@@ -57,7 +57,7 @@ export default function ReadingResults({
         </motion.p>
       </div>
 
-      {/* 4-Card Spread Layout */}
+      {/* 4-Card Spread Layout with Flip Animation */}
       <motion.div 
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
         initial={{ opacity: 0, y: 30 }}
@@ -67,45 +67,123 @@ export default function ReadingResults({
         {selectedCards.map((card, index) => (
           <motion.div
             key={`result-${card.id}-${index}`}
-            className="card-result bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-6 border border-purple-500/30 backdrop-blur-sm"
+            className="group text-center relative"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.6 + index * 0.2 }}
-            whileHover={{ scale: 1.02 }}
+            transition={{ 
+              duration: 0.5, 
+              delay: 0.6 + (index * 0.15),
+              type: "spring",
+              stiffness: 100 
+            }}
           >
-            <div className="text-center mb-4">
-              <motion.div 
-                className="w-full max-w-[200px] mx-auto mb-4"
-                initial={{ rotateY: 90 }}
-                animate={{ rotateY: 0 }}
-                transition={{ delay: 1 + index * 0.3, duration: 0.6 }}
-              >
-                <img 
-                  src={card.imageUrl} 
-                  alt={`${card.nameKo} tarot card`} 
-                  className="rounded-xl shadow-lg w-full h-auto"
-                />
-              </motion.div>
-              
-              <h4 className="text-lg font-semibold text-cosmic-gold mb-2">
-                {positionNames[index]}
-              </h4>
-              
-              <h5 className="font-semibold text-white mb-2">
-                {card.nameKo} ({card.name})
-              </h5>
-              
+            {/* Position Badge */}
+            <motion.div
+              className="mb-4"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: revealedCards.includes(index) ? 1 : 0.3, y: 0 }}
+              transition={{ delay: 0.8 + (index * 0.15) }}
+            >
               <Badge 
-                variant="default"
-                className="bg-cosmic-gold/20 text-cosmic-gold hover:bg-cosmic-gold/30"
+                variant="outline" 
+                className="bg-gradient-to-r from-purple-600/20 to-pink-600/20 border-purple-400 text-purple-200 px-3 py-1"
               >
-                정방향
+                {positionNames[index]}
               </Badge>
-            </div>
-            
-            <div className="text-sm text-gray-300 leading-relaxed">
-              {card.uprightInterpretation}
-            </div>
+            </motion.div>
+
+            {/* Card Container with Flip Animation */}
+            <motion.div 
+              className="relative aspect-[2/3] mb-4 mx-auto max-w-[200px] perspective-1000"
+              whileHover={{ scale: 1.05, rotateY: 5 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-xl blur-xl -z-10 transform scale-105 opacity-50"></div>
+              
+              <AnimatePresence mode="wait">
+                {!revealedCards.includes(index) ? (
+                  // Card Back
+                  <motion.div
+                    key={`back-${index}`}
+                    className="relative h-full rounded-xl overflow-hidden shadow-2xl bg-gradient-to-br from-purple-800 via-indigo-900 to-purple-900"
+                    initial={{ rotateY: 0 }}
+                    exit={{ rotateY: 90 }}
+                    transition={{ duration: 0.15, ease: "easeIn" }}
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    <div className="w-full h-full bg-gradient-to-br from-purple-600 to-indigo-800 flex items-center justify-center relative overflow-hidden">
+                      {/* Mystical pattern on card back */}
+                      <div className="absolute inset-0 opacity-20">
+                        <div className="w-full h-full bg-gradient-to-br from-transparent via-white/10 to-transparent"></div>
+                        <div className="absolute inset-4 border border-white/20 rounded-lg"></div>
+                        <div className="absolute inset-8 border border-white/10 rounded-full"></div>
+                      </div>
+                      <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                      >
+                        <Star className="w-8 h-8 text-yellow-300" />
+                      </motion.div>
+                    </div>
+                  </motion.div>
+                ) : (
+                  // Card Front
+                  <motion.div
+                    key={`front-${index}`}
+                    className="relative h-full rounded-xl overflow-hidden shadow-2xl bg-gradient-to-br from-purple-600 to-indigo-700"
+                    initial={{ rotateY: -90 }}
+                    animate={{ rotateY: 0 }}
+                    transition={{ duration: 0.15, ease: "easeOut" }}
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    <img
+                      src={card.imageUrl}
+                      alt={card.nameKo}
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    />
+                    
+                    {card.position === 'reversed' && (
+                      <div className="absolute inset-0 bg-red-500/30 flex items-center justify-center">
+                        <span className="text-white text-sm font-bold bg-red-600 px-3 py-1 rounded-full shadow-lg">
+                          역방향
+                        </span>
+                      </div>
+                    )}
+                    
+                    {/* Mystical overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+
+            {/* Card Info */}
+            <motion.div
+              className="space-y-3"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ 
+                opacity: revealedCards.includes(index) ? 1 : 0.3, 
+                y: 0 
+              }}
+              transition={{ 
+                delay: revealedCards.includes(index) ? 0.2 : 0,
+                duration: 0.3
+              }}
+            >
+              <h3 className="text-xl font-bold text-white">
+                {card.nameKo}
+              </h3>
+              
+              <p className="text-sm text-purple-200 font-medium">
+                {card.position === 'upright' ? card.uprightMeaning : card.reversedMeaning}
+              </p>
+              
+              <div className="bg-white/5 backdrop-blur-sm rounded-lg border border-white/10 p-4">
+                <p className="text-sm text-gray-300 leading-relaxed">
+                  {getCardInterpretation(card, card.position)}
+                </p>
+              </div>
+            </motion.div>
           </motion.div>
         ))}
       </motion.div>
