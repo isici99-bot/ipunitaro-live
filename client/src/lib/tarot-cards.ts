@@ -1,107 +1,10 @@
 import { TarotCard } from "@shared/schema";
 
-// Original cat-themed cards
-import theFoolImage from "@assets/the fool_1750392854135.png";
-import theMagicianImage from "@assets/the magician_1750392854136.png";
-import theHighPriestessImage from "@assets/the high priestess_1750392854136.png";
-import theEmpressImage from "@assets/the empress_1750392854134.png";
-import theEmperorImage from "@assets/the emperor_1750392854132.png";
-import theHierophantImage from "@assets/the hierophat_1750392854135.png";
-import theLoversImage from "@assets/The Lovers_1750395623252.png";
-import theChariotImage from "@assets/The Chariot_1750395623251.png";
-import theHermitImage from "@assets/the hermit_1750395623251.png";
-import wheelOfFortuneImage from "@assets/wheel of fortune_1750395623256.png";
-import justiceImage from "@assets/justice_1750395623250.png";
-import theHangedManImage from "@assets/the manged man_1750395623252.png";
-import deathImage from "@assets/death_1750395623250.png";
-import temperanceImage from "@assets/temperance_1750395623250.png";
-import theDevilImage from "@assets/the devil_1750395623251.png";
-import theTowerImage from "@assets/the tower_1750395623255.png";
-import theStarImage from "@assets/the star_1750395623253.png";
-import theMoonImage from "@assets/the moon_1750395623252.png";
-import theSunImage from "@assets/the sun_1750395623254.png";
-import judgementImage from "@assets/the judgement_1750395623252.png";
-import theWorldImage from "@assets/the world_1750395623255.png";
-import strengthImage from "@assets/strength_1750396327737.png";
+// All card images will be replaced with WebP versions
 
-// New cat-themed cards
-import chariotNew from "@assets/chariot_1750736827421.png";
-import deathNew from "@assets/death_1750736827422.png";
-import devilNew from "@assets/devil_1750736827423.png";
-import emperorNew from "@assets/emperor_1750736827423.png";
-import empressNew from "@assets/empress_1750736827424.png";
-import foolNew from "@assets/fool_1750736827425.png";
-import fool2New from "@assets/fool2_1750736827425.png";
-import hangedManNew from "@assets/hanged man_1750736827425.png";
-import hermitNew from "@assets/hermit_1750736827426.png";
-import hierophantNew from "@assets/hierophant_1750736827426.png";
-import highPriestessNew from "@assets/high priestess_1750736827427.png";
-import judgementNew from "@assets/judgement_1750736827427.png";
-
-// Latest batch of cat-themed cards
-import loversNew from "@assets/lovers_1750737251587.png";
-import lovers2New from "@assets/lovers2_1750737251588.png";
-import magicianNew from "@assets/magician_1750737251588.png";
-import moonNew from "@assets/moon_1750737251589.png";
-import starNew from "@assets/star_1750737251589.png";
-import star2New from "@assets/star2_1750737251589.png";
-import sunNew from "@assets/sun_1750737251590.png";
-import sun2New from "@assets/sun2_1750737251590.png";
-import temperanceNew from "@assets/temperance_1750737251591.png";
-import temperance2New from "@assets/temperance2_1750737251591.png";
-import towerNew from "@assets/tower_1750737251592.png";
-import wheelOfFortuneNew from "@assets/wheel of fortune_1750737251592.png";
-
-// Third batch of cat-themed cards
-import wheelOfFortune3 from "@assets/wheel of fortune_1750737413827.png";
-import wheelOfFortune4 from "@assets/wheel of fortune2_1750737413828.png";
-import world3 from "@assets/world_1750737413828.png";
-import world4 from "@assets/world2_1750737413828.png";
-
-// Minor Arcana - Cups Suit
-import aceOfCups from "@assets/ace of cups_1750737581681.png";
-import aceOfCups2 from "@assets/ace of cups1_1750737581681.png";
-import twoOfCups from "@assets/two of cups_1750737581683.png";
-import threeOfCups from "@assets/three of cups_1750737581683.png";
-import fourOfCups from "@assets/four of cups_1750737581682.png";
-import fiveOfCups from "@assets/five of cups_1750737581681.png";
-import sixOfCups from "@assets/six of cups_1750737581683.png";
-import sevenOfCups from "@assets/seven of cups_1750737581682.png";
-import nineOfCups from "@assets/nine of cups_1750737581682.png";
-
-// Card variations - each major arcana can have multiple visual representations
+// Card variations will be updated with WebP images
 const CARD_VARIATIONS = {
-  fool: [theFoolImage, foolNew, fool2New],
-  magician: [theMagicianImage, magicianNew],
-  highPriestess: [theHighPriestessImage, highPriestessNew],
-  empress: [theEmpressImage, empressNew],
-  emperor: [theEmperorImage, emperorNew],
-  hierophant: [theHierophantImage, hierophantNew],
-  lovers: [theLoversImage, loversNew, lovers2New],
-  chariot: [theChariotImage, chariotNew],
-  strength: [strengthImage],
-  hermit: [theHermitImage, hermitNew],
-  wheelOfFortune: [wheelOfFortuneImage, wheelOfFortuneNew, wheelOfFortune3, wheelOfFortune4],
-  justice: [justiceImage],
-  hangedMan: [theHangedManImage, hangedManNew],
-  death: [deathImage, deathNew],
-  temperance: [temperanceImage, temperanceNew, temperance2New],
-  devil: [theDevilImage, devilNew],
-  tower: [theTowerImage, towerNew],
-  star: [theStarImage, starNew, star2New],
-  moon: [theMoonImage, moonNew],
-  sun: [theSunImage, sunNew, sun2New],
-  judgement: [judgementImage, judgementNew],
-  world: [theWorldImage, world3, world4],
-  // Minor Arcana - Cups
-  aceOfCups: [aceOfCups, aceOfCups2],
-  twoOfCups: [twoOfCups],
-  threeOfCups: [threeOfCups],
-  fourOfCups: [fourOfCups],
-  fiveOfCups: [fiveOfCups],
-  sixOfCups: [sixOfCups],
-  sevenOfCups: [sevenOfCups],
-  nineOfCups: [nineOfCups]
+  // Temporary placeholder - will be updated with new WebP images
 };
 
 // Function to randomly select a card variation
@@ -122,7 +25,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "새로운 시작과 모험의 기운이 강하게 나타나고 있습니다. 현재 당신은 새로운 도전을 앞두고 있으며, 순수한 마음으로 미지의 길을 걸어갈 준비가 되어 있는 상태입니다.",
     reversedInterpretation: "신중함이 부족하여 실수를 범할 가능성이 있습니다. 너무 성급하게 행동하지 말고 충분한 준비와 계획을 세운 후 행동하는 것이 좋겠습니다.",
     keywords: ["새로운 시작", "순수함", "모험", "자유", "무한한 가능성"],
-    imageUrl: getRandomCardImage('fool')
+    imageUrl: "placeholder" // Will be updated with WebP
   },
   {
     id: 1,
