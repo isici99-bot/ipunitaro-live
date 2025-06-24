@@ -73,6 +73,9 @@ export default function TarotReading() {
   });
 
   const revealCards = () => {
+    // Record the reading usage
+    recordReading();
+    
     setCurrentStep('results');
     
     // Save the reading to database
@@ -87,9 +90,39 @@ export default function TarotReading() {
   };
 
   const resetReading = () => {
+    // Check if user can perform another reading
+    if (!canPerformReading()) {
+      toast({
+        title: "일일 리딩 제한",
+        description: `오늘의 무료 리딩 ${subscriptionStatus.usage.maxDailyReadings}회를 모두 사용하셨습니다. 프리미엄으로 업그레이드하여 무제한 리딩을 즐겨보세요.`,
+        variant: "destructive"
+      });
+      setShowSubscriptionModal(true);
+      return;
+    }
+
     setCurrentStep('welcome');
     setSelectedCards([]);
     setShuffledDeck([]);
+  };
+
+  const handleSubscribe = async (plan: 'monthly' | 'yearly') => {
+    try {
+      // In a real app, you would integrate with a payment processor here
+      subscribe(plan);
+      setShowSubscriptionModal(false);
+      
+      toast({
+        title: "구독 완료!",
+        description: `${plan === 'monthly' ? '월간' : '연간'} 프리미엄 플랜이 활성화되었습니다. 이제 무제한 리딩을 즐겨보세요!`,
+      });
+    } catch (error) {
+      toast({
+        title: "구독 실패",
+        description: "구독 처리 중 오류가 발생했습니다. 다시 시도해주세요.",
+        variant: "destructive"
+      });
+    }
   };
 
   const overallReading = selectedCards.length === 4 ? generateOverallReading(selectedCards) : '';

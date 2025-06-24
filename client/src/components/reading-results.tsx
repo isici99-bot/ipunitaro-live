@@ -272,6 +272,27 @@ export default function ReadingResults({
             새로운 리딩 시작
           </Button>
         </motion.div>
+
+        {/* Premium Upgrade Button for Free Users */}
+        {subscriptionStatus && !subscriptionStatus.isSubscribed && onUpgrade && (
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative"
+          >
+            <Button
+              onClick={onUpgrade}
+              size="lg"
+              className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white px-8 py-3 text-lg font-semibold shadow-lg transition-all duration-300 animate-pulse"
+            >
+              <Star className="mr-2 h-5 w-5" />
+              프리미엄 리딩 신청
+            </Button>
+            <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-bounce">
+              무제한
+            </div>
+          </motion.div>
+        )}
         
         <motion.div
           whileHover={{ scale: 1.05 }}
