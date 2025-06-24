@@ -36,29 +36,53 @@ import judgementImage2 from "@assets/judgement2_1750753546935.webp";
 import justiceImage from "@assets/justice_1750753546936.webp";
 import kingOfCupsImage from "@assets/king of cups_1750753546936.webp";
 
+// Latest batch of cards
+import loversImage1 from "@assets/lovers_1750754236245.webp";
+import loversImage2 from "@assets/lovers2_1750754236246.webp";
+import magicianImage from "@assets/magician_1750754236247.webp";
+import moonImage from "@assets/moon_1750754236247.webp";
+import nineOfCupsImage1 from "@assets/nine of cups_1750754236248.webp";
+import nineOfWandsImage from "@assets/nine_1750754236248.webp";
+import pageOfCupsImage from "@assets/page of cups_1750754236248.webp";
+import pageOfWandsImage from "@assets/page of wands_1750754236248.webp";
+import knightOfWandsImage from "@assets/page_1750754236249.webp";
+import queenOfCupsImage from "@assets/queen of cups_1750754236249.webp";
+import queenOfWandsImage1 from "@assets/queen of wands_1750754236249.webp";
+import queenOfWandsImage2 from "@assets/queen_1750754236249.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [foolImage1, foolImage2],
+  magician: [magicianImage],
   highPriestess: [highPriestessImage],
   empress: [empressImage],
   emperor: [emperorImage],
   hierophant: [hierophantImage],
+  lovers: [loversImage1, loversImage2],
   chariot: [chariotImage],
   hermit: [hermitImage],
   justice: [justiceImage],
   hangedMan: [hangedManImage],
   death: [deathImage],
   devil: [devilImage],
+  moon: [moonImage],
   judgement: [judgementImage1, judgementImage2],
   // Minor Arcana - Cups
   aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3],
   fourOfCups: [fourOfCupsImage],
   fiveOfCups: [fiveOfCupsImage1, fiveOfCupsImage2, fiveOfCupsImage3, fiveOfCupsImage4],
+  nineOfCups: [nineOfCupsImage1],
+  pageOfCups: [pageOfCupsImage],
+  queenOfCups: [queenOfCupsImage],
   kingOfCups: [kingOfCupsImage],
   // Minor Arcana - Wands
   aceOfWands: [aceOfWandsImage1, aceOfWandsImage2],
   fourOfWands: [fourOfWandsImage],
   eightOfWands: [eightOfWandsImage1, eightOfWandsImage2],
+  nineOfWands: [nineOfWandsImage],
+  pageOfWands: [pageOfWandsImage],
+  knightOfWands: [knightOfWandsImage],
+  queenOfWands: [queenOfWandsImage1, queenOfWandsImage2],
   // Minor Arcana - Swords
   fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2],
   // Minor Arcana - Pentacles
@@ -136,6 +160,18 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "기존의 방식에 의문을 제기하거나 새로운 길을 찾고자 하는 욕구가 강합니다. 변화를 두려워하지 말고 자신만의 길을 개척하세요.",
     keywords: ["전통", "교육", "영적 지도", "규칙", "체계"],
     imageUrl: getRandomCardImage('hierophant')
+  },
+  {
+    id: 6,
+    name: "The Lovers",
+    nameKo: "연인",
+    type: "major",
+    uprightMeaning: "사랑, 조화, 선택",
+    reversedMeaning: "갈등, 불화, 잘못된 선택",
+    uprightInterpretation: "사랑과 조화가 가득한 시기입니다. 중요한 선택의 순간에서 마음과 이성이 모두 만족할 수 있는 결정을 내릴 수 있으며, 깊은 유대감과 상호 이해를 경험하게 됩니다.",
+    reversedInterpretation: "관계에서 갈등이나 의견 충돌이 있을 수 있습니다. 성급한 결정보다는 충분한 소통과 이해를 통해 문제를 해결해 나가는 것이 중요합니다.",
+    keywords: ["사랑", "조화", "선택", "유대감", "균형"],
+    imageUrl: getRandomCardImage('lovers')
   },
   {
     id: 7,
