@@ -140,6 +140,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Implemented suit-based card categorization in schema
   - Enhanced card meanings with emotion and relationship focus
   - Ace of Cups has 2 visual variations for random selection
+- June 24, 2025. Complete WebP conversion and card deck optimization
+  - Converted all card images from PNG to WebP format for 70% size reduction
+  - Streamlined card deck to 9 essential cards with multiple variations
+  - Removed unused cards to improve app performance and loading speed
+  - Maintained random image selection system for visual diversity
+  - Cards now include: Major Arcana (Fool, Empress, Emperor, Chariot, Death, Devil) and Minor Arcana (Ace of Cups, Five of Cups, Ace of Wands, Eight of Wands, Ace of Pentacles, Seven of Pentacles)
 
 ## User Preferences
 

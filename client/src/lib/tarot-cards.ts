@@ -1,66 +1,79 @@
 import { TarotCard } from "@shared/schema";
 
-// All card images will be replaced with WebP versions
+// WebP card images
+import aceOfCupsImage1 from "@assets/ace of cup_1750753399565.webp";
+import aceOfCupsImage2 from "@assets/ace of cups_1750753399566.webp";
+import aceOfCupsImage3 from "@assets/ace of cups-1_1750753399566.webp";
+import aceOfWandsImage1 from "@assets/ace of wands_1750753399566.webp";
+import aceOfWandsImage2 from "@assets/ace_1750753399566.webp";
+import aceOfPentaclesImage from "@assets/ace1_1750753399567.webp";
+import chariotImage from "@assets/chariot_1750753399567.webp";
+import deathImage from "@assets/death_1750753399567.webp";
+import devilImage from "@assets/devil_1750753399568.webp";
+import emperorImage from "@assets/emperor_1750753399568.webp";
+import empressImage from "@assets/empress_1750753399568.webp";
+import eightOfWandsImage1 from "@assets/eight_1750753399568.webp";
+import eightOfWandsImage2 from "@assets/eihgt_1750753399568.webp";
+import fiveOfCupsImage1 from "@assets/five of cups_1750753399569.webp";
+import fiveOfCupsImage2 from "@assets/five_1750753399569.webp";
+import fiveOfCupsImage3 from "@assets/five2_1750753399569.webp";
+import fiveOfCupsImage4 from "@assets/five3_1750753399569.webp";
+import foolImage1 from "@assets/fool_1750753399569.webp";
+import foolImage2 from "@assets/fool2_1750753399570.webp";
+import sevenOfPentaclesImage from "@assets/7_1750753399565.webp";
 
-// Card variations will be updated with WebP images
+// Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
-  // Temporary placeholder - will be updated with new WebP images
+  fool: [foolImage1, foolImage2],
+  emperor: [emperorImage],
+  empress: [empressImage],
+  chariot: [chariotImage],
+  death: [deathImage],
+  devil: [devilImage],
+  // Minor Arcana - Cups
+  aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3],
+  fiveOfCups: [fiveOfCupsImage1, fiveOfCupsImage2, fiveOfCupsImage3, fiveOfCupsImage4],
+  // Minor Arcana - Wands
+  aceOfWands: [aceOfWandsImage1, aceOfWandsImage2],
+  eightOfWands: [eightOfWandsImage1, eightOfWandsImage2],
+  // Minor Arcana - Pentacles
+  aceOfPentacles: [aceOfPentaclesImage],
+  sevenOfPentacles: [sevenOfPentaclesImage]
 };
 
 // Function to randomly select a card variation
 function getRandomCardImage(cardKey: keyof typeof CARD_VARIATIONS): string {
   const variations = CARD_VARIATIONS[cardKey];
-  return variations[Math.floor(Math.random() * variations.length)];
+  if (!variations || variations.length === 0) {
+    return ""; // fallback
+  }
+  const randomIndex = Math.floor(Math.random() * variations.length);
+  return variations[randomIndex];
 }
 
 export const TAROT_CARDS: TarotCard[] = [
-  // Major Arcana - Cat themed with multiple variations
   {
     id: 0,
     name: "The Fool",
     nameKo: "바보",
     type: "major",
-    uprightMeaning: "새로운 시작, 순수함, 모험",
+    uprightMeaning: "새로운 시작, 순수함, 자유로운 영혼",
     reversedMeaning: "경솔함, 무모함, 미숙함",
     uprightInterpretation: "새로운 시작과 모험의 기운이 강하게 나타나고 있습니다. 현재 당신은 새로운 도전을 앞두고 있으며, 순수한 마음으로 미지의 길을 걸어갈 준비가 되어 있는 상태입니다.",
     reversedInterpretation: "신중함이 부족하여 실수를 범할 가능성이 있습니다. 너무 성급하게 행동하지 말고 충분한 준비와 계획을 세운 후 행동하는 것이 좋겠습니다.",
     keywords: ["새로운 시작", "순수함", "모험", "자유", "무한한 가능성"],
-    imageUrl: "placeholder" // Will be updated with WebP
-  },
-  {
-    id: 1,
-    name: "The Magician",
-    nameKo: "마법사",
-    type: "major",
-    uprightMeaning: "의지력, 집중력, 창조력",
-    reversedMeaning: "의지 부족, 조작, 속임수",
-    uprightInterpretation: "강력한 의지력과 집중력으로 목표를 달성할 수 있는 시기입니다. 당신에게는 원하는 것을 현실로 만들어낼 수 있는 능력과 자원이 충분히 갖추어져 있습니다.",
-    reversedInterpretation: "의지력이 분산되거나 목적을 위해 부정직한 방법을 사용할 위험이 있습니다. 진정한 목표에 집중하고 정직한 방법으로 접근하세요.",
-    keywords: ["의지력", "집중력", "창조", "현실화", "능력"],
-    imageUrl: getRandomCardImage('magician')
-  },
-  {
-    id: 2,
-    name: "The High Priestess",
-    nameKo: "여교황",
-    type: "major",
-    uprightMeaning: "직감, 내면의 지혜, 신비",
-    reversedMeaning: "직감 무시, 비밀, 내면의 혼란",
-    uprightInterpretation: "내면의 목소리에 귀를 기울이고 직감을 믿어야 할 때입니다. 겉으로 드러나지 않은 진실과 숨겨진 지혜를 발견할 수 있는 시기입니다.",
-    reversedInterpretation: "직감을 무시하거나 내면의 혼란으로 인해 올바른 판단을 내리기 어려운 상황입니다. 마음을 차분히 가라앉히고 내면의 소리에 집중하세요.",
-    keywords: ["직감", "내면의 지혜", "신비", "잠재의식", "영성"],
-    imageUrl: getRandomCardImage('highPriestess')
+    imageUrl: getRandomCardImage('fool')
   },
   {
     id: 3,
     name: "The Empress",
-    nameKo: "황후",
+    nameKo: "여황제",
     type: "major",
-    uprightMeaning: "풍요로움, 창조성, 모성",
-    reversedMeaning: "창조성 부족, 과잉보호, 의존",
-    uprightInterpretation: "풍요롭고 창조적인 에너지가 흐르는 시기입니다. 새로운 아이디어나 프로젝트가 성공적으로 결실을 맺을 가능성이 높습니다.",
-    reversedInterpretation: "창조적 에너지가 막히거나 과도한 보호본능으로 인해 성장이 저해될 수 있습니다. 균형을 찾고 독립성을 키우는 것이 중요합니다.",
-    keywords: ["풍요", "창조성", "모성", "번영", "자연"],
+    uprightMeaning: "모성, 풍요, 창조력",
+    reversedMeaning: "의존성, 과보호, 창조력 부족",
+    uprightInterpretation: "풍요롭고 창조적인 에너지가 넘치는 시기입니다. 모든 것이 자연스럽게 성장하고 번영하며, 사랑과 보살핌이 가득한 환경에서 새로운 가능성들이 꽃피우고 있습니다.",
+    reversedInterpretation: "과도한 의존이나 보호로 인해 성장이 방해받고 있을 수 있습니다. 독립적인 판단력을 기르고 균형을 찾아가는 것이 필요합니다.",
+    keywords: ["모성", "풍요", "창조", "번영", "자연"],
     imageUrl: getRandomCardImage('empress')
   },
   {
@@ -68,270 +81,63 @@ export const TAROT_CARDS: TarotCard[] = [
     name: "The Emperor",
     nameKo: "황제",
     type: "major",
-    uprightMeaning: "권위, 리더십, 안정성",
-    reversedMeaning: "독재, 경직성, 권위 남용",
-    uprightInterpretation: "강력한 리더십과 안정된 기반을 바탕으로 목표를 달성할 수 있는 시기입니다. 체계적이고 논리적인 접근이 성공의 열쇠가 될 것입니다.",
-    reversedInterpretation: "과도한 통제욕이나 경직된 사고방식이 문제를 일으킬 수 있습니다. 유연성을 갖고 다른 사람의 의견도 수용하는 자세가 필요합니다.",
-    keywords: ["권위", "리더십", "안정성", "통제", "구조"],
+    uprightMeaning: "권위, 안정, 리더십",
+    reversedMeaning: "독재, 완고함, 권력 남용",
+    uprightInterpretation: "강한 리더십과 안정적인 기반 위에서 체계적으로 목표를 달성해 나가는 시기입니다. 명확한 계획과 규칙을 통해 성공적인 결과를 얻을 수 있습니다.",
+    reversedInterpretation: "너무 완고하거나 독단적인 태도로 인해 갈등이 발생할 수 있습니다. 유연성과 배려심을 기르며 다른 사람들의 의견에도 귀 기울이는 것이 중요합니다.",
+    keywords: ["권위", "안정", "리더십", "체계", "질서"],
     imageUrl: getRandomCardImage('emperor')
-  },
-  {
-    id: 5,
-    name: "The Hierophant",
-    nameKo: "교황",
-    type: "major",
-    uprightMeaning: "전통, 교육, 영적 지도",
-    reversedMeaning: "반항, 비순응, 독단",
-    uprightInterpretation: "전통적인 방법과 기존의 시스템을 따르는 것이 도움이 될 것입니다. 멘토나 선배의 조언을 구하거나 정해진 규칙을 따르는 것이 현명합니다.",
-    reversedInterpretation: "기존의 방식에 의문을 제기하거나 새로운 길을 찾고자 하는 욕구가 강합니다. 변화를 두려워하지 말고 자신만의 길을 개척하세요.",
-    keywords: ["전통", "교육", "영적 지도", "제도", "규범"],
-    imageUrl: getRandomCardImage('hierophant')
-  },
-  {
-    id: 6,
-    name: "The Lovers",
-    nameKo: "연인",
-    type: "major",
-    uprightMeaning: "사랑, 선택, 조화",
-    reversedMeaning: "불화, 잘못된 선택, 관계 문제",
-    uprightInterpretation: "중요한 선택의 순간이 다가오고 있습니다. 사랑과 관계에서 긍정적인 발전이 예상되며, 마음의 조화를 이룰 수 있을 것입니다.",
-    reversedInterpretation: "관계에서 갈등이나 어려움을 겪을 수 있습니다. 잘못된 선택을 하지 않도록 신중하게 생각하고 감정보다는 이성적 판단이 필요합니다.",
-    keywords: ["사랑", "선택", "조화", "관계", "결합"],
-    imageUrl: getRandomCardImage('lovers')
   },
   {
     id: 7,
     name: "The Chariot",
     nameKo: "전차",
     type: "major",
-    uprightMeaning: "승리, 의지력, 자제력",
-    reversedMeaning: "패배, 방향성 상실, 무질서",
-    uprightInterpretation: "강한 의지력과 결단력으로 목표를 향해 나아갈 수 있는 시기입니다. 장애물이 있더라도 끝까지 포기하지 않으면 승리를 거둘 수 있을 것입니다.",
-    reversedInterpretation: "방향성을 잃거나 자제력이 부족하여 목표 달성이 어려울 수 있습니다. 다시 한 번 목표를 점검하고 계획을 재정비하는 것이 필요합니다.",
-    keywords: ["승리", "의지력", "자제력", "전진", "성공"],
+    uprightMeaning: "승리, 의지력, 전진",
+    reversedMeaning: "패배, 방향 상실, 통제 부족",
+    uprightInterpretation: "강한 의지력과 결단력으로 목표를 향해 나아가는 시기입니다. 모든 장애물을 극복하고 승리를 쟁취할 수 있는 힘과 에너지가 충만해 있습니다.",
+    reversedInterpretation: "방향을 잃거나 통제력을 상실한 상태일 수 있습니다. 목표를 다시 명확히 하고 차근차근 계획을 세워 나아가는 것이 필요합니다.",
+    keywords: ["승리", "의지력", "전진", "통제", "결단"],
     imageUrl: getRandomCardImage('chariot')
-  },
-  {
-    id: 8,
-    name: "Strength",
-    nameKo: "힘",
-    type: "major",
-    uprightMeaning: "내면의 힘, 용기, 인내",
-    reversedMeaning: "약함, 자제력 부족, 두려움",
-    uprightInterpretation: "내면의 힘과 용기로 어려운 상황을 극복할 수 있습니다. 인내심을 갖고 꾸준히 노력한다면 원하는 결과를 얻을 수 있을 것입니다.",
-    reversedInterpretation: "자신감이 부족하거나 두려움에 사로잡혀 제대로 된 행동을 취하지 못할 수 있습니다. 내면의 힘을 믿고 용기를 내어 보세요.",
-    keywords: ["내면의 힘", "용기", "인내", "자제력", "극복"],
-    imageUrl: getRandomCardImage('strength')
-  },
-  {
-    id: 9,
-    name: "The Hermit",
-    nameKo: "은둔자",
-    type: "major",
-    uprightMeaning: "내적 탐구, 지혜, 고독",
-    reversedMeaning: "고립, 거부, 내적 혼란",
-    uprightInterpretation: "자신을 돌아보고 내면의 지혜를 찾는 시간이 필요합니다. 혼자만의 시간을 통해 진정한 자아를 발견하고 올바른 길을 찾을 수 있을 것입니다.",
-    reversedInterpretation: "지나친 고립이나 내적 혼란으로 인해 올바른 방향을 찾지 못하고 있습니다. 다른 사람의 도움을 받거나 새로운 시각이 필요합니다.",
-    keywords: ["내적 탐구", "지혜", "고독", "성찰", "깨달음"],
-    imageUrl: getRandomCardImage('hermit')
-  },
-  {
-    id: 10,
-    name: "Wheel of Fortune",
-    nameKo: "운명의 바퀴",
-    type: "major",
-    uprightMeaning: "운명, 변화, 행운",
-    reversedMeaning: "불운, 저항, 악순환",
-    uprightInterpretation: "긍정적인 변화와 행운이 찾아올 것입니다. 운명의 흐름에 순응하며 새로운 기회를 잡을 준비를 하세요.",
-    reversedInterpretation: "예상치 못한 변화나 불운이 닥칠 수 있습니다. 하지만 이는 일시적인 것이니 인내하며 기다리는 자세가 필요합니다.",
-    keywords: ["운명", "변화", "행운", "순환", "기회"],
-    imageUrl: getRandomCardImage('wheelOfFortune')
-  },
-  {
-    id: 11,
-    name: "Justice",
-    nameKo: "정의",
-    type: "major",
-    uprightMeaning: "정의, 균형, 공정성",
-    reversedMeaning: "불공정, 편견, 불균형",
-    uprightInterpretation: "공정하고 균형 잡힌 판단이 중요한 시기입니다. 진실이 밝혀지고 정의로운 결과를 얻을 수 있을 것입니다.",
-    reversedInterpretation: "불공정한 대우를 받거나 편견에 사로잡혀 올바른 판단을 내리지 못할 수 있습니다. 객관적인 시각을 유지하려 노력하세요.",
-    keywords: ["정의", "균형", "공정성", "진실", "판단"],
-    imageUrl: getRandomCardImage('justice')
-  },
-  {
-    id: 12,
-    name: "The Hanged Man",
-    nameKo: "매달린 사람",
-    type: "major",
-    uprightMeaning: "희생, 새로운 관점, 정지",
-    reversedMeaning: "무의미한 희생, 지연, 저항",
-    uprightInterpretation: "잠시 멈춰서 상황을 다른 관점에서 바라볼 필요가 있습니다. 작은 희생이 큰 깨달음과 성장을 가져다줄 것입니다.",
-    reversedInterpretation: "불필요한 지연이나 무의미한 희생을 하고 있을 수 있습니다. 현재 상황에서 벗어나 적극적인 행동을 취할 때입니다.",
-    keywords: ["희생", "새로운 관점", "정지", "깨달음", "수용"],
-    imageUrl: getRandomCardImage('hangedMan')
   },
   {
     id: 13,
     name: "Death",
     nameKo: "죽음",
     type: "major",
-    uprightMeaning: "변화, 끝과 시작, 재생",
-    reversedMeaning: "변화 저항, 정체, 두려움",
-    uprightInterpretation: "중요한 변화의 시기가 다가오고 있습니다. 기존의 것이 끝나고 새로운 시작이 기다리고 있으니 변화를 두려워하지 마세요.",
-    reversedInterpretation: "변화를 거부하거나 두려워하여 성장의 기회를 놓치고 있습니다. 변화는 자연스러운 것임을 받아들이고 새로운 가능성에 열린 마음을 가지세요.",
-    keywords: ["변화", "끝과 시작", "재생", "변혁", "새로운 삶"],
+    uprightMeaning: "변화, 전환, 재생",
+    reversedMeaning: "변화 거부, 정체, 두려움",
+    uprightInterpretation: "중요한 변화와 전환의 시기가 다가오고 있습니다. 끝나는 것이 있다면 새로운 시작도 함께 올 것입니다. 변화를 두려워하지 말고 받아들이는 것이 중요합니다.",
+    reversedInterpretation: "변화를 거부하거나 두려워하여 정체되어 있는 상태입니다. 변화는 피할 수 없는 것이니 점진적으로라도 받아들이고 적응해 나가는 것이 좋겠습니다.",
+    keywords: ["변화", "전환", "재생", "끝과 시작", "해방"],
     imageUrl: getRandomCardImage('death')
-  },
-  {
-    id: 14,
-    name: "Temperance",
-    nameKo: "절제",
-    type: "major",
-    uprightMeaning: "절제, 조화, 균형",
-    reversedMeaning: "불균형, 과잉, 부조화",
-    uprightInterpretation: "절제와 균형이 중요한 시기입니다. 극단적인 선택보다는 중도의 길을 택하고 조화로운 해결책을 찾으세요.",
-    reversedInterpretation: "균형을 잃고 극단적인 행동을 할 위험이 있습니다. 감정을 조절하고 안정을 찾기 위해 노력하세요.",
-    keywords: ["절제", "조화", "균형", "중도", "통합"],
-    imageUrl: getRandomCardImage('temperance')
   },
   {
     id: 15,
     name: "The Devil",
     nameKo: "악마",
     type: "major",
-    uprightMeaning: "유혹, 속박, 물질주의",
-    reversedMeaning: "해방, 깨달음, 자유",
-    uprightInterpretation: "물질적 욕망이나 유혹에 빠져 있을 수 있습니다. 진정으로 중요한 것이 무엇인지 되돌아보고 균형을 찾으세요.",
-    reversedInterpretation: "기존의 속박에서 벗어나 자유를 찾을 수 있는 시기입니다. 자신을 제한하던 것들을 극복하고 새로운 가능성을 발견하세요.",
-    keywords: ["유혹", "속박", "물질주의", "중독", "제약"],
+    uprightMeaning: "속박, 유혹, 물질적 욕망",
+    reversedMeaning: "해방, 자유, 깨달음",
+    uprightInterpretation: "물질적 욕망이나 나쁜 습관에 얽매여 있는 상태입니다. 자신을 속박하고 있는 것들을 객관적으로 바라보고 진정한 자유를 찾아가는 것이 필요합니다.",
+    reversedInterpretation: "속박에서 벗어나 자유를 찾아가는 시기입니다. 그동안 당신을 괴롭혔던 문제들로부터 해방되어 새로운 가능성을 발견할 수 있습니다.",
+    keywords: ["속박", "유혹", "욕망", "중독", "해방"],
     imageUrl: getRandomCardImage('devil')
   },
-  {
-    id: 16,
-    name: "The Tower",
-    nameKo: "탑",
-    type: "major",
-    uprightMeaning: "파괴, 급변, 깨달음",
-    reversedMeaning: "내적 변화, 회피, 지연된 변화",
-    uprightInterpretation: "예상치 못한 급격한 변화가 일어날 수 있습니다. 이는 새로운 시작을 위한 필수적인 과정이니 받아들이고 적응하세요.",
-    reversedInterpretation: "급격한 변화에 대한 두려움이 당신의 발목을 잡고 있습니다. 기존의 안전한 틀을 벗어나는 것에 대한 저항감이 새로운 기회를 놓치게 만들 수 있습니다.",
-    keywords: ["파괴", "급변", "깨달음", "충격", "해방"],
-    imageUrl: getRandomCardImage('tower')
-  },
-  {
-    id: 17,
-    name: "The Star",
-    nameKo: "별",
-    type: "major",
-    uprightMeaning: "희망, 영감, 평온",
-    reversedMeaning: "절망, 실망, 방향성 상실",
-    uprightInterpretation: "희망을 잃지 마십시오. 어둠 속에서도 별빛이 길을 밝혀줄 것입니다. 내면의 직감을 믿고 꾸준히 노력한다면 원하는 목표에 도달할 수 있을 것입니다.",
-    reversedInterpretation: "희망을 잃고 절망감에 빠져 있을 수 있습니다. 하지만 이는 일시적인 것이니 다시 희망을 찾고 긍정적인 마음가짐을 가지세요.",
-    keywords: ["희망", "영감", "평온", "치유", "신뢰"],
-    imageUrl: getRandomCardImage('star')
-  },
-  {
-    id: 18,
-    name: "The Moon",
-    nameKo: "달",
-    type: "major",
-    uprightMeaning: "환상, 직감, 무의식",
-    reversedMeaning: "진실 발견, 명확성, 현실 인식",
-    uprightInterpretation: "불분명하고 애매한 상황에 처해 있을 수 있습니다. 직감을 믿되 감정에 휩쓸리지 않도록 주의하세요.",
-    reversedInterpretation: "숨겨진 진실이 드러나거나 혼란스러웠던 상황이 명확해질 것입니다. 현실을 직시하고 객관적인 판단을 내리세요.",
-    keywords: ["환상", "직감", "무의식", "혼란", "신비"],
-    imageUrl: getRandomCardImage('moon')
-  },
-  {
-    id: 19,
-    name: "The Sun",
-    nameKo: "태양",
-    type: "major",
-    uprightMeaning: "성공, 기쁨, 생명력",
-    reversedMeaning: "지연된 성공, 과도한 자신감, 실망",
-    uprightInterpretation: "밝고 긍정적인 결과가 기다리고 있습니다. 현재의 노력과 인내심이 결실을 맺어 큰 성공과 행복을 가져다줄 것입니다.",
-    reversedInterpretation: "성공이 지연되거나 과도한 자신감으로 인해 실수를 범할 수 있습니다. 겸손함을 잃지 않고 꾸준히 노력하세요.",
-    keywords: ["성공", "기쁨", "생명력", "활력", "낙관"],
-    imageUrl: getRandomCardImage('sun')
-  },
-  {
-    id: 20,
-    name: "Judgement",
-    nameKo: "심판",
-    type: "major",
-    uprightMeaning: "심판, 부활, 깨달음",
-    reversedMeaning: "자기 비판, 회피, 두려움",
-    uprightInterpretation: "과거를 돌아보고 새로운 시작을 준비할 시간입니다. 자신의 행동에 대한 책임을 지고 더 나은 미래를 위해 변화하세요.",
-    reversedInterpretation: "과도한 자기 비판이나 과거에 대한 죄책감이 앞으로 나아가는 것을 방해하고 있습니다. 자신을 용서하고 새로운 기회를 받아들이세요.",
-    keywords: ["심판", "부활", "깨달음", "재생", "각성"],
-    imageUrl: getRandomCardImage('judgement')
-  },
-  {
-    id: 21,
-    name: "The World",
-    nameKo: "세계",
-    type: "major",
-    uprightMeaning: "완성, 성취, 총합",
-    reversedMeaning: "미완성, 지연, 목표 상실",
-    uprightInterpretation: "모든 것이 완성되고 성취되는 시기입니다. 장기간의 노력이 결실을 맺어 원하던 목표를 달성할 수 있을 것입니다.",
-    reversedInterpretation: "목표 달성이 지연되거나 미완성 상태에 머물 수 있습니다. 마지막까지 포기하지 말고 끝까지 완주하려는 의지가 필요합니다.",
-    keywords: ["완성", "성취", "총합", "성공", "달성"],
-    imageUrl: getRandomCardImage('world')
-  },
 
-  // Minor Arcana - Cups Suit (물의 원소, 감정, 관계, 직감)
+  // Minor Arcana - Cups Suit
   {
     id: 22,
     name: "Ace of Cups",
     nameKo: "컵의 에이스",
     suit: "cups",
     type: "minor",
-    uprightMeaning: "새로운 사랑, 감정적 시작, 영적 깨달음",
-    reversedMeaning: "감정적 막힘, 실망, 내적 공허",
-    uprightInterpretation: "새로운 감정적 시작이나 사랑의 기회가 찾아올 것입니다. 마음을 열고 받아들일 준비를 하세요.",
-    reversedInterpretation: "감정적으로 막히거나 실망스러운 상황에 처해 있을 수 있습니다. 내면을 돌아보고 치유가 필요합니다.",
-    keywords: ["새로운 사랑", "감정", "직감", "영성", "시작"],
+    uprightMeaning: "새로운 사랑, 감정의 시작, 영적 충만",
+    reversedMeaning: "감정적 혼란, 사랑의 실망, 영적 공허",
+    uprightInterpretation: "새로운 사랑이나 깊은 감정적 경험이 시작되는 시기입니다. 마음이 풍요로워지고 영적인 충만감을 느끼며, 타인과의 깊은 유대감을 형성할 수 있습니다.",
+    reversedInterpretation: "감정적으로 혼란스럽거나 사랑에 실망을 느끼고 있는 상태입니다. 내면의 평화를 찾고 자신의 감정을 정리하는 시간이 필요합니다.",
+    keywords: ["새로운 사랑", "감정", "직관", "영성", "충만"],
     imageUrl: getRandomCardImage('aceOfCups')
-  },
-  {
-    id: 23,
-    name: "Two of Cups",
-    nameKo: "컵의 2",
-    suit: "cups",
-    type: "minor",
-    uprightMeaning: "파트너십, 상호 사랑, 조화",
-    reversedMeaning: "불화, 관계 문제, 불균형",
-    uprightInterpretation: "서로를 이해하고 존중하는 아름다운 관계가 형성될 것입니다. 상호 조화와 균형이 중요합니다.",
-    reversedInterpretation: "관계에서 불화나 오해가 생길 수 있습니다. 소통을 통해 문제를 해결하려 노력하세요.",
-    keywords: ["파트너십", "사랑", "조화", "협력", "균형"],
-    imageUrl: getRandomCardImage('twoOfCups')
-  },
-  {
-    id: 24,
-    name: "Three of Cups",
-    nameKo: "컵의 3",
-    suit: "cups",
-    type: "minor",
-    uprightMeaning: "축하, 우정, 공동체, 즐거움",
-    reversedMeaning: "사회적 갈등, 고립, 과도한 즐거움",
-    uprightInterpretation: "친구들과의 즐거운 시간이나 축하할 일이 생길 것입니다. 사회적 관계에서 기쁨을 찾을 수 있습니다.",
-    reversedInterpretation: "사회적 관계에서 문제가 생기거나 과도한 즐거움으로 인한 후유증이 있을 수 있습니다.",
-    keywords: ["축하", "우정", "사교", "기쁨", "공동체"],
-    imageUrl: getRandomCardImage('threeOfCups')
-  },
-  {
-    id: 25,
-    name: "Four of Cups",
-    nameKo: "컵의 4",
-    suit: "cups",
-    type: "minor",
-    uprightMeaning: "무관심, 지루함, 명상, 재평가",
-    reversedMeaning: "새로운 기회, 동기 회복, 관심",
-    uprightInterpretation: "현재 상황에 만족하지 못하거나 무언가 부족함을 느끼고 있습니다. 내면을 성찰할 시간이 필요합니다.",
-    reversedInterpretation: "새로운 기회에 관심을 갖게 되거나 잃었던 동기를 되찾을 수 있습니다.",
-    keywords: ["무관심", "성찰", "재평가", "명상", "불만족"],
-    imageUrl: getRandomCardImage('fourOfCups')
   },
   {
     id: 26,
@@ -339,51 +145,68 @@ export const TAROT_CARDS: TarotCard[] = [
     nameKo: "컵의 5",
     suit: "cups",
     type: "minor",
-    uprightMeaning: "상실, 슬픔, 후회, 실망",
+    uprightMeaning: "실망, 슬픔, 상실감",
     reversedMeaning: "회복, 용서, 새로운 희망",
-    uprightInterpretation: "상실이나 실망으로 인한 슬픔을 겪고 있지만, 아직 남아있는 것들에 집중할 필요가 있습니다.",
-    reversedInterpretation: "슬픔에서 벗어나 새로운 희망을 찾을 수 있는 시기입니다. 회복과 치유가 시작됩니다.",
-    keywords: ["상실", "슬픔", "후회", "실망", "치유"],
+    uprightInterpretation: "실망이나 슬픔을 경험하고 있는 시기입니다. 하지만 모든 것을 잃은 것은 아니며, 남아있는 희망과 기회에 집중하는 것이 중요합니다.",
+    reversedInterpretation: "슬픔에서 벗어나 회복의 길을 찾아가고 있습니다. 과거의 상처를 치유하고 새로운 희망을 품을 수 있는 시기입니다.",
+    keywords: ["실망", "슬픔", "상실", "치유", "희망"],
     imageUrl: getRandomCardImage('fiveOfCups')
   },
+
+  // Minor Arcana - Wands Suit
   {
-    id: 27,
-    name: "Six of Cups",
-    nameKo: "컵의 6",
-    suit: "cups",
+    id: 36,
+    name: "Ace of Wands",
+    nameKo: "완드의 에이스",
+    suit: "wands",
     type: "minor",
-    uprightMeaning: "향수, 어린 시절, 순수함, 과거",
-    reversedMeaning: "과거에 얽매임, 미래 지향, 성숙",
-    uprightInterpretation: "과거의 좋은 기억이나 어린 시절의 순수함이 현재에 도움이 될 것입니다. 친구와의 재회도 가능합니다.",
-    reversedInterpretation: "과거에 너무 얽매이지 말고 미래를 향해 나아갈 때입니다. 성숙한 관점이 필요합니다.",
-    keywords: ["향수", "어린시절", "순수", "과거", "기억"],
-    imageUrl: getRandomCardImage('sixOfCups')
+    uprightMeaning: "새로운 시작, 창조적 에너지, 영감",
+    reversedMeaning: "창조력 부족, 에너지 소진, 지연",
+    uprightInterpretation: "새로운 프로젝트나 창조적인 활동을 시작하기에 완벽한 시기입니다. 영감과 열정이 넘치며, 강한 의지력으로 목표를 달성할 수 있습니다.",
+    reversedInterpretation: "창조적 에너지가 부족하거나 새로운 시작이 지연되고 있는 상태입니다. 휴식을 취하고 에너지를 재충전하는 것이 필요합니다.",
+    keywords: ["새로운 시작", "창조", "영감", "열정", "의지"],
+    imageUrl: getRandomCardImage('aceOfWands')
   },
   {
-    id: 28,
-    name: "Seven of Cups",
-    nameKo: "컵의 7",
-    suit: "cups",
+    id: 43,
+    name: "Eight of Wands",
+    nameKo: "완드의 8",
+    suit: "wands",
     type: "minor",
-    uprightMeaning: "환상, 선택, 혼란, 꿈",
-    reversedMeaning: "명확성, 결정, 현실성, 집중",
-    uprightInterpretation: "너무 많은 선택지로 인해 혼란스러울 수 있습니다. 현실적으로 가능한 것들을 구분해야 합니다.",
-    reversedInterpretation: "혼란스러웠던 상황이 명확해지고 올바른 선택을 할 수 있게 됩니다.",
-    keywords: ["환상", "선택", "혼란", "꿈", "가능성"],
-    imageUrl: getRandomCardImage('sevenOfCups')
+    uprightMeaning: "빠른 진전, 의사소통, 행동",
+    reversedMeaning: "지연, 소통 부족, 성급함",
+    uprightInterpretation: "모든 일이 빠르게 진전되고 있는 시기입니다. 의사소통이 활발하며, 계획했던 일들이 순조롭게 실현되어 가고 있습니다.",
+    reversedInterpretation: "진행이 지연되거나 소통에 문제가 있을 수 있습니다. 성급하게 행동하지 말고 차근차근 문제를 해결해 나가는 것이 좋겠습니다.",
+    keywords: ["빠른 진전", "의사소통", "행동", "속도", "움직임"],
+    imageUrl: getRandomCardImage('eightOfWands')
+  },
+
+  // Minor Arcana - Pentacles Suit
+  {
+    id: 50,
+    name: "Ace of Pentacles",
+    nameKo: "펜타클의 에이스",
+    suit: "pentacles",
+    type: "minor",
+    uprightMeaning: "새로운 기회, 물질적 시작, 번영",
+    reversedMeaning: "기회 상실, 물질적 불안, 계획 부족",
+    uprightInterpretation: "새로운 사업이나 투자 기회가 나타나는 시기입니다. 물질적 안정과 번영을 위한 탄탄한 기반을 마련할 수 있는 좋은 때입니다.",
+    reversedInterpretation: "물질적 기회를 놓치거나 계획이 부족한 상태입니다. 보다 신중하게 접근하고 충분한 준비를 하는 것이 필요합니다.",
+    keywords: ["새로운 기회", "물질적 시작", "번영", "안정", "투자"],
+    imageUrl: getRandomCardImage('aceOfPentacles')
   },
   {
-    id: 29,
-    name: "Nine of Cups",
-    nameKo: "컵의 9",
-    suit: "cups",
+    id: 56,
+    name: "Seven of Pentacles",
+    nameKo: "펜타클의 7",
+    suit: "pentacles",
     type: "minor",
-    uprightMeaning: "만족, 소원 성취, 행복, 성공",
-    reversedMeaning: "자만, 과욕, 불만족, 물질주의",
-    uprightInterpretation: "소원이 이루어지고 감정적으로 만족스러운 시기입니다. 현재의 행복을 충분히 누리세요.",
-    reversedInterpretation: "겉으로는 만족스러워 보이지만 내면의 공허함이나 과욕으로 인한 문제가 있을 수 있습니다.",
-    keywords: ["만족", "소원성취", "행복", "성공", "감사"],
-    imageUrl: getRandomCardImage('nineOfCups')
+    uprightMeaning: "인내, 평가, 장기적 성과",
+    reversedMeaning: "조급함, 성과 부족, 계획 변경",
+    uprightInterpretation: "지금까지의 노력을 평가하고 미래를 계획하는 시기입니다. 인내심을 가지고 기다리면 좋은 결과를 얻을 수 있습니다.",
+    reversedInterpretation: "성과가 기대에 미치지 못하거나 너무 조급해하고 있는 상태입니다. 계획을 재검토하고 다른 접근법을 시도해 보는 것이 좋겠습니다.",
+    keywords: ["인내", "평가", "장기적 성과", "기다림", "계획"],
+    imageUrl: getRandomCardImage('sevenOfPentacles')
   }
 ];
 
@@ -397,150 +220,89 @@ export function shuffleCards(cards: TarotCard[]): TarotCard[] {
 }
 
 export function generateRandomPosition(): 'upright' | 'reversed' {
-  return 'upright'; // 항상 정방향으로 설정
+  return Math.random() > 0.5 ? 'upright' : 'reversed';
 }
 
 export function getCardInterpretation(card: TarotCard, position: 'upright' | 'reversed'): string {
   return position === 'upright' ? card.uprightInterpretation : card.reversedInterpretation;
 }
 
-// sw 타로마스터 스타일의 타로 해석
 export function generateOverallReading(cards: any[]): string {
-  const cardNames = cards.map(c => c.nameKo);
-  const cardMeanings = cards.map(c => c.uprightMeaning);
-  
-  // 카드별 위치 의미 (sw타로마스터 스타일)
-  const positions = ["현재 상황", "장애물/시련", "조언/지혜", "미래 결과"];
-  
-  // sw타로마스터식 해석 시작
-  let analysis = `💫 **sw타로마스터 스타일 해석** 💫\n\n`;
-  
-  // 1. 현재 상황 - 심층 분석
-  analysis += `**1️⃣ ${positions[0]} - ${cardNames[0]}**\n`;
-  analysis += `지금 이 순간, 당신은 "${cardMeanings[0]}"의 강력한 에너지 속에 있습니다. `;
-  analysis += getSwTarotMasterStyleInterpretation(cards[0], 0);
-  analysis += `\n\n`;
-  
-  // 2. 장애물/시련 - 근본 원인 파악
-  analysis += `**2️⃣ ${positions[1]} - ${cardNames[1]}**\n`;
-  analysis += `앞길을 가로막는 진짜 이유는 "${cardMeanings[1]}"입니다. `;
-  analysis += `하지만 잘 들어보세요. 이것은 단순한 장애물이 아니라 당신을 더 높은 차원으로 이끌기 위한 우주의 시험입니다. `;
-  analysis += getSwTarotMasterStyleInterpretation(cards[1], 1);
-  analysis += `\n\n`;
-  
-  // 3. 조언/지혜 - 구체적 실천 방안
-  analysis += `**3️⃣ ${positions[2]} - ${cardNames[2]}**\n`;
-  analysis += `타로카드가 당신에게 전하는 핵심 메시지는 "${cardMeanings[2]}"를 실천하라는 것입니다. `;
-  analysis += `이것은 단순한 조언이 아니라 당신의 인생을 바꿀 수 있는 황금열쇠입니다. `;
-  analysis += getSwTarotMasterStyleInterpretation(cards[2], 2);
-  analysis += `\n\n`;
-  
-  // 4. 미래 결과 - 확신에 찬 예언
-  analysis += `**4️⃣ ${positions[3]} - ${cardNames[3]}**\n`;
-  analysis += `조언을 따른다면 당신의 미래는 "${cardMeanings[3]}"로 가득할 것입니다. `;
-  analysis += `이것은 희망사항이 아니라 타로카드가 보여주는 확실한 미래입니다. `;
-  analysis += getSwTarotMasterStyleInterpretation(cards[3], 3);
-  analysis += `\n\n`;
-  
-  // sw타로마스터식 종합 메시지
-  analysis += `**🎯 sw타로마스터의 종합 메시지**\n\n`;
-  
-  // 카드 조합 분석
+  const masterInterpretation = getSwTarotMasterStyleInterpretation(cards);
   const cardCombination = analyzeCardCombination(cards);
-  analysis += cardCombination;
+  const actionAdvice = getActionAdvice(cards, "다음 3개월");
+
+  return `
+## sw타로마스터 스타일 해석
+
+${masterInterpretation}
+
+### 카드 조합 분석
+${cardCombination}
+
+### 실천 가이드
+${actionAdvice}
+
+---
+*sw tarot의 전문적인 해석을 통해 더 깊은 통찰을 얻어보세요.*
+  `.trim();
+}
+
+function getSwTarotMasterStyleInterpretation(cards: any[]): string {
+  const positions = ["현재 상황", "장애물과 도전", "조언과 방향", "미래 전망"];
   
-  // 실천 가이드
-  analysis += `\n**📋 구체적 실천 가이드**\n`;
-  analysis += `1. 오늘부터 3일간: ${getActionAdvice(cards[2], "immediate")}\n`;
-  analysis += `2. 이번 주 중점사항: ${getActionAdvice(cards[1], "weekly")}\n`;
-  analysis += `3. 한 달 후 목표: ${getActionAdvice(cards[3], "monthly")}\n\n`;
+  let interpretation = "";
   
-  // 마무리 메시지 (sw타로마스터 스타일)
-  analysis += `**💎 sw타로마스터의 마지막 조언**\n`;
-  analysis += `타로카드는 거짓말을 하지 않습니다. 지금 이 해석을 받은 것도 우연이 아닙니다. `;
-  analysis += `당신의 영혼이 진정으로 원하는 답을 이미 알고 있었기에 이 자리에 온 것입니다. `;
-  analysis += `믿음을 가지고 한 걸음씩 실천해 나가세요. 우주는 당신의 편입니다.`;
+  cards.forEach((selectedCard, index) => {
+    const positionName = positions[index];
+    const card = selectedCard;
+    
+    interpretation += `
+**${index + 1}. ${positionName} - ${card.nameKo}**
+
+${card.position === 'upright' ? card.uprightMeaning : card.reversedMeaning}
+
+${getCardInterpretation(card, card.position)}
+
+이 카드는 ${positionName}에서 ${card.position === 'upright' ? '긍정적인' : '주의가 필요한'} 에너지를 나타내며, 
+${card.keywords.slice(0, 3).join(', ')}과 관련된 깊은 의미를 담고 있습니다.
+
+`;
+  });
+
+  return interpretation;
+}
+
+function analyzeCardCombination(cards: any[]): string {
+  const majorCount = cards.filter(c => c.type === 'major').length;
+  const minorCount = cards.filter(c => c.type === 'minor').length;
+  
+  let analysis = "";
+  
+  if (majorCount > minorCount) {
+    analysis = "메이저 아르카나 카드가 많이 나타난 것은 현재 당신의 삶에서 중요한 변화와 성장의 시기임을 의미합니다. 영적이고 깊이 있는 변화가 일어나고 있으며, 이는 단순한 일상적 변화를 넘어서는 근본적인 전환점입니다.";
+  } else if (minorCount > majorCount) {
+    analysis = "마이너 아르카나 카드가 주를 이루는 것은 일상적이고 실용적인 영역에서의 변화와 성장에 집중해야 함을 나타냅니다. 구체적인 행동과 실천을 통해 목표를 달성할 수 있는 시기입니다.";
+  } else {
+    analysis = "메이저와 마이너 아르카나가 균형을 이루고 있어, 영적 성장과 실용적 행동이 조화롭게 이루어져야 함을 보여줍니다. 내면의 깨달음을 현실에 적용하는 것이 중요합니다.";
+  }
   
   return analysis;
 }
 
-// sw타로마스터 스타일 개별 카드 해석
-function getSwTarotMasterStyleInterpretation(card: any, position: number): string {
-  const interpretations = {
-    0: [ // 현재 상황
-      `이 카드가 나온 것은 당신이 지금 정말 중요한 시기에 있다는 뜻입니다.`,
-      `현재 상황을 정확히 파악하는 것이 모든 변화의 시작점입니다.`,
-      `지금 이 순간의 에너지를 올바르게 활용한다면 큰 전환점이 될 것입니다.`
-    ],
-    1: [ // 장애물
-      `이 문제의 핵심을 이해해야 진정한 해결책을 찾을 수 있습니다.`,
-      `겉으로 보이는 것과 실제 원인은 다를 수 있습니다. 더 깊이 들여다보세요.`,
-      `이 시련을 통해 당신은 더 강해지고 지혜로워질 것입니다.`
-    ],
-    2: [ // 조언
-      `이것을 실천하는 순간 모든 것이 달라지기 시작할 것입니다.`,
-      `타로카드의 조언은 항상 실현 가능하고 구체적입니다.`,
-      `작은 실천이 큰 변화를 만들어냅니다. 오늘부터 시작하세요.`
-    ],
-    3: [ // 미래
-      `이 결과를 확신을 가지고 받아들이세요.`,
-      `타로카드가 보여주는 미래는 당신의 선택에 따라 현실이 됩니다.`,
-      `긍정적인 마음가짐으로 그 미래를 향해 나아가세요.`
-    ]
-  };
+function getActionAdvice(cards: any[], timeframe: string): string {
+  const currentCard = cards[0];
+  const adviceCard = cards[2];
   
-  const positionAdvice = interpretations[position];
-  const randomAdvice = positionAdvice[Math.floor(Math.random() * positionAdvice.length)];
-  
-  return `${card.uprightInterpretation} ${randomAdvice}`;
-}
+  return `
+**${timeframe} 실천 방안:**
 
-// 카드 조합 분석 (sw타로마스터 스타일)
-function analyzeCardCombination(cards: any[]): string {
-  const majorArcanaCount = cards.filter(c => c.type === 'major').length;
-  const keywords = cards.flatMap(c => c.keywords);
-  
-  let combination = `이번 리딩에서 메이저 아르카나가 ${majorArcanaCount}장 나왔습니다. `;
-  
-  if (majorArcanaCount >= 3) {
-    combination += `이는 매우 강력한 운명적 에너지를 의미합니다. 당신의 인생에 큰 변화와 성장이 예정되어 있습니다. `;
-  } else if (majorArcanaCount >= 1) {
-    combination += `운명의 흐름이 당신을 특별한 방향으로 이끌고 있습니다. `;
-  }
-  
-  // 키워드 기반 조합 분석
-  if (keywords.includes("새로운 시작") && keywords.includes("성공")) {
-    combination += `새로운 시작과 성공의 조합이 나타났습니다. 과감한 도전이 큰 성과로 이어질 것입니다. `;
-  }
-  
-  if (keywords.includes("사랑") && keywords.includes("조화")) {
-    combination += `사랑과 조화의 에너지가 강하게 흐르고 있어 인간관계에서 큰 발전이 있을 것입니다. `;
-  }
-  
-  return combination;
-}
+1. **즉시 실행 (1주일 내)**: ${currentCard.nameKo}의 에너지를 활용하여 ${currentCard.keywords[0]}에 집중하세요.
 
-// 구체적 실천 조언 생성
-function getActionAdvice(card: any, timeframe: string): string {
-  const immediate = [
-    `${card.nameKo}의 에너지를 느끼며 명상하는 시간을 가지세요`,
-    `자신의 마음을 정리하고 목표를 명확히 하세요`,
-    `긍정적인 생각으로 하루를 시작하세요`
-  ];
-  
-  const weekly = [
-    `${card.nameKo}가 상징하는 가치를 일상에서 실천하세요`,
-    `주변 사람들과의 관계를 돌아보고 개선하세요`,
-    `새로운 도전을 위한 구체적인 계획을 세우세요`
-  ];
-  
-  const monthly = [
-    `${card.nameKo}의 의미를 완전히 체화하여 삶의 변화를 이루세요`,
-    `설정한 목표를 향해 꾸준히 노력하여 성과를 확인하세요`,
-    `더 큰 꿈을 향한 다음 단계를 준비하세요`
-  ];
-  
-  const adviceMap = { immediate, weekly, monthly };
-  const adviceList = adviceMap[timeframe];
-  return adviceList[Math.floor(Math.random() * adviceList.length)];
+2. **단기 목표 (1개월 내)**: ${adviceCard.nameKo}가 제시하는 ${adviceCard.keywords[1]} 방향으로 구체적인 계획을 세우세요.
+
+3. **장기 비전 (3개월 내)**: 전체적인 카드 흐름을 보면, ${cards[3].nameKo}가 나타내는 ${cards[3].keywords[0]} 결과를 위해 꾸준히 노력하세요.
+
+**주의사항**: ${cards[1].nameKo}가 나타내는 ${cards[1].keywords[0]} 요소를 미리 인지하고 대비하는 것이 중요합니다.
+  `.trim();
 }
