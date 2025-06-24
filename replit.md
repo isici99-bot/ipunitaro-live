@@ -201,6 +201,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Built comprehensive subscription management hook with localStorage persistence
   - Integrated payment flow preparation for Stripe integration
   - Added subscription status display and premium feature differentiation
+- June 24, 2025. Daily Tarot notification system with localStorage-based tracking
+  - Implemented "오늘의 타로" feature limiting users to one reading per day from first visit
+  - Added DailyTarotNotice component with conditional UI for completed/available readings
+  - Created useDailyTarot hook for tracking daily usage, first visit date, and time until next reading
+  - Added "내일 또 찾아주세요" message with countdown timer for users who already read today
+  - Enhanced user engagement with returning visitor recognition and journey tracking
+  - Integrated daily limits with existing subscription system for comprehensive usage control
 
 ## User Preferences
 

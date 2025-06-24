@@ -7,10 +7,12 @@ import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
+import DailyTarotNotice from "@/components/daily-tarot-notice";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
 import { useSubscription } from "@/hooks/use-subscription";
+import { useDailyTarot } from "@/hooks/use-daily-tarot";
 import { useToast } from "@/hooks/use-toast";
 
 type AppStep = 'welcome' | 'selection' | 'results';
@@ -22,10 +24,22 @@ export default function TarotReading() {
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
+  const { dailyStatus, recordDailyReading, getTimeUntilNextReading, getDaysSinceFirstVisit, isReturningUser } = useDailyTarot();
   const { toast } = useToast();
 
   const startReading = () => {
-    // Check if user can perform reading
+    // Check daily tarot limit first
+    if (dailyStatus.hasReadToday) {
+      const timeUntil = getTimeUntilNextReading();
+      toast({
+        title: "오늘의 타로 완료",
+        description: `오늘의 타로 리딩을 이미 받으셨습니다. ${timeUntil.hours}시간 ${timeUntil.minutes}분 후에 새로운 리딩이 가능합니다.`,
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Check subscription reading limits
     if (!canPerformReading()) {
       toast({
         title: "일일 리딩 제한",
@@ -73,7 +87,8 @@ export default function TarotReading() {
   });
 
   const revealCards = () => {
-    // Record the reading usage
+    // Record both daily and subscription usage
+    recordDailyReading();
     recordReading();
     
     setCurrentStep('results');
@@ -90,7 +105,18 @@ export default function TarotReading() {
   };
 
   const resetReading = () => {
-    // Check if user can perform another reading
+    // Check daily tarot limit first
+    if (dailyStatus.hasReadToday) {
+      const timeUntil = getTimeUntilNextReading();
+      toast({
+        title: "오늘의 타로 완료",
+        description: `오늘의 타로 리딩을 이미 받으셨습니다. ${timeUntil.hours}시간 ${timeUntil.minutes}분 후에 새로운 리딩이 가능합니다.`,
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Check subscription reading limits
     if (!canPerformReading()) {
       toast({
         title: "일일 리딩 제한",
