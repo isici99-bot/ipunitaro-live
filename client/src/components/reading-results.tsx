@@ -1,8 +1,9 @@
-import { motion } from "framer-motion";
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SelectedCard } from "@shared/schema";
-import { RefreshCw, Share2, ScrollText } from "lucide-react";
+import { RefreshCw, Share2, ScrollText, Star } from "lucide-react";
 import { getCardInterpretation } from "@/lib/tarot-cards";
 
 interface ReadingResultsProps {
