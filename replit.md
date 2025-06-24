@@ -248,6 +248,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added question categorization (love, career, money, relationships, growth, general)
   - Integrated question flow into existing tarot reading workflow
   - Updated pricing structure: removed unlimited questions, changed to 9 questions for ₩5,000 (₩556 per question)
+- June 24, 2025. Restructured question pricing with graduated packages
+  - Updated to 6-tier package system: ₩900(1회), ₩2,500(3회), ₩3,900(5회), ₩5,000(7회), ₩7,000(10회), ₩9,900(15회)
+  - Enhanced subscription modal with compact question package grid layout
+  - Added per-question cost display for each package to show value proposition
+  - Highlighted popular (7회) and best value (15회) packages with badges
 
 ## User Preferences
 
