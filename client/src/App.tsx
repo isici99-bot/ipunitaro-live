@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import TarotReading from "@/pages/tarot-reading";
 import CardGallery from "@/pages/card-gallery";
 import ReadingHistory from "@/pages/reading-history";
+import PersonalizedReading from "@/pages/personalized-reading";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
       <Route path="/history" component={ReadingHistory} />
+      <Route path="/personalized" component={PersonalizedReading} />
       <Route component={NotFound} />
     </Switch>
   );

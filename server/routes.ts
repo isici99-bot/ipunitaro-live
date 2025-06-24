@@ -44,8 +44,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Import the function dynamically to avoid circular dependencies
-      const { generatePersonalizedReading } = await import("../client/src/lib/tarot-cards.js");
+      // Use server-side function to avoid asset import issues
+      const { generatePersonalizedReading } = await import("./personalized-reading.js");
       
       // Generate personalized reading
       const personalizedReading = generatePersonalizedReading(userQuestion, cardNames);
