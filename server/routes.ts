@@ -32,6 +32,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Generate personalized reading based on user question and card names
+  app.post("/api/tarot/personalized-reading", async (req, res) => {
+    try {
+      const { userQuestion, cardNames } = req.body;
+      
+      // Validation
+      if (!userQuestion || !Array.isArray(cardNames) || cardNames.length !== 3) {
+        return res.status(400).json({ 
+          error: "사용자 질문과 3장의 카드 이름이 필요합니다." 
+        });
+      }
+
+      // Import the function dynamically to avoid circular dependencies
+      const { generatePersonalizedReading } = await import("../client/src/lib/tarot-cards.js");
+      
+      // Generate personalized reading
+      const personalizedReading = generatePersonalizedReading(userQuestion, cardNames);
+      
+      res.json({ 
+        reading: personalizedReading,
+        userQuestion,
+        cardNames
+      });
+    } catch (error) {
+      console.error(`Error generating personalized reading: ${error}`);
+      res.status(500).json({ error: "개인 맞춤 리딩 생성에 실패했습니다." });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

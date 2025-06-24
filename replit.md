@@ -174,6 +174,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Achieved full major arcana coverage (21 out of 22 cards) - nearly complete deck
   - Total deck now contains 40+ cards representing the most comprehensive tarot experience
   - WebP format maintained for optimal performance with stunning cat-themed artwork
+- June 24, 2025. Added personalized reading system with question-based interpretations
+  - Created generatePersonalizedReading function for user questions + 3 card combinations
+  - Added new API endpoint /api/tarot/personalized-reading for custom interpretations
+  - Built dedicated PersonalizedReading page with intuitive form interface
+  - Implemented theme-based analysis (love, business, spiritual) with tailored advice
+  - Added smart card combination analysis with 200-300 character focused readings
+  - Enhanced navigation with new "맞춤형 리딩" option in welcome section
 
 ## User Preferences
 
