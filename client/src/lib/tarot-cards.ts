@@ -1,4 +1,6 @@
 import { TarotCard } from "@shared/schema";
+
+// Original cat-themed cards
 import theFoolImage from "@assets/the fool_1750392854135.png";
 import theMagicianImage from "@assets/the magician_1750392854136.png";
 import theHighPriestessImage from "@assets/the high priestess_1750392854136.png";
@@ -22,8 +24,54 @@ import judgementImage from "@assets/the judgement_1750395623252.png";
 import theWorldImage from "@assets/the world_1750395623255.png";
 import strengthImage from "@assets/strength_1750396327737.png";
 
+// New cat-themed cards
+import chariotNew from "@assets/chariot_1750736827421.png";
+import deathNew from "@assets/death_1750736827422.png";
+import devilNew from "@assets/devil_1750736827423.png";
+import emperorNew from "@assets/emperor_1750736827423.png";
+import empressNew from "@assets/empress_1750736827424.png";
+import foolNew from "@assets/fool_1750736827425.png";
+import fool2New from "@assets/fool2_1750736827425.png";
+import hangedManNew from "@assets/hanged man_1750736827425.png";
+import hermitNew from "@assets/hermit_1750736827426.png";
+import hierophantNew from "@assets/hierophant_1750736827426.png";
+import highPriestessNew from "@assets/high priestess_1750736827427.png";
+import judgementNew from "@assets/judgement_1750736827427.png";
+
+// Card variations - each major arcana can have multiple visual representations
+const CARD_VARIATIONS = {
+  fool: [theFoolImage, foolNew, fool2New],
+  magician: [theMagicianImage],
+  highPriestess: [theHighPriestessImage, highPriestessNew],
+  empress: [theEmpressImage, empressNew],
+  emperor: [theEmperorImage, emperorNew],
+  hierophant: [theHierophantImage, hierophantNew],
+  lovers: [theLoversImage],
+  chariot: [theChariotImage, chariotNew],
+  strength: [strengthImage],
+  hermit: [theHermitImage, hermitNew],
+  wheelOfFortune: [wheelOfFortuneImage],
+  justice: [justiceImage],
+  hangedMan: [theHangedManImage, hangedManNew],
+  death: [deathImage, deathNew],
+  temperance: [temperanceImage],
+  devil: [theDevilImage, devilNew],
+  tower: [theTowerImage],
+  star: [theStarImage],
+  moon: [theMoonImage],
+  sun: [theSunImage],
+  judgement: [judgementImage, judgementNew],
+  world: [theWorldImage]
+};
+
+// Function to randomly select a card variation
+function getRandomCardImage(cardKey: keyof typeof CARD_VARIATIONS): string {
+  const variations = CARD_VARIATIONS[cardKey];
+  return variations[Math.floor(Math.random() * variations.length)];
+}
+
 export const TAROT_CARDS: TarotCard[] = [
-  // Major Arcana - Cat themed
+  // Major Arcana - Cat themed with multiple variations
   {
     id: 0,
     name: "The Fool",
@@ -34,7 +82,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "새로운 시작과 모험의 기운이 강하게 나타나고 있습니다. 현재 당신은 새로운 도전을 앞두고 있으며, 순수한 마음으로 미지의 길을 걸어갈 준비가 되어 있는 상태입니다.",
     reversedInterpretation: "신중함이 부족하여 실수를 범할 가능성이 있습니다. 너무 성급하게 행동하지 말고 충분한 준비와 계획을 세운 후 행동하는 것이 좋겠습니다.",
     keywords: ["새로운 시작", "순수함", "모험", "자유", "무한한 가능성"],
-    imageUrl: theFoolImage
+    imageUrl: getRandomCardImage('fool')
   },
   {
     id: 1,
@@ -46,7 +94,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "강력한 의지력과 집중력으로 목표를 달성할 수 있는 시기입니다. 당신에게는 원하는 것을 현실로 만들어낼 수 있는 능력과 자원이 충분히 갖추어져 있습니다.",
     reversedInterpretation: "의지력이 분산되거나 목적을 위해 부정직한 방법을 사용할 위험이 있습니다. 진정한 목표에 집중하고 정직한 방법으로 접근하세요.",
     keywords: ["의지력", "집중력", "창조", "현실화", "능력"],
-    imageUrl: theMagicianImage
+    imageUrl: getRandomCardImage('magician')
   },
   {
     id: 2,
@@ -58,7 +106,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "내면의 목소리에 귀를 기울이고 직감을 믿어야 할 때입니다. 겉으로 드러나지 않은 진실과 숨겨진 지혜를 발견할 수 있는 시기입니다.",
     reversedInterpretation: "직감을 무시하거나 내면의 혼란으로 인해 올바른 판단을 내리기 어려운 상황입니다. 마음을 차분히 가라앉히고 내면의 소리에 집중하세요.",
     keywords: ["직감", "내면의 지혜", "신비", "잠재의식", "영성"],
-    imageUrl: theHighPriestessImage
+    imageUrl: getRandomCardImage('highPriestess')
   },
   {
     id: 3,
@@ -70,7 +118,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "풍요롭고 창조적인 에너지가 흐르는 시기입니다. 새로운 아이디어나 프로젝트가 성공적으로 결실을 맺을 가능성이 높습니다.",
     reversedInterpretation: "창조적 에너지가 막히거나 과도한 보호본능으로 인해 성장이 저해될 수 있습니다. 균형을 찾고 독립성을 키우는 것이 중요합니다.",
     keywords: ["풍요", "창조성", "모성", "번영", "자연"],
-    imageUrl: theEmpressImage
+    imageUrl: getRandomCardImage('empress')
   },
   {
     id: 4,
@@ -82,7 +130,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "강력한 리더십과 안정된 기반을 바탕으로 목표를 달성할 수 있는 시기입니다. 체계적이고 논리적인 접근이 성공의 열쇠가 될 것입니다.",
     reversedInterpretation: "과도한 통제욕이나 경직된 사고방식이 문제를 일으킬 수 있습니다. 유연성을 갖고 다른 사람의 의견도 수용하는 자세가 필요합니다.",
     keywords: ["권위", "리더십", "안정성", "통제", "구조"],
-    imageUrl: theEmperorImage
+    imageUrl: getRandomCardImage('emperor')
   },
   {
     id: 5,
@@ -94,7 +142,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "전통적인 방법과 기존의 시스템을 따르는 것이 도움이 될 것입니다. 멘토나 선배의 조언을 구하거나 정해진 규칙을 따르는 것이 현명합니다.",
     reversedInterpretation: "기존의 방식에 의문을 제기하거나 새로운 길을 찾고자 하는 욕구가 강합니다. 변화를 두려워하지 말고 자신만의 길을 개척하세요.",
     keywords: ["전통", "교육", "영적 지도", "제도", "규범"],
-    imageUrl: theHierophantImage
+    imageUrl: getRandomCardImage('hierophant')
   },
   {
     id: 6,
@@ -106,7 +154,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "중요한 선택의 순간이 다가오고 있습니다. 사랑과 관계에서 긍정적인 발전이 예상되며, 마음의 조화를 이룰 수 있을 것입니다.",
     reversedInterpretation: "관계에서 갈등이나 어려움을 겪을 수 있습니다. 잘못된 선택을 하지 않도록 신중하게 생각하고 감정보다는 이성적 판단이 필요합니다.",
     keywords: ["사랑", "선택", "조화", "관계", "결합"],
-    imageUrl: theLoversImage
+    imageUrl: getRandomCardImage('lovers')
   },
   {
     id: 7,
@@ -118,7 +166,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "강한 의지력과 결단력으로 목표를 향해 나아갈 수 있는 시기입니다. 장애물이 있더라도 끝까지 포기하지 않으면 승리를 거둘 수 있을 것입니다.",
     reversedInterpretation: "방향성을 잃거나 자제력이 부족하여 목표 달성이 어려울 수 있습니다. 다시 한 번 목표를 점검하고 계획을 재정비하는 것이 필요합니다.",
     keywords: ["승리", "의지력", "자제력", "전진", "성공"],
-    imageUrl: theChariotImage
+    imageUrl: getRandomCardImage('chariot')
   },
   {
     id: 8,
@@ -130,7 +178,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "내면의 힘과 용기로 어려운 상황을 극복할 수 있습니다. 인내심을 갖고 꾸준히 노력한다면 원하는 결과를 얻을 수 있을 것입니다.",
     reversedInterpretation: "자신감이 부족하거나 두려움에 사로잡혀 제대로 된 행동을 취하지 못할 수 있습니다. 내면의 힘을 믿고 용기를 내어 보세요.",
     keywords: ["내면의 힘", "용기", "인내", "자제력", "극복"],
-    imageUrl: strengthImage
+    imageUrl: getRandomCardImage('strength')
   },
   {
     id: 9,
@@ -142,7 +190,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "자신을 돌아보고 내면의 지혜를 찾는 시간이 필요합니다. 혼자만의 시간을 통해 진정한 자아를 발견하고 올바른 길을 찾을 수 있을 것입니다.",
     reversedInterpretation: "지나친 고립이나 내적 혼란으로 인해 올바른 방향을 찾지 못하고 있습니다. 다른 사람의 도움을 받거나 새로운 시각이 필요합니다.",
     keywords: ["내적 탐구", "지혜", "고독", "성찰", "깨달음"],
-    imageUrl: theHermitImage
+    imageUrl: getRandomCardImage('hermit')
   },
   {
     id: 10,
@@ -154,7 +202,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "긍정적인 변화와 행운이 찾아올 것입니다. 운명의 흐름에 순응하며 새로운 기회를 잡을 준비를 하세요.",
     reversedInterpretation: "예상치 못한 변화나 불운이 닥칠 수 있습니다. 하지만 이는 일시적인 것이니 인내하며 기다리는 자세가 필요합니다.",
     keywords: ["운명", "변화", "행운", "순환", "기회"],
-    imageUrl: wheelOfFortuneImage
+    imageUrl: getRandomCardImage('wheelOfFortune')
   },
   {
     id: 11,
@@ -166,7 +214,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "공정하고 균형 잡힌 판단이 중요한 시기입니다. 진실이 밝혀지고 정의로운 결과를 얻을 수 있을 것입니다.",
     reversedInterpretation: "불공정한 대우를 받거나 편견에 사로잡혀 올바른 판단을 내리지 못할 수 있습니다. 객관적인 시각을 유지하려 노력하세요.",
     keywords: ["정의", "균형", "공정성", "진실", "판단"],
-    imageUrl: justiceImage
+    imageUrl: getRandomCardImage('justice')
   },
   {
     id: 12,
@@ -178,7 +226,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "잠시 멈춰서 상황을 다른 관점에서 바라볼 필요가 있습니다. 작은 희생이 큰 깨달음과 성장을 가져다줄 것입니다.",
     reversedInterpretation: "불필요한 지연이나 무의미한 희생을 하고 있을 수 있습니다. 현재 상황에서 벗어나 적극적인 행동을 취할 때입니다.",
     keywords: ["희생", "새로운 관점", "정지", "깨달음", "수용"],
-    imageUrl: theHangedManImage
+    imageUrl: getRandomCardImage('hangedMan')
   },
   {
     id: 13,
@@ -190,7 +238,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "중요한 변화의 시기가 다가오고 있습니다. 기존의 것이 끝나고 새로운 시작이 기다리고 있으니 변화를 두려워하지 마세요.",
     reversedInterpretation: "변화를 거부하거나 두려워하여 성장의 기회를 놓치고 있습니다. 변화는 자연스러운 것임을 받아들이고 새로운 가능성에 열린 마음을 가지세요.",
     keywords: ["변화", "끝과 시작", "재생", "변혁", "새로운 삶"],
-    imageUrl: deathImage
+    imageUrl: getRandomCardImage('death')
   },
   {
     id: 14,
@@ -202,7 +250,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "절제와 균형이 중요한 시기입니다. 극단적인 선택보다는 중도의 길을 택하고 조화로운 해결책을 찾으세요.",
     reversedInterpretation: "균형을 잃고 극단적인 행동을 할 위험이 있습니다. 감정을 조절하고 안정을 찾기 위해 노력하세요.",
     keywords: ["절제", "조화", "균형", "중도", "통합"],
-    imageUrl: temperanceImage
+    imageUrl: getRandomCardImage('temperance')
   },
   {
     id: 15,
@@ -214,7 +262,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "물질적 욕망이나 유혹에 빠져 있을 수 있습니다. 진정으로 중요한 것이 무엇인지 되돌아보고 균형을 찾으세요.",
     reversedInterpretation: "기존의 속박에서 벗어나 자유를 찾을 수 있는 시기입니다. 자신을 제한하던 것들을 극복하고 새로운 가능성을 발견하세요.",
     keywords: ["유혹", "속박", "물질주의", "중독", "제약"],
-    imageUrl: theDevilImage
+    imageUrl: getRandomCardImage('devil')
   },
   {
     id: 16,
@@ -226,7 +274,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "예상치 못한 급격한 변화가 일어날 수 있습니다. 이는 새로운 시작을 위한 필수적인 과정이니 받아들이고 적응하세요.",
     reversedInterpretation: "급격한 변화에 대한 두려움이 당신의 발목을 잡고 있습니다. 기존의 안전한 틀을 벗어나는 것에 대한 저항감이 새로운 기회를 놓치게 만들 수 있습니다.",
     keywords: ["파괴", "급변", "깨달음", "충격", "해방"],
-    imageUrl: theTowerImage
+    imageUrl: getRandomCardImage('tower')
   },
   {
     id: 17,
@@ -238,7 +286,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "희망을 잃지 마십시오. 어둠 속에서도 별빛이 길을 밝혀줄 것입니다. 내면의 직감을 믿고 꾸준히 노력한다면 원하는 목표에 도달할 수 있을 것입니다.",
     reversedInterpretation: "희망을 잃고 절망감에 빠져 있을 수 있습니다. 하지만 이는 일시적인 것이니 다시 희망을 찾고 긍정적인 마음가짐을 가지세요.",
     keywords: ["희망", "영감", "평온", "치유", "신뢰"],
-    imageUrl: theStarImage
+    imageUrl: getRandomCardImage('star')
   },
   {
     id: 18,
@@ -250,7 +298,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "불분명하고 애매한 상황에 처해 있을 수 있습니다. 직감을 믿되 감정에 휩쓸리지 않도록 주의하세요.",
     reversedInterpretation: "숨겨진 진실이 드러나거나 혼란스러웠던 상황이 명확해질 것입니다. 현실을 직시하고 객관적인 판단을 내리세요.",
     keywords: ["환상", "직감", "무의식", "혼란", "신비"],
-    imageUrl: theMoonImage
+    imageUrl: getRandomCardImage('moon')
   },
   {
     id: 19,
@@ -262,7 +310,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "밝고 긍정적인 결과가 기다리고 있습니다. 현재의 노력과 인내심이 결실을 맺어 큰 성공과 행복을 가져다줄 것입니다.",
     reversedInterpretation: "성공이 지연되거나 과도한 자신감으로 인해 실수를 범할 수 있습니다. 겸손함을 잃지 않고 꾸준히 노력하세요.",
     keywords: ["성공", "기쁨", "생명력", "활력", "낙관"],
-    imageUrl: theSunImage
+    imageUrl: getRandomCardImage('sun')
   },
   {
     id: 20,
@@ -274,7 +322,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "과거를 돌아보고 새로운 시작을 준비할 시간입니다. 자신의 행동에 대한 책임을 지고 더 나은 미래를 위해 변화하세요.",
     reversedInterpretation: "과도한 자기 비판이나 과거에 대한 죄책감이 앞으로 나아가는 것을 방해하고 있습니다. 자신을 용서하고 새로운 기회를 받아들이세요.",
     keywords: ["심판", "부활", "깨달음", "재생", "각성"],
-    imageUrl: judgementImage
+    imageUrl: getRandomCardImage('judgement')
   },
   {
     id: 21,
@@ -286,7 +334,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "모든 것이 완성되고 성취되는 시기입니다. 장기간의 노력이 결실을 맺어 원하던 목표를 달성할 수 있을 것입니다.",
     reversedInterpretation: "목표 달성이 지연되거나 미완성 상태에 머물 수 있습니다. 마지막까지 포기하지 말고 끝까지 완주하려는 의지가 필요합니다.",
     keywords: ["완성", "성취", "총합", "성공", "달성"],
-    imageUrl: theWorldImage
+    imageUrl: getRandomCardImage('world')
   }
 ];
 
