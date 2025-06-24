@@ -235,6 +235,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Users can now perform unlimited tarot readings anytime
   - Simplified reading flow without subscription or usage barriers
   - Focused on pure tarot reading experience without monetization constraints
+- June 24, 2025. Implemented tiered interpretation system based on subscription
+  - Free users receive simple, concise card interpretations with basic meanings
+  - Premium subscribers get detailed sw타로마스터 professional readings with psychological insights
+  - Added subscription upgrade prompts for enhanced interpretation access
+  - Maintained unlimited reading access for all users while differentiating content quality
+  - Updated subscription modal to highlight professional analysis benefits
 
 ## User Preferences
 
