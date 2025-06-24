@@ -135,7 +135,7 @@ export default function QuestionInput({ onSubmitQuestion, onSkip }: QuestionInpu
             <h4 className="text-yellow-300 font-medium mb-2">💰 질문 기반 리딩 요금</h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-yellow-100">
               <div>• 질문 1회: ₩990</div>
-              <div>• 무제한 질문: ₩5,000</div>
+              <div>• 질문 9회: ₩5,000</div>
               <div>• 월 정기구독: ₩19,000</div>
               <div>• 1년 구독: ₩150,000</div>
               <div>• 평생회원: ₩990,000</div>
