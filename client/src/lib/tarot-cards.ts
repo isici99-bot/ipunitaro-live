@@ -58,6 +58,17 @@ import wheelOfFortune4 from "@assets/wheel of fortune2_1750737413828.png";
 import world3 from "@assets/world_1750737413828.png";
 import world4 from "@assets/world2_1750737413828.png";
 
+// Minor Arcana - Cups Suit
+import aceOfCups from "@assets/ace of cups_1750737581681.png";
+import aceOfCups2 from "@assets/ace of cups1_1750737581681.png";
+import twoOfCups from "@assets/two of cups_1750737581683.png";
+import threeOfCups from "@assets/three of cups_1750737581683.png";
+import fourOfCups from "@assets/four of cups_1750737581682.png";
+import fiveOfCups from "@assets/five of cups_1750737581681.png";
+import sixOfCups from "@assets/six of cups_1750737581683.png";
+import sevenOfCups from "@assets/seven of cups_1750737581682.png";
+import nineOfCups from "@assets/nine of cups_1750737581682.png";
+
 // Card variations - each major arcana can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [theFoolImage, foolNew, fool2New],
@@ -81,7 +92,16 @@ const CARD_VARIATIONS = {
   moon: [theMoonImage, moonNew],
   sun: [theSunImage, sunNew, sun2New],
   judgement: [judgementImage, judgementNew],
-  world: [theWorldImage, world3, world4]
+  world: [theWorldImage, world3, world4],
+  // Minor Arcana - Cups
+  aceOfCups: [aceOfCups, aceOfCups2],
+  twoOfCups: [twoOfCups],
+  threeOfCups: [threeOfCups],
+  fourOfCups: [fourOfCups],
+  fiveOfCups: [fiveOfCups],
+  sixOfCups: [sixOfCups],
+  sevenOfCups: [sevenOfCups],
+  nineOfCups: [nineOfCups]
 };
 
 // Function to randomly select a card variation
@@ -355,6 +375,112 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "목표 달성이 지연되거나 미완성 상태에 머물 수 있습니다. 마지막까지 포기하지 말고 끝까지 완주하려는 의지가 필요합니다.",
     keywords: ["완성", "성취", "총합", "성공", "달성"],
     imageUrl: getRandomCardImage('world')
+  },
+
+  // Minor Arcana - Cups Suit (물의 원소, 감정, 관계, 직감)
+  {
+    id: 22,
+    name: "Ace of Cups",
+    nameKo: "컵의 에이스",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "새로운 사랑, 감정적 시작, 영적 깨달음",
+    reversedMeaning: "감정적 막힘, 실망, 내적 공허",
+    uprightInterpretation: "새로운 감정적 시작이나 사랑의 기회가 찾아올 것입니다. 마음을 열고 받아들일 준비를 하세요.",
+    reversedInterpretation: "감정적으로 막히거나 실망스러운 상황에 처해 있을 수 있습니다. 내면을 돌아보고 치유가 필요합니다.",
+    keywords: ["새로운 사랑", "감정", "직감", "영성", "시작"],
+    imageUrl: getRandomCardImage('aceOfCups')
+  },
+  {
+    id: 23,
+    name: "Two of Cups",
+    nameKo: "컵의 2",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "파트너십, 상호 사랑, 조화",
+    reversedMeaning: "불화, 관계 문제, 불균형",
+    uprightInterpretation: "서로를 이해하고 존중하는 아름다운 관계가 형성될 것입니다. 상호 조화와 균형이 중요합니다.",
+    reversedInterpretation: "관계에서 불화나 오해가 생길 수 있습니다. 소통을 통해 문제를 해결하려 노력하세요.",
+    keywords: ["파트너십", "사랑", "조화", "협력", "균형"],
+    imageUrl: getRandomCardImage('twoOfCups')
+  },
+  {
+    id: 24,
+    name: "Three of Cups",
+    nameKo: "컵의 3",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "축하, 우정, 공동체, 즐거움",
+    reversedMeaning: "사회적 갈등, 고립, 과도한 즐거움",
+    uprightInterpretation: "친구들과의 즐거운 시간이나 축하할 일이 생길 것입니다. 사회적 관계에서 기쁨을 찾을 수 있습니다.",
+    reversedInterpretation: "사회적 관계에서 문제가 생기거나 과도한 즐거움으로 인한 후유증이 있을 수 있습니다.",
+    keywords: ["축하", "우정", "사교", "기쁨", "공동체"],
+    imageUrl: getRandomCardImage('threeOfCups')
+  },
+  {
+    id: 25,
+    name: "Four of Cups",
+    nameKo: "컵의 4",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "무관심, 지루함, 명상, 재평가",
+    reversedMeaning: "새로운 기회, 동기 회복, 관심",
+    uprightInterpretation: "현재 상황에 만족하지 못하거나 무언가 부족함을 느끼고 있습니다. 내면을 성찰할 시간이 필요합니다.",
+    reversedInterpretation: "새로운 기회에 관심을 갖게 되거나 잃었던 동기를 되찾을 수 있습니다.",
+    keywords: ["무관심", "성찰", "재평가", "명상", "불만족"],
+    imageUrl: getRandomCardImage('fourOfCups')
+  },
+  {
+    id: 26,
+    name: "Five of Cups",
+    nameKo: "컵의 5",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "상실, 슬픔, 후회, 실망",
+    reversedMeaning: "회복, 용서, 새로운 희망",
+    uprightInterpretation: "상실이나 실망으로 인한 슬픔을 겪고 있지만, 아직 남아있는 것들에 집중할 필요가 있습니다.",
+    reversedInterpretation: "슬픔에서 벗어나 새로운 희망을 찾을 수 있는 시기입니다. 회복과 치유가 시작됩니다.",
+    keywords: ["상실", "슬픔", "후회", "실망", "치유"],
+    imageUrl: getRandomCardImage('fiveOfCups')
+  },
+  {
+    id: 27,
+    name: "Six of Cups",
+    nameKo: "컵의 6",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "향수, 어린 시절, 순수함, 과거",
+    reversedMeaning: "과거에 얽매임, 미래 지향, 성숙",
+    uprightInterpretation: "과거의 좋은 기억이나 어린 시절의 순수함이 현재에 도움이 될 것입니다. 친구와의 재회도 가능합니다.",
+    reversedInterpretation: "과거에 너무 얽매이지 말고 미래를 향해 나아갈 때입니다. 성숙한 관점이 필요합니다.",
+    keywords: ["향수", "어린시절", "순수", "과거", "기억"],
+    imageUrl: getRandomCardImage('sixOfCups')
+  },
+  {
+    id: 28,
+    name: "Seven of Cups",
+    nameKo: "컵의 7",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "환상, 선택, 혼란, 꿈",
+    reversedMeaning: "명확성, 결정, 현실성, 집중",
+    uprightInterpretation: "너무 많은 선택지로 인해 혼란스러울 수 있습니다. 현실적으로 가능한 것들을 구분해야 합니다.",
+    reversedInterpretation: "혼란스러웠던 상황이 명확해지고 올바른 선택을 할 수 있게 됩니다.",
+    keywords: ["환상", "선택", "혼란", "꿈", "가능성"],
+    imageUrl: getRandomCardImage('sevenOfCups')
+  },
+  {
+    id: 29,
+    name: "Nine of Cups",
+    nameKo: "컵의 9",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "만족, 소원 성취, 행복, 성공",
+    reversedMeaning: "자만, 과욕, 불만족, 물질주의",
+    uprightInterpretation: "소원이 이루어지고 감정적으로 만족스러운 시기입니다. 현재의 행복을 충분히 누리세요.",
+    reversedInterpretation: "겉으로는 만족스러워 보이지만 내면의 공허함이나 과욕으로 인한 문제가 있을 수 있습니다.",
+    keywords: ["만족", "소원성취", "행복", "성공", "감사"],
+    imageUrl: getRandomCardImage('nineOfCups')
   }
 ];
 

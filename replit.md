@@ -134,6 +134,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced user experience with varied visual representations
   - Now supports up to 4 different visual designs per major arcana card
   - Latest additions: 2 new Wheel of Fortune variations and 2 new World variations
+- June 24, 2025. Added Minor Arcana - Cups Suit
+  - Introduced 8 minor arcana cards from Cups suit (Ace, 2-7, 9)
+  - Added Korean translations and interpretations for all cup cards
+  - Implemented suit-based card categorization in schema
+  - Enhanced card meanings with emotion and relationship focus
+  - Ace of Cups has 2 visual variations for random selection
 
 ## User Preferences
 
