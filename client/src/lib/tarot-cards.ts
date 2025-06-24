@@ -577,6 +577,49 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "성과가 기대에 미치지 못하거나 너무 조급해하고 있는 상태입니다. 계획을 재검토하고 다른 접근법을 시도해 보는 것이 좋겠습니다.",
     keywords: ["인내", "평가", "장기적 성과", "기다림", "계획"],
     imageUrl: getRandomCardImage('sevenOfPentacles')
+  },
+
+  // Additional Minor Arcana - Wands Suit
+  {
+    id: 57,
+    name: "Two of Wands",
+    nameKo: "완드의 2",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "계획, 미래 전망, 개인적 힘",
+    reversedMeaning: "계획 부족, 두려움, 의존",
+    uprightInterpretation: "장기적인 계획을 세우고 미래를 내다보는 시기입니다. 개인적인 힘과 의지로 원하는 방향으로 나아갈 수 있습니다.",
+    reversedInterpretation: "미래에 대한 두려움이나 계획 부족으로 망설이는 상황입니다. 보다 구체적인 목표를 설정하고 실행력을 기르는 것이 필요합니다.",
+    keywords: ["계획", "미래 전망", "개인적 힘", "의지", "방향"],
+    imageUrl: getRandomCardImage('twoOfWands')
+  },
+  {
+    id: 58,
+    name: "Three of Wands",
+    nameKo: "완드의 3",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "확장, 장거리 전망, 무역",
+    reversedMeaning: "지연, 좌절, 계획 실패",
+    uprightInterpretation: "사업이나 프로젝트가 확장되고 있는 긍정적인 시기입니다. 장거리 계획이나 해외 관련 일에서 좋은 기회가 찾아올 수 있습니다.",
+    reversedInterpretation: "예상했던 확장이나 진전이 지연되고 있는 상황입니다. 인내심을 갖고 다른 접근 방법을 모색해 보는 것이 좋겠습니다.",
+    keywords: ["확장", "장거리 전망", "무역", "기회", "성장"],
+    imageUrl: getRandomCardImage('threeOfWands')
+  },
+
+  // Additional Minor Arcana - Cups Suit
+  {
+    id: 59,
+    name: "Two of Cups",
+    nameKo: "컵의 2",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "사랑, 관계, 조화",
+    reversedMeaning: "불화, 이별, 소통 부족",
+    uprightInterpretation: "사랑이나 우정에서 깊은 연결과 조화를 경험하는 시기입니다. 상호 존중과 이해를 바탕으로 한 아름다운 관계가 형성됩니다.",
+    reversedInterpretation: "관계에서 불화나 오해가 생기고 있는 상황입니다. 소통을 늘리고 서로의 입장을 이해하려는 노력이 필요합니다.",
+    keywords: ["사랑", "관계", "조화", "연결", "상호 존중"],
+    imageUrl: getRandomCardImage('twoOfCups')
   }
 ];
 
