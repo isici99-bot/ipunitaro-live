@@ -17,6 +17,25 @@ export default function ReadingResults({
   onNewReading 
 }: ReadingResultsProps) {
   const positionNames = ['현재 상황', '장애물', '조언', '미래 결과'];
+  const [revealedCards, setRevealedCards] = useState<number[]>([]);
+  const [isRevealing, setIsRevealing] = useState(true);
+
+  // Sequential card reveal animation
+  useEffect(() => {
+    if (selectedCards.length > 0) {
+      setRevealedCards([]);
+      setIsRevealing(true);
+      
+      selectedCards.forEach((_, index) => {
+        setTimeout(() => {
+          setRevealedCards(prev => [...prev, index]);
+          if (index === selectedCards.length - 1) {
+            setTimeout(() => setIsRevealing(false), 500);
+          }
+        }, index * 200); // 0.2초 간격
+      });
+    }
+  }, [selectedCards]);
 
   return (
     <section>
