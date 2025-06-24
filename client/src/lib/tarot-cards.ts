@@ -50,6 +50,20 @@ import queenOfCupsImage from "@assets/queen of cups_1750754236249.webp";
 import queenOfWandsImage1 from "@assets/queen of wands_1750754236249.webp";
 import queenOfWandsImage2 from "@assets/queen_1750754236249.webp";
 
+// Final batch of cards
+import starImage1 from "@assets/star_1750756185940.webp";
+import starImage2 from "@assets/star2_1750756185941.webp";
+import strengthImage from "@assets/strength_1750756185942.webp";
+import sunImage1 from "@assets/sun_1750756185942.webp";
+import sunImage2 from "@assets/sun2_1750756185942.webp";
+import temperanceImage1 from "@assets/temperance_1750756185943.webp";
+import temperanceImage2 from "@assets/temperance2_1750756185943.webp";
+import tenOfWandsImage from "@assets/ten_1750756185943.webp";
+import tenOfSwordsImage1 from "@assets/ten2_1750756185943.webp";
+import tenOfSwordsImage2 from "@assets/ten3_1750756185944.webp";
+import chariotImage2 from "@assets/The Chariot_1750756185944.webp";
+import devilImage2 from "@assets/the devil_1750756185944.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [foolImage1, foolImage2],
@@ -59,13 +73,17 @@ const CARD_VARIATIONS = {
   emperor: [emperorImage],
   hierophant: [hierophantImage],
   lovers: [loversImage1, loversImage2],
-  chariot: [chariotImage],
+  chariot: [chariotImage, chariotImage2],
+  strength: [strengthImage],
   hermit: [hermitImage],
   justice: [justiceImage],
   hangedMan: [hangedManImage],
   death: [deathImage],
-  devil: [devilImage],
+  temperance: [temperanceImage1, temperanceImage2],
+  devil: [devilImage, devilImage2],
+  star: [starImage1, starImage2],
   moon: [moonImage],
+  sun: [sunImage1, sunImage2],
   judgement: [judgementImage1, judgementImage2],
   // Minor Arcana - Cups
   aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3],
@@ -80,11 +98,13 @@ const CARD_VARIATIONS = {
   fourOfWands: [fourOfWandsImage],
   eightOfWands: [eightOfWandsImage1, eightOfWandsImage2],
   nineOfWands: [nineOfWandsImage],
+  tenOfWands: [tenOfWandsImage],
   pageOfWands: [pageOfWandsImage],
   knightOfWands: [knightOfWandsImage],
   queenOfWands: [queenOfWandsImage1, queenOfWandsImage2],
   // Minor Arcana - Swords
   fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2],
+  tenOfSwords: [tenOfSwordsImage1, tenOfSwordsImage2],
   // Minor Arcana - Pentacles
   aceOfPentacles: [aceOfPentaclesImage],
   sevenOfPentacles: [sevenOfPentaclesImage]
@@ -246,6 +266,18 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('magician')
   },
   {
+    id: 8,
+    name: "Strength",
+    nameKo: "힘",
+    type: "major",
+    uprightMeaning: "내적 힘, 용기, 인내",
+    reversedMeaning: "약함, 의심, 통제력 상실",
+    uprightInterpretation: "진정한 힘은 폭력이 아닌 인내와 자제력에서 나옵니다. 내면의 강인함과 용기로 어려운 상황을 극복할 수 있으며, 온화함으로 다른 사람들을 이끌 수 있습니다.",
+    reversedInterpretation: "자신감이 부족하거나 감정을 제대로 통제하지 못하고 있을 수 있습니다. 내면의 힘을 기르고 자신을 믿는 것이 중요합니다.",
+    keywords: ["내적 힘", "용기", "인내", "자제력", "온화함"],
+    imageUrl: getRandomCardImage('strength')
+  },
+  {
     id: 15,
     name: "The Devil",
     nameKo: "악마",
@@ -258,6 +290,30 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('devil')
   },
   {
+    id: 14,
+    name: "Temperance",
+    nameKo: "절제",
+    type: "major",
+    uprightMeaning: "균형, 조화, 절제",
+    reversedMeaning: "과도함, 불균형, 부족한 인내",
+    uprightInterpretation: "균형과 조화를 이루는 것이 중요한 시기입니다. 극단을 피하고 중용의 길을 걸으며, 인내심을 갖고 점진적으로 목표를 달성해 나가세요.",
+    reversedInterpretation: "균형을 잃고 극단적인 행동을 하고 있을 수 있습니다. 절제와 인내심을 기르며 다시 균형을 찾아가는 것이 필요합니다.",
+    keywords: ["균형", "조화", "절제", "인내", "중용"],
+    imageUrl: getRandomCardImage('temperance')
+  },
+  {
+    id: 17,
+    name: "The Star",
+    nameKo: "별",
+    type: "major",
+    uprightMeaning: "희망, 영감, 치유",
+    reversedMeaning: "절망, 실망, 방향성 상실",
+    uprightInterpretation: "어둠 속에서 빛나는 희망의 별이 나타나는 시기입니다. 영적인 안내와 치유의 에너지가 당신을 감싸며, 새로운 가능성과 꿈을 향해 나아갈 수 있습니다.",
+    reversedInterpretation: "희망을 잃고 절망감에 빠져 있을 수 있습니다. 작은 것부터 시작하여 다시 희망을 찾아가는 것이 중요합니다.",
+    keywords: ["희망", "영감", "치유", "안내", "가능성"],
+    imageUrl: getRandomCardImage('star')
+  },
+  {
     id: 18,
     name: "The Moon",
     nameKo: "달",
@@ -268,6 +324,18 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "혼란과 환상에서 벗어나 현실을 명확히 보기 시작하는 시기입니다. 두려움을 극복하고 진실을 받아들일 준비가 되어 있습니다.",
     keywords: ["환상", "직감", "무의식", "신비", "내면의 목소리"],
     imageUrl: getRandomCardImage('moon')
+  },
+  {
+    id: 19,
+    name: "The Sun",
+    nameKo: "태양",
+    type: "major",
+    uprightMeaning: "기쁨, 성공, 활력",
+    reversedMeaning: "일시적 좌절, 과도한 낙관, 지연",
+    uprightInterpretation: "밝고 긍정적인 에너지가 넘치는 시기입니다. 모든 일이 순조롭게 진행되며 성공과 기쁨을 경험할 수 있습니다. 활력이 넘치고 자신감이 충만한 상태입니다.",
+    reversedInterpretation: "일시적인 어려움이나 지연이 있을 수 있지만 곧 좋아질 것입니다. 너무 성급하게 생각하지 말고 인내심을 갖고 기다리세요.",
+    keywords: ["기쁨", "성공", "활력", "긍정", "충만"],
+    imageUrl: getRandomCardImage('sun')
   },
   {
     id: 20,
