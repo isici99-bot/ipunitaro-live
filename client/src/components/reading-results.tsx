@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { SelectedCard } from "@shared/schema";
 import { RefreshCw, Share2, ScrollText, Star } from "lucide-react";
 import { getCardInterpretation } from "@/lib/tarot-cards";
+import LazyImage, { preloadCriticalImages } from "@/components/ui/lazy-image";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -21,11 +22,15 @@ export default function ReadingResults({
   const [revealedCards, setRevealedCards] = useState<number[]>([]);
   const [isRevealing, setIsRevealing] = useState(true);
 
-  // Sequential card reveal animation
+  // Sequential card reveal animation and image preloading
   useEffect(() => {
     if (selectedCards.length > 0) {
       setRevealedCards([]);
       setIsRevealing(true);
+      
+      // Preload all card images for smooth reveals
+      const imageSrcs = selectedCards.map(card => card.imageUrl);
+      preloadCriticalImages(imageSrcs).catch(console.error);
       
       selectedCards.forEach((_, index) => {
         setTimeout(() => {
@@ -137,10 +142,11 @@ export default function ReadingResults({
                     transition={{ duration: 0.15, ease: "easeOut" }}
                     style={{ transformStyle: "preserve-3d" }}
                   >
-                    <img
+                    <LazyImage
                       src={card.imageUrl}
                       alt={card.nameKo}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                      priority={index < 2} // Prioritize first 2 cards
                     />
                     
                     {card.position === 'reversed' && (

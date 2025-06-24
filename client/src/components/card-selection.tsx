@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { Star, Eye } from "lucide-react";
+import LazyImage from "@/components/ui/lazy-image";
 
 interface CardSelectionProps {
   shuffledDeck: TarotCard[];
