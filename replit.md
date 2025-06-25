@@ -287,6 +287,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced situation selector to show immediate action button (e.g., "연애 리딩 시작") upon selection without requiring scroll
   - Redesigned comprehensive interpretation section with structured formatting matching user's preferred style
   - Improved typography and visual hierarchy for card names, keywords, and analysis sections
+  - Moved question input buttons to top for better user accessibility and flow
 
 ## User Preferences
 
