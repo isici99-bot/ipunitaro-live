@@ -42,10 +42,9 @@ export default function CardGallery() {
           transition={{ duration: 0.6 }}
         >
           {TAROT_CARDS.filter(card => 
-            // 제외할 카드들
-            !['The Fool', 'The High Priestess', 'The Emperor', 'The Hierophant', 'The Chariot', 'The Hermit', 'Justice', 'The Devil', 'Temperance', 'The Star', 'Judgement'].includes(card.name) &&
-            // 포함할 카드들 (다양한 메이저/마이너 아르카나)
-            ['The Magician', 'The Empress', 'The Lovers', 'Strength', 'Wheel of Fortune', 'Death', 'The Tower', 'The Moon', 'The Sun', 'The World', 'Ace of Cups', 'Five of Cups', 'Nine of Cups', 'King of Cups', 'Queen of Cups', 'Page of Cups', 'Two of Cups', 'Three of Cups', 'Four of Cups', 'Ace of Wands', 'Nine of Wands', 'Page of Wands', 'Queen of Wands', 'Knight of Wands', 'Two of Wands', 'Three of Wands', 'Four of Wands', 'Ace of Pentacles', 'Seven of Pentacles', 'Four of Swords', 'Ten of Swords', 'Eight of Wands', 'Ten of Wands'].includes(card.name)
+            card.type === 'major' && 
+            // 제외할 메이저 아르카나 카드들 (연인, 탑 포함)
+            !['The Fool', 'The High Priestess', 'The Emperor', 'The Hierophant', 'The Chariot', 'The Hermit', 'Justice', 'The Devil', 'Temperance', 'The Star', 'Judgement', 'The Lovers', 'The Tower'].includes(card.name)
           ).map((card, index) => (
             <motion.div
               key={`${card.id}-${card.name}-${index}`}

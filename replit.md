@@ -258,9 +258,9 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Eliminated reversed interpretations to focus on positive guidance
   - Simplified card reading system for better user experience
 - June 25, 2025. Updated card gallery display selection
-  - Removed specific major arcana cards: The Fool, High Priestess, Emperor, Hierophant, Chariot, Hermit, Justice, Devil, Temperance, Star, Judgement
-  - Enhanced gallery with diverse mix of major and minor arcana cards
-  - Now displays 33 carefully selected cards including popular cups, wands, pentacles, and swords
+  - Gallery now shows only major arcana cards
+  - Removed specific major arcana cards: The Fool, High Priestess, Emperor, Hierophant, Chariot, Hermit, Justice, Devil, Temperance, Star, Judgement, Lovers, Tower
+  - Displays remaining 9 major arcana cards: Magician, Empress, Strength, Wheel of Fortune, Death, Moon, Sun, World, and Hanged Man
 
 ## User Preferences
 
