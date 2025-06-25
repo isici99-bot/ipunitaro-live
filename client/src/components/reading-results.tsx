@@ -81,7 +81,7 @@ export default function ReadingResults({
         {selectedCards.slice(0, 4).map((card, index) => (
           <motion.div
             key={`result-${card.id}-${index}`}
-            id={index === 2 ? 'advice-card' : undefined} // Add ID to advice card for scrolling
+            id={index === 0 ? 'current-situation-card' : undefined} // Add ID to current situation card for scrolling
             className="group text-center relative"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
