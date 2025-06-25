@@ -679,11 +679,11 @@ export function shuffleCards(cards: TarotCard[]): TarotCard[] {
 }
 
 export function generateRandomPosition(): 'upright' | 'reversed' {
-  return Math.random() > 0.5 ? 'upright' : 'reversed';
+  return 'upright'; // 항상 정방향으로 고정
 }
 
 export function getCardInterpretation(card: TarotCard, position: 'upright' | 'reversed'): string {
-  return position === 'upright' ? card.uprightInterpretation : card.reversedInterpretation;
+  return card.uprightInterpretation; // 항상 정방향 해석만 사용
 }
 
 
@@ -726,9 +726,9 @@ function getSwTarotMasterStyleInterpretation(cards: any[]): string {
     interpretation += `
 **${index + 1}. ${positionName} - ${card.nameKo}**
 
-${card.position === 'upright' ? card.uprightMeaning : card.reversedMeaning}
+${card.uprightMeaning}
 
-${getCardInterpretation(card, card.position)}
+${getCardInterpretation(card, 'upright')}
 
 이 카드는 ${positionName}에서 ${card.position === 'upright' ? '긍정적인' : '주의가 필요한'} 에너지를 나타내며, 
 ${card.keywords.slice(0, 3).join(', ')}과 관련된 깊은 의미를 담고 있습니다.

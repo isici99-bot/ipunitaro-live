@@ -253,6 +253,10 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced subscription modal with compact question package grid layout
   - Added per-question cost display for each package to show value proposition
   - Highlighted popular (7회) and best value (15회) packages with badges
+- June 25, 2025. Removed reversed card positions for simplified readings
+  - All cards now display in upright position only
+  - Eliminated reversed interpretations to focus on positive guidance
+  - Simplified card reading system for better user experience
 
 ## User Preferences
 
