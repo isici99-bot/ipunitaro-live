@@ -43,8 +43,8 @@ export default function CardGallery() {
         >
           {TAROT_CARDS.filter(card => 
             card.type === 'major' && 
-            // 제외할 메이저 아르카나 카드들 (연인, 탑 포함)
-            !['The Fool', 'The High Priestess', 'The Emperor', 'The Hierophant', 'The Chariot', 'The Hermit', 'Justice', 'The Devil', 'Temperance', 'The Star', 'Judgement', 'The Lovers', 'The Tower'].includes(card.name)
+            // 제외할 메이저 아르카나 카드들 (연인, 탑, 힘 포함)
+            !['The Fool', 'The High Priestess', 'The Emperor', 'The Hierophant', 'The Chariot', 'The Hermit', 'Justice', 'The Devil', 'Temperance', 'The Star', 'Judgement', 'The Lovers', 'The Tower', 'Strength'].includes(card.name)
           ).map((card, index) => (
             <motion.div
               key={`${card.id}-${card.name}-${index}`}
@@ -89,10 +89,13 @@ export default function CardGallery() {
         >
           <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-6 border border-purple-500/30 backdrop-blur-sm inline-block">
             <p className="text-gray-300">
-              총 <span className="text-cosmic-gold font-semibold">{TAROT_CARDS.filter(c => c.type === 'major').length}</span>장의 고양이 타로 카드
+              총 <span className="text-cosmic-gold font-semibold">{TAROT_CARDS.filter(card => 
+                card.type === 'major' && 
+                !['The Fool', 'The High Priestess', 'The Emperor', 'The Hierophant', 'The Chariot', 'The Hermit', 'Justice', 'The Devil', 'Temperance', 'The Star', 'Judgement', 'The Lovers', 'The Tower', 'Strength'].includes(card.name)
+              ).length}</span>장의 고양이 타로 카드
             </p>
             <p className="text-sm text-gray-400 mt-2">
-              메이저 아르카나 전체 컬렉션
+              더 많은 사진을 보려면 타로를 보세요
             </p>
           </div>
         </motion.div>
