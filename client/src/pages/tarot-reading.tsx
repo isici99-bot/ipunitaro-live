@@ -92,7 +92,8 @@ export default function TarotReading() {
   });
 
   const revealCards = () => {
-    if (!selectedSituation) return;
+    // If no situation selected (question-based reading), use general
+    const situation = selectedSituation || 'general';
     
     setCurrentStep('results');
     
@@ -104,14 +105,14 @@ export default function TarotReading() {
       userId: null, // For now, no user authentication
       cards: selectedCards,
       interpretation,
-      situation: selectedSituation,
+      situation: situation,
       createdAt: timestamp,
     };
     
     // Add to analytics
     addReading({
       cards: selectedCards,
-      situation: selectedSituation,
+      situation: situation,
       timestamp
     });
     

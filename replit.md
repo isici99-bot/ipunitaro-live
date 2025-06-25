@@ -269,6 +269,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced button labels for clearer user guidance
   - Streamlined reading experience based on user intent
   - Changed card reveal button text from "카드 공개하기" to "카드 제출하기"
+  - Fixed card submission button functionality for question-based readings
 
 ## User Preferences
 
