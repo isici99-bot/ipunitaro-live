@@ -225,7 +225,23 @@ export default function ReadingResults({
           {overallReading.split('\n').map((line, index) => {
             if (!line.trim()) return null;
             
-            // 주요 제목 스타일링 (** 로 감싸진 텍스트)
+            // 주요 제목 스타일링 (** 로 감싸진 텍스트 - 콜론 포함)
+            if (line.startsWith('**') && line.includes('**:')) {
+              const title = line.replace(/\*\*/g, '').replace(':', '');
+              return (
+                <motion.h5 
+                  key={index}
+                  className="text-cosmic-gold font-bold text-xl mt-8 mb-3 first:mt-0 border-b border-cosmic-gold/30 pb-2"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 2.2 + index * 0.1 }}
+                >
+                  {title}
+                </motion.h5>
+              );
+            }
+            
+            // 일반 제목 스타일링 (** 로 감싸진 텍스트)
             if (line.startsWith('**') && line.endsWith('**')) {
               const title = line.replace(/\*\*/g, '');
               return (
@@ -241,12 +257,12 @@ export default function ReadingResults({
               );
             }
             
-            // 카드 이름 스타일링 (단독으로 나오는 카드명)
-            if (line.includes('(') && line.includes(')') && !line.includes('**')) {
+            // 카드 이름 스타일링 (한국어 카드명 - 컵의, 완드의, 펜타클의 등)
+            if ((line.includes('의 ') || line.match(/^[가-힣\s]+\([A-Za-z\s]+\)$/)) && !line.includes('**') && !line.includes(',')) {
               return (
                 <motion.h6 
                   key={index}
-                  className="text-purple-300 font-semibold text-lg mt-4 mb-2"
+                  className="text-purple-300 font-bold text-lg mt-4 mb-2"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 2.2 + index * 0.1 }}
@@ -256,12 +272,12 @@ export default function ReadingResults({
               );
             }
             
-            // 키워드 스타일링 (쉼표로 구분된 키워드들)
-            if (line.includes(',') && line.split(',').length >= 2 && !line.includes('.')) {
+            // 키워드 스타일링 (쉼표로 구분된 키워드들, 한 줄이 짧고 마침표 없음)
+            if (line.includes(',') && line.length < 50 && !line.includes('.') && !line.includes('**')) {
               return (
                 <motion.p 
                   key={index}
-                  className="text-purple-200 italic font-medium mb-3"
+                  className="text-purple-200 italic font-medium mb-3 text-base"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 2.2 + index * 0.1 }}
@@ -275,7 +291,7 @@ export default function ReadingResults({
             return (
               <motion.p 
                 key={index}
-                className="mb-4 leading-relaxed"
+                className="mb-4 leading-relaxed text-gray-200"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 2.2 + index * 0.1 }}
