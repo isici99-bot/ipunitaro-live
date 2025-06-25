@@ -74,7 +74,7 @@ export default function ReadingResults({
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        {selectedCards.map((card, index) => (
+        {selectedCards.slice(0, 4).map((card, index) => (
           <motion.div
             key={`result-${card.id}-${index}`}
             className="group text-center relative"

@@ -103,7 +103,7 @@ export default function TarotReading() {
     // Save the reading to database
     const readingData = {
       userId: null, // For now, no user authentication
-      cards: selectedCards,
+      cards: selectedCards.slice(0, 4), // Ensure exactly 4 cards
       interpretation,
       situation: situation,
       createdAt: timestamp,

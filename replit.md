@@ -270,6 +270,8 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Streamlined reading experience based on user intent
   - Changed card reveal button text from "카드 공개하기" to "카드 제출하기"
   - Fixed card submission button functionality for question-based readings
+  - Fixed database schema by adding missing 'situation' column to tarot_readings table
+  - Ensured all 4 card positions (현재 상황, 장애물, 조언, 미래 결과) display properly in results
 
 ## User Preferences
 
