@@ -176,7 +176,7 @@ export default function TarotReading() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              Soul Tarot
+sw타로
             </motion.h1>
             <motion.div
               initial={{ opacity: 0 }}
@@ -306,7 +306,7 @@ export default function TarotReading() {
       <footer className="mt-16 py-8 border-t border-gray-700/50 text-center text-gray-400">
         <div className="container mx-auto px-4">
           <p className="mb-2">sw tarot</p>
-          <p className="text-sm">© since2025 Soul Tarot. 모든 해석은 전통적인 타로 의미를 바탕으로 합니다.</p>
+          <p className="text-sm">© since2025 sw타로. 모든 해석은 전통적인 타로 의미를 바탕으로 합니다.</p>
         </div>
       </footer>
     </div>

@@ -282,7 +282,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Redesigned action buttons in reading results with gradient effects, icons, and improved accessibility
   - Removed "당신의 영혼을 위한 메시지" text and replaced with "종합 해석"
   - Enhanced interpretation section styling with better typography and visual hierarchy
-  - Updated "soul tarot" references to "sw타로" for consistent branding
+  - Updated all "soul tarot" references to "sw타로" for consistent branding throughout the app
   - Improved result sharing button design with enhanced visual effects and functionality
 
 ## User Preferences
