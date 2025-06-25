@@ -724,7 +724,7 @@ function getSimpleInterpretation(cards: any[]): string {
   interpretation += `현재 ${cards[0].nameKo}가 보여주는 상황에서 ${cards[1].nameKo}로 상징되는 도전에 직면해 있습니다. `;
   interpretation += `${cards[2].nameKo}의 조언을 따라 행동한다면, ${cards[3].nameKo}가 나타내는 긍정적인 미래로 나아갈 수 있을 것입니다.\n\n`;
   interpretation += "타로 카드는 현재의 에너지와 가능성을 보여주는 도구입니다. 카드의 메시지를 참고하여 자신만의 길을 만들어가세요.\n\n";
-  interpretation += "✨ *sw타로마스터의 정성스러운 리딩*";
+  interpretation += "✨ *sw타로의 정성스러운 리딩*";
   
   return interpretation;
 }

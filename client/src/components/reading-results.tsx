@@ -285,12 +285,31 @@ export default function ReadingResults({
           whileTap={{ scale: 0.95 }}
         >
           <Button
+            onClick={() => {
+              const shareText = `🔮 타로 리딩 결과\n\n${selectedCards.map((card, index) => 
+                `${['현재 상황', '장애물', '조언', '미래 결과'][index]}: ${card.nameKo}`
+              ).join('\n')}\n\n${overallReading.slice(0, 100)}...\n\n✨ sw타로 since2025`;
+              
+              if (navigator.share) {
+                navigator.share({
+                  title: '🔮 타로 리딩 결과',
+                  text: shareText,
+                });
+              } else {
+                navigator.clipboard.writeText(shareText);
+              }
+            }}
             variant="outline"
-            className="bg-gradient-to-r from-mystical-violet to-ethereal-blue text-white px-8 py-3 text-lg font-semibold hover:from-ethereal-blue hover:to-mystical-violet transition-all duration-300 shadow-lg border-mystical-violet hover:border-ethereal-blue"
+            className="group relative bg-gradient-to-r from-rose-500/20 via-pink-500/20 to-fuchsia-500/20 text-white border-rose-300/40 px-10 py-4 text-lg font-bold rounded-2xl hover:bg-gradient-to-r hover:from-rose-500/30 hover:via-pink-500/30 hover:to-fuchsia-500/30 hover:border-rose-300/60 transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-rose-500/25 overflow-hidden"
             size="lg"
           >
-            <Share2 className="mr-2 h-5 w-5" />
-            결과 공유하기
+            {/* Background glow effect */}
+            <div className="absolute inset-0 bg-gradient-to-r from-rose-400/5 via-pink-400/5 to-fuchsia-400/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <span className="relative z-10 flex items-center">
+              <Share2 className="mr-3 h-6 w-6 group-hover:rotate-12 transition-transform duration-300" />
+              결과 공유하기
+            </span>
           </Button>
         </motion.div>
       </motion.div>
