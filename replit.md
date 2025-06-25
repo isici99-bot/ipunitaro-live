@@ -273,7 +273,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Fixed database schema by adding missing 'situation' column to tarot_readings table
   - Ensured all 4 card positions (현재 상황, 장애물, 조언, 미래 결과) display properly in results
   - Fixed card image loading for positions 2 and 3 (조언, 미래결과) with improved timing and priority loading
-  - Added automatic scroll to advice card after card submission for better user experience
+  - Added automatic scroll to top of page when showing results for better user experience
   - Enhanced comprehensive interpretation with detailed card analysis and combination insights
   - Removed premium service promotion text for cleaner user experience
   - Enhanced banner designs across the app with modern gradients, improved typography, and interactive hover effects

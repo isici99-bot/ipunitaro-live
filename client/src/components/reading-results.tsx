@@ -36,16 +36,7 @@ export default function ReadingResults({
       const imageSrcs = selectedCards.slice(0, 4).map(card => card.imageUrl);
       preloadCriticalImages(imageSrcs).catch(console.error);
       
-      // Start from advice card (index 2) and scroll there
-      setTimeout(() => {
-        const adviceElement = document.getElementById('advice-card');
-        if (adviceElement) {
-          adviceElement.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'center' 
-          });
-        }
-      }, 500);
+      // Remove auto-scroll to advice card since we want to start from top
       
       // Reveal all 4 cards with longer delay to ensure images load
       const cardsToReveal = Math.min(selectedCards.length, 4);
