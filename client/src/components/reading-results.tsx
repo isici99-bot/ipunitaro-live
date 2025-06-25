@@ -206,18 +206,18 @@ export default function ReadingResults({
 
       {/* Overall Reading Summary */}
       <motion.div 
-        className="bg-gradient-to-br from-cosmic-gold/20 to-warm-amber/10 rounded-3xl p-8 border border-yellow-500/30 backdrop-blur-sm mb-8"
+        className="bg-gradient-to-br from-cosmic-gold/20 to-warm-amber/10 rounded-3xl p-10 border border-yellow-500/30 backdrop-blur-sm mb-8"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5 }}
       >
-        <h4 className="text-xl font-semibold text-cosmic-gold mb-4 text-center flex items-center justify-center">
-          <ScrollText className="mr-2" />
+        <h4 className="text-2xl font-bold text-cosmic-gold mb-8 text-center flex items-center justify-center">
+          <ScrollText className="mr-3" />
           종합 해석
         </h4>
         
         <motion.div 
-          className="text-gray-300 leading-relaxed space-y-4"
+          className="text-gray-200 leading-relaxed space-y-6 text-lg"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2 }}
@@ -225,13 +225,13 @@ export default function ReadingResults({
           {overallReading.split('\n').map((line, index) => {
             if (!line.trim()) return null;
             
-            // 제목 스타일링
+            // 주요 제목 스타일링 (** 로 감싸진 텍스트)
             if (line.startsWith('**') && line.endsWith('**')) {
               const title = line.replace(/\*\*/g, '');
               return (
                 <motion.h5 
                   key={index}
-                  className="text-cosmic-gold font-semibold text-lg mt-6 mb-3 first:mt-0"
+                  className="text-cosmic-gold font-bold text-xl mt-8 mb-4 first:mt-0 border-b border-cosmic-gold/30 pb-2"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 2.2 + index * 0.1 }}
@@ -241,11 +241,41 @@ export default function ReadingResults({
               );
             }
             
+            // 카드 이름 스타일링 (단독으로 나오는 카드명)
+            if (line.includes('(') && line.includes(')') && !line.includes('**')) {
+              return (
+                <motion.h6 
+                  key={index}
+                  className="text-purple-300 font-semibold text-lg mt-4 mb-2"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 2.2 + index * 0.1 }}
+                >
+                  {line}
+                </motion.h6>
+              );
+            }
+            
+            // 키워드 스타일링 (쉼표로 구분된 키워드들)
+            if (line.includes(',') && line.split(',').length >= 2 && !line.includes('.')) {
+              return (
+                <motion.p 
+                  key={index}
+                  className="text-purple-200 italic font-medium mb-3"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 2.2 + index * 0.1 }}
+                >
+                  {line}
+                </motion.p>
+              );
+            }
+            
             // 일반 텍스트
             return (
               <motion.p 
                 key={index}
-                className="mb-3"
+                className="mb-4 leading-relaxed"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 2.2 + index * 0.1 }}
