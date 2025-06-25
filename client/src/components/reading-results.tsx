@@ -33,17 +33,19 @@ export default function ReadingResults({
       setIsRevealing(true);
       
       // Preload all card images for smooth reveals
-      const imageSrcs = selectedCards.map(card => card.imageUrl);
+      const imageSrcs = selectedCards.slice(0, 4).map(card => card.imageUrl);
       preloadCriticalImages(imageSrcs).catch(console.error);
       
-      selectedCards.forEach((_, index) => {
+      // Reveal all 4 cards with longer delay to ensure images load
+      const cardsToReveal = Math.min(selectedCards.length, 4);
+      for (let index = 0; index < cardsToReveal; index++) {
         setTimeout(() => {
           setRevealedCards(prev => [...prev, index]);
-          if (index === selectedCards.length - 1) {
-            setTimeout(() => setIsRevealing(false), 500);
+          if (index === cardsToReveal - 1) {
+            setTimeout(() => setIsRevealing(false), 1000);
           }
-        }, index * 200); // 0.2초 간격
-      });
+        }, 1000 + index * 500); // 1초 시작 + 0.5초 간격으로 더 여유있게
+      }
     }
   }, [selectedCards]);
 
@@ -150,7 +152,7 @@ export default function ReadingResults({
                       src={card.imageUrl}
                       alt={card.nameKo}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                      priority={index < 2} // Prioritize first 2 cards
+                      priority={true} // Prioritize all cards
                     />
                     
                     {card.position === 'reversed' && (
