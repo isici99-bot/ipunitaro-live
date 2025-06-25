@@ -36,6 +36,17 @@ export default function ReadingResults({
       const imageSrcs = selectedCards.slice(0, 4).map(card => card.imageUrl);
       preloadCriticalImages(imageSrcs).catch(console.error);
       
+      // Start from advice card (index 2) and scroll there
+      setTimeout(() => {
+        const adviceElement = document.getElementById('advice-card');
+        if (adviceElement) {
+          adviceElement.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'center' 
+          });
+        }
+      }, 500);
+      
       // Reveal all 4 cards with longer delay to ensure images load
       const cardsToReveal = Math.min(selectedCards.length, 4);
       for (let index = 0; index < cardsToReveal; index++) {
@@ -79,6 +90,7 @@ export default function ReadingResults({
         {selectedCards.slice(0, 4).map((card, index) => (
           <motion.div
             key={`result-${card.id}-${index}`}
+            id={index === 2 ? 'advice-card' : undefined} // Add ID to advice card for scrolling
             className="group text-center relative"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
