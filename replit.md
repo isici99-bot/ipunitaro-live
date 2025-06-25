@@ -289,6 +289,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Improved typography and visual hierarchy for card names, keywords, and analysis sections
   - Moved question input buttons to top for better user accessibility and flow
   - Enhanced reading history page with date/time display, card thumbnails, comprehensive interpretation view, and full-screen card modal
+  - Reorganized welcome section to prioritize situation-based readings at the top
 
 ## User Preferences
 
