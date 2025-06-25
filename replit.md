@@ -284,6 +284,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced interpretation section styling with better typography and visual hierarchy
   - Updated all "soul tarot" references to "sw타로" for consistent branding throughout the app
   - Improved result sharing button design with enhanced visual effects and functionality
+  - Enhanced situation selector to show immediate action button (e.g., "연애 리딩 시작") upon selection without requiring scroll
 
 ## User Preferences
 
