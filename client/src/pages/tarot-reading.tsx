@@ -52,6 +52,13 @@ export default function TarotReading() {
     setCurrentStep('situation');
   };
 
+  const handleCategorySelect = (category: string) => {
+    setUserQuestion(`${category} 관련 질문`);
+    setQuestionCategory(category);
+    setShuffledDeck(shuffleCards(TAROT_CARDS));
+    setCurrentStep('selection');
+  };
+
   const proceedWithSituation = () => {
     if (!selectedSituation) return;
     
