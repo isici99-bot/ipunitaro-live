@@ -213,7 +213,7 @@ export default function CardSelection({
             size="lg"
           >
             <Eye className="mr-2 h-5 w-5" />
-            카드 공개하기
+            카드 제출하기
           </Button>
         </motion.div>
       </div>
