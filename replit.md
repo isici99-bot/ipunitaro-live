@@ -262,6 +262,8 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Removed specific major arcana cards: The Fool, High Priestess, Emperor, Hierophant, Chariot, Hermit, Justice, Devil, Temperance, Star, Judgement, Lovers, Tower, Strength
   - Displays remaining 8 major arcana cards: Magician, Empress, Wheel of Fortune, Death, Moon, Sun, World, and Hanged Man
   - Added encouraging text "더 많은 사진을 보려면 타로를 보세요" to drive user engagement
+  - Implemented full-screen image modal for gallery photos with card interpretations
+  - Implemented full-screen image modal for gallery photos with card interpretations
 
 ## User Preferences
 
