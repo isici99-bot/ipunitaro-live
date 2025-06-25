@@ -112,7 +112,7 @@ export default function QuestionInput({ onSubmitQuestion, onSkip }: QuestionInpu
               size="lg"
               className="flex-1 border-gray-600 text-gray-300 hover:bg-gray-800"
             >
-              질문 없이 진행
+              상황별 리딩
             </Button>
             <Button
               onClick={handleSubmit}

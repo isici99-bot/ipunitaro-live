@@ -40,12 +40,15 @@ export default function TarotReading() {
   const handleQuestionSubmit = (question: string, category: string) => {
     setUserQuestion(question);
     setQuestionCategory(category);
-    setCurrentStep('situation');
+    // 질문이 있으면 바로 카드 선택으로
+    setShuffledDeck(shuffleCards(TAROT_CARDS));
+    setCurrentStep('selection');
   };
 
   const skipQuestion = () => {
     setUserQuestion('');
     setQuestionCategory('');
+    // 질문이 없으면 상황 선택으로
     setCurrentStep('situation');
   };
 

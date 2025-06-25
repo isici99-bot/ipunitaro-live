@@ -263,7 +263,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Displays remaining 8 major arcana cards: Magician, Empress, Wheel of Fortune, Death, Moon, Sun, World, and Hanged Man
   - Added encouraging text "더 많은 사진을 보려면 타로를 보세요" to drive user engagement
   - Implemented full-screen image modal for gallery photos with card interpretations
-  - Implemented full-screen image modal for gallery photos with card interpretations
+- June 25, 2025. Improved tarot reading flow with conditional navigation
+  - Users with questions skip directly to card selection after question input
+  - Users without questions proceed to situation category selection
+  - Enhanced button labels for clearer user guidance
+  - Streamlined reading experience based on user intent
 
 ## User Preferences
 
