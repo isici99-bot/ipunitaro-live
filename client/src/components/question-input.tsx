@@ -6,6 +6,7 @@ import { Heart, Briefcase, DollarSign, Users, BookOpen, Zap } from 'lucide-react
 interface QuestionInputProps {
   onSubmitQuestion: (question: string, category: string) => void;
   onSkip: () => void;
+  onCategorySelect: (category: string) => void;
 }
 
 const questionCategories = [
@@ -17,7 +18,7 @@ const questionCategories = [
   { id: 'general', name: '일반운세', icon: Zap }
 ];
 
-export default function QuestionInput({ onSubmitQuestion, onSkip }: QuestionInputProps) {
+export default function QuestionInput({ onSubmitQuestion, onSkip, onCategorySelect }: QuestionInputProps) {
   const [question, setQuestion] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
 
@@ -95,16 +96,12 @@ export default function QuestionInput({ onSubmitQuestion, onSkip }: QuestionInpu
             <button
               key={cat.id}
               type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`p-3 rounded-xl border-2 transition-all duration-300 ${
-                selectedCategory === cat.id
-                  ? 'bg-purple-600/30 border-purple-400 text-white'
-                  : 'bg-white/5 border-purple-500/30 text-purple-200 hover:border-purple-400/60'
-              }`}
+              onClick={() => onCategorySelect(cat.id)}
+              className="p-4 rounded-xl border-2 transition-all duration-300 bg-white/5 border-purple-500/30 text-purple-200 hover:border-purple-400/60 hover:bg-purple-600/20"
             >
               <div className="text-center">
-                <cat.icon className="mx-auto mb-2 h-5 w-5" />
-                <span className="text-sm font-medium">{cat.name}</span>
+                <cat.icon className="mx-auto mb-2 h-6 w-6" />
+                <span className="text-base font-medium">{cat.name}</span>
               </div>
             </button>
           ))}
