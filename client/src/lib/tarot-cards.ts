@@ -699,16 +699,18 @@ export function generateOverallReading(cards: any[], isPremium: boolean = false)
 function getSimpleInterpretation(cards: any[]): string {
   const situations = ['현재 상황', '장애물', '조언', '미래 전망'];
   
-  let interpretation = "## 🔮 타로 해석\n\n";
+  let interpretation = "";
   
   cards.forEach((card, index) => {
-    interpretation += `**${situations[index]}**: ${card.nameKo} (${card.name})\n`;
-    interpretation += `${card.uprightMeaning}\n`;
-    interpretation += `${card.uprightInterpretation}\n\n`;
+    interpretation += `**${situations[index]}**: \n\n`;
+    interpretation += `${card.nameKo}\n\n`;
+    interpretation += `${card.keywords.slice(0, 3).join(', ')}\n`;
+    interpretation += `${card.uprightInterpretation}\n`;
+    if (index < 3) interpretation += "\n";
   });
   
   // 카드 조합 분석 추가
-  interpretation += "### 🌟 카드 조합 분석\n";
+  interpretation += "\n**카드 종합 분석**\n\n";
   const majorCount = cards.filter(c => c.type === 'major').length;
   const minorCount = cards.filter(c => c.type === 'minor').length;
   
@@ -720,37 +722,37 @@ function getSimpleInterpretation(cards: any[]): string {
     interpretation += "메이저와 마이너 아르카나의 균형잡힌 조합으로, 영적 성장과 현실적 행동이 조화를 이루어야 할 때입니다.\n\n";
   }
   
-  interpretation += "### 💫 종합 메시지\n";
+  interpretation += "**종합 메시지**\n\n";
   interpretation += `현재 ${cards[0].nameKo}가 보여주는 상황에서 ${cards[1].nameKo}로 상징되는 도전에 직면해 있습니다. `;
-  interpretation += `${cards[2].nameKo}의 조언을 따라 행동한다면, ${cards[3].nameKo}가 나타내는 긍정적인 미래로 나아갈 수 있을 것입니다.\n\n`;
-  interpretation += "타로 카드는 현재의 에너지와 가능성을 보여주는 도구입니다. 카드의 메시지를 참고하여 자신만의 길을 만들어가세요.\n\n";
-  interpretation += "✨ *sw타로의 정성스러운 리딩*";
+  interpretation += `${cards[2].nameKo}의 조언을 따라 행동한다면, ${cards[3].nameKo}가 나타내는 긍정적인 미래로 나아갈 수 있을 것입니다.\n`;
+  interpretation += "타로 카드는 현재의 에너지와 가능성을 보여주는 도구입니다. 카드의 메시지를 참고하여 자신만의 길을 만들어가세요.";
   
   return interpretation;
 }
 
 function getSwTarotMasterStyleInterpretation(cards: any[]): string {
-  const positions = ["현재 상황", "장애물과 도전", "조언과 방향", "미래 전망"];
+  const positions = ["현재 상황", "장애물", "조언", "미래 전망"];
   
   let interpretation = "";
   
-  cards.forEach((selectedCard, index) => {
-    const positionName = positions[index];
-    const card = selectedCard;
-    
-    interpretation += `
-**${index + 1}. ${positionName} - ${card.nameKo}**
-
-${card.uprightMeaning}
-
-${getCardInterpretation(card, 'upright')}
-
-이 카드는 ${positionName}에서 ${card.position === 'upright' ? '긍정적인' : '주의가 필요한'} 에너지를 나타내며, 
-${card.keywords.slice(0, 3).join(', ')}과 관련된 깊은 의미를 담고 있습니다.
-
-`;
+  cards.slice(0, 4).forEach((card, index) => {
+    interpretation += `**${positions[index]}**: \n\n`;
+    interpretation += `${card.nameKo}\n\n`;
+    interpretation += `${card.keywords.slice(0, 3).join(', ')}\n`;
+    interpretation += `${card.uprightInterpretation}\n`;
+    if (index < 3) interpretation += "\n";
   });
-
+  
+  // 카드 조합 분석
+  interpretation += "\n**카드 종합 분석**\n\n";
+  interpretation += analyzeCardCombination(cards) + "\n\n";
+  
+  // 종합 메시지
+  interpretation += "**종합 메시지**\n\n";
+  interpretation += `현재 ${cards[0].nameKo}가 보여주는 상황에서 ${cards[1].nameKo}로 상징되는 도전에 직면해 있습니다. `;
+  interpretation += `${cards[2].nameKo}의 조언을 따라 행동한다면, ${cards[3].nameKo}가 나타내는 긍정적인 미래로 나아갈 수 있을 것입니다.\n`;
+  interpretation += "타로 카드는 현재의 에너지와 가능성을 보여주는 도구입니다. 카드의 메시지를 참고하여 자신만의 길을 만들어가세요.";
+  
   return interpretation;
 }
 
