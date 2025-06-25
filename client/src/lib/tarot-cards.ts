@@ -697,19 +697,34 @@ export function generateOverallReading(cards: any[], isPremium: boolean = false)
 }
 
 function getSimpleInterpretation(cards: any[]): string {
-  const situations = ['현재 상황', '장애물', '조언', '미래'];
+  const situations = ['현재 상황', '장애물', '조언', '미래 전망'];
   
-  let interpretation = "## 🔮 간단한 타로 해석\n\n";
+  let interpretation = "## 🔮 타로 해석\n\n";
   
   cards.forEach((card, index) => {
-    interpretation += `**${situations[index]}**: ${card.name}\n`;
-    interpretation += `${card.uprightMeaning}\n\n`;
+    interpretation += `**${situations[index]}**: ${card.nameKo} (${card.name})\n`;
+    interpretation += `${card.uprightMeaning}\n`;
+    interpretation += `${card.uprightInterpretation}\n\n`;
   });
   
-  interpretation += "### 💡 전체적인 메시지\n";
-  interpretation += "카드들이 보여주는 흐름을 따라가며 긍정적인 변화를 위해 노력해보세요. ";
-  interpretation += "더 자세한 해석을 원하시면 프리미엄 서비스를 이용해보세요.\n\n";
-  interpretation += "✨ *sw타로마스터의 간단 리딩*";
+  // 카드 조합 분석 추가
+  interpretation += "### 🌟 카드 조합 분석\n";
+  const majorCount = cards.filter(c => c.type === 'major').length;
+  const minorCount = cards.filter(c => c.type === 'minor').length;
+  
+  if (majorCount >= 3) {
+    interpretation += "메이저 아르카나 카드가 많이 나타난 것은 현재 당신의 삶에서 중요한 변화와 성장의 시기임을 의미합니다. 이는 단순한 일상적 변화를 넘어서는 근본적인 전환점을 나타냅니다.\n\n";
+  } else if (minorCount >= 3) {
+    interpretation += "마이너 아르카나 카드가 많이 나타난 것은 일상적이고 실용적인 문제들에 집중해야 할 시기임을 보여줍니다. 세부적인 계획과 실행이 중요합니다.\n\n";
+  } else {
+    interpretation += "메이저와 마이너 아르카나의 균형잡힌 조합으로, 영적 성장과 현실적 행동이 조화를 이루어야 할 때입니다.\n\n";
+  }
+  
+  interpretation += "### 💫 종합 메시지\n";
+  interpretation += `현재 ${cards[0].nameKo}가 보여주는 상황에서 ${cards[1].nameKo}로 상징되는 도전에 직면해 있습니다. `;
+  interpretation += `${cards[2].nameKo}의 조언을 따라 행동한다면, ${cards[3].nameKo}가 나타내는 긍정적인 미래로 나아갈 수 있을 것입니다.\n\n`;
+  interpretation += "타로 카드는 현재의 에너지와 가능성을 보여주는 도구입니다. 카드의 메시지를 참고하여 자신만의 길을 만들어가세요.\n\n";
+  interpretation += "✨ *sw타로마스터의 정성스러운 리딩*";
   
   return interpretation;
 }
