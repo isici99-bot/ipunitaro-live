@@ -254,6 +254,7 @@ sw타로
               <QuestionInput 
                 onSubmitQuestion={handleQuestionSubmit}
                 onSkip={skipQuestion}
+                onCategorySelect={handleCategorySelect}
               />
             </motion.div>
           )}

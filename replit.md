@@ -292,6 +292,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Reorganized welcome section to prioritize situation-based readings at the top
   - Restructured question input layout: header → question field → submit button → spacer → category selection → situation reading button
   - Simplified comprehensive interpretation to show only card analysis and overall message sections
+  - Added direct category selection functionality: users can click any of 6 categories to skip question input and go straight to card selection
 
 ## User Preferences
 
