@@ -49,6 +49,41 @@ export default function ReadingResults({
     setModalImage(prev => ({ ...prev, isOpen: false }));
   };
 
+  const renderInterpretationWithCards = (interpretation: string, cards: SelectedCard[]) => {
+    const lines = interpretation.split('\n');
+    const result: React.ReactNode[] = [];
+    
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      
+      // Check if this line is a card name and the previous line was a position
+      const cardMatch = cards.find(card => card.nameKo === line.trim());
+      if (cardMatch && i > 0) {
+        result.push(
+          <div key={i} className="flex items-center gap-3 my-4">
+            <span className="text-xl font-semibold">{line}</span>
+            <img 
+              src={cardMatch.imageUrl} 
+              alt={cardMatch.nameKo}
+              className="w-8 h-12 object-cover rounded border border-amber-200 shadow-sm cursor-pointer hover:scale-110 transition-transform duration-200"
+              onClick={() => handleImageClick(cardMatch)}
+            />
+          </div>
+        );
+      } else if (line.trim()) {
+        result.push(
+          <div key={i} className="mb-2">
+            {line}
+          </div>
+        );
+      } else {
+        result.push(<div key={i} className="mb-4"></div>);
+      }
+    }
+    
+    return <>{result}</>;
+  };
+
   useEffect(() => {
     if (selectedCards.length === 4) {
       setRevealedCards([]);
@@ -196,8 +231,8 @@ export default function ReadingResults({
               </div>
             ) : (
               <div className="prose prose-amber max-w-none">
-                <div className="ghibli-serif text-amber-800 leading-relaxed text-lg whitespace-pre-wrap">
-                  {overallReading}
+                <div className="ghibli-serif text-amber-800 leading-relaxed text-lg">
+                  {renderInterpretationWithCards(overallReading, selectedCards)}
                 </div>
               </div>
             )}

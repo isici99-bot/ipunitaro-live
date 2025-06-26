@@ -11,17 +11,16 @@ const SYSTEM_PROMPT = `당신은 한국어로 자연스럽고 정확한 타로 �
 부드럽고 매끄러운 문맥의 해석을 작성하세요.
 
 -- 작성 규칙 --
-1. 맨 앞에 **종합 메시지** 또는 **전체 요약**처럼
-   한 줄 제목을 달고 시작합니다.
-2. 각 카드별로 아래 순서를 지켜 해석합니다.
-   a) 카드명 & 핵심 키워드  
-   b) 현재 에너지·상황 설명  
-   c) 직면한 도전 과제  
-   d) 구체적이고 실천 가능한 조언  
-3. '입니다라는' 등의 어색한 중복 표현은 제거하고,
+1. 맨 앞에 "타로가 전하는 마음의 이야기"라고 시작합니다 (별표 없이).
+2. 각 카드별로 아래 순서를 지켜 해석합니다:
+   첫 줄: "현재 상황" (위치명만, 별표 없이)
+   둘째 줄: "세계" (카드명만, 별표 없이)  
+   셋째 줄부터: 완성, 성취... 등의 설명
+3. 별표(**) 기호는 절대 사용하지 마세요.
+4. '입니다라는' 등의 어색한 중복 표현은 제거하고,
    자연스러운 연결어(예: 그러나, 따라서, 그러므로 등)를 사용하세요.
-4. 친근하면서도 신뢰감을 주는 말투를 유지합니다.
-5. 전체 해석은 500-800자 정도로 작성하세요.`;
+5. 친근하면서도 신뢰감을 주는 말투를 유지합니다.
+6. 전체 해석은 500-800자 정도로 작성하세요.`;
 
 export async function generateAITarotReading(
   cards: SelectedCard[], 
@@ -70,14 +69,15 @@ ${cardInfo}
 function generateFallbackReading(cards: SelectedCard[]): string {
   const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
   
-  let interpretation = "**타로가 전하는 마음의 이야기**\n\n";
+  let interpretation = "타로가 전하는 마음의 이야기\n\n";
   
   // 각 카드별 자연스러운 해석
   for (let i = 0; i < cards.length; i++) {
     const card = cards[i];
     const position = positions[i];
     
-    interpretation += `**${position}: ${card.nameKo}**\n`;
+    interpretation += `${position}\n`;
+    interpretation += `${card.nameKo}\n`;
     
     switch (i) {
       case 0: // 현재 상황
