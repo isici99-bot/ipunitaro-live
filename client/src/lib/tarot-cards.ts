@@ -704,9 +704,9 @@ function getSimpleInterpretation(cards: any[]): string {
   
   // 종합 메시지만 표시
   interpretation += "**종합 메시지**\n\n";
-  interpretation += `지금 당신은 ${cards[0].uprightMeaning}의 상황에 놓여 있어요. ${cards[1].uprightMeaning}와 관련된 도전이 있지만, 이는 더 큰 성장을 위한 소중한 과정입니다. `;
-  interpretation += `해결의 열쇠는 ${cards[2].uprightMeaning}에 있어요. ${cards[2].uprightInterpretation.split('.')[0]}는 것이 중요합니다. `;
-  interpretation += `이 지혜를 실천에 옮긴다면, ${cards[3].uprightMeaning}의 에너지가 당신의 삶에 스며들어 ${cards[3].uprightInterpretation.split('.')[0]}는 아름다운 변화를 경험하게 될 거예요.\n\n`;
+  interpretation += `지금 당신은 ${cards[0].uprightMeaning}의 시기에 있어요. 비록 ${cards[1].uprightMeaning}과 같은 어려움이 있지만, 이것은 더 나은 내일을 위한 소중한 배움의 과정입니다. `;
+  interpretation += `당신에게 필요한 답은 ${cards[2].uprightMeaning} 안에 숨어 있어요. ${cards[2].uprightInterpretation.split('.')[0]}시면 길이 보일 거예요. `;
+  interpretation += `이러한 깨달음을 마음에 품고 행동한다면, ${cards[3].uprightMeaning}이 가져다주는 ${cards[3].uprightInterpretation.split('.')[0]}는 새로운 장이 펼쳐질 것입니다.\n\n`;
   interpretation += "타로는 당신 마음 깊은 곳에 이미 알고 있는 답을 일깨워주는 거울이에요. 카드가 전하는 메시지를 마음에 새기고, 당신만의 길을 용기 있게 걸어가세요.";
   
   return interpretation;
