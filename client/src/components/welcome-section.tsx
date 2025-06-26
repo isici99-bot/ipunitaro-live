@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { getRandomWelcomeCard } from "@/lib/welcome-cards";
+import { useState, useEffect } from "react";
 
 
 interface WelcomeSectionProps {

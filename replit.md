@@ -315,6 +315,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Removed all navigation elements and category buttons from first screen for minimal, focused design
   - Kept only the main "마법의 여행 시작하기" button for single call-to-action approach
   - Simplified header by removing top navigation buttons
+  - Added random tarot card display on welcome page that changes on each visit for visual engagement
 
 ## User Preferences
 
