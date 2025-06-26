@@ -100,9 +100,22 @@ function generateFallbackReading(cards: SelectedCard[]): string {
   }
   
   interpretation += "**마음으로 전하는 메시지**\n\n";
-  interpretation += "타로는 당신 마음 깊은 곳의 지혜를 일깨워주는 거울입니다. ";
-  interpretation += "지금 이 순간도, 앞으로 펼쳐질 내일도 모두 당신이 만들어가는 소중한 이야기예요. ";
-  interpretation += "카드가 전해주는 따뜻한 메시지를 마음에 새기고, 자신만의 길을 걸어가세요. ✨";
+  
+  // 종합 해석 생성
+  const currentSituation = cards[0].uprightMeaning;
+  const obstacle = cards[1].uprightMeaning;
+  const advice = cards[2].uprightMeaning;
+  const future = cards[3].uprightMeaning;
+  
+  interpretation += `지금 당신의 삶에는 ${currentSituation}의 에너지가 흐르고 있어요. 비록 ${obstacle}이라는 도전이 앞을 가로막고 있지만, 이것은 더 큰 성장을 위해 주어진 소중한 기회입니다. `;
+  
+  interpretation += `해답의 열쇠는 ${advice} 안에 숨어 있어요. 이 지혜를 마음 깊이 받아들이고 실천에 옮긴다면, ${future}이 가져다줄 아름다운 변화의 물결이 당신의 삶을 감쌀 것입니다. `;
+  
+  // 카드들의 키워드를 활용한 개인화된 조언
+  const allKeywords = cards.flatMap(card => card.keywords).slice(0, 4);
+  interpretation += `${allKeywords.slice(0, 2).join('과 ')}을 품고, ${allKeywords.slice(2, 4).join('과 ')}의 마음으로 나아가세요. `;
+  
+  interpretation += "어둠 속에서도 빛나는 희망의 시기가 다가오고 있습니다. 타로가 전해주는 이 따뜻한 메시지를 마음에 새기고, 당신만의 특별한 여정을 용기 있게 걸어가세요. ✨";
   
   return interpretation;
 }
