@@ -262,7 +262,7 @@ export default function ReadingResults({
             <div className="absolute inset-0 shimmer opacity-10"></div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center mt-12">
+          <div className="flex justify-center items-center mt-12">
             <motion.div
               whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
