@@ -49,9 +49,9 @@ export default function CardSelection({
           return (
             <motion.div
               key={`${card.id}-${index}`}
-              className={`relative cursor-pointer transition-all duration-500 ${
+              className={`relative cursor-pointer ${
                 isSelected 
-                  ? 'opacity-50 pointer-events-none' 
+                  ? 'pointer-events-none' 
                   : 'hover:scale-105 hover:shadow-xl hover:-translate-y-2'
               }`}
               initial={{ opacity: 0, y: 30, rotateY: 10 }}
@@ -63,32 +63,53 @@ export default function CardSelection({
               }}
               whileHover={{ scale: isSelected ? 1 : 1.08, y: isSelected ? 0 : -8 }}
               onClick={() => !isSelected && onSelectCard(card, index)}
-              style={{ animationDelay: `${index * 0.03}s` }}
+              style={{ animationDelay: `${index * 0.03}s`, perspective: '1000px' }}
             >
-              <div className="ghibli-card tarot-back rounded-xl aspect-[2/3] flex items-center justify-center border-3 border-amber-300 shadow-lg relative overflow-hidden">
-                {/* Decorative patterns */}
-                <div className="absolute inset-3 border border-white/40 rounded-lg"></div>
-                <div className="absolute inset-6 border border-white/20 rounded-md"></div>
-                
-                <div className="text-white text-center relative z-10">
-                  <div className="text-3xl mb-2 gentle-bounce">✨</div>
-                  <div className="ghibli-text text-xs font-bold tracking-wider">TAROT</div>
-                </div>
-                
-                {/* Shimmer effect */}
-                <div className="absolute inset-0 shimmer opacity-20"></div>
-              </div>
-              
-              {isSelected && (
-                <motion.div
-                  className="absolute inset-0 bg-emerald-400/30 rounded-xl flex items-center justify-center backdrop-blur-sm border-2 border-emerald-400"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+              <motion.div
+                className="relative w-full h-full"
+                style={{ transformStyle: 'preserve-3d' }}
+                animate={{ 
+                  rotateY: isSelected ? 180 : 0 
+                }}
+                transition={{ 
+                  duration: 0.8,
+                  ease: "easeInOut"
+                }}
+              >
+                {/* Card Back */}
+                <div 
+                  className="absolute inset-0 ghibli-card tarot-back rounded-xl aspect-[2/3] flex items-center justify-center border-3 border-amber-300 shadow-lg overflow-hidden"
+                  style={{ backfaceVisibility: 'hidden' }}
                 >
-                  <div className="text-emerald-600 text-3xl filter drop-shadow-md">✓</div>
-                </motion.div>
-              )}
+                  {/* Decorative patterns */}
+                  <div className="absolute inset-3 border border-white/40 rounded-lg"></div>
+                  <div className="absolute inset-6 border border-white/20 rounded-md"></div>
+                  
+                  <div className="text-white text-center relative z-10">
+                    <div className="text-3xl mb-2 gentle-bounce">✨</div>
+                    <div className="ghibli-text text-xs font-bold tracking-wider">TAROT</div>
+                  </div>
+                  
+                  {/* Shimmer effect */}
+                  <div className="absolute inset-0 shimmer opacity-20"></div>
+                </div>
+
+                {/* Card Front */}
+                <div 
+                  className="absolute inset-0 rounded-xl aspect-[2/3] shadow-lg overflow-hidden"
+                  style={{ 
+                    backfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)'
+                  }}
+                >
+                  <img
+                    src={card.imageUrl}
+                    alt={card.nameKo}
+                    className="w-full h-full object-cover rounded-xl"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                </div>
+              </motion.div>
             </motion.div>
           );
         })}
