@@ -11,7 +11,7 @@ interface WelcomeSectionProps {
 
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const [isFlipping, setIsFlipping] = useState(false);
+  const [cardKey, setCardKey] = useState(0);
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -28,16 +28,11 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
     // Generate a new random card on each visit
     setRandomCard(getRandomWelcomeCard());
 
-    // Set up automatic card rotation every 9 seconds
+    // Set up automatic card rotation every 12 seconds
     const interval = setInterval(() => {
-      setIsFlipping(true);
-      
-      // After flip animation starts, change the card
-      setTimeout(() => {
-        setRandomCard(getRandomWelcomeCard());
-        setIsFlipping(false);
-      }, 800); // Half of the flip duration
-    }, 9000);
+      setRandomCard(getRandomWelcomeCard());
+      setCardKey(prev => prev + 1); // Force re-animation
+    }, 12000);
 
     return () => clearInterval(interval);
   }, []);
@@ -83,31 +78,25 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.0, delay: 0.5 }}
         >
-          <div className="relative cursor-pointer group" onClick={handleImageClick} style={{ perspective: '1000px' }}>
-            <motion.div
-              className="relative w-48 h-auto"
-              style={{ transformStyle: 'preserve-3d' }}
-              animate={{ 
-                rotateY: isFlipping ? 180 : 0 
-              }}
+          <div className="relative cursor-pointer group" onClick={handleImageClick}>
+            <motion.img
+              key={cardKey}
+              src={randomCard.image}
+              alt={randomCard.nameKo}
+              className="w-48 h-auto rounded-2xl shadow-2xl ghibli-card"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ 
-                duration: 1.6,
-                ease: "easeInOut"
+                duration: 1.2,
+                ease: "easeOut"
               }}
-            >
-              <motion.img
-                src={randomCard.image}
-                alt={randomCard.nameKo}
-                className="w-full h-auto rounded-2xl shadow-2xl ghibli-card"
-                whileHover={{ scale: 1.05, y: -10 }}
-                transition={{ duration: 0.3 }}
-              />
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
-                  <div className="text-white text-2xl">🔍</div>
-                </div>
+              whileHover={{ scale: 1.05, y: -10 }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
+                <div className="text-white text-2xl">🔍</div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </motion.div>
         
