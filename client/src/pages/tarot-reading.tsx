@@ -126,6 +126,7 @@ export default function TarotReading() {
       cards: selectedCards.slice(0, 4), // Ensure exactly 4 cards
       interpretation,
       situation: situation,
+      question: userQuestion || null, // 질문 내용 저장
       createdAt: timestamp,
     };
     

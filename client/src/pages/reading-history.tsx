@@ -15,7 +15,7 @@ export default function ReadingHistory() {
     queryFn: getQueryFn({ on401: "returnNull" }),
   });
 
-  const readingsArray = Array.isArray(readings) ? readings : [];
+  const readingsArray = Array.isArray(readings) ? readings.slice(0, 30) : []; // 최대 30개만 표시
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('ko-KR', {
@@ -84,14 +84,21 @@ export default function ReadingHistory() {
                   whileHover={{ scale: 1.02 }}
                 >
                   <div className="flex justify-between items-start mb-4">
-                    <div>
+                    <div className="flex-1">
                       <h3 className="text-lg font-semibold text-cosmic-gold mb-2">
                         리딩 #{reading.id}
                       </h3>
-                      <div className="flex items-center text-sm text-gray-300">
+                      <div className="flex items-center text-sm text-gray-300 mb-2">
                         <Calendar className="mr-2 h-4 w-4" />
                         {formatDate(reading.createdAt)}
                       </div>
+                      {/* 질문 내용 표시 */}
+                      {reading.question && (
+                        <div className="bg-purple-900/30 rounded-lg p-3 mb-2">
+                          <div className="text-xs text-purple-300 font-medium mb-1">질문</div>
+                          <div className="text-sm text-white">{reading.question}</div>
+                        </div>
+                      )}
                     </div>
                     <Badge variant="secondary" className="bg-ethereal-blue/20 text-ethereal-blue">
                       {cards.length}장의 카드
