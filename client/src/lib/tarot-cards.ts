@@ -699,15 +699,15 @@ function getSimpleInterpretation(cards: any[]): string {
   } else if (minorCount >= 3) {
     interpretation += "지금 당신에게는 현실적이고 구체적인 행동이 가장 필요한 시기예요. 마이너 아르카나 카드들이 주를 이루는 것은 꿈만 꾸는 것이 아니라, 한 걸음씩 차근차근 목표를 향해 나아가야 할 때라는 뜻이에요. 작은 것부터 시작해서 꾸준히 쌓아올리면, 어느새 놀라운 결과를 만들어낼 수 있을 거예요. 당신의 노력과 실행력이 빛을 발할 때랍니다.\n\n";
   } else {
-    interpretation += "정말 아름다운 균형을 이루고 있네요. 메이저와 마이너 아르카나가 조화롭게 나타나는 것은 당신이 영적인 성장과 현실적인 행동 사이의 완벽한 밸런스를 찾을 수 있다는 뜻이에요. 내면의 목소리에 귀 기울이면서도 실제로 행동에 옮기는 지혜로운 여성으로서의 면모가 돋보이는 시기입니다.\n\n";
+    interpretation += "정말 아름다운 균형을 이루고 있네요. 메이저와 마이너 아르카나가 조화롭게 나타나는 것은 당신이 영적인 성장과 현실적인 행동 사이의 완벽한 밸런스를 찾을 수 있다는 뜻이에요. 내면의 목소리에 귀 기울이면서도 실제로 행동에 옮기는 지혜로운 면모가 돋보이는 시기입니다.\n\n";
   }
   
   // 종합 메시지만 표시
   interpretation += "**종합 메시지**\n\n";
-  interpretation += `현재 당신은 ${cards[0].nameKo}(${cards[0].uprightMeaning})의 에너지 속에 있어요. ${cards[1].nameKo}(${cards[1].uprightMeaning})의 어려움이 있지만, 이것은 성장을 위한 과정이에요. `;
-  interpretation += `${cards[2].nameKo}는 "${cards[2].uprightMeaning}"을 통해 해결책을 제시하고 있어요. 구체적으로는 ${cards[2].uprightInterpretation.split('.')[0]}다는 의미입니다. `;
-  interpretation += `이를 실천한다면 ${cards[3].nameKo}이 나타내는 "${cards[3].uprightMeaning}"의 결과로 ${cards[3].uprightInterpretation.split('.')[0]}게 될 거예요.\n\n`;
-  interpretation += "타로는 당신의 내면에 이미 존재하는 답을 찾아주는 나침반이에요. 카드들이 전하는 구체적인 메시지를 참고해서 현명한 선택을 해보세요.";
+  interpretation += `지금 당신은 ${cards[0].uprightMeaning}의 상황에 놓여 있어요. ${cards[1].uprightMeaning}와 관련된 도전이 있지만, 이는 더 큰 성장을 위한 소중한 과정입니다. `;
+  interpretation += `해결의 열쇠는 ${cards[2].uprightMeaning}에 있어요. ${cards[2].uprightInterpretation.split('.')[0]}는 것이 중요합니다. `;
+  interpretation += `이 지혜를 실천에 옮긴다면, ${cards[3].uprightMeaning}의 에너지가 당신의 삶에 스며들어 ${cards[3].uprightInterpretation.split('.')[0]}는 아름다운 변화를 경험하게 될 거예요.\n\n`;
+  interpretation += "타로는 당신 마음 깊은 곳에 이미 알고 있는 답을 일깨워주는 거울이에요. 카드가 전하는 메시지를 마음에 새기고, 당신만의 길을 용기 있게 걸어가세요.";
   
   return interpretation;
 }
