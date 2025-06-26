@@ -111,6 +111,15 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           </Button>
         </motion.div>
       </div>
+
+      {/* Image Modal */}
+      <ImageModal
+        isOpen={modalImage.isOpen}
+        onClose={closeModal}
+        imageUrl={modalImage.imageUrl}
+        cardName={modalImage.cardName}
+        cardMeaning={modalImage.cardMeaning}
+      />
     </div>
   );
 }

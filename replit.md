@@ -320,6 +320,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Implemented card flip animation when selecting cards to reveal tarot images
   - Removed Three of Wands card due to missing image file causing display issues
   - Optimized card selection layout with cleaner grid spacing and improved animations
+  - Added full-screen image modal functionality for all tarot card displays
+  - Implemented ImageModal component with smooth animations and card information overlay
+  - Made all card images clickable throughout the app: reading results, card gallery, welcome page, and reading history
+  - Added hover effects with magnifying glass icons to indicate clickable images
+  - Enhanced user experience with large, detailed card viewing capabilities
 
 ## User Preferences
 

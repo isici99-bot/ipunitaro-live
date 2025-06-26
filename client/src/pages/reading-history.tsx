@@ -7,11 +7,37 @@ import { useLocation } from "wouter";
 import { getQueryFn, apiRequest } from "@/lib/queryClient";
 import { TarotReading } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import ImageModal from "@/components/image-modal";
 
 export default function ReadingHistory() {
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const [modalImage, setModalImage] = useState<{
+    isOpen: boolean;
+    imageUrl: string;
+    cardName: string;
+    cardMeaning: string;
+  }>({
+    isOpen: false,
+    imageUrl: '',
+    cardName: '',
+    cardMeaning: ''
+  });
+
+  const handleImageClick = (card: any) => {
+    setModalImage({
+      isOpen: true,
+      imageUrl: card.imageUrl,
+      cardName: card.nameKo,
+      cardMeaning: card.uprightMeaning
+    });
+  };
+
+  const closeModal = () => {
+    setModalImage(prev => ({ ...prev, isOpen: false }));
+  };
   
   const { data: readings, isLoading } = useQuery({
     queryKey: ['/api/tarot/readings'],
@@ -154,13 +180,20 @@ export default function ReadingHistory() {
                         const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
                         return (
                           <div key={cardIndex} className="text-center">
-                            <div className="relative group cursor-pointer bg-gray-800/50 rounded-lg p-2">
+                            <div className="relative group cursor-pointer bg-gray-800/50 rounded-lg p-2" onClick={() => handleImageClick(card)}>
                               {card.imageUrl && (
-                                <img 
-                                  src={card.imageUrl} 
-                                  alt={card.nameKo || card.name}
-                                  className="w-full aspect-[2/3] object-cover rounded-lg shadow-md hover:shadow-lg transition-shadow mb-2"
-                                />
+                                <div className="relative">
+                                  <img 
+                                    src={card.imageUrl} 
+                                    alt={card.nameKo || card.name}
+                                    className="w-full aspect-[2/3] object-cover rounded-lg shadow-md hover:shadow-lg transition-all duration-300 group-hover:scale-105 mb-2"
+                                  />
+                                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
+                                      <div className="text-white text-lg">🔍</div>
+                                    </div>
+                                  </div>
+                                </div>
                               )}
                               <div className="text-xs text-cosmic-gold font-medium mb-1">
                                 {positions[cardIndex]}
@@ -216,6 +249,15 @@ export default function ReadingHistory() {
           </motion.div>
         )}
       </main>
+
+      {/* Image Modal */}
+      <ImageModal
+        isOpen={modalImage.isOpen}
+        onClose={closeModal}
+        imageUrl={modalImage.imageUrl}
+        cardName={modalImage.cardName}
+        cardMeaning={modalImage.cardMeaning}
+      />
     </div>
   );
 }
