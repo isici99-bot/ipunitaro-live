@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
+import { Eye, Clock } from "lucide-react";
 import { READING_SITUATIONS } from "@shared/schema";
 
 interface WelcomeSectionProps {
@@ -82,6 +83,37 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
               </motion.div>
             </Link>
           ))}
+        </motion.div>
+
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.0, delay: 1.5 }}
+        >
+          <Link href="/gallery">
+            <Card className="ghibli-card group hover:shadow-xl transition-all duration-500 cursor-pointer h-full border-2 border-amber-200/50 hover:border-amber-300 rounded-2xl">
+              <CardContent className="p-8 text-center">
+                <Eye className="h-10 w-10 text-emerald-600 mx-auto mb-4 group-hover:scale-110 transition-all duration-300 filter drop-shadow-sm gentle-bounce" />
+                <h3 className="ghibli-text text-amber-700 font-bold mb-3 text-lg">카드 갤러리</h3>
+                <p className="ghibli-text text-amber-600/80 text-sm leading-relaxed">
+                  아름다운 타로 카드들의 세계로 떠나보세요
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/reading-history">
+            <Card className="ghibli-card group hover:shadow-xl transition-all duration-500 cursor-pointer h-full border-2 border-sky-200/50 hover:border-sky-300 rounded-2xl">
+              <CardContent className="p-8 text-center">
+                <Clock className="h-10 w-10 text-sky-600 mx-auto mb-4 group-hover:scale-110 transition-all duration-300 filter drop-shadow-sm gentle-bounce" style={{ animationDelay: '0.5s' }} />
+                <h3 className="ghibli-text text-amber-700 font-bold mb-3 text-lg">리딩 기록</h3>
+                <p className="ghibli-text text-amber-600/80 text-sm leading-relaxed">
+                  지나간 이야기들을 다시 만나보세요
+                </p>
+              </CardContent>
+            </Card>
+          </Link>
         </motion.div>
       </div>
     </div>
