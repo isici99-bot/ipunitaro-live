@@ -11,6 +11,7 @@ interface ReadingResultsProps {
   onNewReading: () => void;
   subscriptionStatus?: any;
   onUpgrade?: () => void;
+  isLoadingAI?: boolean;
 }
 
 export default function ReadingResults({ 
@@ -18,7 +19,8 @@ export default function ReadingResults({
   overallReading, 
   onNewReading, 
   subscriptionStatus, 
-  onUpgrade 
+  onUpgrade,
+  isLoadingAI = false
 }: ReadingResultsProps) {
   const [revealedCards, setRevealedCards] = useState<number[]>([]);
   const [isRevealing, setIsRevealing] = useState(true);

@@ -28,6 +28,7 @@ export default function TarotReading() {
   const [userQuestion, setUserQuestion] = useState<string>('');
   const [questionCategory, setQuestionCategory] = useState<string>('');
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  const [aiInterpretation, setAiInterpretation] = useState<string>('');
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
 
@@ -116,7 +117,7 @@ export default function TarotReading() {
     },
   });
 
-  const revealCards = () => {
+  const revealCards = async () => {
     // If no situation selected (question-based reading), use general
     const situation = selectedSituation || 'general';
     
@@ -136,21 +137,52 @@ export default function TarotReading() {
     }, 1000);
     
     const timestamp = new Date().toISOString();
-    const interpretation = generateOverallReading(selectedCards, subscriptionStatus.isSubscribed);
     
-    // Save the reading to database
-    const readingData = {
-      userId: null, // For now, no user authentication
-      cards: selectedCards.slice(0, 4), // Ensure exactly 4 cards
-      interpretation,
-      situation: situation,
-      question: userQuestion || null, // 질문 내용 저장
-      createdAt: timestamp,
-    };
-    
-
-    
-    saveReadingMutation.mutate(readingData);
+    // Try to generate AI interpretation first
+    try {
+      const aiResult = await aiInterpretationMutation.mutateAsync({
+        cards: selectedCards.slice(0, 4),
+        userQuestion: userQuestion || undefined,
+        situation: situation
+      });
+      
+      // Set AI interpretation for display
+      setAiInterpretation(aiResult.interpretation);
+      
+      // Save the reading to database with AI interpretation
+      const readingData = {
+        userId: null,
+        cards: selectedCards.slice(0, 4),
+        interpretation: aiResult.interpretation,
+        situation: situation,
+        question: userQuestion || null,
+        createdAt: timestamp,
+      };
+      
+      saveReadingMutation.mutate(readingData);
+    } catch (error) {
+      console.error("AI 해석 생성 실패:", error);
+      toast({
+        title: "해석 생성 실패",
+        description: "기본 해석을 사용합니다.",
+        variant: "destructive",
+      });
+      
+      // Fallback to original interpretation
+      const interpretation = generateOverallReading(selectedCards, subscriptionStatus.isSubscribed);
+      setAiInterpretation(interpretation);
+      
+      const readingData = {
+        userId: null,
+        cards: selectedCards.slice(0, 4),
+        interpretation,
+        situation: situation,
+        question: userQuestion || null,
+        createdAt: timestamp,
+      };
+      
+      saveReadingMutation.mutate(readingData);
+    }
   };
 
   const resetReading = () => {
@@ -298,8 +330,9 @@ export default function TarotReading() {
             >
               <ReadingResults
                 selectedCards={selectedCards}
-                overallReading={overallReading}
+                overallReading={aiInterpretation}
                 onNewReading={resetReading}
+                isLoadingAI={aiInterpretationMutation.isPending}
               />
             </motion.div>
           )}
