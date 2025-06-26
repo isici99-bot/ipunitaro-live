@@ -52,16 +52,27 @@ export default function ReadingResults({
   const renderInterpretationWithCards = (interpretation: string, cards: SelectedCard[]) => {
     const lines = interpretation.split('\n');
     const result: React.ReactNode[] = [];
+    const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
     
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       
-      // Check if this line is a card name and the previous line was a position
-      const cardMatch = cards.find(card => card.nameKo === line.trim());
-      if (cardMatch && i > 0) {
+      // Check if this line is a position header
+      if (positions.includes(line.trim())) {
         result.push(
-          <div key={i} className="flex items-center gap-3 my-4">
-            <span className="text-xl font-semibold">{line}</span>
+          <div key={i} className="text-center my-8 pt-6 border-t-2 border-amber-200 first:border-t-0 first:pt-0">
+            <h4 className="text-2xl font-bold text-amber-900 ghibli-title">
+              {line}
+            </h4>
+          </div>
+        );
+      }
+      // Check if this line is a card name
+      else if (cards.find(card => card.nameKo === line.trim())) {
+        const cardMatch = cards.find(card => card.nameKo === line.trim())!;
+        result.push(
+          <div key={i} className="flex items-center justify-center gap-3 my-6">
+            <span className="text-xl font-semibold text-amber-800">{line}</span>
             <img 
               src={cardMatch.imageUrl} 
               alt={cardMatch.nameKo}
@@ -70,14 +81,18 @@ export default function ReadingResults({
             />
           </div>
         );
-      } else if (line.trim()) {
+      }
+      // Regular text content
+      else if (line.trim()) {
         result.push(
-          <div key={i} className="mb-2">
+          <div key={i} className="mb-3 text-amber-800 leading-relaxed">
             {line}
           </div>
         );
-      } else {
-        result.push(<div key={i} className="mb-4"></div>);
+      }
+      // Empty lines for spacing
+      else {
+        result.push(<div key={i} className="mb-2"></div>);
       }
     }
     
