@@ -232,7 +232,7 @@ export default function PersonalizedReading() {
 
         <div className="text-center mt-8">
           <p className="text-purple-300 text-sm">
-            sw tarot since2025 • 전문적인 타로 해석
+            𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉 since2025 • 전문적인 타로 해석
           </p>
         </div>
       </div>

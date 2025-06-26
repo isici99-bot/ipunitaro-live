@@ -1,7 +1,7 @@
 {
-  "name": "SW Tarot - 영혼을 위한 타로",
-  "short_name": "SW Tarot",
-  "description": "당신의 영혼을 위한 타로 가이드. 상황별 맞춤 리딩과 개인 분석을 제공합니다.",
+  "name": "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉 - 타로카드 리딩",
+  "short_name": "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉",
+  "description": "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉와 함께하는 신비로운 타로카드 리딩 체험",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1a1b4b",
