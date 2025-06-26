@@ -52,16 +52,6 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
               whileHover={{ scale: 1.05, y: -10 }}
               transition={{ duration: 0.3 }}
             />
-            <motion.div
-              className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-            >
-              <p className="ghibli-text text-amber-700 font-medium text-sm">
-                {randomCard.nameKo}
-              </p>
-            </motion.div>
           </div>
         </motion.div>
         
