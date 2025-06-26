@@ -11,7 +11,6 @@ interface WelcomeSectionProps {
 
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const [cardKey, setCardKey] = useState(0);
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -31,7 +30,6 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
     // Set up automatic card rotation every 9 seconds
     const interval = setInterval(() => {
       setRandomCard(getRandomWelcomeCard());
-      setCardKey(prev => prev + 1); // Force re-animation
     }, 9000);
 
     return () => clearInterval(interval);
@@ -79,18 +77,10 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           transition={{ duration: 1.0, delay: 0.5 }}
         >
           <div className="relative cursor-pointer group" onClick={handleImageClick}>
-            <motion.img
-              key={cardKey}
+            <img
               src={randomCard.image}
               alt={randomCard.nameKo}
-              className="w-48 h-auto rounded-2xl shadow-2xl ghibli-card"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ 
-                duration: 1.2,
-                ease: "easeOut"
-              }}
-              whileHover={{ scale: 1.05, y: -10 }}
+              className="w-48 h-auto rounded-2xl shadow-2xl ghibli-card hover:scale-105 hover:-translate-y-2 transition-transform duration-300"
             />
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
