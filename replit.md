@@ -116,12 +116,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Created reading history page to view past readings
   - Successfully deployed database schema with users and tarot_readings tables
 - June 20, 2025. Updated branding and enhanced interpretations
-  - Removed "한국 소울타로협회 공식앱" and replaced with "sw tarot" branding
+  - Removed "한국 소울타로협회 공식앱" and replaced with "cjt tarot" branding
   - Changed copyright year from "2024" to "since2025"
   - Eliminated reversed card interpretations - all cards now show upright only
   - Enhanced comprehensive readings with detailed position-based analysis
   - Improved markdown-style interpretation rendering
-- June 23, 2025. Integrated sw tarot master interpretation style
+- June 23, 2025. Integrated cjt tarot master interpretation style
   - Applied professional tarot master methodology for higher accuracy
   - Added deeper psychological insights and spiritual guidance
   - Implemented structured 4-position analysis with detailed explanations
@@ -152,7 +152,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Introduced Swords suit for the first time
   - Enhanced card variations: Judgement (2 versions), Four of Swords (2 versions)
   - Total deck now contains 20 cards with multiple visual variations for enhanced gameplay
-  - Maintained Korean interpretations and sw타로마스터 reading style
+  - Maintained Korean interpretations and cjt tarot master reading style
 - June 24, 2025. Final comprehensive card expansion with court cards and major arcana
   - Added major arcana: The Magician, The Lovers, The Moon
   - Added extensive minor arcana expansion: Nine of Cups, Page/Queen of Cups, Page/Knight/Queen of Wands, Nine of Wands
@@ -237,7 +237,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Focused on pure tarot reading experience without monetization constraints
 - June 24, 2025. Implemented tiered interpretation system based on subscription
   - Free users receive simple, concise card interpretations with basic meanings
-  - Premium subscribers get detailed sw타로마스터 professional readings with psychological insights
+  - Premium subscribers get detailed cjt tarot master professional readings with psychological insights
   - Added subscription upgrade prompts for enhanced interpretation access
   - Maintained unlimited reading access for all users while differentiating content quality
   - Updated subscription modal to highlight professional analysis benefits
@@ -282,7 +282,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Redesigned action buttons in reading results with gradient effects, icons, and improved accessibility
   - Removed "당신의 영혼을 위한 메시지" text and replaced with "종합 해석"
   - Enhanced interpretation section styling with better typography and visual hierarchy
-  - Updated all "soul tarot" references to "sw타로" for consistent branding throughout the app
+  - Updated all "soul tarot" references to "cjt tarot" for consistent branding throughout the app
   - Improved result sharing button design with enhanced visual effects and functionality
   - Enhanced situation selector to show immediate action button (e.g., "연애 리딩 시작") upon selection without requiring scroll
   - Redesigned comprehensive interpretation section with structured formatting matching user's preferred style
@@ -296,6 +296,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced reading history to display comprehensive interpretation and allow tarot card viewing
   - Added question content display in reading history and limited results to maximum 30 records
   - Added reading history clear button with confirmation dialog
+  - Updated all branding from "sw타로" to "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉" with elegant cursive styling
 
 ## User Preferences
 

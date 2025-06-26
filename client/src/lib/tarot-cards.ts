@@ -690,7 +690,7 @@ export function getCardInterpretation(card: TarotCard, position: 'upright' | 're
 
 export function generateOverallReading(cards: any[], isPremium: boolean = false): string {
   if (isPremium) {
-    return getSwTarotMasterStyleInterpretation(cards);
+    return getCjtTarotMasterStyleInterpretation(cards);
   } else {
     return getSimpleInterpretation(cards);
   }
@@ -721,7 +721,7 @@ function getSimpleInterpretation(cards: any[]): string {
   return interpretation;
 }
 
-function getSwTarotMasterStyleInterpretation(cards: any[]): string {
+function getCjtTarotMasterStyleInterpretation(cards: any[]): string {
   let interpretation = "";
   
   // 카드 조합 분석만 표시
