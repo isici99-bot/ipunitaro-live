@@ -98,42 +98,46 @@ export default function ReadingHistory() {
                     </Badge>
                   </div>
 
-                  {/* Cards Preview */}
+                  {/* Cards Preview with Images */}
                   {cards.length > 0 && (
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                      {cards.slice(0, 4).map((card: any, cardIndex: number) => (
-                        <div key={cardIndex} className="text-center">
-                          <div className="bg-gray-800/50 rounded-lg p-2 mb-2">
-                            <div className="text-xs text-cosmic-gold font-medium">
-                              {['현재 상황', '장애물', '조언', '미래 결과'][cardIndex]}
-                            </div>
-                            <div className="text-xs text-gray-300 mt-1">
-                              {card.nameKo || card.name}
-                            </div>
-                            <div className="text-xs mt-1">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                      {cards.slice(0, 4).map((card: any, cardIndex: number) => {
+                        const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+                        return (
+                          <div key={cardIndex} className="text-center">
+                            <div className="relative group cursor-pointer bg-gray-800/50 rounded-lg p-2">
+                              {card.imageUrl && (
+                                <img 
+                                  src={card.imageUrl} 
+                                  alt={card.nameKo || card.name}
+                                  className="w-full aspect-[2/3] object-cover rounded-lg shadow-md hover:shadow-lg transition-shadow mb-2"
+                                />
+                              )}
+                              <div className="text-xs text-cosmic-gold font-medium mb-1">
+                                {positions[cardIndex]}
+                              </div>
+                              <div className="text-xs text-gray-300 mb-1">
+                                {card.nameKo || card.name}
+                              </div>
                               <Badge 
-                                variant={card.position === 'upright' ? 'default' : 'destructive'}
-                                className={
-                                  card.position === 'upright' 
-                                    ? 'bg-green-500/20 text-green-300' 
-                                    : 'bg-red-500/20 text-red-300'
-                                }
+                                variant="secondary"
+                                className="bg-green-500/20 text-green-300 text-xs"
                               >
-                                {card.position === 'upright' ? '정방향' : '역방향'}
+                                정방향
                               </Badge>
                             </div>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
 
-                  {/* Interpretation Preview */}
-                  <div className="bg-black/20 rounded-lg p-4">
-                    <h4 className="text-sm font-semibold text-warm-amber mb-2">종합 해석</h4>
-                    <p className="text-sm text-gray-300 line-clamp-3">
+                  {/* Full Interpretation */}
+                  <div className="bg-white/5 rounded-lg p-6 border border-purple-500/30">
+                    <h4 className="text-xl font-bold text-white mb-4">종합해석</h4>
+                    <div className="text-purple-100 whitespace-pre-wrap text-sm leading-relaxed">
                       {reading.interpretation}
-                    </p>
+                    </div>
                   </div>
                 </motion.div>
               );
