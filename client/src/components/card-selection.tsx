@@ -1,10 +1,6 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { TarotCard, SelectedCard } from "@shared/schema";
-import { Star, Eye } from "lucide-react";
-import LazyImage from "@/components/ui/lazy-image";
 
 interface CardSelectionProps {
   shuffledDeck: TarotCard[];
@@ -40,175 +36,83 @@ export default function CardSelection({
           </p>
         </div>
       </motion.div>
-          </Badge>
-        </motion.div>
-      </div>
 
-      {/* Card Deck Display */}
       <motion.div 
-        className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4 mb-8"
+        className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-6 mb-8"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
+        transition={{ duration: 0.8, delay: 0.3 }}
       >
-        {shuffledDeck.slice(0, 24).map((card, index) => {
-          const isFlipped = flippedCards.has(index);
+        {shuffledDeck.map((card, index) => {
+          const isSelected = selectedCards.some(sc => sc.id === card.id);
           
           return (
             <motion.div
               key={`${card.id}-${index}`}
-              className="card-container cursor-pointer transform transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                if (!isFlipped) {
-                  setFlippedCards(prev => new Set(Array.from(prev).concat([index])));
-                  setTimeout(() => {
-                    onSelectCard(card, index);
-                  }, 300);
-                }
+              className={`relative cursor-pointer transition-all duration-500 ${
+                isSelected 
+                  ? 'opacity-50 pointer-events-none' 
+                  : 'hover:scale-105 hover:shadow-xl hover:-translate-y-2'
+              }`}
+              initial={{ opacity: 0, y: 30, rotateY: 10 }}
+              animate={{ opacity: 1, y: 0, rotateY: 0 }}
+              transition={{ 
+                delay: index * 0.03, 
+                duration: 0.8,
+                ease: "easeOut"
               }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 + index * 0.05 }}
+              whileHover={{ scale: isSelected ? 1 : 1.08, y: isSelected ? 0 : -8 }}
+              onClick={() => !isSelected && onSelectCard(card, index)}
+              style={{ animationDelay: `${index * 0.03}s` }}
+              className="float-up"
             >
-              <div className="relative rounded-xl aspect-[3/4] shadow-xl border border-purple-400/50 hover:border-cosmic-gold/70 hover:shadow-cosmic-gold/25 hover:shadow-lg overflow-hidden group"
-                   style={{ perspective: "1000px" }}>
+              <div className="ghibli-card tarot-back rounded-xl aspect-[2/3] flex items-center justify-center border-3 border-amber-300 shadow-lg relative overflow-hidden">
+                {/* Decorative patterns */}
+                <div className="absolute inset-3 border border-white/40 rounded-lg"></div>
+                <div className="absolute inset-6 border border-white/20 rounded-md"></div>
                 
-                {/* Card Front (Image) */}
-                <motion.div
-                  className="absolute inset-0 w-full h-full backface-hidden"
-                  style={{ 
-                    backfaceVisibility: "hidden",
-                    transform: isFlipped ? "rotateY(0deg)" : "rotateY(180deg)"
-                  }}
-                  animate={{ 
-                    rotateY: isFlipped ? 0 : 180 
-                  }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <img 
-                    src={card.imageUrl} 
-                    alt={card.nameKo}
-                    className="w-full h-full object-cover rounded-xl"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-xl">
-                    <div className="absolute bottom-2 left-2 right-2">
-                      <p className="text-white text-xs font-semibold text-center drop-shadow-lg">
-                        {card.nameKo}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* Card Back */}
-                <motion.div
-                  className="absolute inset-0 w-full h-full card-back rounded-xl flex items-center justify-center backface-hidden"
-                  style={{ 
-                    backfaceVisibility: "hidden",
-                    transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)"
-                  }}
-                  animate={{ 
-                    rotateY: isFlipped ? 180 : 0 
-                  }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <motion.div 
-                    className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    initial={false}
-                    animate={{ backgroundPosition: ['0% 0%', '100% 0%'] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                  />
-                  <Star className="text-cosmic-gold text-2xl relative z-10" />
-                </motion.div>
+                <div className="text-white text-center relative z-10">
+                  <div className="text-3xl mb-2 gentle-bounce">✨</div>
+                  <div className="ghibli-text text-xs font-bold tracking-wider">TAROT</div>
+                </div>
+                
+                {/* Shimmer effect */}
+                <div className="absolute inset-0 shimmer opacity-20"></div>
               </div>
+              
+              {isSelected && (
+                <motion.div
+                  className="absolute inset-0 bg-emerald-400/30 rounded-xl flex items-center justify-center backdrop-blur-sm border-2 border-emerald-400"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
+                >
+                  <div className="text-emerald-600 text-3xl filter drop-shadow-md">✓</div>
+                </motion.div>
+              )}
             </motion.div>
           );
         })}
       </motion.div>
 
-      {/* Selected Cards Display */}
-      {selectedCards.length > 0 && (
-        <motion.div 
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          {selectedCards.map((card, index) => (
-            <motion.div
-              key={`selected-${card.id}-${index}`}
-              className="text-center"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.2 }}
-            >
-              <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-4 border border-purple-500/30 backdrop-blur-sm">
-                <div className="rounded-xl aspect-[3/4] shadow-lg mb-3 overflow-hidden">
-                  <img 
-                    src={card.imageUrl} 
-                    alt={card.nameKo}
-                    className="w-full h-full object-cover rounded-xl"
-                    style={{ 
-                      transform: card.position === 'reversed' ? 'rotate(180deg)' : 'none'
-                    }}
-                  />
-                </div>
-                <h4 className="text-sm font-semibold text-cosmic-gold mb-1">
-                  {positionNames[index]}
-                </h4>
-                <p className="text-xs text-gray-300">
-                  {card.nameKo}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-          
-          {/* Empty slots */}
-          {Array.from({ length: 4 - selectedCards.length }).map((_, index) => (
-            <motion.div
-              key={`empty-${index}`}
-              className="text-center"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.3 }}
-            >
-              <div className="bg-gray-800/30 rounded-2xl p-4 border border-gray-600/30 backdrop-blur-sm">
-                <div className="bg-gray-700/50 rounded-xl aspect-[3/4] shadow-lg mb-3 flex items-center justify-center">
-                  <div className="w-8 h-8 border-2 border-dashed border-gray-500 rounded"></div>
-                </div>
-                <h4 className="text-sm font-semibold text-gray-500">
-                  {positionNames[selectedCards.length + index]}
-                </h4>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      )}
-
-      <div className="text-center">
+      {selectedCards.length === 4 && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ 
-            opacity: selectedCards.length === 4 ? 1 : 0.5,
-            scale: selectedCards.length === 4 ? [1, 1.05, 1] : 1
-          }}
-          transition={{ 
-            duration: selectedCards.length === 4 ? 1 : 0.3,
-            repeat: selectedCards.length === 4 ? Infinity : 0,
-            repeatType: "reverse"
-          }}
+          className="text-center"
+          initial={{ opacity: 0, y: 30, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <Button
+          <Button 
             onClick={onRevealCards}
-            disabled={selectedCards.length < 4}
-            className="bg-gradient-to-r from-mystical-violet to-ethereal-blue text-white px-8 py-3 text-lg font-semibold hover:from-ethereal-blue hover:to-mystical-violet transition-all duration-300 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
-            size="lg"
+            className="ghibli-button ghibli-text text-white font-bold py-6 px-12 rounded-full text-xl shadow-xl border-0 relative overflow-hidden group"
           >
-            <Eye className="mr-2 h-5 w-5" />
-            카드 제출하기
+            <span className="relative z-10 flex items-center gap-2">
+              🌸 카드의 비밀을 확인하기 🌸
+            </span>
+            <div className="absolute inset-0 bg-gradient-to-r from-rose-300 to-amber-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
           </Button>
         </motion.div>
-      </div>
-    </section>
+      )}
+    </div>
   );
 }

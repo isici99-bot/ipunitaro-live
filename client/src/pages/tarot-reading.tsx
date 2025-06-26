@@ -166,7 +166,31 @@ export default function TarotReading() {
   const overallReading = selectedCards.length === 4 ? generateOverallReading(selectedCards) : '';
 
   return (
-    <div className="mystical-bg min-h-screen text-white">
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Floating magical elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute text-2xl"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0.3, 0.8, 0.3] }}
+            transition={{
+              duration: 4 + Math.random() * 4,
+              repeat: Infinity,
+              delay: Math.random() * 3,
+              ease: "easeInOut",
+            }}
+            className="particle-float"
+          >
+            {['🌸', '🍃', '✨', '🌟', '🦋'][Math.floor(Math.random() * 5)]}
+          </motion.div>
+        ))}
+      </div>
       {/* Header */}
       <header className="text-center py-8 relative z-10">
         <div className="container mx-auto px-4">

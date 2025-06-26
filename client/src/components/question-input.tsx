@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Heart, Briefcase, DollarSign, Users, BookOpen, Zap } from 'lucide-react';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Heart, Briefcase, Home, DollarSign, BookOpen, Zap } from "lucide-react";
 
 interface QuestionInputProps {
   onSubmitQuestion: (question: string, category: string) => void;
@@ -10,17 +10,17 @@ interface QuestionInputProps {
 }
 
 const questionCategories = [
-  { id: 'love', name: '연애/관계', icon: Heart },
+  { id: 'love', name: '연애', icon: Heart },
   { id: 'career', name: '직장/진로', icon: Briefcase },
+  { id: 'family', name: '가족/인간관계', icon: Home },
   { id: 'money', name: '금전/재물', icon: DollarSign },
-  { id: 'relationship', name: '인간관계', icon: Users },
-  { id: 'growth', name: '성장/학습', icon: BookOpen },
+  { id: 'study', name: '학업/성장', icon: BookOpen },
   { id: 'general', name: '일반운세', icon: Zap }
 ];
 
 export default function QuestionInput({ onSubmitQuestion, onSkip, onCategorySelect }: QuestionInputProps) {
   const [question, setQuestion] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('');
 
   const handleSubmit = () => {
     if (question.trim()) {
@@ -117,21 +117,23 @@ export default function QuestionInput({ onSubmitQuestion, onSkip, onCategorySele
           </div>
         </div>
 
-      {/* Situation-based Reading Button */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-      >
-        <Button
-          onClick={onSkip}
-          variant="outline"
-          className="w-full border-purple-400/50 text-purple-200 hover:bg-purple-600/20 py-4 text-xl font-bold rounded-2xl"
-          size="lg"
-        >
-          상황별 리딩 시작
-        </Button>
+        <div className="text-center">
+          <motion.div
+            whileHover={{ scale: 1.05, y: -3 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Button
+              onClick={onSkip}
+              className="ghibli-button ghibli-text text-white font-bold py-4 px-10 rounded-full border-0 text-lg relative overflow-hidden group"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                🔮 상황별 이야기로 바로 시작하기 🔮
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-violet-300 to-indigo-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+            </Button>
+          </motion.div>
+        </div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
