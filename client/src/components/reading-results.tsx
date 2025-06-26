@@ -187,11 +187,20 @@ export default function ReadingResults({
               마법 같은 이야기의 완성 ✨
             </h3>
             
-            <div className="prose prose-amber max-w-none">
-              <div className="ghibli-serif text-amber-800 leading-relaxed text-lg whitespace-pre-wrap">
-                {overallReading}
+            {isLoadingAI ? (
+              <div className="text-center py-8">
+                <div className="inline-flex items-center gap-3 text-amber-600">
+                  <div className="animate-spin w-6 h-6 border-4 border-amber-300 border-t-amber-600 rounded-full"></div>
+                  <span className="ghibli-text text-lg">타로 마스터가 해석을 준비하고 있어요...</span>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="prose prose-amber max-w-none">
+                <div className="ghibli-serif text-amber-800 leading-relaxed text-lg whitespace-pre-wrap">
+                  {overallReading}
+                </div>
+              </div>
+            )}
             
             <div className="absolute inset-0 shimmer opacity-10"></div>
           </div>
