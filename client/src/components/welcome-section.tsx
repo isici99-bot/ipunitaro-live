@@ -28,11 +28,11 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
     // Generate a new random card on each visit
     setRandomCard(getRandomWelcomeCard());
 
-    // Set up automatic card rotation every 12 seconds
+    // Set up automatic card rotation every 9 seconds
     const interval = setInterval(() => {
       setRandomCard(getRandomWelcomeCard());
       setCardKey(prev => prev + 1); // Force re-animation
-    }, 12000);
+    }, 9000);
 
     return () => clearInterval(interval);
   }, []);
