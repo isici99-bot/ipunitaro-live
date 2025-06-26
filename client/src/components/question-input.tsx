@@ -5,7 +5,6 @@ import { Heart, Briefcase, Home, DollarSign, BookOpen, Zap } from "lucide-react"
 
 interface QuestionInputProps {
   onSubmitQuestion: (question: string, category: string) => void;
-  onSkip: () => void;
   onCategorySelect: (category: string) => void;
 }
 
@@ -18,7 +17,7 @@ const questionCategories = [
   { id: 'general', name: '일반운세', icon: Zap }
 ];
 
-export default function QuestionInput({ onSubmitQuestion, onSkip, onCategorySelect }: QuestionInputProps) {
+export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: QuestionInputProps) {
   const [question, setQuestion] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
 
@@ -55,9 +54,9 @@ export default function QuestionInput({ onSubmitQuestion, onSkip, onCategorySele
           />
         </div>
 
-        <div className="flex gap-4 mb-12">
+        <div className="flex justify-center mb-12">
           <motion.div 
-            className="flex-1"
+            className="w-full max-w-md"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -69,19 +68,6 @@ export default function QuestionInput({ onSubmitQuestion, onSkip, onCategorySele
               <span className="relative z-10 flex items-center justify-center gap-2">
                 🌸 질문으로 여행 시작하기 🌸
               </span>
-            </Button>
-          </motion.div>
-          
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              onClick={onSkip}
-              variant="outline"
-              className="ghibli-text border-2 border-amber-300 text-amber-600 hover:bg-amber-50 hover:shadow-md bg-white/80 backdrop-blur-sm py-4 px-6 rounded-full font-medium"
-            >
-              건너뛰기
             </Button>
           </motion.div>
         </div>
@@ -117,22 +103,7 @@ export default function QuestionInput({ onSubmitQuestion, onSkip, onCategorySele
           </div>
         </div>
 
-        <div className="text-center">
-          <motion.div
-            whileHover={{ scale: 1.05, y: -3 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              onClick={onSkip}
-              className="ghibli-button ghibli-text text-white font-bold py-4 px-10 rounded-full border-0 text-lg relative overflow-hidden group"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                🔮 상황별 이야기로 바로 시작하기 🔮
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-violet-300 to-indigo-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-            </Button>
-          </motion.div>
-        </div>
+
       </motion.div>
     </div>
   );

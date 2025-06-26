@@ -232,7 +232,6 @@ export default function TarotReading() {
             >
               <QuestionInput 
                 onSubmitQuestion={handleQuestionSubmit}
-                onSkip={skipQuestion}
                 onCategorySelect={handleCategorySelect}
               />
             </motion.div>
