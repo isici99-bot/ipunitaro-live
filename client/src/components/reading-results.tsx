@@ -52,52 +52,95 @@ export default function ReadingResults({
   }, [selectedCards]);
 
   return (
-    <section>
-      <div className="text-center mb-8">
-        <motion.h3 
-          className="text-3xl font-semibold mb-4 bg-gradient-to-r from-cosmic-gold to-warm-amber bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          당신의 타로 리딩 결과
-        </motion.h3>
-        <motion.p 
-          className="text-gray-300 mb-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          선택하신 4장의 카드가 들려주는 이야기입니다
-        </motion.p>
-      </div>
+    <div className="max-w-6xl mx-auto px-4 py-8 relative z-10">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="text-center mb-12"
+      >
+        <h2 className="ghibli-title text-3xl md:text-4xl font-bold text-amber-700 mb-6 leading-relaxed glow-pulse">
+          당신만을 위한 특별한 이야기 ✨
+        </h2>
+        <div className="ghibli-card inline-block px-8 py-4 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
+          <p className="ghibli-text text-amber-600 text-lg">
+            4장의 카드가 전하는 따뜻한 메시지를 확인해보세요
+          </p>
+        </div>
+      </motion.div>
 
-      {/* 4-Card Spread Layout with Flip Animation */}
+      {/* 4-Card Spread Layout */}
       <motion.div 
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        {selectedCards.slice(0, 4).map((card, index) => (
-          <motion.div
-            key={`result-${card.id}-${index}`}
-            id={index === 0 ? 'current-situation-card' : undefined} // Add ID to current situation card for scrolling
-            className="group text-center relative"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ 
-              duration: 0.5, 
-              delay: 0.6 + (index * 0.15),
-              type: "spring",
-              stiffness: 100 
-            }}
-          >
-            {/* Position Badge */}
+        {selectedCards.slice(0, 4).map((card, index) => {
+          const isRevealed = revealedCards.includes(index);
+          const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+          
+          return (
             <motion.div
-              className="mb-4"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: revealedCards.includes(index) ? 1 : 0.3, y: 0 }}
-              transition={{ delay: 0.8 + (index * 0.15) }}
+              key={index}
+              className="relative"
+              initial={{ opacity: 0, rotateY: 180, y: 30 }}
+              animate={{ 
+                opacity: 1, 
+                rotateY: isRevealed ? 0 : 180,
+                y: 0
+              }}
+              transition={{ 
+                duration: 1.0, 
+                delay: index * 0.3,
+                ease: "easeOut"
+              }}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              {!isRevealed ? (
+                // Card back with Ghibli style
+                <div className="ghibli-card tarot-back rounded-xl aspect-[2/3] flex items-center justify-center border-3 border-amber-300 shadow-xl cursor-pointer relative overflow-hidden">
+                  <div className="absolute inset-3 border border-white/40 rounded-lg"></div>
+                  <div className="absolute inset-6 border border-white/20 rounded-md"></div>
+                  
+                  <div className="text-white text-center relative z-10">
+                    <div className="text-5xl mb-3 gentle-bounce">✨</div>
+                    <div className="ghibli-text text-sm font-bold tracking-wider">TAROT</div>
+                  </div>
+                  
+                  <div className="absolute inset-0 shimmer opacity-20"></div>
+                </div>
+              ) : (
+                // Card front with Ghibli style
+                <motion.div
+                  className="ghibli-card bg-white/95 backdrop-blur-sm rounded-xl border-2 border-amber-200 shadow-xl overflow-hidden"
+                  initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+                >
+                  <div className="aspect-[2/3] relative overflow-hidden">
+                    <img
+                      src={card.imageUrl}
+                      alt={card.nameKo}
+                      className="w-full h-full object-cover rounded-t-xl"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                  </div>
+                  <div className="p-6 text-center bg-gradient-to-b from-amber-50 to-white">
+                    <h3 className="ghibli-text font-bold text-amber-800 mb-2 text-xl">{card.nameKo}</h3>
+                    <p className="ghibli-text text-amber-600 text-sm mb-3 italic">{card.name}</p>
+                    <div className="ghibli-card inline-block px-4 py-2 rounded-full bg-amber-100 border border-amber-300 mb-3">
+                      <div className="ghibli-text text-amber-700 text-sm font-bold">
+                        {positions[index]}
+                      </div>
+                    </div>
+                    <div className="ghibli-text text-amber-600/80 text-xs leading-relaxed">
+                      {card.keywords.join(' • ')}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
             >
               <Badge 
                 variant="outline" 
@@ -215,13 +258,37 @@ export default function ReadingResults({
           <ScrollText className="mr-3" />
           종합 해석
         </h4>
-        
-        <motion.div 
-          className="text-gray-200 leading-relaxed space-y-6 text-lg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
-        >
+            
+            <div className="prose prose-amber max-w-none">
+              <div className="ghibli-serif text-amber-800 leading-relaxed text-lg whitespace-pre-wrap">
+                {overallReading}
+              </div>
+            </div>
+            
+            <div className="absolute inset-0 shimmer opacity-10"></div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-6 justify-center mt-12">
+            <motion.div
+              whileHover={{ scale: 1.05, y: -3 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button
+                onClick={onNewReading}
+                className="ghibli-button ghibli-text text-white font-bold py-4 px-10 rounded-full shadow-xl border-0 text-lg relative overflow-hidden group"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  🌙 새로운 모험 시작하기 🌙
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-300 to-pink-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+              </Button>
+            </motion.div>
+          </div>
+        </motion.div>
+      )}
+    </div>
+  );
+}
           {overallReading.split('\n').map((line, index) => {
             if (!line.trim()) return null;
             

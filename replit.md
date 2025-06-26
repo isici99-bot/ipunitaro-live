@@ -301,16 +301,17 @@ This is a full-stack web application for tarot card readings, featuring an inter
 - June 26, 2025. Complete Ghibli-inspired UI redesign with modern aesthetic
   - Implemented comprehensive Ghibli animation style with pastel colors and paper textures
   - Changed branding to "Ipuni's Tarot World" with warm, emotional typography
-  - Added Nanum Brush Script and Gowun Batang fonts for natural, handwritten feel
-  - Created custom CSS classes: ghibli-title, ghibli-text, ghibli-card, ghibli-button
+  - Added Nanum Brush Script, Gowun Batang, and Noto Serif KR fonts for natural feel
+  - Created custom CSS classes: ghibli-title, ghibli-text, ghibli-serif, ghibli-card, ghibli-button
   - Redesigned all components with soft gradients, rounded corners, and gentle shadows
-  - Added floating particle animations and shimmer effects throughout the interface
-  - Implemented smooth float-up and gentle-bounce animations for card appearances
-  - Updated color palette to warm amber, sage green, and sky blue tones
-  - Enhanced card selection with 3D perspective and staggered reveal animations
-  - Redesigned reading results with watercolor-style card frames and decorative elements
+  - Added floating magical particle animations (🌸🍃✨🌟🦋) and shimmer effects
+  - Implemented smooth float-up, gentle-bounce, glow-pulse, and card-reveal animations
+  - Updated color palette to warm amber, earth tones, and sky blue with watercolor effects
+  - Enhanced card selection with tarot-back design and staggered reveal animations
+  - Redesigned reading results with decorative elements and prose styling
   - Updated manifest.json with new Ghibli-inspired theme colors and branding
-  - Created immersive paper texture background with subtle gradient overlays
+  - Created immersive paper texture background with watercolor gradient overlays
+  - Replaced dark mystical theme with bright, warm, emotionally engaging Ghibli aesthetic
 
 ## User Preferences
 

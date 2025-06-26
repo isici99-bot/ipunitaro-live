@@ -19,35 +19,27 @@ export default function CardSelection({
   onSelectCard, 
   onRevealCards 
 }: CardSelectionProps) {
-  const positionNames = ['현재 상황', '장애물', '조언', '미래 결과'];
-  const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
-
   return (
-    <section className="mb-12">
-      <div className="text-center mb-8">
-        <motion.h3 
-          className="text-2xl font-semibold mb-4"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          카드를 선택해주세요
-        </motion.h3>
-        <motion.p 
-          className="text-gray-300"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-        >
-          직감에 따라 4장의 카드를 순서대로 선택해주세요
-        </motion.p>
-        <motion.div 
-          className="mt-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-        >
-          <Badge variant="secondary" className="bg-mystic-purple/50">
-            선택된 카드: {selectedCards.length}/4
+    <div className="max-w-6xl mx-auto px-4 py-8 relative z-10">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="text-center mb-8"
+      >
+        <h2 className="ghibli-title text-2xl md:text-3xl font-bold text-amber-700 mb-6 leading-relaxed">
+          {selectedCards.length === 0 && "마음이 이끄는 대로 4장의 카드를 선택해주세요 ✨"}
+          {selectedCards.length === 1 && "훌륭해요! 3장 더 선택해주세요 🌸"}
+          {selectedCards.length === 2 && "좋습니다! 2장 더 선택해주세요 🍃"}
+          {selectedCards.length === 3 && "거의 다 왔어요! 마지막 1장을 선택해주세요 🌟"}
+          {selectedCards.length === 4 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
+        </h2>
+        <div className="ghibli-card inline-block px-6 py-3 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
+          <p className="ghibli-text text-amber-600 font-medium">
+            선택한 카드: {selectedCards.length}/4
+          </p>
+        </div>
+      </motion.div>
           </Badge>
         </motion.div>
       </div>

@@ -168,30 +168,29 @@ export default function TarotReading() {
   return (
     <div className="mystical-bg min-h-screen text-white">
       {/* Header */}
-      <header className="relative p-6 text-center border-b border-gray-700/50">
-        <div className="absolute inset-0 bg-gradient-to-r from-mystic-purple/20 to-royal-purple/20"></div>
-        <div className="relative">
-          <div className="flex items-center justify-between mb-4">
+      <header className="text-center py-8 relative z-10">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-center mb-4">
             <div className="w-20"></div>
             <motion.h1 
-              className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cosmic-gold to-warm-amber bg-clip-text text-transparent"
+              className="ghibli-title text-3xl md:text-4xl font-bold text-amber-700 glow-pulse"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-sw타로
+              Ipuni's Tarot World
             </motion.h1>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex gap-2"
+              className="flex gap-3"
             >
               <Button 
                 onClick={() => setLocation('/gallery')}
                 variant="outline"
                 size="sm"
-                className="border-purple-400 text-purple-300 hover:bg-purple-400/20"
+                className="ghibli-text border-2 border-emerald-300 text-emerald-600 hover:bg-emerald-50 hover:shadow-md bg-white/80 backdrop-blur-sm rounded-full px-4 py-2"
               >
                 카드 갤러리
               </Button>
@@ -200,20 +199,15 @@ sw타로
                 onClick={() => setLocation('/reading-history')}
                 variant="outline"
                 size="sm"
-                className="border-indigo-400 text-indigo-300 hover:bg-indigo-400/20"
+                className="ghibli-text border-2 border-sky-300 text-sky-600 hover:bg-sky-50 hover:shadow-md bg-white/80 backdrop-blur-sm rounded-full px-4 py-2"
               >
                 리딩 기록
               </Button>
             </motion.div>
           </div>
-          <motion.p 
-            className="text-gray-300 mt-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            당신의 영혼을 위한 타로 리딩
-          </motion.p>
+          <p className="ghibli-text text-amber-600/80 text-sm">
+            Ipuni's Tarot World since2025 • 따뜻한 마음으로 전하는 타로 이야기
+          </p>
         </div>
       </header>
 
