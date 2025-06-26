@@ -64,7 +64,6 @@ export default function CardSelection({
               whileHover={{ scale: isSelected ? 1 : 1.08, y: isSelected ? 0 : -8 }}
               onClick={() => !isSelected && onSelectCard(card, index)}
               style={{ animationDelay: `${index * 0.03}s` }}
-              className="float-up"
             >
               <div className="ghibli-card tarot-back rounded-xl aspect-[2/3] flex items-center justify-center border-3 border-amber-300 shadow-lg relative overflow-hidden">
                 {/* Decorative patterns */}

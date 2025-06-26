@@ -185,7 +185,6 @@ export default function TarotReading() {
               delay: Math.random() * 3,
               ease: "easeInOut",
             }}
-            className="particle-float"
           >
             {['🌸', '🍃', '✨', '🌟', '🦋'][Math.floor(Math.random() * 5)]}
           </motion.div>

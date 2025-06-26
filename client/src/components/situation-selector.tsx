@@ -69,7 +69,6 @@ export default function SituationSelector({
             whileHover={{ scale: 1.05, y: -8 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => onSelectSituation(key as ReadingSituation)}
-            className="float-up"
             style={{ animationDelay: `${index * 0.15}s` }}
           >
             <Card className={`ghibli-card h-full transition-all duration-500 border-2 relative overflow-hidden ${
