@@ -66,13 +66,43 @@ ${cardInfo}
   }
 }
 
-// 기존 해석 시스템을 폴백으로 사용
+// 향상된 자연스러운 한국어 해석 시스템
 function generateFallbackReading(cards: SelectedCard[]): string {
-  let interpretation = "**종합 메시지**\n\n";
-  interpretation += `지금 당신은 ${cards[0].uprightMeaning}의 시기에 있어요. 비록 ${cards[1].uprightMeaning}과 같은 어려움이 있지만, 이것은 더 나은 내일을 위한 소중한 배움의 과정입니다. `;
-  interpretation += `당신에게 필요한 답은 ${cards[2].uprightMeaning} 안에 숨어 있어요. ${cards[2].uprightInterpretation.split('.')[0]}시면 길이 보일 거예요. `;
-  interpretation += `이러한 깨달음을 마음에 품고 행동한다면, ${cards[3].uprightMeaning}이 가져다주는 ${cards[3].uprightInterpretation.split('.')[0]}는 새로운 장이 펼쳐질 것입니다.\n\n`;
-  interpretation += "타로는 당신 마음 깊은 곳에 이미 알고 있는 답을 일깨워주는 거울이에요. 카드가 전하는 메시지를 마음에 새기고, 당신만의 길을 용기 있게 걸어가세요.";
+  const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+  
+  let interpretation = "**타로가 전하는 마음의 이야기**\n\n";
+  
+  // 각 카드별 자연스러운 해석
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const position = positions[i];
+    
+    interpretation += `**${position}: ${card.nameKo}**\n`;
+    
+    switch (i) {
+      case 0: // 현재 상황
+        interpretation += `${card.uprightMeaning}의 에너지가 당신을 감싸고 있어요. `;
+        interpretation += `지금 이 순간, ${card.keywords.slice(0, 2).join('과 ')}이 당신의 삶에 중요한 의미를 가져다주고 있습니다.\n\n`;
+        break;
+      case 1: // 장애물
+        interpretation += `${card.uprightMeaning}가 앞길을 가로막고 있지만, 이는 성장을 위한 소중한 기회입니다. `;
+        interpretation += `어둠 속에서도 빛나는 희망의 씨앗이 당신 안에 있어요.\n\n`;
+        break;
+      case 2: // 조언
+        interpretation += `${card.uprightMeaning}의 지혜가 길을 밝혀줄 거예요. `;
+        interpretation += `${card.keywords[0]}을 마음에 품고, 용기를 내어 한 걸음씩 나아가세요.\n\n`;
+        break;
+      case 3: // 미래 결과
+        interpretation += `${card.uprightMeaning}이 가져다줄 아름다운 변화가 기다리고 있어요. `;
+        interpretation += `이 여정을 통해 더욱 성숙하고 지혜로운 자신을 발견하게 될 것입니다.\n\n`;
+        break;
+    }
+  }
+  
+  interpretation += "**마음으로 전하는 메시지**\n\n";
+  interpretation += "타로는 당신 마음 깊은 곳의 지혜를 일깨워주는 거울입니다. ";
+  interpretation += "지금 이 순간도, 앞으로 펼쳐질 내일도 모두 당신이 만들어가는 소중한 이야기예요. ";
+  interpretation += "카드가 전해주는 따뜻한 메시지를 마음에 새기고, 자신만의 길을 걸어가세요. ✨";
   
   return interpretation;
 }
