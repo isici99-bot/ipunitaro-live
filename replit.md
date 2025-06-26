@@ -312,6 +312,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Updated manifest.json with new Ghibli-inspired theme colors and branding
   - Created immersive paper texture background with watercolor gradient overlays
   - Replaced dark mystical theme with bright, warm, emotionally engaging Ghibli aesthetic
+  - Removed card gallery and reading history navigation buttons from welcome section for cleaner interface
 
 ## User Preferences
 
