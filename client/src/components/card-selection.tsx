@@ -38,7 +38,7 @@ export default function CardSelection({
       </motion.div>
 
       <motion.div 
-        className="grid grid-cols-3 gap-6 max-w-4xl mx-auto mb-8"
+        className="grid grid-cols-3 gap-8 max-w-4xl mx-auto mb-8 px-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.3 }}
@@ -54,16 +54,16 @@ export default function CardSelection({
                   ? 'pointer-events-none' 
                   : 'hover:scale-105 hover:shadow-xl hover:-translate-y-2'
               }`}
-              initial={{ opacity: 0, y: 30, rotateY: 10 }}
-              animate={{ opacity: 1, y: 0, rotateY: 0 }}
+              initial={{ opacity: 0, y: 30, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ 
-                delay: index * 0.03, 
-                duration: 0.8,
+                delay: index * 0.1, 
+                duration: 0.6,
                 ease: "easeOut"
               }}
-              whileHover={{ scale: isSelected ? 1 : 1.08, y: isSelected ? 0 : -8 }}
+              whileHover={{ scale: isSelected ? 1 : 1.05, y: isSelected ? 0 : -8 }}
               onClick={() => !isSelected && onSelectCard(card, index)}
-              style={{ animationDelay: `${index * 0.03}s`, perspective: '1000px' }}
+              style={{ perspective: '1000px' }}
             >
               <motion.div
                 className="relative w-full h-full"
@@ -78,7 +78,7 @@ export default function CardSelection({
               >
                 {/* Card Back */}
                 <div 
-                  className="absolute inset-0 ghibli-card tarot-back rounded-xl aspect-[2/3] flex items-center justify-center border-3 border-amber-300 shadow-lg overflow-hidden"
+                  className="w-full aspect-[2/3] ghibli-card tarot-back rounded-xl flex items-center justify-center border-3 border-amber-300 shadow-lg overflow-hidden"
                   style={{ backfaceVisibility: 'hidden' }}
                 >
                   {/* Decorative patterns */}
@@ -96,7 +96,7 @@ export default function CardSelection({
 
                 {/* Card Front */}
                 <div 
-                  className="absolute inset-0 rounded-xl aspect-[2/3] shadow-lg overflow-hidden"
+                  className="absolute inset-0 w-full aspect-[2/3] rounded-xl shadow-lg overflow-hidden"
                   style={{ 
                     backfaceVisibility: 'hidden',
                     transform: 'rotateY(180deg)'
