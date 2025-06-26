@@ -316,6 +316,8 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Kept only the main "마법의 여행 시작하기" button for single call-to-action approach
   - Simplified header by removing top navigation buttons
   - Added random tarot card display on welcome page that changes on each visit for visual engagement
+  - Limited card selection screen to 9 randomly chosen cards in 3x3 grid for better visual clarity
+  - Implemented card flip animation when selecting cards to reveal tarot images
 
 ## User Preferences
 

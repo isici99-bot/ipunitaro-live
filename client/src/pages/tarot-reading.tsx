@@ -40,8 +40,9 @@ export default function TarotReading() {
   const handleQuestionSubmit = (question: string, category: string) => {
     setUserQuestion(question);
     setQuestionCategory(category);
-    // 질문이 있으면 바로 카드 선택으로
-    setShuffledDeck(shuffleCards(TAROT_CARDS));
+    // 질문이 있으면 바로 카드 선택으로 (9장만 랜덤 선택)
+    const shuffled = shuffleCards(TAROT_CARDS);
+    setShuffledDeck(shuffled.slice(0, 9));
     setCurrentStep('selection');
   };
 
@@ -55,7 +56,8 @@ export default function TarotReading() {
   const handleCategorySelect = (category: string) => {
     setUserQuestion(`${category} 관련 질문`);
     setQuestionCategory(category);
-    setShuffledDeck(shuffleCards(TAROT_CARDS));
+    const shuffled = shuffleCards(TAROT_CARDS);
+    setShuffledDeck(shuffled.slice(0, 9));
     setCurrentStep('selection');
   };
 
@@ -63,7 +65,7 @@ export default function TarotReading() {
     if (!selectedSituation) return;
     
     const shuffled = shuffleCards(TAROT_CARDS);
-    setShuffledDeck(shuffled);
+    setShuffledDeck(shuffled.slice(0, 9));
     setCurrentStep('selection');
   };
 
