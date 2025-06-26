@@ -52,7 +52,7 @@ export default function ReadingResults({
   const renderInterpretationWithCards = (interpretation: string, cards: SelectedCard[]) => {
     const lines = interpretation.split('\n');
     const result: React.ReactNode[] = [];
-    const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+    const positions = ['현재 상황', '장애물', '조언', '미래 결과', '마음으로 전하는 메시지'];
     
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
@@ -70,13 +70,20 @@ export default function ReadingResults({
       // Check if this line is a card name
       else if (cards.find(card => card.nameKo === line.trim())) {
         const cardMatch = cards.find(card => card.nameKo === line.trim())!;
+        // Check if we're in the "마음으로 전하는 메시지" section for larger images
+        const isInMessageSection = i > 0 && lines.slice(0, i).some(prevLine => 
+          prevLine.trim() === '마음으로 전하는 메시지'
+        );
+        
         result.push(
-          <div key={i} className="flex items-center justify-center gap-3 my-6">
+          <div key={i} className="flex items-center justify-center gap-4 my-6">
             <span className="text-xl font-semibold text-amber-800">{line}</span>
             <img 
               src={cardMatch.imageUrl} 
               alt={cardMatch.nameKo}
-              className="w-8 h-12 object-cover rounded border border-amber-200 shadow-sm cursor-pointer hover:scale-110 transition-transform duration-200"
+              className={`object-cover rounded border border-amber-200 shadow-sm cursor-pointer hover:scale-110 transition-transform duration-200 ${
+                isInMessageSection ? 'w-12 h-18' : 'w-8 h-12'
+              }`}
               onClick={() => handleImageClick(cardMatch)}
             />
           </div>
