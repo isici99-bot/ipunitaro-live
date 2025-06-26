@@ -82,7 +82,7 @@ export default function ReadingResults({
               src={cardMatch.imageUrl} 
               alt={cardMatch.nameKo}
               className={`object-cover rounded border border-amber-200 shadow-sm cursor-pointer hover:scale-110 transition-transform duration-200 ${
-                isInMessageSection ? 'w-12 h-18' : 'w-8 h-12'
+                isInMessageSection ? 'w-16 h-24' : 'w-12 h-18'
               }`}
               onClick={() => handleImageClick(cardMatch)}
             />

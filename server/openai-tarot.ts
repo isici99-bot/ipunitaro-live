@@ -101,12 +101,6 @@ function generateFallbackReading(cards: SelectedCard[]): string {
   
   interpretation += "마음으로 전하는 메시지\n\n";
   
-  // Add card names for proper image display
-  cards.forEach(card => {
-    interpretation += `${card.nameKo}\n`;
-  });
-  interpretation += "\n";
-  
   // 종합 해석 생성
   const currentSituation = cards[0].uprightMeaning;
   const obstacle = cards[1].uprightMeaning;
