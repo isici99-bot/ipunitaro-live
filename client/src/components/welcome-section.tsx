@@ -28,7 +28,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
     // Generate a new random card on each visit
     setRandomCard(getRandomWelcomeCard());
 
-    // Set up automatic card rotation every 3 seconds
+    // Set up automatic card rotation every 9 seconds
     const interval = setInterval(() => {
       setIsFlipping(true);
       
@@ -36,8 +36,8 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
       setTimeout(() => {
         setRandomCard(getRandomWelcomeCard());
         setIsFlipping(false);
-      }, 400); // Half of the flip duration
-    }, 3000);
+      }, 800); // Half of the flip duration
+    }, 9000);
 
     return () => clearInterval(interval);
   }, []);
@@ -91,7 +91,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
                 rotateY: isFlipping ? 180 : 0 
               }}
               transition={{ 
-                duration: 0.8,
+                duration: 1.6,
                 ease: "easeInOut"
               }}
             >
