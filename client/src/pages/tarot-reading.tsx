@@ -300,10 +300,15 @@ sw타로
       </main>
 
       {/* Footer */}
-      <footer className="mt-16 py-8 border-t border-gray-700/50 text-center text-gray-400">
-        <div className="container mx-auto px-4">
-          <p className="mb-2">sw tarot</p>
-          <p className="text-sm">© since2025 sw타로. 모든 해석은 전통적인 타로 의미를 바탕으로 합니다.</p>
+      <footer className="mt-20 py-12 relative z-10">
+        <div className="container mx-auto px-4 text-center">
+          <div className="ghibli-card bg-white/90 backdrop-blur-sm rounded-2xl border-2 border-amber-200 shadow-lg py-8 px-6 inline-block">
+            <p className="ghibli-title text-2xl text-amber-700 mb-3">Ipuni's Tarot World</p>
+            <p className="ghibli-text text-amber-600/80 text-sm leading-relaxed">
+              © since2025 Ipuni's Tarot World<br/>
+              모든 이야기는 따뜻한 마음과 전통적인 타로 의미를 바탕으로 전해집니다 ✨
+            </p>
+          </div>
         </div>
       </footer>
     </div>
