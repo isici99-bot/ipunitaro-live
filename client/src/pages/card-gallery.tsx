@@ -1,14 +1,13 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import { useState } from "react";
 import type { TarotCard } from "@shared/schema";
 import ImageModal from "@/components/image-modal";
 
 export default function CardGallery() {
-  const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
   const [, setLocation] = useLocation();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
@@ -81,7 +80,7 @@ export default function CardGallery() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05, duration: 0.5 }}
               whileHover={{ scale: 1.05 }}
-              onClick={() => setSelectedCard(card)}
+              onClick={() => handleImageClick(card)}
             >
               <div className="bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl p-4 border border-purple-500/30 backdrop-blur-sm">
                 <div className="rounded-xl aspect-[3/4] shadow-lg mb-3 overflow-hidden">
@@ -130,58 +129,14 @@ export default function CardGallery() {
         </motion.div>
       </main>
 
-      {/* Full Screen Modal */}
-      <AnimatePresence>
-        {selectedCard && (
-          <motion.div
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedCard(null)}
-          >
-            <motion.div
-              className="relative max-w-2xl max-h-[90vh] bg-gradient-to-br from-mystic-purple/30 to-royal-purple/20 rounded-2xl border border-purple-500/30 backdrop-blur-sm overflow-hidden"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedCard(null)}
-                className="absolute top-4 right-4 z-10 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors"
-              >
-                <X size={24} />
-              </button>
-
-              {/* Card Image */}
-              <div className="aspect-[2/3] max-h-[70vh] overflow-hidden">
-                <img
-                  src={selectedCard.imageUrl}
-                  alt={selectedCard.nameKo}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Card Info */}
-              <div className="p-6">
-                <h2 className="text-2xl font-bold text-cosmic-gold mb-2">
-                  {selectedCard.nameKo}
-                </h2>
-                <p className="text-gray-300 text-lg mb-4">
-                  {selectedCard.name}
-                </p>
-                <div className="bg-black/30 rounded-lg p-4">
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    {selectedCard.uprightInterpretation}
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Image Modal */}
+      <ImageModal
+        isOpen={modalImage.isOpen}
+        onClose={closeModal}
+        imageUrl={modalImage.imageUrl}
+        cardName={modalImage.cardName}
+        cardMeaning={modalImage.cardMeaning}
+      />
     </div>
   );
 }

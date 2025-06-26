@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { getRandomWelcomeCard } from "@/lib/welcome-cards";
 import { useState, useEffect } from "react";
+import ImageModal from "./image-modal";
 
 
 interface WelcomeSectionProps {
@@ -10,11 +11,35 @@ interface WelcomeSectionProps {
 
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
+  const [modalImage, setModalImage] = useState<{
+    isOpen: boolean;
+    imageUrl: string;
+    cardName: string;
+    cardMeaning: string;
+  }>({
+    isOpen: false,
+    imageUrl: '',
+    cardName: '',
+    cardMeaning: ''
+  });
 
   useEffect(() => {
     // Generate a new random card on each visit
     setRandomCard(getRandomWelcomeCard());
   }, []);
+
+  const handleImageClick = () => {
+    setModalImage({
+      isOpen: true,
+      imageUrl: randomCard.image,
+      cardName: randomCard.nameKo,
+      cardMeaning: randomCard.name
+    });
+  };
+
+  const closeModal = () => {
+    setModalImage(prev => ({ ...prev, isOpen: false }));
+  };
 
   return (
     <div className="text-center py-16 px-4 relative z-10">
@@ -44,7 +69,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.0, delay: 0.5 }}
         >
-          <div className="relative">
+          <div className="relative cursor-pointer group" onClick={handleImageClick}>
             <motion.img
               src={randomCard.image}
               alt={randomCard.nameKo}
@@ -52,6 +77,11 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
               whileHover={{ scale: 1.05, y: -10 }}
               transition={{ duration: 0.3 }}
             />
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
+                <div className="text-white text-2xl">🔍</div>
+              </div>
+            </div>
           </div>
         </motion.div>
         
