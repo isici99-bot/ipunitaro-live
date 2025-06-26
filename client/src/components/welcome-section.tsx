@@ -9,6 +9,13 @@ interface WelcomeSectionProps {
 }
 
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
+  const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
+
+  useEffect(() => {
+    // Generate a new random card on each visit
+    setRandomCard(getRandomWelcomeCard());
+  }, []);
+
   return (
     <div className="text-center py-16 px-4 relative z-10">
       <div className="max-w-4xl mx-auto">
@@ -30,11 +37,39 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           마법 같은 4장의 카드로 알아보는 당신의 이야기
         </motion.h2>
         
+        {/* Random Tarot Card Display */}
+        <motion.div
+          className="mb-8 flex justify-center"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.0, delay: 0.5 }}
+        >
+          <div className="relative">
+            <motion.img
+              src={randomCard.image}
+              alt={randomCard.nameKo}
+              className="w-48 h-auto rounded-2xl shadow-2xl ghibli-card"
+              whileHover={{ scale: 1.05, y: -10 }}
+              transition={{ duration: 0.3 }}
+            />
+            <motion.div
+              className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              <p className="ghibli-text text-amber-700 font-medium text-sm">
+                {randomCard.nameKo}
+              </p>
+            </motion.div>
+          </div>
+        </motion.div>
+        
         <motion.p 
           className="ghibli-text text-amber-700/80 mb-8 max-w-2xl mx-auto leading-relaxed text-lg"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          transition={{ duration: 0.8, delay: 0.9 }}
         >
           따뜻한 바람이 불어오는 언덕에서, 신비로운 타로카드들이 당신을 기다리고 있어요.
           현재 상황, 장애물, 조언, 그리고 미래의 결과를 함께 확인해보세요.
@@ -43,7 +78,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.8, delay: 1.1 }}
           whileHover={{ scale: 1.05, y: -5 }}
           whileTap={{ scale: 0.95 }}
           className="mb-12"
@@ -55,10 +90,6 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
             <span className="relative z-10">🌟 마법의 여행 시작하기 🌟</span>
           </Button>
         </motion.div>
-
-
-
-
       </div>
     </div>
   );
