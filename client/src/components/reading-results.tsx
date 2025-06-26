@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
 import { SelectedCard } from "@shared/schema";
 import { useState, useEffect } from "react";
+import ImageModal from "./image-modal";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -21,6 +22,30 @@ export default function ReadingResults({
 }: ReadingResultsProps) {
   const [revealedCards, setRevealedCards] = useState<number[]>([]);
   const [isRevealing, setIsRevealing] = useState(true);
+  const [modalImage, setModalImage] = useState<{
+    isOpen: boolean;
+    imageUrl: string;
+    cardName: string;
+    cardMeaning: string;
+  }>({
+    isOpen: false,
+    imageUrl: '',
+    cardName: '',
+    cardMeaning: ''
+  });
+
+  const handleImageClick = (card: SelectedCard) => {
+    setModalImage({
+      isOpen: true,
+      imageUrl: card.imageUrl,
+      cardName: card.nameKo,
+      cardMeaning: card.uprightMeaning
+    });
+  };
+
+  const closeModal = () => {
+    setModalImage(prev => ({ ...prev, isOpen: false }));
+  };
 
   useEffect(() => {
     if (selectedCards.length === 4) {
@@ -106,14 +131,22 @@ export default function ReadingResults({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
                 >
-                  <div className="aspect-[2/3] relative overflow-hidden">
+                  <div 
+                    className="aspect-[2/3] relative overflow-hidden cursor-pointer group"
+                    onClick={() => handleImageClick(card)}
+                  >
                     <img
                       src={card.imageUrl}
                       alt={card.nameKo}
-                      className="w-full h-full object-cover rounded-t-xl"
+                      className="w-full h-full object-cover rounded-t-xl group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent group-hover:from-black/10 transition-all duration-300"></div>
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
+                        <div className="text-white text-xl">🔍</div>
+                      </div>
+                    </div>
                   </div>
                   <div className="p-6 text-center bg-gradient-to-b from-amber-50 to-white">
                     <h3 className="ghibli-text font-bold text-amber-800 mb-2 text-xl">{card.nameKo}</h3>
@@ -179,6 +212,15 @@ export default function ReadingResults({
           </div>
         </motion.div>
       )}
+
+      {/* Image Modal */}
+      <ImageModal
+        isOpen={modalImage.isOpen}
+        onClose={closeModal}
+        imageUrl={modalImage.imageUrl}
+        cardName={modalImage.cardName}
+        cardMeaning={modalImage.cardMeaning}
+      />
     </div>
   );
 }

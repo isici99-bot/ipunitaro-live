@@ -5,10 +5,35 @@ import { ArrowLeft, X } from "lucide-react";
 import { useLocation } from "wouter";
 import { useState } from "react";
 import type { TarotCard } from "@shared/schema";
+import ImageModal from "@/components/image-modal";
 
 export default function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
   const [, setLocation] = useLocation();
+  const [modalImage, setModalImage] = useState<{
+    isOpen: boolean;
+    imageUrl: string;
+    cardName: string;
+    cardMeaning: string;
+  }>({
+    isOpen: false,
+    imageUrl: '',
+    cardName: '',
+    cardMeaning: ''
+  });
+
+  const handleImageClick = (card: TarotCard) => {
+    setModalImage({
+      isOpen: true,
+      imageUrl: card.imageUrl,
+      cardName: card.nameKo,
+      cardMeaning: card.uprightMeaning
+    });
+  };
+
+  const closeModal = () => {
+    setModalImage(prev => ({ ...prev, isOpen: false }));
+  };
 
   return (
     <div className="mystical-bg min-h-screen text-white">
