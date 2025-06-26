@@ -117,7 +117,10 @@ const CARD_VARIATIONS = {
   tenOfSwords: [tenOfSwordsImage1, tenOfSwordsImage2],
   // Minor Arcana - Pentacles
   aceOfPentacles: [aceOfPentaclesImage],
-  sevenOfPentacles: [sevenOfPentaclesImage]
+  sevenOfPentacles: [sevenOfPentaclesImage],
+  // Additional Cards
+  twoOfWands: [aceOfWandsImage1], // Using placeholder until proper image is added
+  twoOfCups: [aceOfCupsImage1] // Using placeholder until proper image is added
 };
 
 // Function to randomly select a card variation
@@ -638,19 +641,6 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "미래에 대한 두려움이나 계획 부족으로 망설이는 상황입니다. 보다 구체적인 목표를 설정하고 실행력을 기르는 것이 필요합니다.",
     keywords: ["계획", "미래 전망", "개인적 힘", "의지", "방향"],
     imageUrl: getRandomCardImage('twoOfWands')
-  },
-  {
-    id: 58,
-    name: "Three of Wands",
-    nameKo: "완드의 3",
-    suit: "wands",
-    type: "minor",
-    uprightMeaning: "확장, 장거리 전망, 무역",
-    reversedMeaning: "지연, 좌절, 계획 실패",
-    uprightInterpretation: "사업이나 프로젝트가 확장되고 있는 긍정적인 시기입니다. 장거리 계획이나 해외 관련 일에서 좋은 기회가 찾아올 수 있습니다.",
-    reversedInterpretation: "예상했던 확장이나 진전이 지연되고 있는 상황입니다. 인내심을 갖고 다른 접근 방법을 모색해 보는 것이 좋겠습니다.",
-    keywords: ["확장", "장거리 전망", "무역", "기회", "성장"],
-    imageUrl: getRandomCardImage('threeOfWands')
   },
 
   // Additional Minor Arcana - Cups Suit
