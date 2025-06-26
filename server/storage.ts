@@ -9,6 +9,7 @@ export interface IStorage {
   createTarotReading(reading: InsertTarotReading): Promise<TarotReading>;
   getTarotReadings(userId?: number): Promise<TarotReading[]>;
   getTarotReadingsByUserAndSituation(userId?: number, situation?: string): Promise<TarotReading[]>;
+  clearAllTarotReadings(): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -54,9 +55,13 @@ export class DatabaseStorage implements IStorage {
 
   async getTarotReadings(userId?: number): Promise<TarotReading[]> {
     if (userId) {
-      return await db.select().from(tarotReadings).where(eq(tarotReadings.userId, userId));
+      return await db.select().from(tarotReadings).where(eq(tarotReadings.userId, userId)).orderBy(desc(tarotReadings.createdAt)).limit(30);
     }
-    return await db.select().from(tarotReadings);
+    return await db.select().from(tarotReadings).orderBy(desc(tarotReadings.createdAt)).limit(30);
+  }
+
+  async clearAllTarotReadings(): Promise<void> {
+    await db.delete(tarotReadings);
   }
 }
 

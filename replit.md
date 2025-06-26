@@ -295,6 +295,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added direct category selection functionality: users can click any of 6 categories to skip question input and go straight to card selection
   - Enhanced reading history to display comprehensive interpretation and allow tarot card viewing
   - Added question content display in reading history and limited results to maximum 30 records
+  - Added reading history clear button with confirmation dialog
 
 ## User Preferences
 

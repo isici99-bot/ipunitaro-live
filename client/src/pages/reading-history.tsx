@@ -1,14 +1,17 @@
 import { motion } from "framer-motion";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Calendar, Eye } from "lucide-react";
+import { ArrowLeft, Calendar, Eye, Trash2 } from "lucide-react";
 import { useLocation } from "wouter";
-import { getQueryFn } from "@/lib/queryClient";
+import { getQueryFn, apiRequest } from "@/lib/queryClient";
 import { TarotReading } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ReadingHistory() {
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
   
   const { data: readings, isLoading } = useQuery({
     queryKey: ['/api/tarot/readings'],
@@ -16,6 +19,34 @@ export default function ReadingHistory() {
   });
 
   const readingsArray = Array.isArray(readings) ? readings.slice(0, 30) : []; // 최대 30개만 표시
+
+  // 리딩 기록 초기화 뮤테이션
+  const clearReadingsMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiRequest("DELETE", "/api/tarot/readings");
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/tarot/readings'] });
+      toast({
+        title: "초기화 완료",
+        description: "모든 리딩 기록이 삭제되었습니다.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "오류 발생",
+        description: "리딩 기록 삭제 중 오류가 발생했습니다.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleClearReadings = () => {
+    if (window.confirm("정말로 모든 리딩 기록을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.")) {
+      clearReadingsMutation.mutate();
+    }
+  };
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('ko-KR', {
@@ -45,7 +76,18 @@ export default function ReadingHistory() {
             <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-cosmic-gold to-warm-amber bg-clip-text text-transparent">
               리딩 기록
             </h1>
-            <div className="w-20"></div>
+            {readingsArray.length > 0 && (
+              <Button 
+                onClick={handleClearReadings}
+                disabled={clearReadingsMutation.isPending}
+                variant="outline"
+                size="sm"
+                className="border-red-400 text-red-300 hover:bg-red-400/20"
+              >
+                <Trash2 className="mr-2 h-4 w-4" />
+                {clearReadingsMutation.isPending ? "삭제 중..." : "기록 초기화"}
+              </Button>
+            )}
           </div>
           <p className="text-gray-300">
             지금까지의 타로 리딩 기록을 확인해보세요
