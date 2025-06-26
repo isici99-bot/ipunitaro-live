@@ -84,6 +84,22 @@ export default function TarotReading() {
     setSelectedCards(prev => [...prev, selectedCard]);
   };
 
+  const aiInterpretationMutation = useMutation({
+    mutationFn: async ({ cards, userQuestion, situation }: { cards: SelectedCard[], userQuestion?: string, situation?: string }) => {
+      const response = await fetch("/api/tarot/ai-interpretation", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ cards, userQuestion, situation }),
+      });
+      if (!response.ok) {
+        throw new Error("Failed to generate AI interpretation");
+      }
+      return response.json();
+    },
+  });
+
   const saveReadingMutation = useMutation({
     mutationFn: async (readingData: any) => {
       const response = await fetch("/api/tarot/reading", {
