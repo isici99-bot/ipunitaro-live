@@ -296,7 +296,8 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced reading history to display comprehensive interpretation and allow tarot card viewing
   - Added question content display in reading history and limited results to maximum 30 records
   - Added reading history clear button with confirmation dialog
-  - Updated all branding from "sw타로" to "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉" with elegant cursive styling
+  - Updated all branding from "sw타로" to "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓽" with elegant cursive styling
+  - Removed analytics system and statistics page to simplify the app
 
 ## User Preferences
 

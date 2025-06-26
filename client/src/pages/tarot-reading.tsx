@@ -15,7 +15,7 @@ import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReadi
 import { apiRequest } from "@/lib/queryClient";
 import { useSubscription } from "@/hooks/use-subscription";
 
-import { useReadingAnalytics } from "@/hooks/use-reading-analytics";
+
 import { useToast } from "@/hooks/use-toast";
 
 type AppStep = 'welcome' | 'question' | 'situation' | 'selection' | 'results';
@@ -30,7 +30,7 @@ export default function TarotReading() {
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
-  const { addReading } = useReadingAnalytics();
+
   const { toast } = useToast();
 
   const startReading = () => {
@@ -130,12 +130,7 @@ export default function TarotReading() {
       createdAt: timestamp,
     };
     
-    // Add to analytics
-    addReading({
-      cards: selectedCards,
-      situation: situation,
-      timestamp
-    });
+
     
     saveReadingMutation.mutate(readingData);
   };
@@ -200,14 +195,7 @@ sw타로
               >
                 카드 갤러리
               </Button>
-              <Button 
-                onClick={() => setLocation('/analytics')}
-                variant="outline"
-                size="sm"
-                className="border-green-400 text-green-300 hover:bg-green-400/20"
-              >
-                통계
-              </Button>
+
               <Button 
                 onClick={() => setLocation('/reading-history')}
                 variant="outline"
