@@ -50,21 +50,21 @@ export default function ImageModal({ isOpen, onClose, imageUrl, cardName, cardMe
             </button>
 
             {/* Image */}
-            <div className="relative bg-white rounded-2xl overflow-hidden shadow-2xl">
+            <div className="bg-white rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src={imageUrl}
                 alt={cardName || "타로 카드"}
-                className="w-full h-auto max-h-[80vh] object-contain"
+                className="w-full h-auto max-h-[70vh] object-contain"
               />
               
-              {/* Card info overlay */}
+              {/* Card info below image */}
               {cardName && (
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
-                  <h3 className="text-white text-2xl font-bold mb-2 ghibli-title">
+                <div className="p-6 bg-gradient-to-b from-amber-50 to-white">
+                  <h3 className="text-amber-800 text-2xl font-bold mb-2 ghibli-title text-center">
                     {cardName}
                   </h3>
                   {cardMeaning && (
-                    <p className="text-amber-200 text-lg ghibli-text">
+                    <p className="text-amber-600 text-lg ghibli-text text-center">
                       {cardMeaning}
                     </p>
                   )}
