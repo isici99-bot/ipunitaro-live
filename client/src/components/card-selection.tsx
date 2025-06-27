@@ -16,14 +16,14 @@ export default function CardSelection({
   onRevealCards 
 }: CardSelectionProps) {
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 relative z-10">
+    <div className="max-w-6xl mx-auto px-4 py-2 relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="text-center mb-8"
+        className="text-center mb-4"
       >
-        <h2 className="ghibli-title text-2xl md:text-3xl font-bold text-amber-700 mb-6 leading-relaxed">
+        <h2 className="ghibli-title text-2xl md:text-3xl font-bold text-amber-700 mb-3 leading-relaxed">
           {selectedCards.length === 0 && "마음이 이끄는 대로 4장의 카드를 선택해주세요 ✨"}
           {selectedCards.length === 1 && "훌륭해요! 3장 더 선택해주세요 🌸"}
           {selectedCards.length === 2 && "좋습니다! 2장 더 선택해주세요 🍃"}
@@ -38,7 +38,7 @@ export default function CardSelection({
       </motion.div>
 
       <motion.div 
-        className="grid grid-cols-3 gap-6 max-w-5xl mx-auto mb-8 px-6"
+        className="grid grid-cols-3 gap-4 max-w-5xl mx-auto mb-4 px-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.3 }}
