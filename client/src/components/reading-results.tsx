@@ -143,7 +143,7 @@ export default function ReadingResults({
 
       {/* 4-Card Spread Layout */}
       <motion.div 
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 max-w-7xl mx-auto"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
@@ -207,15 +207,15 @@ export default function ReadingResults({
                       </div>
                     </div>
                   </div>
-                  <div className="p-6 text-center bg-gradient-to-b from-amber-50 to-white">
-                    <h3 className="ghibli-text font-bold text-amber-800 mb-2 text-xl">{card.nameKo}</h3>
-                    <p className="ghibli-text text-amber-600 text-sm mb-3 italic">{card.name}</p>
-                    <div className="ghibli-card inline-block px-4 py-2 rounded-full bg-amber-100 border border-amber-300 mb-3">
-                      <div className="ghibli-text text-amber-700 text-sm font-bold">
+                  <div className="p-8 text-center bg-gradient-to-b from-amber-50 to-white">
+                    <h3 className="ghibli-text font-bold text-amber-800 mb-3 text-2xl">{card.nameKo}</h3>
+                    <p className="ghibli-text text-amber-600 text-base mb-4 italic">{card.name}</p>
+                    <div className="ghibli-card inline-block px-5 py-3 rounded-full bg-amber-100 border border-amber-300 mb-4">
+                      <div className="ghibli-text text-amber-700 text-base font-bold">
                         {positions[index]}
                       </div>
                     </div>
-                    <div className="ghibli-text text-amber-600/80 text-xs leading-relaxed">
+                    <div className="ghibli-text text-amber-600/80 text-sm leading-relaxed">
                       {card.keywords.join(' • ')}
                     </div>
                   </div>
