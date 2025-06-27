@@ -52,15 +52,20 @@ export default function ReadingResults({
   const renderInterpretationWithCards = (interpretation: string, cards: SelectedCard[]) => {
     const lines = interpretation.split('\n');
     const result: React.ReactNode[] = [];
-    const positions = ['현재 상황', '장애물', '조언', '미래 결과', '마음으로 전하는 메시지'];
     
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
+    // Find the start of "마음으로 전하는 메시지" section
+    const messageStartIndex = lines.findIndex(line => line.trim() === '마음으로 전하는 메시지');
+    
+    // If the section exists, only process lines from that section onwards
+    const linesToProcess = messageStartIndex >= 0 ? lines.slice(messageStartIndex) : lines;
+    
+    for (let i = 0; i < linesToProcess.length; i++) {
+      const line = linesToProcess[i];
       
-      // Check if this line is a position header
-      if (positions.includes(line.trim())) {
+      // Check if this line is the "마음으로 전하는 메시지" header
+      if (line.trim() === '마음으로 전하는 메시지') {
         result.push(
-          <div key={i} className="text-center my-8 pt-6 border-t-2 border-amber-200 first:border-t-0 first:pt-0">
+          <div key={i} className="text-center my-8 pt-6">
             <h4 className="text-2xl font-bold text-amber-900 ghibli-title">
               {line}
             </h4>
@@ -70,10 +75,6 @@ export default function ReadingResults({
       // Check if this line is a card name
       else if (cards.find(card => card.nameKo === line.trim())) {
         const cardMatch = cards.find(card => card.nameKo === line.trim())!;
-        // Check if we're in the "마음으로 전하는 메시지" section for larger images
-        const isInMessageSection = i > 0 && lines.slice(0, i).some(prevLine => 
-          prevLine.trim() === '마음으로 전하는 메시지'
-        );
         
         result.push(
           <div key={i} className="flex items-center justify-center gap-4 my-6">
@@ -81,9 +82,7 @@ export default function ReadingResults({
             <img 
               src={cardMatch.imageUrl} 
               alt={cardMatch.nameKo}
-              className={`object-cover rounded border border-amber-200 shadow-sm cursor-pointer hover:scale-110 transition-transform duration-200 ${
-                isInMessageSection ? 'w-24 h-36' : 'w-20 h-30'
-              }`}
+              className="w-24 h-36 object-cover rounded border border-amber-200 shadow-sm cursor-pointer hover:scale-110 transition-transform duration-200"
               onClick={() => handleImageClick(cardMatch)}
             />
           </div>
@@ -217,6 +216,9 @@ export default function ReadingResults({
                     </div>
                     <div className="ghibli-text text-amber-600/80 text-sm leading-relaxed">
                       {card.keywords.join(' • ')}
+                    </div>
+                    <div className="ghibli-text text-amber-700 text-xs mt-3 px-2 leading-relaxed">
+                      {card.uprightInterpretation}
                     </div>
                   </div>
                 </motion.div>
