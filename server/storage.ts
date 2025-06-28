@@ -1,6 +1,6 @@
 import { users, tarotReadings, type User, type UpsertUser, type TarotReading, type InsertTarotReading } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and, SQL } from "drizzle-orm";
 
 export interface IStorage {
   // User operations for Replit Auth
@@ -43,25 +43,36 @@ export class DatabaseStorage implements IStorage {
     return reading;
   }
 
-  async getTarotReadingsByUserAndSituation(userId?: number, situation?: string): Promise<TarotReading[]> {
-    let query = db.select().from(tarotReadings).orderBy(desc(tarotReadings.createdAt));
+  async getTarotReadingsByUserAndSituation(userId?: string, situation?: string): Promise<TarotReading[]> {
+    const conditions: SQL[] = [];
     
     if (userId) {
-      query = query.where(eq(tarotReadings.userId, userId));
+      conditions.push(eq(tarotReadings.userId, userId));
     }
     
     if (situation) {
-      query = query.where(eq(tarotReadings.situation, situation));
+      conditions.push(eq(tarotReadings.situation, situation));
     }
     
-    return await query;
+    if (conditions.length > 0) {
+      return await db.select().from(tarotReadings)
+        .where(conditions.length === 1 ? conditions[0] : and(...conditions))
+        .orderBy(desc(tarotReadings.createdAt));
+    }
+    
+    return await db.select().from(tarotReadings).orderBy(desc(tarotReadings.createdAt));
   }
 
-  async getTarotReadings(userId?: number): Promise<TarotReading[]> {
+  async getTarotReadings(userId?: string): Promise<TarotReading[]> {
     if (userId) {
-      return await db.select().from(tarotReadings).where(eq(tarotReadings.userId, userId)).orderBy(desc(tarotReadings.createdAt)).limit(30);
+      return await db.select().from(tarotReadings)
+        .where(eq(tarotReadings.userId, userId))
+        .orderBy(desc(tarotReadings.createdAt))
+        .limit(30);
     }
-    return await db.select().from(tarotReadings).orderBy(desc(tarotReadings.createdAt)).limit(30);
+    return await db.select().from(tarotReadings)
+      .orderBy(desc(tarotReadings.createdAt))
+      .limit(30);
   }
 
   async clearAllTarotReadings(): Promise<void> {
