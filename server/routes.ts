@@ -67,7 +67,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get tarot readings
   app.get("/api/tarot/readings", async (req, res) => {
     try {
-      const userId = req.query.userId ? parseInt(req.query.userId as string) : undefined;
+      const userId = req.query.userId as string | undefined;
       const readings = await storage.getTarotReadings(userId);
       res.json(readings);
     } catch (error) {

@@ -1,0 +1,65 @@
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+export default function Landing() {
+  const handleLogin = () => {
+    window.location.href = '/api/login';
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="max-w-md w-full"
+      >
+        <Card className="ghibli-card bg-white/95 backdrop-blur-sm border-2 border-amber-200 shadow-2xl">
+          <CardHeader className="text-center pb-6">
+            <motion.div
+              initial={{ scale: 0.5 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.2 }}
+              className="mb-4"
+            >
+              <div className="text-6xl mb-4">🔮</div>
+            </motion.div>
+            <CardTitle className="ghibli-title text-2xl text-amber-700 mb-2">
+              Ipuni's Tarot World
+            </CardTitle>
+            <p className="ghibli-text text-amber-600">
+              당신만의 마법의 타로 세계로 떠나는 여행
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="text-center space-y-3">
+              <p className="ghibli-text text-amber-700 text-sm">
+                ✨ 개인화된 타로 리딩
+              </p>
+              <p className="ghibli-text text-amber-700 text-sm">
+                🎨 사랑스러운 고양이 테마 카드
+              </p>
+              <p className="ghibli-text text-amber-700 text-sm">
+                🔍 AI 기반 전문 해석
+              </p>
+              <p className="ghibli-text text-amber-700 text-sm">
+                📱 모바일 앱 설치 가능
+              </p>
+            </div>
+            
+            <Button
+              onClick={handleLogin}
+              className="w-full ghibli-button bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold py-3 rounded-full transition-all duration-300 text-lg"
+            >
+              🌟 타로 여행 시작하기
+            </Button>
+            
+            <p className="text-center text-xs text-amber-500 ghibli-text">
+              Replit으로 간편하게 로그인하고 시작해보세요
+            </p>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
