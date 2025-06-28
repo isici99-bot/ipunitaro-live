@@ -124,7 +124,7 @@ export default function SubscriptionModal({ isOpen, onClose, onSubscribe }: Subs
                   </div>
                 ))}
                 <Button 
-                  onClick={() => onSubscribe('monthly')}
+                  onClick={() => handleCheckout('월간 프리미엄', 9900)}
                   className="w-full mt-4 bg-purple-600 hover:bg-purple-700 text-white"
                 >
                   월간 구독 시작
@@ -159,7 +159,7 @@ export default function SubscriptionModal({ isOpen, onClose, onSubscribe }: Subs
                   </div>
                 ))}
                 <Button 
-                  onClick={() => onSubscribe('yearly')}
+                  onClick={() => handleCheckout('연간 프리미엄', 99000)}
                   className="w-full mt-4 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white font-bold"
                 >
                   연간 구독 시작 (17% 할인)
