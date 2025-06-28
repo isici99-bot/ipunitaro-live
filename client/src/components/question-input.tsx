@@ -73,9 +73,14 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
         </div>
 
         <div className="mb-12">
-          <h3 className="ghibli-title text-2xl font-bold text-amber-700 mb-8 text-center">
-            또는 마음이 끌리는 이야기를 선택해보세요 ✨
-          </h3>
+          <div className="text-center mb-8">
+            <div className="ghibli-title text-2xl font-bold text-amber-700 mb-2">
+              또는
+            </div>
+            <div className="ghibli-title text-2xl font-bold text-amber-700">
+              마음이 끌리는 이야기를 선택해보세요 ✨
+            </div>
+          </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {questionCategories.map((category, index) => (
               <motion.div
