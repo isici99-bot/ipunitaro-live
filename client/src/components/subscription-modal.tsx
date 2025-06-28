@@ -12,6 +12,14 @@ interface SubscriptionModalProps {
   onSubscribe: (plan: 'monthly' | 'yearly') => void;
 }
 
+const handleCheckout = (plan: string, amount: number) => {
+  const params = new URLSearchParams({
+    plan: plan,
+    amount: amount.toString()
+  });
+  window.location.href = `/checkout?${params.toString()}`;
+};
+
 const plans = [
   {
     id: 'monthly',

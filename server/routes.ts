@@ -4,6 +4,14 @@ import { storage } from "./storage";
 import { generateAITarotReading } from "./openai-tarot";
 import { insertTarotReadingSchema } from "@shared/schema";
 import { z } from "zod";
+import Stripe from "stripe";
+
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+}
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2025-05-28.basil",
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
@@ -78,6 +86,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error(`Error generating personalized reading: ${error}`);
       res.status(500).json({ error: "개인 맞춤 리딩 생성에 실패했습니다." });
+    }
+  });
+
+  // Stripe payment route for one-time payments
+  app.post("/api/create-payment-intent", async (req, res) => {
+    try {
+      const { amount, plan } = req.body;
+      
+      if (!amount || amount < 100) {
+        return res.status(400).json({ 
+          error: "최소 결제 금액은 100원입니다." 
+        });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount), // amount is already in KRW
+        currency: "krw",
+        metadata: {
+          plan: plan || "타로 서비스",
+        }
+      });
+
+      res.json({ 
+        clientSecret: paymentIntent.client_secret,
+        paymentIntentId: paymentIntent.id 
+      });
+    } catch (error: any) {
+      console.error("Payment intent creation error:", error);
+      res.status(500).json({ 
+        error: "결제 준비 중 오류가 발생했습니다: " + error.message 
+      });
     }
   });
 
