@@ -5,7 +5,7 @@ import { generateAITarotReading } from "./openai-tarot";
 import { insertTarotReadingSchema } from "@shared/schema";
 import { z } from "zod";
 import Stripe from "stripe";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, isAuthenticated } from "./devAuth";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
