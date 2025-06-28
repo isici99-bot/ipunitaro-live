@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -15,15 +15,10 @@ export const googleProvider = new GoogleAuthProvider();
 
 // Google 로그인
 export const signInWithGoogle = () => {
-  return signInWithRedirect(auth, googleProvider);
+  return signInWithPopup(auth, googleProvider);
 };
 
 // 로그아웃
 export const signOutUser = () => {
   return signOut(auth);
-};
-
-// 리다이렉트 결과 처리
-export const handleRedirectResult = () => {
-  return getRedirectResult(auth);
 };
