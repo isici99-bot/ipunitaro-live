@@ -9,8 +9,12 @@ export default function Home() {
   const { user } = useAuth();
   const [, navigate] = useLocation();
 
-  const handleLogout = () => {
-    window.location.href = '/api/logout';
+  const handleLogout = async () => {
+    try {
+      await signOutUser();
+    } catch (error) {
+      console.error('로그아웃 중 오류:', error);
+    }
   };
 
   const handleStartReading = () => {
