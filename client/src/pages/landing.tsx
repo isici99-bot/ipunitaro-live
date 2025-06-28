@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { signInWithGoogle } from '@/lib/firebase';
 
 export default function Landing() {
   const handleLogin = () => {
-    window.location.href = '/api/login';
+    signInWithGoogle();
   };
 
   return (
@@ -55,7 +56,7 @@ export default function Landing() {
             </Button>
             
             <p className="text-center text-xs text-amber-500 ghibli-text">
-              Replit으로 간편하게 로그인하고 시작해보세요
+              구글 계정으로 간편하게 로그인하고 시작해보세요
             </p>
           </CardContent>
         </Card>

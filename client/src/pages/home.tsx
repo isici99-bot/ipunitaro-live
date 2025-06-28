@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/hooks/useAuth';
-import type { User } from '@shared/schema';
+import { signOutUser } from '@/lib/firebase';
 import { useLocation } from 'wouter';
 
 export default function Home() {
@@ -35,7 +35,7 @@ export default function Home() {
               <div className="text-6xl mb-4">🏠</div>
             </motion.div>
             <CardTitle className="ghibli-title text-2xl text-amber-700 mb-2">
-              환영합니다, {user?.firstName || user?.email}님!
+              환영합니다, {user?.displayName || user?.email}님!
             </CardTitle>
             <p className="ghibli-text text-amber-600">
               마법의 타로 세계에 오신 것을 환영합니다
