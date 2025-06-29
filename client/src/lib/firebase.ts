@@ -25,8 +25,30 @@ export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
 // Google 로그인
-export const signInWithGoogle = () => {
-  return signInWithPopup(auth, googleProvider);
+export const signInWithGoogle = async () => {
+  try {
+    console.log('Google 로그인 시도...');
+    const result = await signInWithPopup(auth, googleProvider);
+    console.log('Google 로그인 성공:', result.user.email);
+    return result;
+  } catch (error: any) {
+    console.error('Google 로그인 실패:', error);
+    
+    // 사용자가 팝업을 닫았거나 취소한 경우
+    if (error.code === 'auth/popup-closed-by-user') {
+      console.log('사용자가 로그인을 취소했습니다.');
+    }
+    // 팝업이 차단된 경우
+    else if (error.code === 'auth/popup-blocked') {
+      console.log('팝업이 차단되었습니다. 팝업을 허용해주세요.');
+    }
+    // 기타 오류
+    else {
+      console.log('로그인 중 오류가 발생했습니다:', error.message);
+    }
+    
+    throw error;
+  }
 };
 
 // 로그아웃

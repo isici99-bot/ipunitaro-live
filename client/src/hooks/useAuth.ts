@@ -8,6 +8,7 @@ export function useAuth() {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      console.log('Auth state changed:', user ? `사용자 로그인: ${user.email}` : '사용자 로그아웃');
       setUser(user);
       setIsLoading(false);
     });

@@ -2,11 +2,24 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { signInWithGoogle } from '@/lib/firebase';
+import { useLocation } from 'wouter';
+import { useState } from 'react';
 import worldImage from "@assets/world_1750756404179.webp";
 
 export default function Landing() {
-  const handleLogin = () => {
-    signInWithGoogle();
+  const [, navigate] = useLocation();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLogin = async () => {
+    try {
+      setIsLoading(true);
+      await signInWithGoogle();
+      // Firebase onAuthStateChanged will automatically redirect via App.tsx routing
+      navigate('/home');
+    } catch (error) {
+      console.error('로그인 중 오류:', error);
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -62,9 +75,17 @@ export default function Landing() {
             
             <Button
               onClick={handleLogin}
-              className="w-full ghibli-button bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold py-3 rounded-full transition-all duration-300 text-lg"
+              disabled={isLoading}
+              className="w-full ghibli-button bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold py-3 rounded-full transition-all duration-300 text-lg disabled:opacity-70"
             >
-              🌟 타로 여행 시작하기
+              {isLoading ? (
+                <div className="flex items-center gap-2">
+                  <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"></div>
+                  로그인 중...
+                </div>
+              ) : (
+                '🌟 타로 여행 시작하기'
+              )}
             </Button>
             
             <p className="text-center text-xs text-amber-500 ghibli-text">

@@ -16,7 +16,10 @@ import NotFound from "@/pages/not-found";
 import { useAuth } from "@/hooks/useAuth";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, user } = useAuth();
+
+  // Debug logging
+  console.log('Router state:', { isAuthenticated, isLoading, user: user?.email });
 
   if (isLoading) {
     return (
