@@ -365,6 +365,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added Star (3rd variation) to major arcana collection
   - Enhanced Four of Swords with 3rd variation for increased visual diversity
   - Total card collection now includes comprehensive Swords suit coverage with full Korean interpretations
+- June 29, 2025. Added final batch of professional tarot cards and enhanced interpretation system
+  - Added 12 new high-quality Ipuni Isici branded cards: The Star (5th), The Emperor (4th), The Hierophant (4th), Ace of Pentacles (3rd), The Chariot (4th), The Fool (5th), Knight of Swords (2nd), Seven of Pentacles (4th), Six of Cups (2nd), Six of Wands (2nd), Six of Pentacles (3rd), Strength (3rd)
+  - Enhanced interpretation system with Gemini AI-inspired natural Korean language style
+  - Updated OpenAI prompt to use friendly, emotional, and relatable tone ("~에요", "~네요", "~해요" endings)
+  - Redesigned fallback interpretation system with "마음을 잇는 이야기" format for more natural flow
+  - Improved card reading experience with warmer, more empathetic language that connects emotionally with users
+  - Total card collection now exceeds 50+ variations with comprehensive visual diversity across all major arcana and minor arcana suits
 
 ## User Preferences
 

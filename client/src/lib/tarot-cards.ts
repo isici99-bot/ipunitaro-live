@@ -175,12 +175,12 @@ const CARD_VARIATIONS = {
   sevenOfSwords: [sevenOfSwordsImage],
   eightOfSwords: [eightOfSwordsImage],
   tenOfSwords: [tenOfSwordsImage1, tenOfSwordsImage2],
-  knightOfSwords: [knightOfSwordsImage],
+  knightOfSwords: [knightOfSwordsImage, knightOfSwordsFinalImage],
   queenOfSwords: [queenOfSwordsNewImage],
   // Minor Arcana - Pentacles
-  aceOfPentacles: [aceOfPentaclesImage, aceOfPentaclesNewImage],
-  sixOfPentacles: [sixOfPentaclesImage, sixOfPentaclesNewestImage],
-  sevenOfPentacles: [sevenOfPentaclesImage, sevenOfPentaclesNewImage, sevenOfPentaclesNewestImage],
+  aceOfPentacles: [aceOfPentaclesImage, aceOfPentaclesNewImage, aceOfPentaclesFinalImage],
+  sixOfPentacles: [sixOfPentaclesImage, sixOfPentaclesNewestImage, sixOfPentaclesFinalImage],
+  sevenOfPentacles: [sevenOfPentaclesImage, sevenOfPentaclesNewImage, sevenOfPentaclesNewestImage, sevenOfPentaclesFinalImage],
   knightOfPentacles: [knightOfPentaclesImage],
   // Additional Cards
   twoOfWands: [aceOfWandsImage1], // Using placeholder until proper image is added
