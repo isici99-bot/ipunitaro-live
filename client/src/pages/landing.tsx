@@ -13,21 +13,15 @@ export default function Landing() {
   const handleLogin = async () => {
     try {
       setIsLoading(true);
-      const result = await signInWithGoogle();
-      
-      // 리다이렉트 방식인 경우 result가 null이므로 페이지가 리로드됨
-      if (result === null) {
-        console.log('리다이렉트 로그인 진행 중...');
-        // 리다이렉트는 자동으로 페이지를 리로드하므로 추가 처리 불필요
-        return;
-      }
-      
-      // 팝업 방식 성공한 경우
-      console.log('로그인 성공, 홈페이지로 이동');
-      navigate('/home');
-    } catch (error) {
+      await signInWithGoogle();
+      // 리다이렉트 방식으로 진행되므로 페이지가 자동으로 리로드됨
+      console.log('Google 인증 페이지로 리다이렉트 중...');
+    } catch (error: any) {
       console.error('로그인 중 오류:', error);
       setIsLoading(false);
+      
+      // 사용자에게 오류 메시지 표시 (필요시 토스트 메시지 추가)
+      alert(error.message || '로그인 중 오류가 발생했습니다.');
     }
   };
 

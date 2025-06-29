@@ -24,41 +24,52 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
+// Google Provider 설정을 더 명시적으로 구성
+googleProvider.addScope('email');
+googleProvider.addScope('profile');
+googleProvider.setCustomParameters({
+  'prompt': 'select_account'
+});
+
 // 모바일에서 더 안정적인 리다이렉트 기반 로그인
 export const signInWithGoogle = async () => {
   try {
     console.log('Google 로그인 시도...');
     
-    // 모바일에서는 리다이렉트 방식 사용
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    // 항상 리다이렉트 방식 사용 (DOM 조작 이슈 방지)
+    console.log('리다이렉트 로그인 사용 (안정성을 위해)');
     
-    if (isMobile) {
-      console.log('모바일 기기 감지 - 리다이렉트 로그인 사용');
-      await signInWithRedirect(auth, googleProvider);
-      return null; // 리다이렉트이므로 결과는 getRedirectResult로 확인
-    } else {
-      console.log('데스크톱 기기 감지 - 팝업 로그인 사용');
-      const result = await signInWithPopup(auth, googleProvider);
-      console.log('Google 로그인 성공:', result.user.email);
-      return result;
-    }
+    // 현재 URL을 저장해서 로그인 후 돌아올 위치 기억
+    sessionStorage.setItem('loginRedirectUrl', window.location.pathname);
+    
+    await signInWithRedirect(auth, googleProvider);
+    return null; // 리다이렉트이므로 결과는 getRedirectResult로 확인
+    
   } catch (error: any) {
     console.error('Google 로그인 실패:', error);
     
-    // 사용자가 팝업을 닫았거나 취소한 경우
-    if (error.code === 'auth/popup-closed-by-user') {
-      console.log('사용자가 로그인을 취소했습니다.');
-    }
-    // 팝업이 차단된 경우
-    else if (error.code === 'auth/popup-blocked') {
-      console.log('팝업이 차단되었습니다. 팝업을 허용해주세요.');
-    }
-    // 기타 오류
-    else {
-      console.log('로그인 중 오류가 발생했습니다:', error.message);
+    // 일반적인 오류 처리
+    let errorMessage = '로그인 중 오류가 발생했습니다.';
+    
+    switch (error.code) {
+      case 'auth/popup-closed-by-user':
+        errorMessage = '사용자가 로그인을 취소했습니다.';
+        break;
+      case 'auth/popup-blocked':
+        errorMessage = '팝업이 차단되었습니다. 팝업을 허용해주세요.';
+        break;
+      case 'auth/network-request-failed':
+        errorMessage = '네트워크 연결을 확인해주세요.';
+        break;
+      case 'auth/too-many-requests':
+        errorMessage = '너무 많은 요청입니다. 잠시 후 다시 시도해주세요.';
+        break;
+      default:
+        errorMessage = `로그인 오류: ${error.message}`;
     }
     
-    throw error;
+    console.log(errorMessage);
+    throw new Error(errorMessage);
   }
 };
 
