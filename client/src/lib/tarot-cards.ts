@@ -74,7 +74,7 @@ import worldImage2 from "@assets/world2_1750756404179.webp";
 // New Ipuni Isici branded cards
 import aceOfCupsNewImage from "@assets/ace of cup_1751171148897.webp";
 import eightOfWandsNewImage from "@assets/eight of wands_1751171148899.webp";
-import emperorNewImage from "@assets/emperor_1751171148899.webp";
+import emperorSecondImage from "@assets/emperor_1751171148899.webp";
 import foolNewImage from "@assets/fool_1751171148900.webp";
 import hierophantNewImage from "@assets/hierophant_1751171148900.webp";
 import judgementNewImage from "@assets/judgement_1751171148900.webp";
@@ -97,17 +97,31 @@ import sevenOfSwordsImage from "@assets/seven of swords_1751172714062.webp";
 import sixOfSwordsImage from "@assets/six-of-swords_1751172714063.webp";
 import starNewImage from "@assets/star_1751172714064.webp";
 
+// Latest batch of cards
+import starNewestImage from "@assets/star_1751172791046.webp";
+import emperorNewImage from "@assets/emperor_1751172874855.webp";
+import hierophantNewestImage from "@assets/hierophant_1751172874856.webp";
+import aceOfPentaclesNewImage from "@assets/ace1_1751173041416.webp";
+import chariotNewImage from "@assets/chariot_1751173041417.webp";
+import foolNewestImage from "@assets/fool2_1751173041417.webp";
+import knightOfSwordsImage from "@assets/knight2_1751173041418.webp";
+import sevenOfPentaclesNewestImage from "@assets/seven2_1751173041418.webp";
+import sixOfCupsNewImage from "@assets/six of cups_1751173041419.webp";
+import sixOfWandsNewImage from "@assets/six_1751173041419.webp";
+import sixOfPentaclesNewestImage from "@assets/six2_1751173041419.webp";
+import strengthNewImage from "@assets/strength_1751173041419.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
-  fool: [foolImage1, foolImage2, foolNewImage],
+  fool: [foolImage1, foolImage2, foolNewImage, foolNewestImage],
   magician: [magicianImage],
   highPriestess: [highPriestessImage],
   empress: [empressImage],
-  emperor: [emperorImage, emperorNewImage],
-  hierophant: [hierophantImage, hierophantNewImage],
+  emperor: [emperorImage, emperorSecondImage, emperorNewImage],
+  hierophant: [hierophantImage, hierophantNewImage, hierophantNewestImage],
   lovers: [loversImage1, loversImage2],
-  chariot: [chariotImage, chariotImage2],
-  strength: [strengthImage],
+  chariot: [chariotImage, chariotImage2, chariotNewImage],
+  strength: [strengthImage, strengthNewImage],
   hermit: [hermitImage],
   justice: [justiceImage, justiceNewImage],
   hangedMan: [hangedManImage],
@@ -115,7 +129,7 @@ const CARD_VARIATIONS = {
   temperance: [temperanceImage1, temperanceImage2],
   devil: [devilImage, devilImage2],
   tower: [towerImage],
-  star: [starImage1, starImage2, starNewImage],
+  star: [starImage1, starImage2, starNewImage, starNewestImage],
   moon: [moonImage],
   sun: [sunImage1, sunImage2, sunNewImage],
   judgement: [judgementImage1, judgementImage2, judgementNewImage],
