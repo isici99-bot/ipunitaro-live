@@ -7,7 +7,7 @@ import worldImage from "@assets/world_1750756404179.webp";
 import empressImage from "@assets/empress_1750753399568.webp";
 import moonImage from "@assets/moon_1750754236247.webp";
 import starImage from "@assets/star_1750756185940.webp";
-import sunImage from "@assets/sun_1750756185942.webp";
+import deathImage from "@assets/death_1750753399567.webp";
 import loversImage from "@assets/lovers_1750754236245.webp";
 import magicianImage from "@assets/magician_1750754236247.webp";
 import aceOfCupsImage from "@assets/ace of cups_1750753399566.webp";
@@ -21,7 +21,7 @@ export default function Landing() {
     { src: empressImage, alt: "The Empress" },
     { src: moonImage, alt: "The Moon" },
     { src: starImage, alt: "The Star" },
-    { src: sunImage, alt: "The Sun" },
+    { src: deathImage, alt: "Death" },
     { src: loversImage, alt: "The Lovers" },
     { src: magicianImage, alt: "The Magician" },
     { src: aceOfCupsImage, alt: "Ace of Cups" }
