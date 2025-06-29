@@ -20,6 +20,7 @@ const questionCategories = [
 export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: QuestionInputProps) {
   const [question, setQuestion] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const [debugLog, setDebugLog] = useState<string[]>([]);
 
   const handleSubmit = () => {
     if (question.trim()) {
@@ -109,12 +110,16 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
                 <Button
                   onClick={(e) => {
                     e.preventDefault();
-                    console.log(`Category selected: ${category.name} (${category.id})`);
+                    const logMsg = `Category clicked: ${category.name} (${category.id})`;
+                    console.log(logMsg);
+                    setDebugLog(prev => [...prev.slice(-4), logMsg]);
                     onCategorySelect(category.id);
                   }}
                   onTouchEnd={(e) => {
                     e.preventDefault();
-                    console.log(`Category touched: ${category.name} (${category.id})`);
+                    const logMsg = `Category touched: ${category.name} (${category.id})`;
+                    console.log(logMsg);
+                    setDebugLog(prev => [...prev.slice(-4), logMsg]);
                     onCategorySelect(category.id);
                   }}
                   variant="outline"
@@ -130,6 +135,17 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
           </div>
         </div>
 
+        {/* Debug Log Display */}
+        {debugLog.length > 0 && (
+          <div className="mt-8 p-4 bg-red-100 border border-red-300 rounded-lg">
+            <h4 className="font-bold text-red-800 mb-2">디버깅 정보:</h4>
+            {debugLog.map((log, index) => (
+              <div key={index} className="text-sm text-red-700 mb-1">
+                {index + 1}. {log}
+              </div>
+            ))}
+          </div>
+        )}
 
       </motion.div>
     </div>
