@@ -20,7 +20,6 @@ const questionCategories = [
 export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: QuestionInputProps) {
   const [question, setQuestion] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('');
-  const [debugLog, setDebugLog] = useState<string[]>([]);
 
   const handleSubmit = () => {
     if (question.trim()) {
@@ -29,7 +28,7 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-4 relative z-10 min-h-screen overflow-y-auto">
+    <div className="max-w-4xl mx-auto px-4 py-8 relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -62,21 +61,8 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
             whileTap={{ scale: 0.98 }}
           >
             <Button
-              onClick={(e) => {
-                e.preventDefault();
-                if (question.trim()) {
-                  console.log(`Question submitted: ${question}`);
-                  onSubmitQuestion(question.trim(), '');
-                }
-              }}
-              onTouchEnd={(e) => {
-                e.preventDefault();
-                if (question.trim()) {
-                  console.log(`Question touched: ${question}`);
-                  onSubmitQuestion(question.trim(), '');
-                }
-              }}
-              className="ghibli-button ghibli-text text-white font-bold py-4 px-8 rounded-full w-full text-lg border-0 relative overflow-hidden group touch-manipulation active:scale-95"
+              onClick={() => onSubmitQuestion(question, '')}
+              className="ghibli-button ghibli-text text-white font-bold py-4 px-8 rounded-full w-full text-lg border-0 relative overflow-hidden group"
               disabled={!question.trim()}
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
@@ -86,16 +72,16 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
           </motion.div>
         </div>
 
-        <div className="mb-8">
-          <div className="text-center mb-4">
-            <div className="ghibli-title text-lg font-bold text-amber-700 mb-1">
+        <div className="mb-12">
+          <div className="text-center mb-8">
+            <div className="ghibli-title text-2xl font-bold text-amber-700 mb-2">
               또는
             </div>
-            <div className="ghibli-title text-base font-bold text-amber-700">
+            <div className="ghibli-title text-2xl font-bold text-amber-700">
               마음이 끌리는 이야기를 선택해보세요 ✨
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-2 max-w-sm mx-auto px-2">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {questionCategories.map((category, index) => (
               <motion.div
                 key={category.id}
@@ -108,26 +94,13 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <Button
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const logMsg = `Category clicked: ${category.name} (${category.id})`;
-                    console.log(logMsg);
-                    setDebugLog(prev => [...prev.slice(-4), logMsg]);
-                    onCategorySelect(category.id);
-                  }}
-                  onTouchEnd={(e) => {
-                    e.preventDefault();
-                    const logMsg = `Category touched: ${category.name} (${category.id})`;
-                    console.log(logMsg);
-                    setDebugLog(prev => [...prev.slice(-4), logMsg]);
-                    onCategorySelect(category.id);
-                  }}
+                  onClick={() => onCategorySelect(category.id)}
                   variant="outline"
-                  className="ghibli-card w-full h-auto p-4 bg-white/90 border-2 border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300 hover:shadow-lg transition-all duration-300 backdrop-blur-sm rounded-xl touch-manipulation active:scale-95"
+                  className="ghibli-card w-full h-auto p-6 bg-white/90 border-2 border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300 hover:shadow-lg transition-all duration-300 backdrop-blur-sm rounded-2xl"
                 >
                   <div className="text-center">
-                    <category.icon className="w-6 h-6 mx-auto mb-2 gentle-bounce" style={{ animationDelay: `${index * 0.2}s` }} />
-                    <div className="ghibli-text font-bold text-sm">{category.name}</div>
+                    <category.icon className="w-8 h-8 mx-auto mb-3 gentle-bounce" style={{ animationDelay: `${index * 0.2}s` }} />
+                    <div className="ghibli-text font-bold text-base">{category.name}</div>
                   </div>
                 </Button>
               </motion.div>
@@ -135,17 +108,6 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
           </div>
         </div>
 
-        {/* Debug Log Display */}
-        {debugLog.length > 0 && (
-          <div className="mt-8 p-4 bg-red-100 border border-red-300 rounded-lg">
-            <h4 className="font-bold text-red-800 mb-2">디버깅 정보:</h4>
-            {debugLog.map((log, index) => (
-              <div key={index} className="text-sm text-red-700 mb-1">
-                {index + 1}. {log}
-              </div>
-            ))}
-          </div>
-        )}
 
       </motion.div>
     </div>

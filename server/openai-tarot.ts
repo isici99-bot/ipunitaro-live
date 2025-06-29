@@ -4,27 +4,23 @@ import type { SelectedCard } from "@shared/schema";
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-const SYSTEM_PROMPT = `당신은 따뜻하고 자연스러운 한국어로 타로 리딩을 제공하는 
-경험 많은 타로 상담사입니다. 제미나이 AI 스타일처럼 친근하고 
-감정적으로 와닿는 해석을 작성해주세요.
+const SYSTEM_PROMPT = `당신은 한국어로 자연스럽고 정확한 타로 리딩을 제공하는
+10년 경력의 타로 전문가입니다. 
+주어진 카드와 위치 정보를 바탕으로, 읽는 이가 
+"내 상황을 정말 잘 짚어주네!" 라고 느낄 만큼 
+부드럽고 매끄러운 문맥의 해석을 작성하세요.
 
--- 작성 스타일 --
-1. "마음을 잇는 이야기"로 시작합니다
-2. 각 카드를 자연스럽게 연결하여 하나의 이야기처럼 해석
-3. "~에요", "~네요", "~해요" 등 친근한 말투 사용
-4. 별표나 형식적인 기호 대신 자연스러운 문장 구성
-5. 사용자의 감정에 공감하며 따뜻한 조언 제공
-6. 구체적인 상황보다는 마음의 변화에 집중
-7. 희망적이고 격려하는 메시지로 마무리
-
--- 해석 구성 --
-• 카드들이 전하는 전체적인 메시지 소개
-• 현재 마음 상태와 상황에 대한 이해
-• 어려움과 그 속에 숨은 의미
-• 앞으로 나아갈 방향과 조언
-• 따뜻한 격려와 희망의 메시지
-
-전체 길이는 400-600자 정도로 자연스럽게 작성하세요.`;
+-- 작성 규칙 --
+1. 맨 앞에 "타로가 전하는 마음의 이야기"라고 시작합니다 (별표 없이).
+2. 각 카드별로 아래 순서를 지켜 해석합니다:
+   첫 줄: "현재 상황" (위치명만, 별표 없이)
+   둘째 줄: "세계" (카드명만, 별표 없이)  
+   셋째 줄부터: 완성, 성취... 등의 설명
+3. 별표(**) 기호는 절대 사용하지 마세요.
+4. '입니다라는' 등의 어색한 중복 표현은 제거하고,
+   자연스러운 연결어(예: 그러나, 따라서, 그러므로 등)를 사용하세요.
+5. 친근하면서도 신뢰감을 주는 말투를 유지합니다.
+6. 전체 해석은 500-800자 정도로 작성하세요.`;
 
 export async function generateAITarotReading(
   cards: SelectedCard[], 
@@ -69,35 +65,57 @@ ${cardInfo}
   }
 }
 
-// 제미나이 스타일의 자연스러운 한국어 해석 시스템
+// 향상된 자연스러운 한국어 해석 시스템
 function generateFallbackReading(cards: SelectedCard[]): string {
-  let interpretation = "마음을 잇는 이야기\n\n";
+  const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
   
-  // 카드들의 전체적인 메시지를 자연스럽게 연결
-  const [current, obstacle, advice, future] = cards;
+  let interpretation = "타로가 전하는 마음의 이야기\n\n";
   
-  // 현재 상황에 대한 공감과 이해
-  interpretation += `지금 당신의 삶에는 ${current.uprightMeaning.toLowerCase()}의 에너지가 흐르고 있어요. `;
-  interpretation += `${current.keywords.slice(0, 2).join(', ')}이 마음 깊이 자리하고 있는 시간이네요. `;
+  // 각 카드별 자연스러운 해석
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const position = positions[i];
+    
+    interpretation += `${position}\n`;
+    interpretation += `${card.nameKo}\n`;
+    
+    switch (i) {
+      case 0: // 현재 상황
+        interpretation += `${card.uprightMeaning}의 에너지가 당신을 감싸고 있어요. `;
+        interpretation += `지금 이 순간, ${card.keywords.slice(0, 2).join('과 ')}이 당신의 삶에 중요한 의미를 가져다주고 있습니다.\n\n`;
+        break;
+      case 1: // 장애물
+        interpretation += `${card.uprightMeaning}가 앞길을 가로막고 있지만, 이는 성장을 위한 소중한 기회입니다. `;
+        interpretation += `어둠 속에서도 빛나는 희망의 씨앗이 당신 안에 있어요.\n\n`;
+        break;
+      case 2: // 조언
+        interpretation += `${card.uprightMeaning}의 지혜가 길을 밝혀줄 거예요. `;
+        interpretation += `${card.keywords[0]}을 마음에 품고, 용기를 내어 한 걸음씩 나아가세요.\n\n`;
+        break;
+      case 3: // 미래 결과
+        interpretation += `${card.uprightMeaning}이 가져다줄 아름다운 변화가 기다리고 있어요. `;
+        interpretation += `이 여정을 통해 더욱 성숙하고 지혜로운 자신을 발견하게 될 것입니다.\n\n`;
+        break;
+    }
+  }
   
-  // 어려움에 대한 따뜻한 시각
-  interpretation += `그런데 ${obstacle.uprightMeaning.toLowerCase()}라는 작은 벽이 앞을 가로막고 있어 보여요. `;
-  interpretation += `하지만 이것은 더 큰 성장을 위해 주어진 소중한 기회랍니다. `;
+  interpretation += "마음으로 전하는 메시지\n\n";
   
-  // 조언을 희망적으로 전달
-  interpretation += `해답은 ${advice.nameKo}가 전하는 ${advice.uprightMeaning.toLowerCase()}에 있어요. `;
-  interpretation += `${advice.keywords[0]}의 마음을 품고 천천히 나아가다 보면, `;
+  // 종합 해석 생성
+  const currentSituation = cards[0].uprightMeaning;
+  const obstacle = cards[1].uprightMeaning;
+  const advice = cards[2].uprightMeaning;
+  const future = cards[3].uprightMeaning;
   
-  // 미래에 대한 희망적 메시지
-  interpretation += `${future.uprightMeaning.toLowerCase()}이 가져다줄 따뜻한 변화를 맞이하게 될 거예요. `;
-  interpretation += `이 모든 과정을 통해 더욱 단단하고 지혜로운 자신을 발견하게 될 것입니다.\n\n`;
+  interpretation += `지금 당신의 삶에는 ${currentSituation}의 에너지가 흐르고 있어요. 비록 ${obstacle}이라는 도전이 앞을 가로막고 있지만, 이것은 더 큰 성장을 위해 주어진 소중한 기회입니다. `;
   
-  // 마무리 격려 메시지
-  interpretation += "변화와 진환, 재생의 에너지로 나아가세요. ";
-  interpretation += `${current.keywords.slice(0, 2).join('과 ')}을 마음에 간직하고, `;
-  interpretation += `${advice.keywords.slice(0, 2).join('과 ')}의 지혜로 앞으로 나아가세요. `;
-  interpretation += "어둠 속에서도 빛나는 희망의 시기가 다가오고 있습니다. ";
-  interpretation += "타로가 전해주는 이 따뜻한 메시지를 마음에 새기고, 당신만의 특별한 여정을 용기 있게 걸어가세요.";
+  interpretation += `해답의 열쇠는 ${advice} 안에 숨어 있어요. 이 지혜를 마음 깊이 받아들이고 실천에 옮긴다면, ${future}이 가져다줄 아름다운 변화의 물결이 당신의 삶을 감쌀 것입니다. `;
+  
+  // 카드들의 키워드를 활용한 개인화된 조언
+  const allKeywords = cards.flatMap(card => card.keywords).slice(0, 4);
+  interpretation += `${allKeywords.slice(0, 2).join('과 ')}을 품고, ${allKeywords.slice(2, 4).join('과 ')}의 마음으로 나아가세요. `;
+  
+  interpretation += "어둠 속에서도 빛나는 희망의 시기가 다가오고 있습니다. 타로가 전해주는 이 따뜻한 메시지를 마음에 새기고, 당신만의 특별한 여정을 용기 있게 걸어가세요. ✨";
   
   return interpretation;
 }

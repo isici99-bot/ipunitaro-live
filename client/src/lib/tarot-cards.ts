@@ -71,117 +71,53 @@ import wheelOfFortuneImage2 from "@assets/wheel-of-fortune_1750756404178.webp";
 import worldImage1 from "@assets/world_1750756404179.webp";
 import worldImage2 from "@assets/world2_1750756404179.webp";
 
-// New Ipuni Isici branded cards
-import aceOfCupsNewImage from "@assets/ace of cup_1751171148897.webp";
-import eightOfWandsNewImage from "@assets/eight of wands_1751171148899.webp";
-import emperorSecondImage from "@assets/emperor_1751171148899.webp";
-import foolNewImage from "@assets/fool_1751171148900.webp";
-import hierophantNewImage from "@assets/hierophant_1751171148900.webp";
-import judgementNewImage from "@assets/judgement_1751171148900.webp";
-import justiceNewImage from "@assets/justice_1751171148901.webp";
-import kingOfCupsNewImage from "@assets/king of cups_1751171148901.webp";
-import knightOfPentaclesImage from "@assets/knight1_1751171148902.webp";
-import queenOfSwordsNewImage from "@assets/queen of swords_1751171148902.webp";
-
-// Additional new cards
-import sevenOfPentaclesNewImage from "@assets/SEVEN OF PENTACLES_1751172215778.png";
-import sixOfPentaclesImage from "@assets/six1_1751172215779.webp";
-import sunNewImage from "@assets/sun_1751172215779.webp";
-import wheelOfFortuneNewImage from "@assets/wheel-of-fortune2_1751172215780.webp";
-
-// New Swords suite cards
-import eightOfSwordsImage from "@assets/eight of swords_1751172714058.webp";
-import fiveOfSwordsImage from "@assets/five of swords_1751172714060.webp";
-import fourOfSwordsNewImage from "@assets/four of swords_1751172714061.webp";
-import sevenOfSwordsImage from "@assets/seven of swords_1751172714062.webp";
-import sixOfSwordsImage from "@assets/six-of-swords_1751172714063.webp";
-import starNewImage from "@assets/star_1751172714064.webp";
-
-// Latest batch of cards
-import starNewestImage from "@assets/star_1751172791046.webp";
-import emperorNewImage from "@assets/emperor_1751172874855.webp";
-import hierophantNewestImage from "@assets/hierophant_1751172874856.webp";
-import aceOfPentaclesNewImage from "@assets/ace1_1751173041416.webp";
-import chariotNewImage from "@assets/chariot_1751173041417.webp";
-import foolNewestImage from "@assets/fool2_1751173041417.webp";
-import knightOfSwordsImage from "@assets/knight2_1751173041418.webp";
-import sevenOfPentaclesNewestImage from "@assets/seven2_1751173041418.webp";
-import sixOfCupsNewImage from "@assets/six of cups_1751173041419.webp";
-import sixOfWandsNewImage from "@assets/six_1751173041419.webp";
-import sixOfPentaclesNewestImage from "@assets/six2_1751173041419.webp";
-import strengthNewImage from "@assets/strength_1751173041419.webp";
-
-// Additional new cards batch 3
-import starFinalImage from "@assets/star_1751172791046.webp";
-import emperorFinalImage from "@assets/emperor_1751172874855.webp";
-import hierophantFinalImage from "@assets/hierophant_1751172874856.webp";
-import aceOfPentaclesFinalImage from "@assets/ace1_1751173041416.webp";
-import chariotFinalImage from "@assets/chariot_1751173041417.webp";
-import foolFinalImage from "@assets/fool2_1751173041417.webp";
-import knightOfSwordsFinalImage from "@assets/knight2_1751173041418.webp";
-import sevenOfPentaclesFinalImage from "@assets/seven2_1751173041418.webp";
-import sixOfCupsFinalImage from "@assets/six of cups_1751173041419.webp";
-import sixOfWandsFinalImage from "@assets/six_1751173041419.webp";
-import sixOfPentaclesFinalImage from "@assets/six2_1751173041419.webp";
-import strengthFinalImage from "@assets/strength_1751173041419.webp";
-
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
-  fool: [foolImage1, foolImage2, foolNewImage, foolNewestImage, foolFinalImage],
+  fool: [foolImage1, foolImage2],
   magician: [magicianImage],
   highPriestess: [highPriestessImage],
   empress: [empressImage],
-  emperor: [emperorImage, emperorSecondImage, emperorNewImage, emperorFinalImage],
-  hierophant: [hierophantImage, hierophantNewImage, hierophantNewestImage, hierophantFinalImage],
+  emperor: [emperorImage],
+  hierophant: [hierophantImage],
   lovers: [loversImage1, loversImage2],
-  chariot: [chariotImage, chariotImage2, chariotNewImage, chariotFinalImage],
-  strength: [strengthImage, strengthNewImage, strengthFinalImage],
+  chariot: [chariotImage, chariotImage2],
+  strength: [strengthImage],
   hermit: [hermitImage],
-  justice: [justiceImage, justiceNewImage],
+  justice: [justiceImage],
   hangedMan: [hangedManImage],
   death: [deathImage],
   temperance: [temperanceImage1, temperanceImage2],
   devil: [devilImage, devilImage2],
   tower: [towerImage],
-  star: [starImage1, starImage2, starNewImage, starNewestImage, starFinalImage],
+  star: [starImage1, starImage2],
   moon: [moonImage],
-  sun: [sunImage1, sunImage2, sunNewImage],
-  judgement: [judgementImage1, judgementImage2, judgementNewImage],
+  sun: [sunImage1, sunImage2],
+  judgement: [judgementImage1, judgementImage2],
   world: [worldImage1, worldImage2],
-  wheelOfFortune: [wheelOfFortuneImage1, wheelOfFortuneImage2, wheelOfFortuneNewImage],
+  wheelOfFortune: [wheelOfFortuneImage1, wheelOfFortuneImage2],
   // Minor Arcana - Cups
-  aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3, aceOfCupsNewImage],
+  aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3],
   fourOfCups: [fourOfCupsImage],
   fiveOfCups: [fiveOfCupsImage1, fiveOfCupsImage2, fiveOfCupsImage3, fiveOfCupsImage4],
-  sixOfCups: [sixOfCupsNewImage, sixOfCupsFinalImage],
   nineOfCups: [nineOfCupsImage1],
   pageOfCups: [pageOfCupsImage],
   queenOfCups: [queenOfCupsImage],
-  kingOfCups: [kingOfCupsImage, kingOfCupsNewImage],
+  kingOfCups: [kingOfCupsImage],
   // Minor Arcana - Wands
   aceOfWands: [aceOfWandsImage1, aceOfWandsImage2],
   fourOfWands: [fourOfWandsImage],
-  sixOfWands: [sixOfWandsNewImage, sixOfWandsFinalImage],
-  eightOfWands: [eightOfWandsImage1, eightOfWandsImage2, eightOfWandsNewImage],
+  eightOfWands: [eightOfWandsImage1, eightOfWandsImage2],
   nineOfWands: [nineOfWandsImage],
   tenOfWands: [tenOfWandsImage],
   pageOfWands: [pageOfWandsImage],
   knightOfWands: [knightOfWandsImage],
   queenOfWands: [queenOfWandsImage1, queenOfWandsImage2],
   // Minor Arcana - Swords
-  fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2, fourOfSwordsNewImage],
-  fiveOfSwords: [fiveOfSwordsImage],
-  sixOfSwords: [sixOfSwordsImage],
-  sevenOfSwords: [sevenOfSwordsImage],
-  eightOfSwords: [eightOfSwordsImage],
+  fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2],
   tenOfSwords: [tenOfSwordsImage1, tenOfSwordsImage2],
-  knightOfSwords: [knightOfSwordsImage, knightOfSwordsFinalImage],
-  queenOfSwords: [queenOfSwordsNewImage],
   // Minor Arcana - Pentacles
-  aceOfPentacles: [aceOfPentaclesImage, aceOfPentaclesNewImage, aceOfPentaclesFinalImage],
-  sixOfPentacles: [sixOfPentaclesImage, sixOfPentaclesNewestImage, sixOfPentaclesFinalImage],
-  sevenOfPentacles: [sevenOfPentaclesImage, sevenOfPentaclesNewImage, sevenOfPentaclesNewestImage, sevenOfPentaclesFinalImage],
-  knightOfPentacles: [knightOfPentaclesImage],
+  aceOfPentacles: [aceOfPentaclesImage],
+  sevenOfPentacles: [sevenOfPentaclesImage],
   // Additional Cards
   twoOfWands: [aceOfWandsImage1], // Using placeholder until proper image is added
   twoOfCups: [aceOfCupsImage1] // Using placeholder until proper image is added
@@ -663,58 +599,6 @@ export const TAROT_CARDS: TarotCard[] = [
     keywords: ["휴식", "명상", "회복", "평화", "성찰"],
     imageUrl: getRandomCardImage('fourOfSwords')
   },
-  {
-    id: 63,
-    name: "Five of Swords",
-    nameKo: "검의 5",
-    suit: "swords",
-    type: "minor",
-    uprightMeaning: "갈등, 패배, 손실",
-    reversedMeaning: "화해, 용서, 학습",
-    uprightInterpretation: "갈등이나 대립으로 인해 어려움을 겪고 있는 시기입니다. 승부에 집착하기보다는 상황을 객관적으로 바라보고 다른 해결책을 찾아보는 것이 좋겠습니다.",
-    reversedInterpretation: "갈등이 해결되고 화해의 기회가 찾아오는 시기입니다. 과거의 실수에서 교훈을 얻고 새로운 시작을 준비할 수 있습니다.",
-    keywords: ["갈등", "패배", "손실", "대립", "경쟁"],
-    imageUrl: getRandomCardImage('fiveOfSwords')
-  },
-  {
-    id: 64,
-    name: "Six of Swords",
-    nameKo: "검의 6",
-    suit: "swords",
-    type: "minor",
-    uprightMeaning: "전환, 여행, 평온",
-    reversedMeaning: "정체, 저항, 과거 집착",
-    uprightInterpretation: "어려웠던 시기를 뒤로 하고 새로운 환경으로 향하는 시기입니다. 변화를 받아들이고 앞으로 나아가면 평온과 안정을 찾을 수 있습니다.",
-    reversedInterpretation: "변화를 받아들이기 어렵거나 과거에 매여 있는 상태입니다. 새로운 환경으로의 이동이 순조롭지 않을 수 있으니 충분한 준비가 필요합니다.",
-    keywords: ["전환", "여행", "평온", "이동", "변화"],
-    imageUrl: getRandomCardImage('sixOfSwords')
-  },
-  {
-    id: 65,
-    name: "Seven of Swords",
-    nameKo: "검의 7",
-    suit: "swords",
-    type: "minor",
-    uprightMeaning: "기만, 도피, 전략",
-    reversedMeaning: "정직, 고백, 진실",
-    uprightInterpretation: "상황을 회피하거나 다른 방법을 모색하고 있는 시기입니다. 때로는 전략적인 접근이 필요하지만, 정직함을 잃지 않도록 주의해야 합니다.",
-    reversedInterpretation: "숨겨진 진실이 드러나거나 정직한 해결책을 찾는 시기입니다. 회피하던 문제를 직면하고 해결할 용기를 내는 것이 중요합니다.",
-    keywords: ["기만", "도피", "전략", "회피", "우회"],
-    imageUrl: getRandomCardImage('sevenOfSwords')
-  },
-  {
-    id: 66,
-    name: "Eight of Swords",
-    nameKo: "검의 8",
-    suit: "swords",
-    type: "minor",
-    uprightMeaning: "속박, 제한, 무력감",
-    reversedMeaning: "해방, 자유, 새로운 관점",
-    uprightInterpretation: "현재 상황에서 벗어날 수 없다고 느끼고 있는 시기입니다. 하지만 이러한 제약은 대부분 마음속에서 만들어진 것일 수 있으니 새로운 관점에서 상황을 바라보세요.",
-    reversedInterpretation: "오랫동안 속박되어 있던 상황에서 벗어날 기회가 찾아오는 시기입니다. 자신감을 회복하고 새로운 가능성을 탐색할 수 있습니다.",
-    keywords: ["속박", "제한", "무력감", "고립", "억압"],
-    imageUrl: getRandomCardImage('eightOfSwords')
-  },
 
   // Minor Arcana - Pentacles Suit
   {
@@ -729,19 +613,6 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "물질적 기회를 놓치거나 계획이 부족한 상태입니다. 보다 신중하게 접근하고 충분한 준비를 하는 것이 필요합니다.",
     keywords: ["새로운 기회", "물질적 시작", "번영", "안정", "투자"],
     imageUrl: getRandomCardImage('aceOfPentacles')
-  },
-  {
-    id: 62,
-    name: "Six of Pentacles",
-    nameKo: "펜타클의 6",
-    suit: "pentacles",
-    type: "minor",
-    uprightMeaning: "나눔, 관대함, 균형",
-    reversedMeaning: "이기심, 불공평, 의존",
-    uprightInterpretation: "베풀고 나누는 마음으로 다른 사람들과 균형잡힌 관계를 맺을 수 있는 시기입니다. 자신의 풍요를 남들과 함께 나누며 상호 도움을 주고받게 됩니다.",
-    reversedInterpretation: "너무 많이 베풀거나 반대로 너무 받기만 하려는 불균형한 상태일 수 있습니다. 주고받는 관계의 균형을 다시 생각해보는 것이 중요합니다.",
-    keywords: ["나눔", "관대함", "균형", "상호부조", "공평"],
-    imageUrl: getRandomCardImage('sixOfPentacles')
   },
   {
     id: 56,
@@ -785,36 +656,6 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "관계에서 불화나 오해가 생기고 있는 상황입니다. 소통을 늘리고 서로의 입장을 이해하려는 노력이 필요합니다.",
     keywords: ["사랑", "관계", "조화", "연결", "상호 존중"],
     imageUrl: getRandomCardImage('twoOfCups')
-  },
-
-  // Additional Swords Suit Cards
-  {
-    id: 60,
-    name: "Queen of Swords",
-    nameKo: "소드의 여왕",
-    suit: "swords",
-    type: "minor",
-    uprightMeaning: "명확함, 독립성, 직접적 소통",
-    reversedMeaning: "냉혹함, 감정 억압, 비판적 태도",
-    uprightInterpretation: "명확하고 객관적인 사고로 상황을 판단할 수 있는 시기입니다. 독립적이고 강인한 정신력으로 어려운 결정을 내릴 수 있으며, 진실을 추구하는 자세가 필요합니다.",
-    reversedInterpretation: "너무 냉정하거나 비판적인 태도로 인해 관계에서 갈등이 생길 수 있습니다. 감정을 억압하지 말고 따뜻함과 이해심을 보이는 것이 중요합니다.",
-    keywords: ["명확함", "독립성", "직접적 소통", "객관성", "강인함"],
-    imageUrl: getRandomCardImage('queenOfSwords')
-  },
-
-  // Additional Pentacles Suit Cards
-  {
-    id: 61,
-    name: "Knight of Pentacles",
-    nameKo: "펜타클의 기사",
-    suit: "pentacles",
-    type: "minor",
-    uprightMeaning: "근면함, 책임감, 신뢰성",
-    reversedMeaning: "게으름, 완고함, 진전 부족",
-    uprightInterpretation: "꾸준하고 성실한 노력으로 목표를 달성해 나가는 시기입니다. 비록 빠르지는 않지만 확실하고 안정적인 방법으로 성과를 이루어낼 수 있습니다.",
-    reversedInterpretation: "게으름이나 완고한 태도로 인해 진전이 없을 수 있습니다. 보다 유연하고 적극적인 자세로 변화를 받아들이는 것이 필요합니다.",
-    keywords: ["근면함", "책임감", "신뢰성", "꾸준함", "안정"],
-    imageUrl: getRandomCardImage('knightOfPentacles')
   }
 ];
 

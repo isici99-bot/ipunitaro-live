@@ -11,7 +11,6 @@ interface WelcomeSectionProps {
 
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const [debugLog, setDebugLog] = useState<string[]>([]);
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -110,37 +109,12 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           className="mb-12"
         >
           <Button 
-            onClick={(e) => {
-              e.preventDefault();
-              const logMsg = "Start button clicked";
-              console.log(logMsg);
-              setDebugLog(prev => [...prev.slice(-4), logMsg]);
-              onStart();
-            }}
-            onTouchEnd={(e) => {
-              e.preventDefault();
-              const logMsg = "Start button touched";
-              console.log(logMsg);
-              setDebugLog(prev => [...prev.slice(-4), logMsg]);
-              onStart();
-            }}
-            className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden touch-manipulation active:scale-95"
+            onClick={onStart}
+            className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
           >
             <span className="relative z-10">🌟 마법의 여행 시작하기 🌟</span>
           </Button>
         </motion.div>
-
-        {/* Debug Log Display */}
-        {debugLog.length > 0 && (
-          <div className="mt-8 p-4 bg-red-100 border border-red-300 rounded-lg">
-            <h4 className="font-bold text-red-800 mb-2">디버깅 정보:</h4>
-            {debugLog.map((log, index) => (
-              <div key={index} className="text-sm text-red-700 mb-1">
-                {index + 1}. {log}
-              </div>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Image Modal */}

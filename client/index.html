@@ -5,72 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉 - 타로카드 리딩</title>
     <meta name="description" content="𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉와 함께하는 신비로운 타로카드 리딩 체험. 전문 타로 마스터의 해석으로 당신의 운명을 확인해보세요." />
-    
-    <!-- Force hide Vite error overlay with CSS -->
-    <style>
-      vite-error-overlay,
-      [data-testid="error-overlay"],
-      .vite-error-overlay {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-        position: absolute !important;
-        top: -9999px !important;
-        left: -9999px !important;
-        width: 0 !important;
-        height: 0 !important;
-        z-index: -9999 !important;
-      }
-    </style>
   </head>
   <body>
     <div id="root"></div>
-    
-    <!-- Disable Vite HMR error overlay -->
-    <script>
-      if (typeof window !== 'undefined') {
-        // Override Vite error overlay
-        window.__vite_plugin_react_preamble_installed__ = true;
-        
-        // Continuous overlay removal
-        function removeErrorOverlays() {
-          try {
-            const overlays = document.querySelectorAll('vite-error-overlay, [data-testid="error-overlay"], .vite-error-overlay');
-            overlays.forEach(overlay => {
-              if (overlay && overlay.parentNode) {
-                overlay.parentNode.removeChild(overlay);
-              }
-            });
-          } catch (e) {
-            // Ignore removeChild errors
-          }
-        }
-        
-        // Remove overlays immediately and every 500ms
-        removeErrorOverlays();
-        setInterval(removeErrorOverlays, 500);
-        
-        // Override createElement to prevent overlay creation
-        const originalCreateElement = document.createElement;
-        document.createElement = function(tagName) {
-          if (tagName === 'vite-error-overlay') {
-            return document.createDocumentFragment();
-          }
-          return originalCreateElement.apply(this, arguments);
-        };
-        
-        // Override appendChild to catch overlay additions
-        const originalAppendChild = Node.prototype.appendChild;
-        Node.prototype.appendChild = function(child) {
-          if (child && child.tagName === 'VITE-ERROR-OVERLAY') {
-            return child;
-          }
-          return originalAppendChild.call(this, child);
-        };
-      }
-    </script>
-    
     <script type="module" src="/src/main.tsx"></script>
     <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
     <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>

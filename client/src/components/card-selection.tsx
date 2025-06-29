@@ -49,10 +49,10 @@ export default function CardSelection({
           return (
             <motion.div
               key={`${card.id}-${index}`}
-              className={`relative cursor-pointer touch-manipulation ${
+              className={`relative cursor-pointer ${
                 isSelected 
-                  ? 'pointer-events-none opacity-60' 
-                  : 'hover:scale-105 hover:shadow-xl hover:-translate-y-2 active:scale-95'
+                  ? 'pointer-events-none' 
+                  : 'hover:scale-105 hover:shadow-xl hover:-translate-y-2'
               }`}
               initial={{ opacity: 0, y: 30, scale: 0.8 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -62,78 +62,54 @@ export default function CardSelection({
                 ease: "easeOut"
               }}
               whileHover={{ scale: isSelected ? 1 : 1.05, y: isSelected ? 0 : -8 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={(e) => {
-                e.preventDefault();
-                if (!isSelected) {
-                  console.log(`Card ${index + 1} clicked:`, card.nameKo);
-                  onSelectCard(card, index);
-                }
-              }}
-              onTouchEnd={(e) => {
-                e.preventDefault();
-                if (!isSelected) {
-                  console.log(`Card ${index + 1} touched:`, card.nameKo);
-                  onSelectCard(card, index);
-                }
-              }}
-              style={{ perspective: '1000px', minHeight: '120px' }}
+              onClick={() => !isSelected && onSelectCard(card, index)}
+              style={{ perspective: '1000px' }}
             >
-              {!isSelected ? (
-                /* Card Back - Simple Version */
-                <div className="w-full aspect-[2/3] ghibli-card tarot-back rounded-xl flex items-center justify-center border-3 border-amber-300 shadow-lg overflow-hidden bg-gradient-to-br from-purple-600 to-indigo-800">
+              <motion.div
+                className="relative w-full h-full"
+                style={{ transformStyle: 'preserve-3d' }}
+                animate={{ 
+                  rotateY: isSelected ? 180 : 0 
+                }}
+                transition={{ 
+                  duration: 0.8,
+                  ease: "easeInOut"
+                }}
+              >
+                {/* Card Back */}
+                <div 
+                  className="w-full aspect-[2/3] ghibli-card tarot-back rounded-xl flex items-center justify-center border-3 border-amber-300 shadow-lg overflow-hidden"
+                  style={{ backfaceVisibility: 'hidden' }}
+                >
+                  {/* Decorative patterns */}
                   <div className="absolute inset-3 border border-white/40 rounded-lg"></div>
                   <div className="absolute inset-6 border border-white/20 rounded-md"></div>
                   
                   <div className="text-white text-center relative z-10">
-                    <div className="text-3xl mb-2">✨</div>
+                    <div className="text-3xl mb-2 gentle-bounce">✨</div>
                     <div className="ghibli-text text-xs font-bold tracking-wider">TAROT</div>
-                    <div className="text-xs mt-1">{index + 1}</div>
                   </div>
                   
+                  {/* Shimmer effect */}
                   <div className="absolute inset-0 shimmer opacity-20"></div>
                 </div>
-              ) : (
-                /* Card Front - Simple Version */
-                <motion.div 
-                  className="w-full aspect-[2/3] rounded-xl shadow-lg overflow-hidden bg-gradient-to-br from-amber-100 to-amber-200"
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.5 }}
+
+                {/* Card Front */}
+                <div 
+                  className="absolute inset-0 w-full aspect-[2/3] rounded-xl shadow-lg overflow-hidden"
+                  style={{ 
+                    backfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)'
+                  }}
                 >
                   <img
                     src={card.imageUrl}
                     alt={card.nameKo}
                     className="w-full h-full object-cover rounded-xl"
-                    loading="eager"
-                    onError={(e) => {
-                      console.error('Image failed to load:', card.imageUrl);
-                      if (typeof document !== 'undefined') {
-                        e.currentTarget.style.display = 'none';
-                        const parent = e.currentTarget.parentElement;
-                        if (parent) {
-                          const fallback = document.createElement('div');
-                          fallback.className = "w-full h-full flex flex-col items-center justify-center text-amber-700 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl";
-                          fallback.innerHTML = `
-                            <div class="text-4xl mb-2">🎴</div>
-                            <div class="text-xs font-bold text-center px-2">${card.nameKo}</div>
-                          `;
-                          parent.appendChild(fallback);
-                        }
-                      }
-                    }}
-                    onLoad={() => {
-                      console.log('Image loaded successfully:', card.imageUrl);
-                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                  <div className="absolute bottom-2 left-2 right-2 text-center">
-                    <div className="bg-black/50 text-white text-xs py-1 px-2 rounded backdrop-blur-sm">
-                      {card.nameKo}
-                    </div>
-                  </div>
-                </motion.div>
-              )}
+                </div>
+              </motion.div>
             </motion.div>
           );
         })}

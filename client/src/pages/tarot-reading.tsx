@@ -7,7 +7,6 @@ import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
-import PaymentRequired from "@/components/payment-required";
 import QuestionInput from "@/components/question-input";
 import SituationSelector from "@/components/situation-selector";
 import InstallPrompt from "@/components/install-prompt";
@@ -15,12 +14,11 @@ import { TarotCard, SelectedCard, ReadingSituation } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
 import { useSubscription } from "@/hooks/use-subscription";
-import { usePayment } from "@/hooks/use-payment";
 
 
 import { useToast } from "@/hooks/use-toast";
 
-type AppStep = 'welcome' | 'question' | 'situation' | 'selection' | 'payment' | 'results';
+type AppStep = 'welcome' | 'question' | 'situation' | 'selection' | 'results';
 
 export default function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
@@ -33,7 +31,6 @@ export default function TarotReading() {
   const [aiInterpretation, setAiInterpretation] = useState<string>('');
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
-  const { canViewResults, useCredit } = usePayment();
 
   const { toast } = useToast();
 
@@ -121,34 +118,23 @@ export default function TarotReading() {
   });
 
   const revealCards = async () => {
-    // 결제 여부 확인
-    if (!canViewResults()) {
-      setCurrentStep('payment');
-      return;
-    }
-
-    // 크레딧 사용
-    useCredit();
-    
     // If no situation selected (question-based reading), use general
     const situation = selectedSituation || 'general';
     
     setCurrentStep('results');
     
-    // Scroll to top first, then scroll to current situation card (browser only)
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => {
-        const currentSituationElement = document.getElementById('current-situation-card');
-        if (currentSituationElement) {
-          currentSituationElement.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'start',
-            inline: 'nearest'
-          });
-        }
-      }, 1000);
-    }
+    // Scroll to top first, then scroll to current situation card
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      const currentSituationElement = document.getElementById('current-situation-card');
+      if (currentSituationElement) {
+        currentSituationElement.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start',
+          inline: 'nearest'
+        });
+      }
+    }, 1000);
     
     const timestamp = new Date().toISOString();
     
@@ -331,18 +317,6 @@ export default function TarotReading() {
                 onSelectCard={selectCard}
                 onRevealCards={revealCards}
               />
-            </motion.div>
-          )}
-
-          {currentStep === 'payment' && (
-            <motion.div
-              key="payment"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -50 }}
-              transition={{ duration: 0.5 }}
-            >
-              <PaymentRequired selectedCardsCount={selectedCards.length} />
             </motion.div>
           )}
 

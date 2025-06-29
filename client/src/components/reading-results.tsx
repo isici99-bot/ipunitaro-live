@@ -264,22 +264,7 @@ export default function ReadingResults({
             <div className="absolute inset-0 shimmer opacity-10"></div>
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-12">
-            <motion.div
-              whileHover={{ scale: 1.05, y: -3 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button
-                onClick={() => window.location.href = '/journal'}
-                className="ghibli-button ghibli-text text-white font-bold py-4 px-8 rounded-full shadow-xl border-0 text-lg relative overflow-hidden group bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  📖 오늘의 느낌 기록하기
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-green-300 to-emerald-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-              </Button>
-            </motion.div>
-            
+          <div className="flex justify-center items-center mt-12">
             <motion.div
               whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
