@@ -636,6 +636,19 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: getRandomCardImage('aceOfPentacles')
   },
   {
+    id: 62,
+    name: "Six of Pentacles",
+    nameKo: "펜타클의 6",
+    suit: "pentacles",
+    type: "minor",
+    uprightMeaning: "나눔, 관대함, 균형",
+    reversedMeaning: "이기심, 불공평, 의존",
+    uprightInterpretation: "베풀고 나누는 마음으로 다른 사람들과 균형잡힌 관계를 맺을 수 있는 시기입니다. 자신의 풍요를 남들과 함께 나누며 상호 도움을 주고받게 됩니다.",
+    reversedInterpretation: "너무 많이 베풀거나 반대로 너무 받기만 하려는 불균형한 상태일 수 있습니다. 주고받는 관계의 균형을 다시 생각해보는 것이 중요합니다.",
+    keywords: ["나눔", "관대함", "균형", "상호부조", "공평"],
+    imageUrl: getRandomCardImage('sixOfPentacles')
+  },
+  {
     id: 56,
     name: "Seven of Pentacles",
     nameKo: "펜타클의 7",

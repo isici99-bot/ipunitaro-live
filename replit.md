@@ -350,6 +350,17 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Integrated useAuth hook with proper TypeScript typing
   - Added authentication state management in main App router
   - Successfully migrated from basic username/password to enterprise Replit Auth
+- June 29, 2025. Enhanced card collection with new Ipuni Isici branded variations
+  - Added 10 new professional tarot card variations with "All rights reserved by Ipuni Isici" branding
+  - Enhanced existing card variations: Ace of Cups (4th variation), Eight of Wands (3rd variation), Emperor (2nd variation)
+  - Added Fool (3rd variation), Hierophant (2nd variation), Justice (2nd variation), Judgement (3rd variation)
+  - Included King of Cups (2nd variation) for enhanced visual diversity
+  - Added Queen of Swords and Knight of Pentacles as new cards expanding Swords and Pentacles suits
+  - Added Six of Pentacles card with Korean interpretation and professional artwork
+  - Enhanced major arcana with new Sun (3rd variation) and Wheel of Fortune (3rd variation) cards
+  - Added Seven of Pentacles new variation with updated PNG format artwork
+  - Updated CARD_VARIATIONS system to include all new images for random selection during gameplay
+  - All new cards feature consistent Ghibli-inspired art style with cat characters and professional branding
 
 ## User Preferences
 
