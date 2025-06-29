@@ -7,6 +7,7 @@ import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
+import PaymentRequired from "@/components/payment-required";
 import QuestionInput from "@/components/question-input";
 import SituationSelector from "@/components/situation-selector";
 import InstallPrompt from "@/components/install-prompt";
@@ -14,11 +15,12 @@ import { TarotCard, SelectedCard, ReadingSituation } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
 import { useSubscription } from "@/hooks/use-subscription";
+import { usePayment } from "@/hooks/use-payment";
 
 
 import { useToast } from "@/hooks/use-toast";
 
-type AppStep = 'welcome' | 'question' | 'situation' | 'selection' | 'results';
+type AppStep = 'welcome' | 'question' | 'situation' | 'selection' | 'payment' | 'results';
 
 export default function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
@@ -31,6 +33,7 @@ export default function TarotReading() {
   const [aiInterpretation, setAiInterpretation] = useState<string>('');
   const [, setLocation] = useLocation();
   const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
+  const { canViewResults, useCredit } = usePayment();
 
   const { toast } = useToast();
 

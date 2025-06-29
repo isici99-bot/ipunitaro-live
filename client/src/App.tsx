@@ -9,6 +9,7 @@ import ReadingHistory from "@/pages/reading-history";
 import PersonalizedReading from "@/pages/personalized-reading";
 import Checkout from "@/pages/checkout";
 import PaymentPackages from "@/pages/payment-packages";
+import KoreanPayment from "@/pages/korean-payment";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 
@@ -45,6 +46,7 @@ function Router() {
           <Route path="/personalized-reading" component={PersonalizedReading} />
           <Route path="/checkout" component={Checkout} />
           <Route path="/packages" component={PaymentPackages} />
+          <Route path="/korean-payment" component={KoreanPayment} />
         </>
       )}
       <Route component={NotFound} />
