@@ -135,18 +135,20 @@ export default function TarotReading() {
     
     setCurrentStep('results');
     
-    // Scroll to top first, then scroll to current situation card
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
-      const currentSituationElement = document.getElementById('current-situation-card');
-      if (currentSituationElement) {
-        currentSituationElement.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start',
-          inline: 'nearest'
-        });
-      }
-    }, 1000);
+    // Scroll to top first, then scroll to current situation card (browser only)
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        const currentSituationElement = document.getElementById('current-situation-card');
+        if (currentSituationElement) {
+          currentSituationElement.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start',
+            inline: 'nearest'
+          });
+        }
+      }, 1000);
+    }
     
     const timestamp = new Date().toISOString();
     

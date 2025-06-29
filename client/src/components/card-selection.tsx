@@ -108,16 +108,18 @@ export default function CardSelection({
                     loading="eager"
                     onError={(e) => {
                       console.error('Image failed to load:', card.imageUrl);
-                      e.currentTarget.style.display = 'none';
-                      const parent = e.currentTarget.parentElement;
-                      if (parent) {
-                        const fallback = document.createElement('div');
-                        fallback.className = "w-full h-full flex flex-col items-center justify-center text-amber-700 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl";
-                        fallback.innerHTML = `
-                          <div class="text-4xl mb-2">🎴</div>
-                          <div class="text-xs font-bold text-center px-2">${card.nameKo}</div>
-                        `;
-                        parent.appendChild(fallback);
+                      if (typeof document !== 'undefined') {
+                        e.currentTarget.style.display = 'none';
+                        const parent = e.currentTarget.parentElement;
+                        if (parent) {
+                          const fallback = document.createElement('div');
+                          fallback.className = "w-full h-full flex flex-col items-center justify-center text-amber-700 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl";
+                          fallback.innerHTML = `
+                            <div class="text-4xl mb-2">🎴</div>
+                            <div class="text-xs font-bold text-center px-2">${card.nameKo}</div>
+                          `;
+                          parent.appendChild(fallback);
+                        }
                       }
                     }}
                     onLoad={() => {
