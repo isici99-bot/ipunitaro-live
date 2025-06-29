@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -24,9 +24,27 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
-// Google 로그인
+// Google 로그인 (모바일 호환성을 위해 리다이렉트 방식 사용)
 export const signInWithGoogle = () => {
-  return signInWithPopup(auth, googleProvider);
+  console.log("Google 로그인 시도 중...");
+  try {
+    // 모바일에서는 리다이렉트 방식이 더 안정적
+    if (window.innerWidth <= 768) {
+      console.log("모바일 환경 - 리다이렉트 방식 사용");
+      return signInWithRedirect(auth, googleProvider);
+    } else {
+      console.log("데스크톱 환경 - 팝업 방식 사용");
+      return signInWithPopup(auth, googleProvider);
+    }
+  } catch (error) {
+    console.error("Google 로그인 오류:", error);
+    throw error;
+  }
+};
+
+// 리다이렉트 결과 처리
+export const handleRedirectResult = () => {
+  return getRedirectResult(auth);
 };
 
 // 로그아웃

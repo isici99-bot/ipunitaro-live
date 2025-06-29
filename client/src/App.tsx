@@ -18,7 +18,10 @@ import NotFound from "@/pages/not-found";
 import { useAuth } from "@/hooks/useAuth";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading, user } = useAuth();
+
+  // Debug logging for authentication state
+  console.log("Auth state:", { isAuthenticated, isLoading, user: user?.uid || null });
 
   if (isLoading) {
     return (

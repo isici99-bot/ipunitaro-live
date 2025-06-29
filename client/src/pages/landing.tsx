@@ -2,11 +2,20 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { signInWithGoogle } from '@/lib/firebase';
+import { useAuth } from '@/hooks/useAuth';
 import worldImage from "@assets/world_1750756404179.webp";
 
 export default function Landing() {
-  const handleLogin = () => {
-    signInWithGoogle();
+  const { isAuthenticated, user } = useAuth();
+  
+  const handleLogin = async () => {
+    try {
+      console.log("로그인 버튼 클릭됨");
+      await signInWithGoogle();
+      console.log("로그인 완료");
+    } catch (error) {
+      console.error("로그인 실패:", error);
+    }
   };
 
   return (
@@ -70,6 +79,14 @@ export default function Landing() {
             <p className="text-center text-xs text-amber-500 ghibli-text">
               구글 계정으로 간편하게 로그인하고 시작해보세요
             </p>
+
+            {/* Debug Info */}
+            <div className="mt-4 p-3 bg-red-100 border border-red-300 rounded-lg text-xs">
+              <p className="text-red-800 font-bold">디버깅 정보:</p>
+              <p className="text-red-700">인증 상태: {isAuthenticated ? '로그인됨' : '로그아웃됨'}</p>
+              <p className="text-red-700">사용자 ID: {user?.uid || '없음'}</p>
+              <p className="text-red-700">화면 크기: {window.innerWidth}px</p>
+            </div>
           </CardContent>
         </Card>
       </motion.div>
