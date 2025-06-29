@@ -24,16 +24,16 @@ export default function Landing() {
               transition={{ delay: 0.2 }}
               className="mb-4"
             >
-              <div className="relative w-24 h-32 mx-auto mb-4">
+              <div className="relative w-40 h-56 mx-auto mb-6">
                 <motion.img
                   src={worldImage}
                   alt="The World Tarot Card"
-                  className="w-full h-full object-cover rounded-lg shadow-lg border-2 border-amber-300"
+                  className="w-full h-full object-cover rounded-xl shadow-2xl border-3 border-amber-300"
                   whileHover={{ scale: 1.05, rotate: 2 }}
                   transition={{ duration: 0.3 }}
                 />
-                <div className="absolute -top-1 -right-1 w-6 h-6 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-full flex items-center justify-center animate-glow-pulse">
-                  <span className="text-xs">✨</span>
+                <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-full flex items-center justify-center animate-glow-pulse">
+                  <span className="text-sm">✨</span>
                 </div>
               </div>
             </motion.div>
