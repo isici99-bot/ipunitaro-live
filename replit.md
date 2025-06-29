@@ -361,6 +361,10 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added Seven of Pentacles new variation with updated PNG format artwork
   - Updated CARD_VARIATIONS system to include all new images for random selection during gameplay
   - All new cards feature consistent Ghibli-inspired art style with cat characters and professional branding
+  - Extended Swords suit with Five of Swords, Six of Swords, Seven of Swords, Eight of Swords cards
+  - Added Star (3rd variation) to major arcana collection
+  - Enhanced Four of Swords with 3rd variation for increased visual diversity
+  - Total card collection now includes comprehensive Swords suit coverage with full Korean interpretations
 
 ## User Preferences
 

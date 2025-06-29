@@ -89,6 +89,14 @@ import sixOfPentaclesImage from "@assets/six1_1751172215779.webp";
 import sunNewImage from "@assets/sun_1751172215779.webp";
 import wheelOfFortuneNewImage from "@assets/wheel-of-fortune2_1751172215780.webp";
 
+// New Swords suite cards
+import eightOfSwordsImage from "@assets/eight of swords_1751172714058.webp";
+import fiveOfSwordsImage from "@assets/five of swords_1751172714060.webp";
+import fourOfSwordsNewImage from "@assets/four of swords_1751172714061.webp";
+import sevenOfSwordsImage from "@assets/seven of swords_1751172714062.webp";
+import sixOfSwordsImage from "@assets/six-of-swords_1751172714063.webp";
+import starNewImage from "@assets/star_1751172714064.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
   fool: [foolImage1, foolImage2, foolNewImage],
@@ -107,7 +115,7 @@ const CARD_VARIATIONS = {
   temperance: [temperanceImage1, temperanceImage2],
   devil: [devilImage, devilImage2],
   tower: [towerImage],
-  star: [starImage1, starImage2],
+  star: [starImage1, starImage2, starNewImage],
   moon: [moonImage],
   sun: [sunImage1, sunImage2, sunNewImage],
   judgement: [judgementImage1, judgementImage2, judgementNewImage],
@@ -131,7 +139,11 @@ const CARD_VARIATIONS = {
   knightOfWands: [knightOfWandsImage],
   queenOfWands: [queenOfWandsImage1, queenOfWandsImage2],
   // Minor Arcana - Swords
-  fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2],
+  fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2, fourOfSwordsNewImage],
+  fiveOfSwords: [fiveOfSwordsImage],
+  sixOfSwords: [sixOfSwordsImage],
+  sevenOfSwords: [sevenOfSwordsImage],
+  eightOfSwords: [eightOfSwordsImage],
   tenOfSwords: [tenOfSwordsImage1, tenOfSwordsImage2],
   queenOfSwords: [queenOfSwordsNewImage],
   // Minor Arcana - Pentacles
@@ -619,6 +631,58 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "과도한 스트레스나 불안감으로 고생하고 있을 수 있습니다. 적극적으로 휴식을 취하고 정신적 건강을 돌보는 것이 중요합니다.",
     keywords: ["휴식", "명상", "회복", "평화", "성찰"],
     imageUrl: getRandomCardImage('fourOfSwords')
+  },
+  {
+    id: 63,
+    name: "Five of Swords",
+    nameKo: "검의 5",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "갈등, 패배, 손실",
+    reversedMeaning: "화해, 용서, 학습",
+    uprightInterpretation: "갈등이나 대립으로 인해 어려움을 겪고 있는 시기입니다. 승부에 집착하기보다는 상황을 객관적으로 바라보고 다른 해결책을 찾아보는 것이 좋겠습니다.",
+    reversedInterpretation: "갈등이 해결되고 화해의 기회가 찾아오는 시기입니다. 과거의 실수에서 교훈을 얻고 새로운 시작을 준비할 수 있습니다.",
+    keywords: ["갈등", "패배", "손실", "대립", "경쟁"],
+    imageUrl: getRandomCardImage('fiveOfSwords')
+  },
+  {
+    id: 64,
+    name: "Six of Swords",
+    nameKo: "검의 6",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "전환, 여행, 평온",
+    reversedMeaning: "정체, 저항, 과거 집착",
+    uprightInterpretation: "어려웠던 시기를 뒤로 하고 새로운 환경으로 향하는 시기입니다. 변화를 받아들이고 앞으로 나아가면 평온과 안정을 찾을 수 있습니다.",
+    reversedInterpretation: "변화를 받아들이기 어렵거나 과거에 매여 있는 상태입니다. 새로운 환경으로의 이동이 순조롭지 않을 수 있으니 충분한 준비가 필요합니다.",
+    keywords: ["전환", "여행", "평온", "이동", "변화"],
+    imageUrl: getRandomCardImage('sixOfSwords')
+  },
+  {
+    id: 65,
+    name: "Seven of Swords",
+    nameKo: "검의 7",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "기만, 도피, 전략",
+    reversedMeaning: "정직, 고백, 진실",
+    uprightInterpretation: "상황을 회피하거나 다른 방법을 모색하고 있는 시기입니다. 때로는 전략적인 접근이 필요하지만, 정직함을 잃지 않도록 주의해야 합니다.",
+    reversedInterpretation: "숨겨진 진실이 드러나거나 정직한 해결책을 찾는 시기입니다. 회피하던 문제를 직면하고 해결할 용기를 내는 것이 중요합니다.",
+    keywords: ["기만", "도피", "전략", "회피", "우회"],
+    imageUrl: getRandomCardImage('sevenOfSwords')
+  },
+  {
+    id: 66,
+    name: "Eight of Swords",
+    nameKo: "검의 8",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "속박, 제한, 무력감",
+    reversedMeaning: "해방, 자유, 새로운 관점",
+    uprightInterpretation: "현재 상황에서 벗어날 수 없다고 느끼고 있는 시기입니다. 하지만 이러한 제약은 대부분 마음속에서 만들어진 것일 수 있으니 새로운 관점에서 상황을 바라보세요.",
+    reversedInterpretation: "오랫동안 속박되어 있던 상황에서 벗어날 기회가 찾아오는 시기입니다. 자신감을 회복하고 새로운 가능성을 탐색할 수 있습니다.",
+    keywords: ["속박", "제한", "무력감", "고립", "억압"],
+    imageUrl: getRandomCardImage('eightOfSwords')
   },
 
   // Minor Arcana - Pentacles Suit
