@@ -29,7 +29,7 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 relative z-10">
+    <div className="max-w-4xl mx-auto px-4 py-4 relative z-10 min-h-screen overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -86,16 +86,16 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
           </motion.div>
         </div>
 
-        <div className="mb-12">
-          <div className="text-center mb-8">
-            <div className="ghibli-title text-2xl font-bold text-amber-700 mb-2">
+        <div className="mb-8">
+          <div className="text-center mb-4">
+            <div className="ghibli-title text-lg font-bold text-amber-700 mb-1">
               또는
             </div>
-            <div className="ghibli-title text-2xl font-bold text-amber-700">
+            <div className="ghibli-title text-base font-bold text-amber-700">
               마음이 끌리는 이야기를 선택해보세요 ✨
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <div className="grid grid-cols-2 gap-2 max-w-sm mx-auto px-2">
             {questionCategories.map((category, index) => (
               <motion.div
                 key={category.id}
@@ -123,11 +123,11 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
                     onCategorySelect(category.id);
                   }}
                   variant="outline"
-                  className="ghibli-card w-full h-auto p-6 bg-white/90 border-2 border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300 hover:shadow-lg transition-all duration-300 backdrop-blur-sm rounded-2xl touch-manipulation active:scale-95"
+                  className="ghibli-card w-full h-auto p-4 bg-white/90 border-2 border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300 hover:shadow-lg transition-all duration-300 backdrop-blur-sm rounded-xl touch-manipulation active:scale-95"
                 >
                   <div className="text-center">
-                    <category.icon className="w-8 h-8 mx-auto mb-3 gentle-bounce" style={{ animationDelay: `${index * 0.2}s` }} />
-                    <div className="ghibli-text font-bold text-base">{category.name}</div>
+                    <category.icon className="w-6 h-6 mx-auto mb-2 gentle-bounce" style={{ animationDelay: `${index * 0.2}s` }} />
+                    <div className="ghibli-text font-bold text-sm">{category.name}</div>
                   </div>
                 </Button>
               </motion.div>
