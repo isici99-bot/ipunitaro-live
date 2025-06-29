@@ -111,17 +111,31 @@ import sixOfWandsNewImage from "@assets/six_1751173041419.webp";
 import sixOfPentaclesNewestImage from "@assets/six2_1751173041419.webp";
 import strengthNewImage from "@assets/strength_1751173041419.webp";
 
+// Additional new cards batch 3
+import starFinalImage from "@assets/star_1751172791046.webp";
+import emperorFinalImage from "@assets/emperor_1751172874855.webp";
+import hierophantFinalImage from "@assets/hierophant_1751172874856.webp";
+import aceOfPentaclesFinalImage from "@assets/ace1_1751173041416.webp";
+import chariotFinalImage from "@assets/chariot_1751173041417.webp";
+import foolFinalImage from "@assets/fool2_1751173041417.webp";
+import knightOfSwordsFinalImage from "@assets/knight2_1751173041418.webp";
+import sevenOfPentaclesFinalImage from "@assets/seven2_1751173041418.webp";
+import sixOfCupsFinalImage from "@assets/six of cups_1751173041419.webp";
+import sixOfWandsFinalImage from "@assets/six_1751173041419.webp";
+import sixOfPentaclesFinalImage from "@assets/six2_1751173041419.webp";
+import strengthFinalImage from "@assets/strength_1751173041419.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
-  fool: [foolImage1, foolImage2, foolNewImage, foolNewestImage],
+  fool: [foolImage1, foolImage2, foolNewImage, foolNewestImage, foolFinalImage],
   magician: [magicianImage],
   highPriestess: [highPriestessImage],
   empress: [empressImage],
-  emperor: [emperorImage, emperorSecondImage, emperorNewImage],
-  hierophant: [hierophantImage, hierophantNewImage, hierophantNewestImage],
+  emperor: [emperorImage, emperorSecondImage, emperorNewImage, emperorFinalImage],
+  hierophant: [hierophantImage, hierophantNewImage, hierophantNewestImage, hierophantFinalImage],
   lovers: [loversImage1, loversImage2],
-  chariot: [chariotImage, chariotImage2, chariotNewImage],
-  strength: [strengthImage, strengthNewImage],
+  chariot: [chariotImage, chariotImage2, chariotNewImage, chariotFinalImage],
+  strength: [strengthImage, strengthNewImage, strengthFinalImage],
   hermit: [hermitImage],
   justice: [justiceImage, justiceNewImage],
   hangedMan: [hangedManImage],
@@ -129,7 +143,7 @@ const CARD_VARIATIONS = {
   temperance: [temperanceImage1, temperanceImage2],
   devil: [devilImage, devilImage2],
   tower: [towerImage],
-  star: [starImage1, starImage2, starNewImage, starNewestImage],
+  star: [starImage1, starImage2, starNewImage, starNewestImage, starFinalImage],
   moon: [moonImage],
   sun: [sunImage1, sunImage2, sunNewImage],
   judgement: [judgementImage1, judgementImage2, judgementNewImage],
@@ -139,6 +153,7 @@ const CARD_VARIATIONS = {
   aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3, aceOfCupsNewImage],
   fourOfCups: [fourOfCupsImage],
   fiveOfCups: [fiveOfCupsImage1, fiveOfCupsImage2, fiveOfCupsImage3, fiveOfCupsImage4],
+  sixOfCups: [sixOfCupsNewImage, sixOfCupsFinalImage],
   nineOfCups: [nineOfCupsImage1],
   pageOfCups: [pageOfCupsImage],
   queenOfCups: [queenOfCupsImage],
@@ -146,6 +161,7 @@ const CARD_VARIATIONS = {
   // Minor Arcana - Wands
   aceOfWands: [aceOfWandsImage1, aceOfWandsImage2],
   fourOfWands: [fourOfWandsImage],
+  sixOfWands: [sixOfWandsNewImage, sixOfWandsFinalImage],
   eightOfWands: [eightOfWandsImage1, eightOfWandsImage2, eightOfWandsNewImage],
   nineOfWands: [nineOfWandsImage],
   tenOfWands: [tenOfWandsImage],
@@ -159,11 +175,12 @@ const CARD_VARIATIONS = {
   sevenOfSwords: [sevenOfSwordsImage],
   eightOfSwords: [eightOfSwordsImage],
   tenOfSwords: [tenOfSwordsImage1, tenOfSwordsImage2],
+  knightOfSwords: [knightOfSwordsImage],
   queenOfSwords: [queenOfSwordsNewImage],
   // Minor Arcana - Pentacles
-  aceOfPentacles: [aceOfPentaclesImage],
-  sixOfPentacles: [sixOfPentaclesImage],
-  sevenOfPentacles: [sevenOfPentaclesImage, sevenOfPentaclesNewImage],
+  aceOfPentacles: [aceOfPentaclesImage, aceOfPentaclesNewImage],
+  sixOfPentacles: [sixOfPentaclesImage, sixOfPentaclesNewestImage],
+  sevenOfPentacles: [sevenOfPentaclesImage, sevenOfPentaclesNewImage, sevenOfPentaclesNewestImage],
   knightOfPentacles: [knightOfPentaclesImage],
   // Additional Cards
   twoOfWands: [aceOfWandsImage1], // Using placeholder until proper image is added
