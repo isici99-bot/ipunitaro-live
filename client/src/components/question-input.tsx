@@ -61,8 +61,21 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
             whileTap={{ scale: 0.98 }}
           >
             <Button
-              onClick={() => onSubmitQuestion(question, '')}
-              className="ghibli-button ghibli-text text-white font-bold py-4 px-8 rounded-full w-full text-lg border-0 relative overflow-hidden group"
+              onClick={(e) => {
+                e.preventDefault();
+                if (question.trim()) {
+                  console.log(`Question submitted: ${question}`);
+                  onSubmitQuestion(question.trim(), '');
+                }
+              }}
+              onTouchEnd={(e) => {
+                e.preventDefault();
+                if (question.trim()) {
+                  console.log(`Question touched: ${question}`);
+                  onSubmitQuestion(question.trim(), '');
+                }
+              }}
+              className="ghibli-button ghibli-text text-white font-bold py-4 px-8 rounded-full w-full text-lg border-0 relative overflow-hidden group touch-manipulation active:scale-95"
               disabled={!question.trim()}
             >
               <span className="relative z-10 flex items-center justify-center gap-2">
@@ -94,9 +107,18 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <Button
-                  onClick={() => onCategorySelect(category.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    console.log(`Category selected: ${category.name} (${category.id})`);
+                    onCategorySelect(category.id);
+                  }}
+                  onTouchEnd={(e) => {
+                    e.preventDefault();
+                    console.log(`Category touched: ${category.name} (${category.id})`);
+                    onCategorySelect(category.id);
+                  }}
                   variant="outline"
-                  className="ghibli-card w-full h-auto p-6 bg-white/90 border-2 border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300 hover:shadow-lg transition-all duration-300 backdrop-blur-sm rounded-2xl"
+                  className="ghibli-card w-full h-auto p-6 bg-white/90 border-2 border-amber-200 text-amber-700 hover:bg-amber-50 hover:border-amber-300 hover:shadow-lg transition-all duration-300 backdrop-blur-sm rounded-2xl touch-manipulation active:scale-95"
                 >
                   <div className="text-center">
                     <category.icon className="w-8 h-8 mx-auto mb-3 gentle-bounce" style={{ animationDelay: `${index * 0.2}s` }} />
