@@ -71,19 +71,37 @@ import wheelOfFortuneImage2 from "@assets/wheel-of-fortune_1750756404178.webp";
 import worldImage1 from "@assets/world_1750756404179.webp";
 import worldImage2 from "@assets/world2_1750756404179.webp";
 
+// New Ipuni Isici branded cards
+import aceOfCupsNewImage from "@assets/ace of cup_1751171148897.webp";
+import eightOfWandsNewImage from "@assets/eight of wands_1751171148899.webp";
+import emperorNewImage from "@assets/emperor_1751171148899.webp";
+import foolNewImage from "@assets/fool_1751171148900.webp";
+import hierophantNewImage from "@assets/hierophant_1751171148900.webp";
+import judgementNewImage from "@assets/judgement_1751171148900.webp";
+import justiceNewImage from "@assets/justice_1751171148901.webp";
+import kingOfCupsNewImage from "@assets/king of cups_1751171148901.webp";
+import knightOfPentaclesImage from "@assets/knight1_1751171148902.webp";
+import queenOfSwordsNewImage from "@assets/queen of swords_1751171148902.webp";
+
+// Additional new cards
+import sevenOfPentaclesNewImage from "@assets/SEVEN OF PENTACLES_1751172215778.png";
+import sixOfPentaclesImage from "@assets/six1_1751172215779.webp";
+import sunNewImage from "@assets/sun_1751172215779.webp";
+import wheelOfFortuneNewImage from "@assets/wheel-of-fortune2_1751172215780.webp";
+
 // Card variations - each card can have multiple visual representations
 const CARD_VARIATIONS = {
-  fool: [foolImage1, foolImage2],
+  fool: [foolImage1, foolImage2, foolNewImage],
   magician: [magicianImage],
   highPriestess: [highPriestessImage],
   empress: [empressImage],
-  emperor: [emperorImage],
-  hierophant: [hierophantImage],
+  emperor: [emperorImage, emperorNewImage],
+  hierophant: [hierophantImage, hierophantNewImage],
   lovers: [loversImage1, loversImage2],
   chariot: [chariotImage, chariotImage2],
   strength: [strengthImage],
   hermit: [hermitImage],
-  justice: [justiceImage],
+  justice: [justiceImage, justiceNewImage],
   hangedMan: [hangedManImage],
   death: [deathImage],
   temperance: [temperanceImage1, temperanceImage2],
@@ -91,22 +109,22 @@ const CARD_VARIATIONS = {
   tower: [towerImage],
   star: [starImage1, starImage2],
   moon: [moonImage],
-  sun: [sunImage1, sunImage2],
-  judgement: [judgementImage1, judgementImage2],
+  sun: [sunImage1, sunImage2, sunNewImage],
+  judgement: [judgementImage1, judgementImage2, judgementNewImage],
   world: [worldImage1, worldImage2],
-  wheelOfFortune: [wheelOfFortuneImage1, wheelOfFortuneImage2],
+  wheelOfFortune: [wheelOfFortuneImage1, wheelOfFortuneImage2, wheelOfFortuneNewImage],
   // Minor Arcana - Cups
-  aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3],
+  aceOfCups: [aceOfCupsImage1, aceOfCupsImage2, aceOfCupsImage3, aceOfCupsNewImage],
   fourOfCups: [fourOfCupsImage],
   fiveOfCups: [fiveOfCupsImage1, fiveOfCupsImage2, fiveOfCupsImage3, fiveOfCupsImage4],
   nineOfCups: [nineOfCupsImage1],
   pageOfCups: [pageOfCupsImage],
   queenOfCups: [queenOfCupsImage],
-  kingOfCups: [kingOfCupsImage],
+  kingOfCups: [kingOfCupsImage, kingOfCupsNewImage],
   // Minor Arcana - Wands
   aceOfWands: [aceOfWandsImage1, aceOfWandsImage2],
   fourOfWands: [fourOfWandsImage],
-  eightOfWands: [eightOfWandsImage1, eightOfWandsImage2],
+  eightOfWands: [eightOfWandsImage1, eightOfWandsImage2, eightOfWandsNewImage],
   nineOfWands: [nineOfWandsImage],
   tenOfWands: [tenOfWandsImage],
   pageOfWands: [pageOfWandsImage],
@@ -115,9 +133,12 @@ const CARD_VARIATIONS = {
   // Minor Arcana - Swords
   fourOfSwords: [fourOfSwordsImage1, fourOfSwordsImage2],
   tenOfSwords: [tenOfSwordsImage1, tenOfSwordsImage2],
+  queenOfSwords: [queenOfSwordsNewImage],
   // Minor Arcana - Pentacles
   aceOfPentacles: [aceOfPentaclesImage],
-  sevenOfPentacles: [sevenOfPentaclesImage],
+  sixOfPentacles: [sixOfPentaclesImage],
+  sevenOfPentacles: [sevenOfPentaclesImage, sevenOfPentaclesNewImage],
+  knightOfPentacles: [knightOfPentaclesImage],
   // Additional Cards
   twoOfWands: [aceOfWandsImage1], // Using placeholder until proper image is added
   twoOfCups: [aceOfCupsImage1] // Using placeholder until proper image is added
@@ -656,6 +677,36 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "관계에서 불화나 오해가 생기고 있는 상황입니다. 소통을 늘리고 서로의 입장을 이해하려는 노력이 필요합니다.",
     keywords: ["사랑", "관계", "조화", "연결", "상호 존중"],
     imageUrl: getRandomCardImage('twoOfCups')
+  },
+
+  // Additional Swords Suit Cards
+  {
+    id: 60,
+    name: "Queen of Swords",
+    nameKo: "소드의 여왕",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "명확함, 독립성, 직접적 소통",
+    reversedMeaning: "냉혹함, 감정 억압, 비판적 태도",
+    uprightInterpretation: "명확하고 객관적인 사고로 상황을 판단할 수 있는 시기입니다. 독립적이고 강인한 정신력으로 어려운 결정을 내릴 수 있으며, 진실을 추구하는 자세가 필요합니다.",
+    reversedInterpretation: "너무 냉정하거나 비판적인 태도로 인해 관계에서 갈등이 생길 수 있습니다. 감정을 억압하지 말고 따뜻함과 이해심을 보이는 것이 중요합니다.",
+    keywords: ["명확함", "독립성", "직접적 소통", "객관성", "강인함"],
+    imageUrl: getRandomCardImage('queenOfSwords')
+  },
+
+  // Additional Pentacles Suit Cards
+  {
+    id: 61,
+    name: "Knight of Pentacles",
+    nameKo: "펜타클의 기사",
+    suit: "pentacles",
+    type: "minor",
+    uprightMeaning: "근면함, 책임감, 신뢰성",
+    reversedMeaning: "게으름, 완고함, 진전 부족",
+    uprightInterpretation: "꾸준하고 성실한 노력으로 목표를 달성해 나가는 시기입니다. 비록 빠르지는 않지만 확실하고 안정적인 방법으로 성과를 이루어낼 수 있습니다.",
+    reversedInterpretation: "게으름이나 완고한 태도로 인해 진전이 없을 수 있습니다. 보다 유연하고 적극적인 자세로 변화를 받아들이는 것이 필요합니다.",
+    keywords: ["근면함", "책임감", "신뢰성", "꾸준함", "안정"],
+    imageUrl: getRandomCardImage('knightOfPentacles')
   }
 ];
 
