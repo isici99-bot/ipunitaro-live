@@ -12,6 +12,7 @@ import PaymentPackages from "@/pages/payment-packages";
 import KoreanPayment from "@/pages/korean-payment";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
+import { TarotJournal } from "@/components/tarot-journal";
 
 import NotFound from "@/pages/not-found";
 import { useAuth } from "@/hooks/useAuth";
@@ -47,6 +48,7 @@ function Router() {
           <Route path="/checkout" component={Checkout} />
           <Route path="/packages" component={PaymentPackages} />
           <Route path="/korean-payment" component={KoreanPayment} />
+          <Route path="/journal" component={TarotJournal} />
         </>
       )}
       <Route component={NotFound} />
