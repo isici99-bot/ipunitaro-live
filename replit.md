@@ -350,6 +350,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Integrated useAuth hook with proper TypeScript typing
   - Added authentication state management in main App router
   - Successfully migrated from basic username/password to enterprise Replit Auth
+- June 30, 2025. **STABLE VERSION: Removed authentication for open access**
+  - **ROLLBACK POINT**: Firebase authentication causing DOM errors and blank screens
+  - Completely removed Firebase authentication system to eliminate login issues
+  - App now provides direct access to tarot reading features without authentication barriers
+  - Fixed DOM manipulation conflicts between Vite runtime and Firebase
+  - Resolved domain authorization mismatches with Replit deployment
+  - **Current Status**: App functioning properly with immediate tarot access
+  - **OpenAI Integration**: Active but quota exceeded - fallback to basic interpretations working
 
 ## User Preferences
 
