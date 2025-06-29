@@ -23,7 +23,9 @@ const packages: PaymentPackage[] = [
   { id: 'standard', readings: 5, price: 3900, originalPrice: 4500 },
   { id: 'premium', readings: 7, price: 5000, originalPrice: 6300, popular: true },
   { id: 'deluxe', readings: 10, price: 7000, originalPrice: 9000 },
-  { id: 'ultimate', readings: 15, price: 9900, originalPrice: 13500, bestValue: true },
+  { id: 'ultimate', readings: 15, price: 9900, originalPrice: 13500 },
+  { id: 'mega', readings: 20, price: 12000, originalPrice: 18000, bestValue: true },
+  { id: 'super', readings: 30, price: 15000, originalPrice: 27000 },
 ];
 
 const paymentMethods = [
@@ -98,7 +100,7 @@ export default function KoreanPayment() {
             <CardTitle className="ghibli-text text-amber-700">리딩 횟수 선택</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2 max-h-96 overflow-y-auto">
               {packages.map((pkg) => (
                 <motion.div
                   key={pkg.id}
