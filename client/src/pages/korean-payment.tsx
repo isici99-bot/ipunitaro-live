@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Check } from 'lucide-react';
 import { useLocation } from 'wouter';
+import { usePayment } from '@/hooks/use-payment';
+import { useToast } from '@/hooks/use-toast';
 
 interface PaymentPackage {
   id: string;
@@ -36,6 +38,8 @@ export default function KoreanPayment() {
   const [selectedPackage, setSelectedPackage] = useState<string>('premium');
   const [selectedPayment, setSelectedPayment] = useState<string>('kakaopay');
   const [isProcessing, setIsProcessing] = useState(false);
+  const { addCredits } = usePayment();
+  const { toast } = useToast();
 
   const handlePayment = async () => {
     setIsProcessing(true);
@@ -44,13 +48,27 @@ export default function KoreanPayment() {
       const pkg = packages.find(p => p.id === selectedPackage);
       if (!pkg) return;
 
-      // 결제 처리 로직 (실제 구현 필요)
-      await new Promise(resolve => setTimeout(resolve, 2000)); // 임시 대기
+      // 실제 결제 처리 로직 (카카오페이, 네이버페이 등)
+      // 현재는 시뮬레이션으로 처리
+      await new Promise(resolve => setTimeout(resolve, 2000));
       
-      // 결제 성공 후 홈으로 이동
+      // 결제 성공 시 크레딧 추가
+      addCredits(pkg.readings);
+      
+      toast({
+        title: "결제 완료!",
+        description: `${pkg.readings}회 타로 리딩 크레딧이 추가되었습니다.`,
+      });
+      
+      // 홈으로 이동
       setLocation('/');
     } catch (error) {
       console.error('결제 오류:', error);
+      toast({
+        title: "결제 실패",
+        description: "결제 처리 중 오류가 발생했습니다. 다시 시도해주세요.",
+        variant: "destructive"
+      });
     } finally {
       setIsProcessing(false);
     }

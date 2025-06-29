@@ -121,6 +121,15 @@ export default function TarotReading() {
   });
 
   const revealCards = async () => {
+    // 결제 여부 확인
+    if (!canViewResults()) {
+      setCurrentStep('payment');
+      return;
+    }
+
+    // 크레딧 사용
+    useCredit();
+    
     // If no situation selected (question-based reading), use general
     const situation = selectedSituation || 'general';
     
@@ -320,6 +329,18 @@ export default function TarotReading() {
                 onSelectCard={selectCard}
                 onRevealCards={revealCards}
               />
+            </motion.div>
+          )}
+
+          {currentStep === 'payment' && (
+            <motion.div
+              key="payment"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -50 }}
+              transition={{ duration: 0.5 }}
+            >
+              <PaymentRequired selectedCardsCount={selectedCards.length} />
             </motion.div>
           )}
 
