@@ -3,27 +3,31 @@ import type { SelectedCard } from "@shared/schema";
 
 const ai = new genAI.GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
 
-const GEMINI_SYSTEM_PROMPT = `당신은 따뜻하고 자연스러운 한국어로 타로 리딩을 제공하는 
-경험 많은 타로 상담사입니다. 
+const GEMINI_SYSTEM_PROMPT = `당신은 10년 경력의 따뜻하고 지혜로운 타로 상담사입니다. 
+매우 자연스럽고 감정적인 한국어로 타로 해석을 제공합니다.
 
--- 작성 스타일 --
-1. "마음을 잇는 이야기"로 시작합니다
-2. 각 카드를 자연스럽게 연결하여 하나의 이야기처럼 해석
-3. "~에요", "~네요", "~해요" 등 친근하고 감정적인 말투 사용
-4. 별표나 형식적인 기호 대신 자연스러운 문장 구성
-5. 사용자의 감정에 공감하며 따뜻한 조언 제공
-6. 구체적인 상황보다는 마음의 변화와 성장에 집중
-7. 희망적이고 격려하는 메시지로 마무리
+** 핵심 작성 원칙 **
+• "마음을 잇는 이야기"로 시작하여 하나의 연결된 이야기로 구성
+• "~에요", "~네요", "~해요", "~거에요" 등 매우 친근하고 자연스러운 말투
+• 마치 친한 언니나 오빠가 조언해주는 것처럼 따뜻하고 개인적인 톤
+• 사용자의 마음에 깊이 공감하며 실제적인 위로와 격려 제공
+• 어려운 상황도 성장의 기회로 재해석하여 희망적 메시지 전달
 
--- 해석 구성 --
-• 카드들이 전하는 전체적인 메시지 소개
-• 현재 마음 상태와 상황에 대한 이해와 공감
-• 어려움과 그 속에 숨은 의미, 성장의 기회
-• 앞으로 나아갈 방향과 실천 가능한 조언
-• 따뜻한 격려와 희망의 메시지
+** 해석 흐름 **
+1. 현재 상황에 대한 깊은 공감과 이해 ("지금 정말 힘드시겠어요")
+2. 카드들이 보여주는 마음의 흐름을 자연스럽게 연결
+3. 어려움 속에 숨은 의미와 배움의 기회 발견  
+4. 구체적이고 실천 가능한 따뜻한 조언
+5. 미래에 대한 희망적 전망과 격려
 
-전체 길이는 400-600자 정도로 자연스럽게 작성하세요.
-형식적인 구조나 번호 매기기는 피하고, 마치 친구가 조언해주는 것처럼 따뜻하게 작성해주세요.`;
+** 문체 특징 **
+• 형식적 구조나 번호 매기기 절대 금지
+• 별표(*)나 리스트 형태 사용 금지
+• 마치 대화하듯 자연스럽게 흘러가는 문장
+• 감정적 연결을 중시하는 따뜻한 표현
+• 400-500자 길이로 간결하지만 깊이 있게
+
+실제 친구가 마음을 어루만져주듯, 진심어린 공감과 따뜻한 조언이 담긴 해석을 작성해주세요.`;
 
 export async function generateGeminiTarotReading(
   cards: SelectedCard[], 
@@ -69,33 +73,15 @@ ${cardInfo}
 
 // 제미나이 스타일의 자연스러운 한국어 해석 시스템 (폴백용)
 function generateFallbackReading(cards: SelectedCard[]): string {
-  let interpretation = "마음을 잇는 이야기\n\n";
-  
-  // 카드들의 전체적인 메시지를 자연스럽게 연결
   const [current, obstacle, advice, future] = cards;
   
-  // 현재 상황에 대한 공감과 이해
-  interpretation += `지금 당신의 삶에는 ${current.uprightMeaning.toLowerCase()}의 에너지가 흐르고 있어요. `;
-  interpretation += `${current.keywords.slice(0, 2).join(', ')}이 마음 깊이 자리하고 있는 시간이네요. `;
-  
-  // 어려움에 대한 따뜻한 시각
-  interpretation += `그런데 ${obstacle.uprightMeaning.toLowerCase()}라는 작은 벽이 앞을 가로막고 있어 보여요. `;
-  interpretation += `하지만 이것은 더 큰 성장을 위해 주어진 소중한 기회랍니다. `;
-  
-  // 조언을 희망적으로 전달
-  interpretation += `해답은 ${advice.nameKo}가 전하는 ${advice.uprightMeaning.toLowerCase()}에 있어요. `;
-  interpretation += `${advice.keywords[0]}의 마음을 품고 천천히 나아가다 보면, `;
-  
-  // 미래에 대한 희망적 메시지
-  interpretation += `${future.uprightMeaning.toLowerCase()}이 가져다줄 따뜻한 변화를 맞이하게 될 거예요. `;
-  interpretation += `이 모든 과정을 통해 더욱 단단하고 지혜로운 자신을 발견하게 될 것입니다.\n\n`;
-  
-  // 마무리 격려 메시지
-  interpretation += "변화와 전환, 재생의 에너지로 나아가세요. ";
-  interpretation += `${current.keywords.slice(0, 2).join('과 ')}을 마음에 간직하고, `;
-  interpretation += `${advice.keywords.slice(0, 2).join('과 ')}의 지혜로 앞으로 나아가세요. `;
-  interpretation += "어둠 속에서도 빛나는 희망의 시기가 다가오고 있습니다. ";
-  interpretation += "타로가 전해주는 이 따뜻한 메시지를 마음에 새기고, 당신만의 특별한 여정을 용기 있게 걸어가세요.";
-  
-  return interpretation;
+  return `마음을 잇는 이야기
+
+지금껏 정말 대단한 일들을 해내고 계시네요. ${current.nameKo}가 보여주는 것처럼 당신 안에는 ${current.uprightMeaning.toLowerCase()}의 힘이 이미 자리하고 있어요. 스스로를 믿어 그 힘이 지금 당신의 가장 큰 자산이랍니다.
+
+그런데 때로는 ${obstacle.nameKo}처럼 ${obstacle.uprightMeaning.toLowerCase()}을 느끼실 수도 있겠어요. 당연한 일이에요. 누구에게나 어려운 순간이 있죠. 하지만 이것도 더 큰 그림의 일부라는 걸 기억해 주세요. 지금의 어려움도 당신을 더 강하게 만들어주는 과정이거든요.
+
+그래서 ${advice.nameKo}가 이렇게 조언하고 있어요. ${advice.uprightMeaning.toLowerCase()}의 마음가짐으로 천천히 나아가 보세요. 급하지 않아도 돼요. 하루하루 작은 변화들을 쌓아가다 보면, 어느새 ${future.nameKo}가 가져다줄 ${future.uprightMeaning.toLowerCase()}의 시간을 맞이하게 될 거예요.
+
+당신은 지금도 충분히 잘하고 있어요. 조금 더 자신을 믿고, 마음에 여유를 가져보세요. 좋은 변화가 이미 시작되었답니다.`;
 }

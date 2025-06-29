@@ -372,6 +372,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Redesigned fallback interpretation system with "마음을 잇는 이야기" format for more natural flow
   - Improved card reading experience with warmer, more empathetic language that connects emotionally with users
   - Total card collection now exceeds 50+ variations with comprehensive visual diversity across all major arcana and minor arcana suits
+- June 29, 2025. Optimized Gemini interpretation system based on real-world testing feedback
+  - Enhanced Gemini system prompt to mirror natural conversational Korean style observed in testing
+  - Updated prompt to emphasize friend-like emotional connection ("친한 언니나 오빠가 조언해주는 것처럼")
+  - Refined interpretation flow to prioritize emotional empathy and practical comfort over formal structure
+  - Improved fallback system with more natural, conversational tone matching Gemini's approach
+  - Successfully tested with Gemini AI accessing public app URL for quality validation
 
 ## User Preferences
 
