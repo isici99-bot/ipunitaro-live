@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { generateAITarotReading } from "./openai-tarot";
+import { generateGeminiTarotReading } from "./gemini-tarot";
 import { insertTarotReadingSchema } from "@shared/schema";
 import { z } from "zod";
 import Stripe from "stripe";
@@ -41,7 +41,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const aiInterpretation = await generateAITarotReading(cards, userQuestion, situation);
+      const aiInterpretation = await generateGeminiTarotReading(cards, userQuestion, situation);
       res.json({ interpretation: aiInterpretation });
     } catch (error) {
       console.error("AI 타로 해석 생성 오류:", error);
