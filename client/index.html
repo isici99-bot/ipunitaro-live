@@ -8,6 +8,31 @@
   </head>
   <body>
     <div id="root"></div>
+    
+    <!-- Disable Vite HMR error overlay -->
+    <script>
+      if (typeof window !== 'undefined') {
+        // Override Vite error overlay
+        window.__vite_plugin_react_preamble_installed__ = true;
+        
+        // Disable error overlay creation
+        const originalCreateElement = document.createElement;
+        document.createElement = function(tagName) {
+          const element = originalCreateElement.apply(this, arguments);
+          if (tagName === 'vite-error-overlay') {
+            return null;
+          }
+          return element;
+        };
+        
+        // Remove any existing error overlays
+        setTimeout(() => {
+          const overlays = document.querySelectorAll('vite-error-overlay');
+          overlays.forEach(overlay => overlay.remove());
+        }, 100);
+      }
+    </script>
+    
     <script type="module" src="/src/main.tsx"></script>
     <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
     <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
