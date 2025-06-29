@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -24,13 +24,24 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
-// Google 로그인
+// 모바일에서 더 안정적인 리다이렉트 기반 로그인
 export const signInWithGoogle = async () => {
   try {
     console.log('Google 로그인 시도...');
-    const result = await signInWithPopup(auth, googleProvider);
-    console.log('Google 로그인 성공:', result.user.email);
-    return result;
+    
+    // 모바일에서는 리다이렉트 방식 사용
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isMobile) {
+      console.log('모바일 기기 감지 - 리다이렉트 로그인 사용');
+      await signInWithRedirect(auth, googleProvider);
+      return null; // 리다이렉트이므로 결과는 getRedirectResult로 확인
+    } else {
+      console.log('데스크톱 기기 감지 - 팝업 로그인 사용');
+      const result = await signInWithPopup(auth, googleProvider);
+      console.log('Google 로그인 성공:', result.user.email);
+      return result;
+    }
   } catch (error: any) {
     console.error('Google 로그인 실패:', error);
     
@@ -47,6 +58,21 @@ export const signInWithGoogle = async () => {
       console.log('로그인 중 오류가 발생했습니다:', error.message);
     }
     
+    throw error;
+  }
+};
+
+// 리다이렉트 결과 확인 (페이지 로드 시 실행)
+export const checkRedirectResult = async () => {
+  try {
+    const result = await getRedirectResult(auth);
+    if (result) {
+      console.log('리다이렉트 로그인 성공:', result.user.email);
+      return result;
+    }
+    return null;
+  } catch (error) {
+    console.error('리다이렉트 결과 확인 실패:', error);
     throw error;
   }
 };

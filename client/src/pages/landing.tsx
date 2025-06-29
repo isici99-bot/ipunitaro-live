@@ -13,8 +13,17 @@ export default function Landing() {
   const handleLogin = async () => {
     try {
       setIsLoading(true);
-      await signInWithGoogle();
-      // Firebase onAuthStateChanged will automatically redirect via App.tsx routing
+      const result = await signInWithGoogle();
+      
+      // 리다이렉트 방식인 경우 result가 null이므로 페이지가 리로드됨
+      if (result === null) {
+        console.log('리다이렉트 로그인 진행 중...');
+        // 리다이렉트는 자동으로 페이지를 리로드하므로 추가 처리 불필요
+        return;
+      }
+      
+      // 팝업 방식 성공한 경우
+      console.log('로그인 성공, 홈페이지로 이동');
       navigate('/home');
     } catch (error) {
       console.error('로그인 중 오류:', error);
