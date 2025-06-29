@@ -63,6 +63,30 @@ export async function setupAuth(app: Express) {
       res.redirect("/");
     });
   });
+
+  // API endpoint to get current user
+  app.get("/api/user", (req, res) => {
+    const session = req.session as any;
+    
+    if (!session.user || !session.user.expires_at) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const now = Math.floor(Date.now() / 1000);
+    if (now > session.user.expires_at) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+
+    const user = {
+      id: session.user.claims.sub,
+      email: session.user.claims.email,
+      firstName: session.user.claims.first_name,
+      lastName: session.user.claims.last_name,
+      displayName: `${session.user.claims.first_name || ''} ${session.user.claims.last_name || ''}`.trim() || session.user.claims.email,
+    };
+
+    res.json(user);
+  });
 }
 
 export const isAuthenticated: RequestHandler = async (req, res, next) => {

@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { signInWithGoogle } from '@/lib/firebase';
 import { useLocation } from 'wouter';
 import { useState } from 'react';
 import worldImage from "@assets/world_1750756404179.webp";
@@ -13,15 +12,21 @@ export default function Landing() {
   const handleLogin = async () => {
     try {
       setIsLoading(true);
-      await signInWithGoogle();
-      // 리다이렉트 방식으로 진행되므로 페이지가 자동으로 리로드됨
-      console.log('Google 인증 페이지로 리다이렉트 중...');
+      console.log('개발자 로그인 진행 중...');
+      
+      // 간단한 개발자 로그인 API 호출
+      const response = await fetch('/api/login');
+      if (response.ok) {
+        console.log('로그인 성공');
+        navigate('/home');
+      } else {
+        throw new Error('로그인 실패');
+      }
     } catch (error: any) {
       console.error('로그인 중 오류:', error);
+      alert('로그인 중 오류가 발생했습니다.');
+    } finally {
       setIsLoading(false);
-      
-      // 사용자에게 오류 메시지 표시 (필요시 토스트 메시지 추가)
-      alert(error.message || '로그인 중 오류가 발생했습니다.');
     }
   };
 
