@@ -11,6 +11,8 @@ import Checkout from "@/pages/checkout";
 import PaymentPackages from "@/pages/payment-packages";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import "@/utils/errorSuppression";
 
 import NotFound from "@/pages/not-found";
 import { useAuth } from "@/hooks/useAuth";
@@ -57,12 +59,14 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

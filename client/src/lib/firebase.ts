@@ -13,12 +13,17 @@ const firebaseConfig = {
 console.log("Firebase 설정:", {
   apiKey: firebaseConfig.apiKey ? "존재함" : "누락",
   projectId: firebaseConfig.projectId,
-  appId: firebaseConfig.appId ? "존재함" : "누락"
+  appId: firebaseConfig.appId ? "존재함" : "누락",
+  authDomain: firebaseConfig.authDomain
 });
 
 if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.appId) {
   console.error("Firebase 설정이 누락되었습니다:", firebaseConfig);
 }
+
+// 현재 도메인 확인
+console.log("현재 도메인:", window.location.hostname);
+console.log("현재 전체 URL:", window.location.href);
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
