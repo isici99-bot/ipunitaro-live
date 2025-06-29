@@ -95,7 +95,7 @@ export default function QuestionInput({ onSubmitQuestion, onCategorySelect }: Qu
               마음이 끌리는 이야기를 선택해보세요 ✨
             </div>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 gap-4 max-w-2xl mx-auto">
             {questionCategories.map((category, index) => (
               <motion.div
                 key={category.id}
