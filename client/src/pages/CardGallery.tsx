@@ -23,15 +23,7 @@ export function CardGallery() {
   const swords = TAROT_CARDS.filter(card => card.type === "minor" && (card.suit === "swords" || card.name.toLowerCase().includes("sword")));
   const pentacles = TAROT_CARDS.filter(card => card.type === "minor" && (card.suit === "pentacles" || card.name.toLowerCase().includes("pentacle")));
 
-  // 디버깅을 위한 콘솔 로그
-  console.log("갤러리 카드 분류 현황:", {
-    총카드수: TAROT_CARDS.length,
-    메이저아르카나: majorArcana.length,
-    컵: cups.length,
-    완드: wands.length,
-    소드: swords.length,
-    펜타클: pentacles.length
-  });
+
 
   const gallerySections: GallerySection[] = [
     {
