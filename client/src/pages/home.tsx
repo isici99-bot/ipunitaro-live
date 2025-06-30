@@ -28,7 +28,7 @@ export default function Home() {
               <div className="text-6xl mb-4">🏠</div>
             </motion.div>
             <CardTitle className="ghibli-title text-2xl text-amber-700 mb-2">
-              환영합니다, {user?.displayName || user?.email}님!
+              환영합니다!
             </CardTitle>
             <p className="ghibli-text text-amber-600">
               마법의 타로 세계에 오신 것을 환영합니다
@@ -72,15 +72,7 @@ export default function Home() {
               </Button>
             </div>
             
-            <div className="pt-4 border-t border-amber-200">
-              <Button
-                onClick={handleLogout}
-                variant="ghost"
-                className="w-full text-amber-600 hover:text-amber-700 hover:bg-amber-50"
-              >
-                로그아웃
-              </Button>
-            </div>
+
           </CardContent>
         </Card>
       </motion.div>

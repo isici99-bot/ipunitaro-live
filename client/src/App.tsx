@@ -15,7 +15,6 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 import "@/utils/errorSuppression";
 
 import NotFound from "@/pages/not-found";
-import { useAuth } from "@/hooks/useAuth";
 
 function Router() {
   return (
