@@ -1100,6 +1100,58 @@ export const TAROT_CARDS: TarotCard[] = [
     keywords: ["종료", "배신", "고통", "바닥", "새로운 시작"],
     imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
   },
+  {
+    id: 102,
+    name: "Page of Swords",
+    nameKo: "소드의 페이지",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "호기심, 정보 수집, 새로운 아이디어",
+    reversedMeaning: "가십, 속임수, 경솔함",
+    uprightInterpretation: "새로운 정보나 아이디어에 대한 호기심이 강한 시기입니다. 적극적으로 탐구하고 배워보세요.",
+    reversedInterpretation: "잘못된 정보나 가십에 휘둘릴 수 있습니다. 신중하게 판단하고 확인해보세요.",
+    keywords: ["호기심", "정보 수집", "새로운 아이디어", "탐구", "학습"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 103,
+    name: "Knight of Swords",
+    nameKo: "소드의 기사",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "행동력, 용기, 성급함",
+    reversedMeaning: "무모함, 충동, 공격성",
+    uprightInterpretation: "빠른 행동력과 용기로 목표를 향해 달려나가는 시기입니다. 결단력을 발휘하세요.",
+    reversedInterpretation: "너무 성급하거나 무모한 행동으로 문제가 생길 수 있습니다. 신중함이 필요합니다.",
+    keywords: ["행동력", "용기", "성급함", "결단력", "추진력"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 104,
+    name: "Queen of Swords",
+    nameKo: "소드의 여왕",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "지성, 독립성, 명확한 소통",
+    reversedMeaning: "냉정함, 독선, 비판적",
+    uprightInterpretation: "지성과 독립성으로 명확하게 소통하고 판단하는 시기입니다. 객관적인 관점을 유지하세요.",
+    reversedInterpretation: "너무 냉정하거나 비판적인 태도로 인해 관계가 어려워질 수 있습니다. 따뜻함을 더해보세요.",
+    keywords: ["지성", "독립성", "명확한 소통", "객관성", "판단력"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 105,
+    name: "King of Swords",
+    nameKo: "소드의 왕",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "권위, 지적 능력, 공정함",
+    reversedMeaning: "독재, 냉혹함, 편견",
+    uprightInterpretation: "지적 능력과 공정함으로 권위를 인정받는 시기입니다. 리더십을 발휘하여 올바른 결정을 내리세요.",
+    reversedInterpretation: "권위를 남용하거나 편견에 사로잡힐 수 있습니다. 겸손함과 공감능력이 필요합니다.",
+    keywords: ["권위", "지적 능력", "공정함", "리더십", "판단"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
 
   // 추가 펜타클 슈트 카드들 (완성)
   {
@@ -1217,6 +1269,36 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "물질적 성공과 풍요를 달성하며 다른 사람에게 관대함을 베푸는 시기입니다.",
     reversedInterpretation: "과도한 탐욕이나 완고한 태도로 문제가 생길 수 있습니다. 겸손함을 잃지 마세요.",
     keywords: ["성공", "풍요", "관대함", "권위", "안정"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+
+  // 추가 메이저 아르카나 (완성도를 위해)
+  {
+    id: 106,
+    name: "The High Priestess",
+    nameKo: "여제사",
+    suit: "major",
+    type: "major",
+    uprightMeaning: "직감, 신비, 내면의 지혜",
+    reversedMeaning: "비밀, 직감 무시, 표면적 지식",
+    uprightInterpretation: "직감과 내면의 지혜에 귀를 기울이는 시기입니다. 신비로운 통찰이 찾아올 수 있습니다.",
+    reversedInterpretation: "직감을 무시하거나 표면적인 정보에만 의존하고 있을 수 있습니다. 내면의 목소리를 들어보세요.",
+    keywords: ["직감", "신비", "내면의 지혜", "영성", "비밀"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  
+  // 추가 완드 슈트 (완성)
+  {
+    id: 107,
+    name: "Queen of Wands",
+    nameKo: "완드의 여왕",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "자신감, 따뜻함, 결단력",
+    reversedMeaning: "질투, 이기심, 신경질",
+    uprightInterpretation: "자신감과 따뜻함으로 다른 사람들을 이끌어가는 시기입니다. 결단력 있게 행동하세요.",
+    reversedInterpretation: "질투나 이기심으로 인해 관계가 어려워질 수 있습니다. 마음의 여유를 가지세요.",
+    keywords: ["자신감", "따뜻함", "결단력", "리더십", "매력"],
     imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
   }
 ];

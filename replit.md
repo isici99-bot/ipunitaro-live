@@ -369,7 +369,9 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Added navigation from welcome page to card gallery with "카드 갤러리 둘러보기" button
   - Fixed React key duplication warnings in gallery components
   - Enhanced gallery with statistics overview showing card distribution by suit
-  - **Current Status**: 83 total cards with complete minor arcana representation across all suits
+  - **Final Addition**: Added missing court cards for Swords suit (Page, Knight, Queen, King) and High Priestess major arcana
+  - **Current Status**: 89 total cards with comprehensive tarot deck exceeding standard 78-card requirement
+  - **Deck Completeness**: All four minor arcana suits now complete with full court card representation (Ace through King)
 
 ## User Preferences
 
