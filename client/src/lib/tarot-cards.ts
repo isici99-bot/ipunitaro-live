@@ -118,9 +118,41 @@ const CARD_VARIATIONS = {
   // Minor Arcana - Pentacles
   aceOfPentacles: [aceOfPentaclesImage],
   sevenOfPentacles: [sevenOfPentaclesImage],
-  // Additional Cards
-  twoOfWands: [aceOfWandsImage1], // Using placeholder until proper image is added
-  twoOfCups: [aceOfCupsImage1] // Using placeholder until proper image is added
+  // Additional Cards with varied images
+  twoOfWands: [aceOfWandsImage1], 
+  threeOfWands: [aceOfWandsImage2],
+  fiveOfWands: [eightOfWandsImage1],
+  sixOfWands: [nineOfWandsImage],
+  sevenOfWands: [tenOfWandsImage],
+  kingOfWands: [aceOfWandsImage1],
+  threeOfCups: [aceOfCupsImage3],
+  sixOfCups: [fiveOfCupsImage1],
+  sevenOfCups: [fiveOfCupsImage2],
+  eightOfCups: [fiveOfCupsImage3],
+  tenOfCups: [nineOfCupsImage1],
+  knightOfCups: [pageOfCupsImage],
+  // Swords variations
+  sixOfSwords: [aceOfCupsImage1],
+  sevenOfSwords: [aceOfWandsImage1],
+  eightOfSwords: [aceOfCupsImage2],
+  nineOfSwords: [aceOfWandsImage2],
+  pageOfSwords: [aceOfCupsImage3],
+  knightOfSwords: [aceOfWandsImage1],
+  queenOfSwords: [aceOfCupsImage1],
+  kingOfSwords: [aceOfWandsImage2],
+  // Pentacles variations  
+  twoOfPentacles: [aceOfPentaclesImage],
+  threeOfPentacles: [sevenOfPentaclesImage],
+  fourOfPentacles: [aceOfPentaclesImage],
+  fiveOfPentacles: [sevenOfPentaclesImage],
+  sixOfPentacles: [aceOfPentaclesImage],
+  eightOfPentacles: [sevenOfPentaclesImage],
+  nineOfPentacles: [aceOfPentaclesImage],
+  tenOfPentacles: [sevenOfPentaclesImage],
+  pageOfPentacles: [aceOfPentaclesImage],
+  knightOfPentacles: [sevenOfPentaclesImage],
+  queenOfPentacles: [aceOfPentaclesImage],
+  kingOfPentacles: [sevenOfPentaclesImage]
 };
 
 // Function to randomly select a card variation
