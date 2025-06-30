@@ -645,7 +645,7 @@ export const TAROT_CARDS: TarotCard[] = [
 
   // Additional Minor Arcana - Cups Suit
   {
-    id: 59,
+    id: 23,
     name: "Two of Cups",
     nameKo: "컵의 2",
     suit: "cups",
@@ -656,6 +656,248 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "관계에서 불화나 오해가 생기고 있는 상황입니다. 소통을 늘리고 서로의 입장을 이해하려는 노력이 필요합니다.",
     keywords: ["사랑", "관계", "조화", "연결", "상호 존중"],
     imageUrl: getRandomCardImage('twoOfCups')
+  },
+
+  // 추가 컵 슈트 카드들
+  {
+    id: 60,
+    name: "Three of Cups",
+    nameKo: "컵의 3",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "축하, 우정, 사회적 성공",
+    reversedMeaning: "과도한 사교, 가십, 소외",
+    uprightInterpretation: "친구들과의 즐거운 시간이나 축하할 일이 생기는 시기입니다. 사회적 관계에서 조화와 성공을 경험할 수 있습니다.",
+    reversedInterpretation: "사회적 갈등이나 관계에서 소외감을 느낄 수 있습니다. 진정한 친구가 누구인지 되돌아볼 필요가 있습니다.",
+    keywords: ["축하", "우정", "사회적 성공", "조화", "기쁨"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 61,
+    name: "Six of Cups",
+    nameKo: "컵의 6",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "향수, 과거, 순수함, 어린 시절",
+    reversedMeaning: "과거에 얽매임, 미성숙, 현실 도피",
+    uprightInterpretation: "과거의 좋은 기억이나 어린 시절의 순수함이 현재에 영향을 주는 시기입니다. 따뜻한 추억이 위로가 될 것입니다.",
+    reversedInterpretation: "과거에 너무 얽매여 현재를 제대로 살지 못하고 있을 수 있습니다. 앞으로 나아갈 시간입니다.",
+    keywords: ["향수", "과거", "순수함", "어린 시절", "추억"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 62,
+    name: "Seven of Cups",
+    nameKo: "컵의 7",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "환상, 선택의 혼란, 욕망",
+    reversedMeaning: "현실 인식, 집중, 명확한 목표",
+    uprightInterpretation: "많은 선택지 앞에서 혼란스러워하거나 환상에 빠져있는 시기입니다. 현실적인 판단이 필요합니다.",
+    reversedInterpretation: "혼란에서 벗어나 명확한 목표를 설정할 수 있는 시기입니다. 현실을 직시하고 집중하세요.",
+    keywords: ["환상", "선택의 혼란", "욕망", "상상", "망상"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 63,
+    name: "Eight of Cups",
+    nameKo: "컵의 8",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "포기, 탐색, 영적 여행",
+    reversedMeaning: "회피, 두려움, 정체",
+    uprightInterpretation: "현재 상황을 떠나 새로운 것을 찾아 나서는 시기입니다. 영적 성장을 위한 여행이 시작됩니다.",
+    reversedInterpretation: "변화를 두려워하거나 현실에서 도피하려는 경향이 있습니다. 문제와 직면할 용기가 필요합니다.",
+    keywords: ["포기", "탐색", "영적 여행", "떠남", "새로운 시작"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 64,
+    name: "Ten of Cups",
+    nameKo: "컵의 10",
+    suit: "cups",
+    type: "minor",
+    uprightMeaning: "가족의 행복, 감정적 만족, 조화",
+    reversedMeaning: "가족 갈등, 불화, 감정적 불만족",
+    uprightInterpretation: "가족과의 완벽한 조화와 감정적 만족을 누리는 시기입니다. 진정한 행복을 경험할 수 있습니다.",
+    reversedInterpretation: "가족 관계에서 갈등이나 감정적 불만족을 경험할 수 있습니다. 소통을 통해 해결책을 찾아보세요.",
+    keywords: ["가족의 행복", "감정적 만족", "조화", "완성", "축복"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+
+  // 추가 완드 슈트 카드들
+  {
+    id: 65,
+    name: "Three of Wands",
+    nameKo: "완드의 3",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "진전, 확장, 시야",
+    reversedMeaning: "지연, 계획 실패, 좁은 시야",
+    uprightInterpretation: "계획이 순조롭게 진행되고 있으며 새로운 기회가 보이는 시기입니다. 넓은 시야로 미래를 바라보세요.",
+    reversedInterpretation: "계획에 차질이 생기거나 예상보다 느린 진전을 보이고 있습니다. 인내심을 가지고 기다려보세요.",
+    keywords: ["진전", "확장", "시야", "기회", "성장"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 66,
+    name: "Five of Wands",
+    nameKo: "완드의 5",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "경쟁, 갈등, 도전",
+    reversedMeaning: "협력, 갈등 해결, 평화",
+    uprightInterpretation: "경쟁이나 갈등 상황에 직면하게 되는 시기입니다. 건설적인 경쟁을 통해 성장할 수 있습니다.",
+    reversedInterpretation: "갈등이 해결되고 협력적인 분위기가 조성됩니다. 평화로운 해결책을 찾을 수 있습니다.",
+    keywords: ["경쟁", "갈등", "도전", "투쟁", "성장"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 67,
+    name: "Six of Wands",
+    nameKo: "완드의 6",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "승리, 인정, 성공",
+    reversedMeaning: "실패, 지연, 자신감 부족",
+    uprightInterpretation: "노력의 결실을 맺고 주변으로부터 인정받는 시기입니다. 자신감을 가지고 성공을 즐기세요.",
+    reversedInterpretation: "예상했던 성과를 얻지 못하거나 인정받지 못하는 상황입니다. 다시 한번 도전해보세요.",
+    keywords: ["승리", "인정", "성공", "영광", "자신감"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 68,
+    name: "Seven of Wands",
+    nameKo: "완드의 7",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "방어, 용기, 인내",
+    reversedMeaning: "항복, 포기, 압박감",
+    uprightInterpretation: "어려운 상황에서도 자신의 신념을 지키며 맞서는 시기입니다. 용기를 내어 끝까지 버티세요.",
+    reversedInterpretation: "압박감에 굴복하거나 포기하고 싶은 마음이 들 수 있습니다. 다른 전략을 고려해보세요.",
+    keywords: ["방어", "용기", "인내", "도전", "신념"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 69,
+    name: "Ten of Wands",
+    nameKo: "완드의 10",
+    suit: "wands",
+    type: "minor",
+    uprightMeaning: "부담, 책임, 성취 직전",
+    reversedMeaning: "부담 해소, 위임, 포기",
+    uprightInterpretation: "무거운 책임감을 느끼지만 목표 달성이 가까워진 시기입니다. 조금만 더 버티면 성과를 얻을 수 있습니다.",
+    reversedInterpretation: "과도한 부담에서 벗어나거나 책임을 다른 사람에게 위임할 때입니다. 혼자 모든 것을 감당하려 하지 마세요.",
+    keywords: ["부담", "책임", "성취 직전", "인내", "완성"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+
+  // 추가 소드 슈트 카드들
+  {
+    id: 70,
+    name: "Ace of Swords",
+    nameKo: "소드의 에이스",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "새로운 아이디어, 정신적 명료함, 진실",
+    reversedMeaning: "혼란, 잘못된 정보, 의사소통 장애",
+    uprightInterpretation: "새로운 아이디어나 통찰이 떠오르는 시기입니다. 정신이 맑아지고 진실을 명확히 볼 수 있습니다.",
+    reversedInterpretation: "생각이 혼란스럽거나 잘못된 정보에 휘둘릴 수 있습니다. 신중하게 판단하고 사실을 확인하세요.",
+    keywords: ["새로운 아이디어", "정신적 명료함", "진실", "통찰", "명확성"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 71,
+    name: "Two of Swords",
+    nameKo: "소드의 2",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "결정 장애, 균형, 교착 상태",
+    reversedMeaning: "결정, 정보 공개, 균형 회복",
+    uprightInterpretation: "어려운 선택 앞에서 고민하고 있는 시기입니다. 균형을 유지하면서 신중하게 결정을 내려야 합니다.",
+    reversedInterpretation: "오랜 고민 끝에 결정을 내리거나 새로운 정보가 공개되어 상황이 명확해집니다.",
+    keywords: ["결정 장애", "균형", "교착 상태", "고민", "선택"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 72,
+    name: "Three of Swords",
+    nameKo: "소드의 3",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "상심, 이별, 슬픔",
+    reversedMeaning: "치유, 용서, 화해",
+    uprightInterpretation: "깊은 상처나 이별의 아픔을 경험하는 시기입니다. 슬픔을 받아들이고 시간을 두고 치유해야 합니다.",
+    reversedInterpretation: "상처가 치유되고 용서를 통해 새로운 시작을 할 수 있는 시기입니다. 과거를 놓아주세요.",
+    keywords: ["상심", "이별", "슬픔", "상처", "아픔"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 73,
+    name: "Five of Swords",
+    nameKo: "소드의 5",
+    suit: "swords",
+    type: "minor",
+    uprightMeaning: "갈등, 패배, 불공정",
+    reversedMeaning: "화해, 용서, 갈등 해결",
+    uprightInterpretation: "갈등이나 경쟁에서 불공정한 상황을 경험할 수 있습니다. 때로는 물러서는 것이 지혜일 수 있습니다.",
+    reversedInterpretation: "갈등이 해결되고 화해의 기회가 찾아옵니다. 과거의 실수를 용서하고 앞으로 나아가세요.",
+    keywords: ["갈등", "패배", "불공정", "경쟁", "좌절"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+
+  // 추가 펜타클 슈트 카드들
+  {
+    id: 74,
+    name: "Two of Pentacles",
+    nameKo: "펜타클의 2",
+    suit: "pentacles",
+    type: "minor",
+    uprightMeaning: "균형, 유연성, 변화 적응",
+    reversedMeaning: "불균형, 과부하, 우선순위 혼란",
+    uprightInterpretation: "여러 가지 일을 동시에 처리하며 균형을 유지하는 시기입니다. 유연성을 발휘해 변화에 적응하세요.",
+    reversedInterpretation: "너무 많은 일로 인해 균형을 잃고 있습니다. 우선순위를 정하고 집중할 영역을 선택하세요.",
+    keywords: ["균형", "유연성", "변화 적응", "다중 업무", "조화"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 75,
+    name: "Three of Pentacles",
+    nameKo: "펜타클의 3",
+    suit: "pentacles",
+    type: "minor",
+    uprightMeaning: "협력, 팀워크, 숙련도",
+    reversedMeaning: "협력 부족, 경쟁, 품질 저하",
+    uprightInterpretation: "팀워크를 통해 훌륭한 결과를 만들어낼 수 있는 시기입니다. 다른 사람과의 협력이 성공의 열쇠입니다.",
+    reversedInterpretation: "협력이 잘 이루어지지 않거나 의견 충돌이 있을 수 있습니다. 소통을 개선하고 공동 목표를 재확인하세요.",
+    keywords: ["협력", "팀워크", "숙련도", "전문성", "공동 작업"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 76,
+    name: "Four of Pentacles",
+    nameKo: "펜타클의 4",
+    suit: "pentacles",
+    type: "minor",
+    uprightMeaning: "보수성, 안정성, 절약",
+    reversedMeaning: "관대함, 공유, 투자",
+    uprightInterpretation: "안정과 보안을 중시하며 신중하게 자원을 관리하는 시기입니다. 절약과 저축이 중요합니다.",
+    reversedInterpretation: "너무 보수적인 태도에서 벗어나 과감한 투자나 나눔을 고려해볼 때입니다.",
+    keywords: ["보수성", "안정성", "절약", "저축", "신중함"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+  },
+  {
+    id: 77,
+    name: "Ten of Pentacles",
+    nameKo: "펜타클의 10",
+    suit: "pentacles",
+    type: "minor",
+    uprightMeaning: "재정적 안정, 가족 유산, 성공",
+    reversedMeaning: "재정 불안, 가족 갈등, 손실",
+    uprightInterpretation: "재정적으로 안정되고 가족과 함께 번영을 누리는 시기입니다. 장기적인 성공과 유산을 구축할 수 있습니다.",
+    reversedInterpretation: "재정적 어려움이나 가족 내 갈등이 있을 수 있습니다. 장기적인 계획을 재검토해야 할 때입니다.",
+    keywords: ["재정적 안정", "가족 유산", "성공", "번영", "완성"],
+    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
   }
 ];
 
