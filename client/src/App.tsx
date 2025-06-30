@@ -4,7 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import TarotReading from "@/pages/tarot-reading";
-import CardGallery from "@/pages/card-gallery";
+import { CardGallery } from "@/pages/CardGallery";
 import ReadingHistory from "@/pages/reading-history";
 import PersonalizedReading from "@/pages/personalized-reading";
 import Checkout from "@/pages/checkout";
