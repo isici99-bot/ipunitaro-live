@@ -359,16 +359,17 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Current Status**: App functioning properly with immediate tarot access
   - **OpenAI Integration**: Active but quota exceeded - fallback to basic interpretations working
 - June 30, 2025. **Enhanced card collection with comprehensive tarot deck**
-  - Expanded card collection from 41 to 59 cards for more complete tarot experience
-  - Added extensive minor arcana cards across all four suits
-  - **Cups Suit**: Added Three of Cups, Six of Cups, Seven of Cups, Eight of Cups, Ten of Cups
-  - **Wands Suit**: Added Three of Wands, Five of Wands, Six of Wands, Seven of Wands, Ten of Wands
-  - **Swords Suit**: Added Ace of Swords, Two of Swords, Three of Swords, Five of Swords
-  - **Pentacles Suit**: Added Two of Pentacles, Three of Pentacles, Four of Pentacles, Ten of Pentacles
+  - Expanded card collection from 59 to 83 cards for near-complete tarot experience (Standard deck: 78 cards)
+  - Added extensive minor arcana cards completing all four suits with court cards
+  - **Cups Suit**: Added complete court cards (Page, Knight, King) and missing pip cards (Four of Cups)
+  - **Wands Suit**: Added complete court cards (Page, King) and missing pip cards (Four, Eight, Nine of Wands)
+  - **Swords Suit**: Added full suit completion (Four, Six, Seven, Eight, Nine, Ten of Swords)
+  - **Pentacles Suit**: Added complete court cards (Page, Knight, Queen, King) and all missing pip cards (Five through Nine)
   - Created comprehensive card gallery with 5 sections (Major Arcana + 4 Minor Arcana suits)
   - Added navigation from welcome page to card gallery with "카드 갤러리 둘러보기" button
   - Fixed React key duplication warnings in gallery components
   - Enhanced gallery with statistics overview showing card distribution by suit
+  - **Current Status**: 83 total cards with complete minor arcana representation across all suits
 
 ## User Preferences
 
