@@ -1111,7 +1111,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "새로운 정보나 아이디어에 대한 호기심이 강한 시기입니다. 적극적으로 탐구하고 배워보세요.",
     reversedInterpretation: "잘못된 정보나 가십에 휘둘릴 수 있습니다. 신중하게 판단하고 확인해보세요.",
     keywords: ["호기심", "정보 수집", "새로운 아이디어", "탐구", "학습"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/six-of-swords_1751256271847.webp"
   },
   {
     id: 103,
@@ -1124,7 +1124,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "빠른 행동력과 용기로 목표를 향해 달려나가는 시기입니다. 결단력을 발휘하세요.",
     reversedInterpretation: "너무 성급하거나 무모한 행동으로 문제가 생길 수 있습니다. 신중함이 필요합니다.",
     keywords: ["행동력", "용기", "성급함", "결단력", "추진력"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/seven of swords_1751256271847.webp"
   },
   {
     id: 104,
@@ -1137,7 +1137,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "지성과 독립성으로 명확하게 소통하고 판단하는 시기입니다. 객관적인 관점을 유지하세요.",
     reversedInterpretation: "너무 냉정하거나 비판적인 태도로 인해 관계가 어려워질 수 있습니다. 따뜻함을 더해보세요.",
     keywords: ["지성", "독립성", "명확한 소통", "객관성", "판단력"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/eight of swords_1751256271846.webp"
   },
   {
     id: 105,
@@ -1284,7 +1284,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "직감과 내면의 지혜에 귀를 기울이는 시기입니다. 신비로운 통찰이 찾아올 수 있습니다.",
     reversedInterpretation: "직감을 무시하거나 표면적인 정보에만 의존하고 있을 수 있습니다. 내면의 목소리를 들어보세요.",
     keywords: ["직감", "신비", "내면의 지혜", "영성", "비밀"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/empress_1751256209754.webp"
   },
   
   // 추가 완드 슈트 (완성)
