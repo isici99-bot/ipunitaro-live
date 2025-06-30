@@ -1097,3 +1097,12 @@ export function generateRandomPosition(): 'upright' | 'reversed' {
 export function getCardInterpretation(card: TarotCard, position: 'upright' | 'reversed'): string {
   return card.uprightInterpretation; // 항상 정방향 해석만 사용
 }
+
+export function shuffleCards(cards: TarotCard[]): TarotCard[] {
+  const shuffled = [...cards];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
