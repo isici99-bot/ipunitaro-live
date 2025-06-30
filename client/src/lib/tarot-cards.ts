@@ -2,7 +2,7 @@ import { TarotCard } from "@shared/schema";
 
 // WebP card images
 import aceOfCupsImage1 from "@assets/ace of cup_1750753399565.webp";
-import aceOfCupsImage2 from "@assets/ace of cups_1750753399566.webp";
+import aceOfCupsImage2 from "@assets/death_1750753399567.webp";
 import aceOfCupsImage3 from "@assets/ace of cups-1_1750753399566.webp";
 import aceOfWandsImage1 from "@assets/ace of wands_1750753399566.webp";
 import aceOfWandsImage2 from "@assets/ace_1750753399566.webp";
@@ -670,7 +670,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "친구들과의 즐거운 시간이나 축하할 일이 생기는 시기입니다. 사회적 관계에서 조화와 성공을 경험할 수 있습니다.",
     reversedInterpretation: "사회적 갈등이나 관계에서 소외감을 느낄 수 있습니다. 진정한 친구가 누구인지 되돌아볼 필요가 있습니다.",
     keywords: ["축하", "우정", "사회적 성공", "조화", "기쁨"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 61,
@@ -683,7 +683,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "과거의 좋은 기억이나 어린 시절의 순수함이 현재에 영향을 주는 시기입니다. 따뜻한 추억이 위로가 될 것입니다.",
     reversedInterpretation: "과거에 너무 얽매여 현재를 제대로 살지 못하고 있을 수 있습니다. 앞으로 나아갈 시간입니다.",
     keywords: ["향수", "과거", "순수함", "어린 시절", "추억"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 62,
@@ -696,7 +696,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "많은 선택지 앞에서 혼란스러워하거나 환상에 빠져있는 시기입니다. 현실적인 판단이 필요합니다.",
     reversedInterpretation: "혼란에서 벗어나 명확한 목표를 설정할 수 있는 시기입니다. 현실을 직시하고 집중하세요.",
     keywords: ["환상", "선택의 혼란", "욕망", "상상", "망상"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 63,
@@ -709,7 +709,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "현재 상황을 떠나 새로운 것을 찾아 나서는 시기입니다. 영적 성장을 위한 여행이 시작됩니다.",
     reversedInterpretation: "변화를 두려워하거나 현실에서 도피하려는 경향이 있습니다. 문제와 직면할 용기가 필요합니다.",
     keywords: ["포기", "탐색", "영적 여행", "떠남", "새로운 시작"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 64,
@@ -722,7 +722,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "가족과의 완벽한 조화와 감정적 만족을 누리는 시기입니다. 진정한 행복을 경험할 수 있습니다.",
     reversedInterpretation: "가족 관계에서 갈등이나 감정적 불만족을 경험할 수 있습니다. 소통을 통해 해결책을 찾아보세요.",
     keywords: ["가족의 행복", "감정적 만족", "조화", "완성", "축복"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
 
   // 추가 완드 슈트 카드들
@@ -737,7 +737,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "계획이 순조롭게 진행되고 있으며 새로운 기회가 보이는 시기입니다. 넓은 시야로 미래를 바라보세요.",
     reversedInterpretation: "계획에 차질이 생기거나 예상보다 느린 진전을 보이고 있습니다. 인내심을 가지고 기다려보세요.",
     keywords: ["진전", "확장", "시야", "기회", "성장"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 66,
@@ -750,7 +750,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "경쟁이나 갈등 상황에 직면하게 되는 시기입니다. 건설적인 경쟁을 통해 성장할 수 있습니다.",
     reversedInterpretation: "갈등이 해결되고 협력적인 분위기가 조성됩니다. 평화로운 해결책을 찾을 수 있습니다.",
     keywords: ["경쟁", "갈등", "도전", "투쟁", "성장"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 67,
@@ -763,7 +763,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "노력의 결실을 맺고 주변으로부터 인정받는 시기입니다. 자신감을 가지고 성공을 즐기세요.",
     reversedInterpretation: "예상했던 성과를 얻지 못하거나 인정받지 못하는 상황입니다. 다시 한번 도전해보세요.",
     keywords: ["승리", "인정", "성공", "영광", "자신감"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 68,
@@ -776,7 +776,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "어려운 상황에서도 자신의 신념을 지키며 맞서는 시기입니다. 용기를 내어 끝까지 버티세요.",
     reversedInterpretation: "압박감에 굴복하거나 포기하고 싶은 마음이 들 수 있습니다. 다른 전략을 고려해보세요.",
     keywords: ["방어", "용기", "인내", "도전", "신념"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 69,
@@ -789,7 +789,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "무거운 책임감을 느끼지만 목표 달성이 가까워진 시기입니다. 조금만 더 버티면 성과를 얻을 수 있습니다.",
     reversedInterpretation: "과도한 부담에서 벗어나거나 책임을 다른 사람에게 위임할 때입니다. 혼자 모든 것을 감당하려 하지 마세요.",
     keywords: ["부담", "책임", "성취 직전", "인내", "완성"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
 
   // 추가 소드 슈트 카드들
@@ -804,7 +804,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "새로운 아이디어나 통찰이 떠오르는 시기입니다. 정신이 맑아지고 진실을 명확히 볼 수 있습니다.",
     reversedInterpretation: "생각이 혼란스럽거나 잘못된 정보에 휘둘릴 수 있습니다. 신중하게 판단하고 사실을 확인하세요.",
     keywords: ["새로운 아이디어", "정신적 명료함", "진실", "통찰", "명확성"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/ace_1750753399566.webp"
   },
   {
     id: 71,
@@ -817,7 +817,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "어려운 선택 앞에서 고민하고 있는 시기입니다. 균형을 유지하면서 신중하게 결정을 내려야 합니다.",
     reversedInterpretation: "오랜 고민 끝에 결정을 내리거나 새로운 정보가 공개되어 상황이 명확해집니다.",
     keywords: ["결정 장애", "균형", "교착 상태", "고민", "선택"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 72,
@@ -830,7 +830,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "깊은 상처나 이별의 아픔을 경험하는 시기입니다. 슬픔을 받아들이고 시간을 두고 치유해야 합니다.",
     reversedInterpretation: "상처가 치유되고 용서를 통해 새로운 시작을 할 수 있는 시기입니다. 과거를 놓아주세요.",
     keywords: ["상심", "이별", "슬픔", "상처", "아픔"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 73,
@@ -843,7 +843,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "갈등이나 경쟁에서 불공정한 상황을 경험할 수 있습니다. 때로는 물러서는 것이 지혜일 수 있습니다.",
     reversedInterpretation: "갈등이 해결되고 화해의 기회가 찾아옵니다. 과거의 실수를 용서하고 앞으로 나아가세요.",
     keywords: ["갈등", "패배", "불공정", "경쟁", "좌절"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
 
   // 추가 펜타클 슈트 카드들
@@ -858,7 +858,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "여러 가지 일을 동시에 처리하며 균형을 유지하는 시기입니다. 유연성을 발휘해 변화에 적응하세요.",
     reversedInterpretation: "너무 많은 일로 인해 균형을 잃고 있습니다. 우선순위를 정하고 집중할 영역을 선택하세요.",
     keywords: ["균형", "유연성", "변화 적응", "다중 업무", "조화"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 75,
@@ -871,7 +871,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "팀워크를 통해 훌륭한 결과를 만들어낼 수 있는 시기입니다. 다른 사람과의 협력이 성공의 열쇠입니다.",
     reversedInterpretation: "협력이 잘 이루어지지 않거나 의견 충돌이 있을 수 있습니다. 소통을 개선하고 공동 목표를 재확인하세요.",
     keywords: ["협력", "팀워크", "숙련도", "전문성", "공동 작업"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 76,
@@ -884,7 +884,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "안정과 보안을 중시하며 신중하게 자원을 관리하는 시기입니다. 절약과 저축이 중요합니다.",
     reversedInterpretation: "너무 보수적인 태도에서 벗어나 과감한 투자나 나눔을 고려해볼 때입니다.",
     keywords: ["보수성", "안정성", "절약", "저축", "신중함"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 77,
@@ -897,7 +897,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "재정적으로 안정되고 가족과 함께 번영을 누리는 시기입니다. 장기적인 성공과 유산을 구축할 수 있습니다.",
     reversedInterpretation: "재정적 어려움이나 가족 내 갈등이 있을 수 있습니다. 장기적인 계획을 재검토해야 할 때입니다.",
     keywords: ["재정적 안정", "가족 유산", "성공", "번영", "완성"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
 
   // 추가 컵 슈트 카드들 (완성)
@@ -912,7 +912,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "현재 상황에 만족하지 못하고 권태감을 느끼는 시기입니다. 새로운 관점이 필요합니다.",
     reversedInterpretation: "무기력에서 벗어나 새로운 기회를 발견할 수 있는 시기입니다. 적극적으로 행동해보세요.",
     keywords: ["무관심", "권태", "명상", "내성", "재평가"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 79,
@@ -925,7 +925,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "감성적이고 직관적인 메시지가 찾아오는 시기입니다. 창의적인 영감을 받을 수 있습니다.",
     reversedInterpretation: "감정이 불안정하거나 미성숙한 반응을 보일 수 있습니다. 차분히 생각해보세요.",
     keywords: ["감성", "직관", "창의성", "영감", "메시지"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 80,
@@ -938,7 +938,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "로맨틱한 만남이나 예술적 영감이 찾아오는 시기입니다. 감성이 풍부해지고 매력이 증가합니다.",
     reversedInterpretation: "감정에 너무 휩쓸리거나 비현실적인 기대를 하고 있을 수 있습니다. 현실적인 관점을 유지하세요.",
     keywords: ["로맨스", "매력", "예술적 감성", "영감", "열정"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 81,
@@ -951,7 +951,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "감정을 잘 조절하며 지혜롭게 판단할 수 있는 시기입니다. 다른 사람에게 연민과 이해를 보여주세요.",
     reversedInterpretation: "감정을 억압하거나 다른 사람을 조작하려는 경향이 있을 수 있습니다. 진실한 마음을 가지세요.",
     keywords: ["감정 조절", "지혜", "연민", "성숙", "균형"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
 
   // 추가 완드 슈트 카드들 (완성)
@@ -966,7 +966,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "안정적인 기반 위에서 성취를 축하할 수 있는 시기입니다. 조화로운 환경에서 성공을 즐기세요.",
     reversedInterpretation: "불안정한 상황이나 예상치 못한 갈등이 있을 수 있습니다. 기반을 다시 점검해보세요.",
     keywords: ["축하", "안정", "성취", "조화", "기반"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 83,
@@ -979,7 +979,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "일이 빠르게 진전되고 좋은 소식이 들려오는 시기입니다. 변화와 움직임이 활발해집니다.",
     reversedInterpretation: "예상했던 것보다 진전이 느리거나 소통에 문제가 있을 수 있습니다. 인내심을 가지세요.",
     keywords: ["빠른 진전", "소식", "여행", "변화", "속도"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 84,
@@ -992,7 +992,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "어려움이 있지만 끝까지 버텨내는 시기입니다. 인내심을 가지고 마지막까지 노력하세요.",
     reversedInterpretation: "지나친 피로나 의심으로 포기하고 싶은 마음이 들 수 있습니다. 잠시 휴식을 취해보세요.",
     keywords: ["인내", "끈기", "방어", "지구력", "완성 직전"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 85,
@@ -1005,7 +1005,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "새로운 모험이나 프로젝트에 대한 열정이 솟구치는 시기입니다. 용기를 내어 시작해보세요.",
     reversedInterpretation: "너무 성급하거나 계획 없이 행동할 수 있습니다. 신중하게 준비하고 시작하세요.",
     keywords: ["열정", "모험", "새로운 시작", "용기", "에너지"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 86,
@@ -1018,7 +1018,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "강한 리더십과 명확한 비전으로 목표를 달성할 수 있는 시기입니다. 다른 사람들을 이끌어 나갈 수 있습니다.",
     reversedInterpretation: "너무 독단적이거나 성급한 결정을 내릴 수 있습니다. 다른 사람의 의견도 들어보는 것이 중요합니다.",
     keywords: ["리더십", "비전", "성취", "권위", "영향력"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
 
   // 추가 소드 슈트 카드들 (완성)
@@ -1033,7 +1033,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "휴식과 명상을 통해 마음의 평화를 찾는 시기입니다. 잠시 멈춰서 재충전하세요.",
     reversedInterpretation: "휴식에서 벗어나 다시 활동을 시작할 때입니다. 새로운 에너지로 재시작하세요.",
     keywords: ["휴식", "명상", "회복", "평화", "재충전"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 88,
@@ -1046,7 +1046,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "어려운 상황에서 벗어나 새로운 곳으로 이동하는 시기입니다. 치유와 회복의 여행이 시작됩니다.",
     reversedInterpretation: "과거에 얽매여 앞으로 나아가지 못하고 있습니다. 변화를 받아들이고 전진할 용기가 필요합니다.",
     keywords: ["이동", "전환", "치유", "여행", "회복"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/six-of-swords_1751256271847.webp"
   },
   {
     id: 89,
@@ -1059,7 +1059,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "전략적으로 행동하거나 혼자만의 방법을 찾는 시기입니다. 때로는 영리한 접근이 필요합니다.",
     reversedInterpretation: "정직하고 협력적인 태도로 문제를 해결할 때입니다. 책임감을 가지고 행동하세요.",
     keywords: ["전략", "기만", "도피", "영리함", "독립"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/seven of swords_1751256271847.webp"
   },
   {
     id: 90,
@@ -1072,7 +1072,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "제약과 한계를 느끼며 무력감에 빠져있는 시기입니다. 하지만 해결책은 분명히 있습니다.",
     reversedInterpretation: "제약에서 벗어나 새로운 관점을 얻을 수 있는 시기입니다. 자유로움을 되찾으세요.",
     keywords: ["제약", "혼란", "무력감", "한계", "갇힘"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/eight of swords_1751256271846.webp"
   },
   {
     id: 91,
@@ -1085,7 +1085,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "깊은 불안과 걱정으로 잠 못 이루는 시기입니다. 하지만 대부분의 걱정은 현실이 되지 않습니다.",
     reversedInterpretation: "불안에서 벗어나 희망을 찾을 수 있는 시기입니다. 치유와 회복이 시작됩니다.",
     keywords: ["불안", "악몽", "걱정", "두려움", "고민"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 92,
@@ -1098,7 +1098,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "고통스러운 끝이지만 동시에 새로운 시작의 기회이기도 합니다. 바닥을 치고 올라갈 수 있습니다.",
     reversedInterpretation: "최악의 상황에서 벗어나 회복과 재생의 길로 들어서는 시기입니다. 희망을 가지세요.",
     keywords: ["종료", "배신", "고통", "바닥", "새로운 시작"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 102,
@@ -1165,7 +1165,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "재정적 어려움이나 정신적 빈곤을 경험하는 시기입니다. 하지만 도움은 가까이 있습니다.",
     reversedInterpretation: "어려움에서 벗어나 회복과 개선의 기회를 맞이하는 시기입니다. 희망을 가지세요.",
     keywords: ["빈곤", "어려움", "소외", "고난", "시련"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 94,
@@ -1178,7 +1178,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "관대한 마음으로 나누고 받는 균형을 찾는 시기입니다. 선한 순환이 시작됩니다.",
     reversedInterpretation: "이기적이거나 불공정한 관계에 있을 수 있습니다. 균형을 되찾기 위한 노력이 필요합니다.",
     keywords: ["관대함", "나눔", "균형", "자선", "순환"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 95,
@@ -1191,7 +1191,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "노력의 결실을 기다리며 인내하는 시기입니다. 장기적인 관점에서 평가해보세요.",
     reversedInterpretation: "예상보다 낮은 수익이나 진전에 실망할 수 있습니다. 다른 방향을 고려해볼 때입니다.",
     keywords: ["인내", "평가", "장기 투자", "기다림", "수확"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/SEVEN OF PENTACLES_1751256209757.png"
   },
   {
     id: 96,
@@ -1204,7 +1204,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "꾸준한 노력과 성실함으로 기술을 연마하는 시기입니다. 장인정신을 발휘하세요.",
     reversedInterpretation: "과도한 완벽주의나 지루함으로 품질이 떨어질 수 있습니다. 균형을 찾으세요.",
     keywords: ["숙련", "장인정신", "성실", "연마", "완성도"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 97,
@@ -1217,7 +1217,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "독립적이고 풍요로운 삶을 누리는 시기입니다. 자신의 성취를 자랑스러워해도 좋습니다.",
     reversedInterpretation: "재정적 의존이나 불안정함을 경험할 수 있습니다. 사치를 줄이고 절제가 필요합니다.",
     keywords: ["독립", "풍요", "자족", "성취", "여유"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 98,
@@ -1230,7 +1230,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "새로운 학습 기회나 실용적인 프로젝트가 시작되는 시기입니다. 현실적으로 접근하세요.",
     reversedInterpretation: "게으름이나 집중력 부족으로 기회를 놓칠 수 있습니다. 더 적극적으로 행동하세요.",
     keywords: ["학습", "새로운 기회", "현실적", "실용성", "시작"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 99,
@@ -1243,7 +1243,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "근면하고 꾸준한 노력으로 안정적인 성과를 얻는 시기입니다. 신뢰할 수 있는 방법을 사용하세요.",
     reversedInterpretation: "너무 보수적이거나 고집스러운 태도로 변화를 거부할 수 있습니다. 유연성이 필요합니다.",
     keywords: ["근면", "신뢰성", "꾸준함", "안정", "보수성"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 100,
@@ -1256,7 +1256,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "풍요롭고 양육적인 에너지로 다른 사람을 돌보는 시기입니다. 실용적인 지혜를 발휘하세요.",
     reversedInterpretation: "과도한 물질주의나 자기중심적인 태도를 보일 수 있습니다. 균형을 찾으세요.",
     keywords: ["풍요", "양육", "실용성", "돌봄", "안정"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
   {
     id: 101,
@@ -1269,7 +1269,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "물질적 성공과 풍요를 달성하며 다른 사람에게 관대함을 베푸는 시기입니다.",
     reversedInterpretation: "과도한 탐욕이나 완고한 태도로 문제가 생길 수 있습니다. 겸손함을 잃지 마세요.",
     keywords: ["성공", "풍요", "관대함", "권위", "안정"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/death_1750753399567.webp"
   },
 
   // 추가 메이저 아르카나 (완성도를 위해)
