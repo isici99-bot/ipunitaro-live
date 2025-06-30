@@ -4,7 +4,19 @@ import { TarotCard } from "@shared/schema";
 // WebP 형식의 새로운 카드들을 위한 준비
 
 export const TAROT_CARDS: TarotCard[] = [
-  // 새로운 WebP 카드들이 여기에 추가될 예정입니다
+  // 임시 더미 카드 - 새로운 카드 업로드 전까지 앱 크래시 방지용
+  {
+    id: 0,
+    name: "Placeholder Card",
+    nameKo: "임시 카드",
+    type: "major",
+    uprightMeaning: "새로운 카드 준비 중",
+    reversedMeaning: "새로운 카드 준비 중",
+    uprightInterpretation: "새로운 카드 시스템을 준비하고 있습니다. 곧 더욱 정확한 타로 리딩을 제공해드릴 수 있습니다.",
+    reversedInterpretation: "새로운 카드 시스템을 준비하고 있습니다.",
+    keywords: ["준비", "대기", "새로움"],
+    imageUrl: "/src/assets/world2_1750916786041.webp" // 임시로 기존 이미지 사용
+  }
 ];
 
 // 필수 함수들

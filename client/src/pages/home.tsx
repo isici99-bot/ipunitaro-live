@@ -1,21 +1,10 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useAuth } from '@/hooks/useAuth';
-import { signOutUser } from '@/lib/firebase';
 import { useLocation } from 'wouter';
 
 export default function Home() {
-  const { user } = useAuth();
   const [, navigate] = useLocation();
-
-  const handleLogout = async () => {
-    try {
-      await signOutUser();
-    } catch (error) {
-      console.error('로그아웃 중 오류:', error);
-    }
-  };
 
   const handleStartReading = () => {
     navigate('/');
