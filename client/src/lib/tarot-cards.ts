@@ -125,6 +125,7 @@ const CARD_VARIATIONS = {
   sixOfWands: [nineOfWandsImage],
   sevenOfWands: [tenOfWandsImage],
   kingOfWands: [aceOfWandsImage1],
+  twoOfCups: [aceOfCupsImage2],
   threeOfCups: [aceOfCupsImage3],
   sixOfCups: [fiveOfCupsImage1],
   sevenOfCups: [fiveOfCupsImage2],
@@ -159,7 +160,8 @@ const CARD_VARIATIONS = {
 function getRandomCardImage(cardKey: keyof typeof CARD_VARIATIONS): string {
   const variations = CARD_VARIATIONS[cardKey];
   if (!variations || variations.length === 0) {
-    return ""; // fallback
+    // Fallback to a default card if the key doesn't exist
+    return aceOfCupsImage1; // fallback to a known good image
   }
   const randomIndex = Math.floor(Math.random() * variations.length);
   return variations[randomIndex];
