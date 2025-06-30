@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { getRandomWelcomeCard } from "@/lib/welcome-cards";
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
 
 
@@ -10,6 +11,7 @@ interface WelcomeSectionProps {
 }
 
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
+  const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
@@ -104,16 +106,35 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 1.1 }}
-          whileHover={{ scale: 1.05, y: -5 }}
-          whileTap={{ scale: 0.95 }}
-          className="mb-12"
+          className="mb-12 space-y-4"
         >
-          <Button 
-            onClick={onStart}
-            className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
+          <motion.div
+            whileHover={{ scale: 1.05, y: -5 }}
+            whileTap={{ scale: 0.95 }}
           >
-            <span className="relative z-10">🌟 마법의 여행 시작하기 🌟</span>
-          </Button>
+            <Button 
+              onClick={onStart}
+              className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
+            >
+              <span className="relative z-10">🌟 마법의 여행 시작하기 🌟</span>
+            </Button>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.3 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <Button
+              onClick={() => setLocation('/gallery')}
+              variant="outline"
+              className="ghibli-button bg-white/80 text-amber-700 border-amber-300 hover:bg-amber-50 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
+            >
+              🎴 카드 갤러리 둘러보기
+            </Button>
+          </motion.div>
         </motion.div>
       </div>
 
