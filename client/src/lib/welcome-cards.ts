@@ -21,7 +21,7 @@ export const WELCOME_CARDS = [
     nameKo: "타워"
   },
   {
-    image: lovers2,
+    image: lovers,
     name: "The Lovers",
     nameKo: "연인"
   },
@@ -46,7 +46,7 @@ export const WELCOME_CARDS = [
     nameKo: "여황제"
   },
   {
-    image: sun2,
+    image: sun,
     name: "The Sun",
     nameKo: "태양"
   },
