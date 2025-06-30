@@ -1150,7 +1150,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "지적 능력과 공정함으로 권위를 인정받는 시기입니다. 리더십을 발휘하여 올바른 결정을 내리세요.",
     reversedInterpretation: "권위를 남용하거나 편견에 사로잡힐 수 있습니다. 겸손함과 공감능력이 필요합니다.",
     keywords: ["권위", "지적 능력", "공정함", "리더십", "판단"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/five of swords_1751256271846.webp"
   },
 
   // 추가 펜타클 슈트 카드들 (완성)
@@ -1299,7 +1299,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "자신감과 따뜻함으로 다른 사람들을 이끌어가는 시기입니다. 결단력 있게 행동하세요.",
     reversedInterpretation: "질투나 이기심으로 인해 관계가 어려워질 수 있습니다. 마음의 여유를 가지세요.",
     keywords: ["자신감", "따뜻함", "결단력", "리더십", "매력"],
-    imageUrl: "https://cdn.pixabay.com/photo/2021/02/03/13/54/tarot-5978077_1280.jpg"
+    imageUrl: "@assets/star_1751256271848.webp"
   }
 ];
 
