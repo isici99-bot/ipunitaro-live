@@ -358,6 +358,17 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Resolved domain authorization mismatches with Replit deployment
   - **Current Status**: App functioning properly with immediate tarot access
   - **OpenAI Integration**: Active but quota exceeded - fallback to basic interpretations working
+- June 30, 2025. **Enhanced card collection with comprehensive tarot deck**
+  - Expanded card collection from 41 to 59 cards for more complete tarot experience
+  - Added extensive minor arcana cards across all four suits
+  - **Cups Suit**: Added Three of Cups, Six of Cups, Seven of Cups, Eight of Cups, Ten of Cups
+  - **Wands Suit**: Added Three of Wands, Five of Wands, Six of Wands, Seven of Wands, Ten of Wands
+  - **Swords Suit**: Added Ace of Swords, Two of Swords, Three of Swords, Five of Swords
+  - **Pentacles Suit**: Added Two of Pentacles, Three of Pentacles, Four of Pentacles, Ten of Pentacles
+  - Created comprehensive card gallery with 5 sections (Major Arcana + 4 Minor Arcana suits)
+  - Added navigation from welcome page to card gallery with "카드 갤러리 둘러보기" button
+  - Fixed React key duplication warnings in gallery components
+  - Enhanced gallery with statistics overview showing card distribution by suit
 
 ## User Preferences
 
