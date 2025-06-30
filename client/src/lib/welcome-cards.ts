@@ -1,13 +1,13 @@
-// Random welcome card images for the first page
+// Random welcome card images for the first page - WebP only
 import world2 from "@assets/world2_1750916786041.webp";
 import tower from "@assets/tower_1750916844755.webp";
-import lovers2 from "@assets/lovers2_1750916929160.png";
-import magician from "@assets/magician_1750916944560.png";
-import hangedMan from "@assets/hanged man_1750917005419.png";
-import devil from "@assets/devil_1750917092159.png";
-import empress from "@assets/empress_1750917109381.png";
-import sun2 from "@assets/sun2_1750917126206.png";
-import wheelOfFortune from "@assets/wheel of fortune_1750917146651.png";
+import lovers from "@assets/lovers_1750754236245.webp";
+import magician from "@assets/magician_1750754236247.webp";
+import hangedMan from "@assets/hanged man_1750753546934.webp";
+import devil from "@assets/devil_1750753399568.webp";
+import empress from "@assets/empress_1750753399568.webp";
+import sun from "@assets/sun_1750756185942.webp";
+import wheelOfFortune from "@assets/wheel of fortune_1750756404178.webp";
 
 export const WELCOME_CARDS = [
   {
