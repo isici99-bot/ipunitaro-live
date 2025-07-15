@@ -17,6 +17,22 @@ import knightOfSwords from "@assets/knight of swords_1752565468165.webp";
 import queenOfSwords from "@assets/queen of swords_1752565468165.webp";
 import kingOfSwords from "@assets/king of swords_1752565468164.webp";
 
+// Wands Suit Imports
+import aceOfWands from "@assets/ace of wands_1752565873505.webp";
+import twoOfWands from "@assets/two of wands_1752565873514.webp";
+import threeOfWands from "@assets/three of wands_1752565873513.webp";
+import fourOfWands from "@assets/four of wands_1752565873508.webp";
+import fiveOfWands from "@assets/five of wands_1752565873507.webp";
+import sixOfWands from "@assets/six of wands_1752565873512.webp";
+import sevenOfWands from "@assets/seven of wands_1752565873511.webp";
+import eightOfWands from "@assets/eight of wands_1752565873506.webp";
+import nineOfWands from "@assets/nine of wands_1752565873509.webp";
+import tenOfWands from "@assets/ten of wands_1752565873513.webp";
+import pageOfWands from "@assets/page of wands_1752565873509.webp";
+import knightOfWands from "@assets/knight of wands_1752565873509.webp";
+import queenOfWands from "@assets/queen of wands_1752565873510.webp";
+import kingOfWands from "@assets/king of wands_1752565873508.webp";
+
 export const TAROT_CARDS: TarotCard[] = [
   // Major Arcana Cards - 새로운 WebP 형식
   {
@@ -632,6 +648,190 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "권위를 남용하거나 너무 냉혹한 태도를 피해야 합니다.",
     keywords: ["권위", "리더십", "공정함", "지적 능력"],
     imageUrl: kingOfSwords
+  },
+
+  // Minor Arcana - Wands Suit (완드 슈트)
+  {
+    id: 401,
+    name: "Ace of Wands",
+    nameKo: "완드 에이스",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "새로운 시작, 창의력, 영감, 열정",
+    reversedMeaning: "창의력 부족, 지연, 좌절",
+    uprightInterpretation: "새로운 프로젝트나 아이디어를 시작하기에 완벽한 시기입니다. 창의적인 영감과 열정이 넘치며, 모든 것이 가능한 느낌입니다. 용기를 내어 첫 걸음을 내딛으세요.",
+    reversedInterpretation: "창의적인 아이디어가 막히거나 시작을 망설이는 상태입니다.",
+    keywords: ["새로운 시작", "창의력", "영감", "열정"],
+    imageUrl: aceOfWands
+  },
+  {
+    id: 402,
+    name: "Two of Wands",
+    nameKo: "완드 2",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "계획, 개인적 힘, 미래 계획",
+    reversedMeaning: "계획 부족, 두려움, 경솔함",
+    uprightInterpretation: "미래를 위한 계획을 세우고 개인적인 힘을 발휘하는 시기입니다. 장기적인 관점에서 목표를 설정하고 단계별로 접근하세요. 당신의 비전과 계획이 실현될 것입니다.",
+    reversedInterpretation: "계획이 막연하거나 미래에 대한 두려움이 있는 상태입니다.",
+    keywords: ["계획", "개인적 힘", "미래", "비전"],
+    imageUrl: twoOfWands
+  },
+  {
+    id: 403,
+    name: "Three of Wands",
+    nameKo: "완드 3",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "확장, 미래 계획, 리더십, 기회",
+    reversedMeaning: "지연, 좌절, 계획 차질",
+    uprightInterpretation: "사업이나 프로젝트가 확장되고 새로운 기회가 펼쳐지는 시기입니다. 미래에 대한 계획이 구체화되며, 리더십을 발휘하여 성공적인 결과를 얻을 수 있습니다.",
+    reversedInterpretation: "계획이 예상보다 지연되거나 기회를 놓칠 수 있습니다.",
+    keywords: ["확장", "미래 계획", "리더십", "기회"],
+    imageUrl: threeOfWands
+  },
+  {
+    id: 404,
+    name: "Four of Wands",
+    nameKo: "완드 4",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "축하, 성취, 안정, 하모니",
+    reversedMeaning: "불안정, 갈등, 미완성",
+    uprightInterpretation: "중요한 목표를 달성하여 축하받을 만한 시기입니다. 안정감과 조화로운 관계를 경험하며, 주변 사람들과 함께 성공을 나누세요. 기반이 탄탄하게 잡혔습니다.",
+    reversedInterpretation: "목표 달성이 지연되거나 불안정한 상태입니다.",
+    keywords: ["축하", "성취", "안정", "하모니"],
+    imageUrl: fourOfWands
+  },
+  {
+    id: 405,
+    name: "Five of Wands",
+    nameKo: "완드 5",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "경쟁, 갈등, 도전, 다양성",
+    reversedMeaning: "갈등 해결, 협력, 타협",
+    uprightInterpretation: "경쟁적인 환경에서 자신의 능력을 시험받는 시기입니다. 다양한 의견과 관점이 충돌하지만, 이를 통해 성장할 수 있습니다. 건전한 경쟁을 즐기세요.",
+    reversedInterpretation: "갈등이 해결되고 협력적인 분위기로 바뀌는 시기입니다.",
+    keywords: ["경쟁", "갈등", "도전", "다양성"],
+    imageUrl: fiveOfWands
+  },
+  {
+    id: 406,
+    name: "Six of Wands",
+    nameKo: "완드 6",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "승리, 성공, 인정, 자신감",
+    reversedMeaning: "실패, 좌절, 자만심",
+    uprightInterpretation: "노력의 결실을 맺어 승리와 성공을 경험하는 시기입니다. 다른 사람들로부터 인정받고 칭찬받으며, 자신감이 넘칩니다. 성취를 자랑스럽게 여기세요.",
+    reversedInterpretation: "성공이 좌절되거나 자만심으로 인한 문제가 발생할 수 있습니다.",
+    keywords: ["승리", "성공", "인정", "자신감"],
+    imageUrl: sixOfWands
+  },
+  {
+    id: 407,
+    name: "Seven of Wands",
+    nameKo: "완드 7",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "도전, 방어, 용기, 끈기",
+    reversedMeaning: "포기, 압도됨, 자신감 부족",
+    uprightInterpretation: "어려운 상황에서도 굴복하지 않고 자신의 입장을 지키는 시기입니다. 주변의 도전과 압력에 맞서 용기 있게 대응하세요. 끈기로 극복할 수 있습니다.",
+    reversedInterpretation: "압박감에 굴복하거나 자신감을 잃을 수 있습니다.",
+    keywords: ["도전", "방어", "용기", "끈기"],
+    imageUrl: sevenOfWands
+  },
+  {
+    id: 408,
+    name: "Eight of Wands",
+    nameKo: "완드 8",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "속도, 진전, 소식, 여행",
+    reversedMeaning: "지연, 좌절, 내부 갈등",
+    uprightInterpretation: "일이 빠르게 진행되고 좋은 소식이 들려오는 시기입니다. 계획했던 것들이 예상보다 빨리 실현되며, 여행이나 이동도 순조롭게 이뤄집니다. 변화의 속도에 맞춰 행동하세요.",
+    reversedInterpretation: "진행이 지연되거나 내부적인 갈등으로 막힘을 경험할 수 있습니다.",
+    keywords: ["속도", "진전", "소식", "여행"],
+    imageUrl: eightOfWands
+  },
+  {
+    id: 409,
+    name: "Nine of Wands",
+    nameKo: "완드 9",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "인내, 끈기, 방어, 마지막 노력",
+    reversedMeaning: "지침, 포기, 방어력 약화",
+    uprightInterpretation: "많은 시련을 겪었지만 마지막까지 포기하지 않는 강한 정신력을 보여주는 시기입니다. 목표 달성이 가까워졌으니 조금 더 인내하며 끝까지 버텨내세요.",
+    reversedInterpretation: "지쳐서 포기하고 싶은 마음이 들거나 방어력이 약해진 상태입니다.",
+    keywords: ["인내", "끈기", "방어", "마지막 노력"],
+    imageUrl: nineOfWands
+  },
+  {
+    id: 410,
+    name: "Ten of Wands",
+    nameKo: "완드 10",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "부담, 책임, 과로, 완성",
+    reversedMeaning: "부담 덜기, 위임, 해방",
+    uprightInterpretation: "많은 책임과 부담을 지고 있지만 목표 완성이 가까워진 시기입니다. 과로로 힘들지만 곧 결실을 맺을 수 있습니다. 조금 더 힘내어 마무리하세요.",
+    reversedInterpretation: "과도한 부담에서 벗어나 책임을 나누거나 위임할 시기입니다.",
+    keywords: ["부담", "책임", "과로", "완성"],
+    imageUrl: tenOfWands
+  },
+  {
+    id: 411,
+    name: "Page of Wands",
+    nameKo: "완드 시종",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "열정, 탐험, 자유, 새로운 모험",
+    reversedMeaning: "조급함, 무모함, 계획 부족",
+    uprightInterpretation: "새로운 경험과 모험을 추구하는 열정적인 시기입니다. 자유롭고 창의적인 사고로 새로운 길을 탐험해보세요. 젊은 에너지로 도전하는 것이 좋습니다.",
+    reversedInterpretation: "너무 조급하거나 계획 없이 행동하려는 경향이 있습니다.",
+    keywords: ["열정", "탐험", "자유", "새로운 모험"],
+    imageUrl: pageOfWands
+  },
+  {
+    id: 412,
+    name: "Knight of Wands",
+    nameKo: "완드 기사",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "모험, 충동, 자유, 변화",
+    reversedMeaning: "무모함, 무책임, 조급함",
+    uprightInterpretation: "자유로운 영혼으로 모험을 추구하는 시기입니다. 변화를 두려워하지 않고 새로운 경험을 적극적으로 추구하세요. 충동적이지만 열정적인 행동이 좋은 결과를 가져다줄 것입니다.",
+    reversedInterpretation: "무모하거나 무책임한 행동으로 문제가 발생할 수 있습니다.",
+    keywords: ["모험", "충동", "자유", "변화"],
+    imageUrl: knightOfWands
+  },
+  {
+    id: 413,
+    name: "Queen of Wands",
+    nameKo: "완드 여왕",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "자신감, 따뜻함, 리더십, 창의성",
+    reversedMeaning: "질투, 이기심, 무관심",
+    uprightInterpretation: "따뜻하고 자신감 넘치는 리더십을 발휘하는 시기입니다. 창의적인 아이디어로 다른 사람들을 이끌고 영감을 주세요. 긍정적인 에너지로 주변을 밝게 만들어보세요.",
+    reversedInterpretation: "질투나 이기심으로 인해 관계에서 문제가 생길 수 있습니다.",
+    keywords: ["자신감", "따뜻함", "리더십", "창의성"],
+    imageUrl: queenOfWands
+  },
+  {
+    id: 414,
+    name: "King of Wands",
+    nameKo: "완드 왕",
+    type: "minor",
+    suit: "wands",
+    uprightMeaning: "리더십, 비전, 기업가 정신, 성취",
+    reversedMeaning: "독단적, 성급함, 권력 남용",
+    uprightInterpretation: "강력한 리더십과 명확한 비전으로 큰 성취를 이루는 시기입니다. 기업가적 정신으로 새로운 사업이나 프로젝트를 성공적으로 이끌어가세요. 카리스마와 추진력이 빛납니다.",
+    reversedInterpretation: "독단적이거나 성급한 결정으로 문제가 발생할 수 있습니다.",
+    keywords: ["리더십", "비전", "기업가 정신", "성취"],
+    imageUrl: kingOfWands
   }
 ];
 

@@ -21,6 +21,7 @@ export function CardGallery() {
   const cups = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "cups");
   const pentacles = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "pentacles");
   const swords = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "swords");
+  const wands = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "wands");
 
   const gallerySections: GallerySection[] = [
     {
@@ -50,6 +51,13 @@ export function CardGallery() {
       cards: swords,
       color: "from-gray-500 to-slate-600",
       icon: "⚔️"
+    },
+    {
+      title: "완드 슈트 (Wands)",
+      description: "열정, 창의력, 에너지, 행동을 나타내는 불의 원소입니다. 영감과 의지력, 창조적 활동을 다룹니다.",
+      cards: wands,
+      color: "from-orange-500 to-red-600",
+      icon: "🔥"
     }
   ];
 
