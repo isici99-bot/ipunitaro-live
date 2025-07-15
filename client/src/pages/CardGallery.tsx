@@ -16,50 +16,16 @@ interface GallerySection {
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
 
-  // 카드들을 타입과 슈트별로 분류
+  // 메이저 아르카나만 표시
   const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
-  const cups = TAROT_CARDS.filter(card => card.type === "minor" && (card.suit === "cups" || card.name.toLowerCase().includes("cup")));
-  const wands = TAROT_CARDS.filter(card => card.type === "minor" && (card.suit === "wands" || card.name.toLowerCase().includes("wand")));
-  const swords = TAROT_CARDS.filter(card => card.type === "minor" && (card.suit === "swords" || card.name.toLowerCase().includes("sword")));
-  const pentacles = TAROT_CARDS.filter(card => card.type === "minor" && (card.suit === "pentacles" || card.name.toLowerCase().includes("pentacle")));
-
-
 
   const gallerySections: GallerySection[] = [
     {
       title: "메이저 아르카나",
-      description: "인생의 큰 여정과 영적 성장을 나타내는 22장의 카드입니다. 각 카드는 중요한 인생의 교훈과 깊은 의미를 담고 있습니다.",
+      description: "인생의 큰 여정과 영적 성장을 나타내는 카드들입니다. 각 카드는 중요한 인생의 교훈과 깊은 의미를 담고 있습니다.",
       cards: majorArcana,
       color: "from-purple-500 to-indigo-600",
       icon: "👑"
-    },
-    {
-      title: "컵 슈트 (Cups)",
-      description: "감정, 사랑, 관계, 영성을 나타내는 물의 원소입니다. 마음의 세계와 감정적 경험을 다룹니다.",
-      cards: cups,
-      color: "from-blue-500 to-cyan-600",
-      icon: "🏆"
-    },
-    {
-      title: "완드 슈트 (Wands)", 
-      description: "열정, 창조력, 행동력을 나타내는 불의 원소입니다. 의지와 영감, 성장을 상징합니다.",
-      cards: wands,
-      color: "from-red-500 to-orange-600",
-      icon: "🔥"
-    },
-    {
-      title: "소드 슈트 (Swords)",
-      description: "생각, 지성, 갈등을 나타내는 공기의 원소입니다. 정신적 도전과 의사소통을 다룹니다.",
-      cards: swords,
-      color: "from-gray-500 to-slate-600",
-      icon: "⚔️"
-    },
-    {
-      title: "펜타클 슈트 (Pentacles)",
-      description: "물질, 돈, 건강, 현실을 나타내는 땅의 원소입니다. 실용적인 삶의 측면을 상징합니다.",
-      cards: pentacles,
-      color: "from-green-500 to-emerald-600",
-      icon: "💰"
     }
   ];
 
