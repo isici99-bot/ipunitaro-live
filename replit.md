@@ -419,11 +419,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Final Achievement**: Now truly complete 78-card tarot deck with all traditional cards included
   - **Total Collection**: 89 cards (22 Major Arcana + 14 Cups + 14 Pentacles + 14 Swords + 14 Wands + special Ipuni card)
   - All missing cards systematically located from attached_assets and integrated with consistent WebP format and Korean interpretations
-- July 15, 2025. **FIXING CARD DISPLAY ISSUES: Resolving image import problems**
-  - **Issue Identified**: Multiple cards not displaying properly due to incorrect imageUrl references
-  - **Root Cause**: Inconsistent image import patterns between string paths and imported variables
-  - **Solution In Progress**: Standardizing all card image imports with consistent variable naming
-  - **Current Status**: Working on comprehensive fix for all Major Arcana, Cups, Pentacles, Swords, and Wands card displays
+- July 15, 2025. **CODEBASE CLEANUP: Prepared for new 79-card asset integration**
+  - **Issue Resolved**: Fixed card display issues by removing broken WEBP image references
+  - **Cleanup Actions**: Removed all backup/broken tarot card files (tarot-cards-backup.ts, tarot-cards-broken.ts, tarot-cards-old.ts)
+  - **Image System**: Replaced complex SVG generation with simple placeholder system using clean PLACEHOLDER_IMAGE constant
+  - **LazyImage Component**: Simplified to remove WebP optimization and cache management for cleaner implementation
+  - **File Structure**: Cleaned attached_assets directory and removed unnecessary files (.DS_Store, logs, etc.)
+  - **Card Data**: Maintained complete 79-card structure (22 Major Arcana + 14 Cups + 14 Pentacles + 14 Swords + 14 Wands + 1 Ipuni)
+  - **Current Status**: App ready for new 79-card asset upload with clean, consistent placeholder system
 
 ## User Preferences
 

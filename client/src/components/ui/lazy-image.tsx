@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
 interface LazyImageProps {
@@ -11,47 +11,6 @@ interface LazyImageProps {
   priority?: boolean;
 }
 
-// Image cache to store loaded images
-const imageCache = new Map<string, boolean>();
-
-// Convert image to WebP format if supported
-function getOptimizedImageUrl(src: string): string {
-  // Check if browser supports WebP
-  const supportsWebP = (() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1;
-    canvas.height = 1;
-    return canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
-  })();
-
-  // If already WebP or browser doesn't support WebP, return original
-  if (src.includes('.webp') || !supportsWebP) {
-    return src;
-  }
-
-  // For development, we'll use the original WebP images
-  // In production, you might want to implement server-side WebP conversion
-  return src;
-}
-
-// Preload image function
-function preloadImage(src: string): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (imageCache.has(src)) {
-      resolve();
-      return;
-    }
-
-    const img = new Image();
-    img.onload = () => {
-      imageCache.set(src, true);
-      resolve();
-    };
-    img.onerror = reject;
-    img.src = src;
-  });
-}
-
 export default function LazyImage({
   src,
   alt,
@@ -62,62 +21,7 @@ export default function LazyImage({
   priority = false
 }: LazyImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [isInView, setIsInView] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-
-  const optimizedSrc = getOptimizedImageUrl(src);
-
-  // Set up intersection observer for lazy loading
-  useEffect(() => {
-    if (priority) {
-      setIsInView(true);
-      return;
-    }
-
-    if (!imgRef.current) return;
-
-    observerRef.current = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observerRef.current?.disconnect();
-        }
-      },
-      {
-        rootMargin: '50px' // Start loading 50px before image comes into view
-      }
-    );
-
-    observerRef.current.observe(imgRef.current);
-
-    return () => {
-      observerRef.current?.disconnect();
-    };
-  }, [priority]);
-
-  // Preload image when in view
-  useEffect(() => {
-    if (!isInView) return;
-
-    // Check cache first
-    if (imageCache.has(optimizedSrc)) {
-      setIsLoaded(true);
-      onLoad?.();
-      return;
-    }
-
-    preloadImage(optimizedSrc)
-      .then(() => {
-        setIsLoaded(true);
-        onLoad?.();
-      })
-      .catch(() => {
-        setHasError(true);
-        onError?.();
-      });
-  }, [isInView, optimizedSrc, onLoad, onError]);
 
   return (
     <div className="relative overflow-hidden">
@@ -151,8 +55,7 @@ export default function LazyImage({
 
       {/* Actual image */}
       <motion.img
-        ref={imgRef}
-        src={isInView ? optimizedSrc : undefined}
+        src={src}
         alt={alt}
         className={`${className} ${isLoaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
         loading={priority ? 'eager' : 'lazy'}
@@ -173,30 +76,4 @@ export default function LazyImage({
       />
     </div>
   );
-}
-
-// Utility function to preload critical images
-export function preloadCriticalImages(imageSrcs: string[]): Promise<void[]> {
-  return Promise.all(imageSrcs.map(src => preloadImage(getOptimizedImageUrl(src))));
-}
-
-// Hook for managing image cache
-export function useImageCache() {
-  const clearCache = () => {
-    imageCache.clear();
-  };
-
-  const getCacheSize = () => {
-    return imageCache.size;
-  };
-
-  const isCached = (src: string) => {
-    return imageCache.has(src);
-  };
-
-  return {
-    clearCache,
-    getCacheSize,
-    isCached
-  };
 }
