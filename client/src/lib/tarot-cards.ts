@@ -75,6 +75,22 @@ import kingOfSwordsImage from "@assets/king of swords_1752575210027.webp";
 import twoOfSwordsImage from "@assets/two of swords_1752575255374.webp";
 import threeOfSwordsImage from "@assets/three of swords_1752575255373.webp";
 
+// Wands Suit - 14 cards
+import aceOfWandsImage from "@assets/ace of wands_1752575486097.webp";
+import fourOfWandsImage from "@assets/four of wands_1752575486102.webp";
+import fiveOfWandsImage from "@assets/five of wands_1752575486100.webp";
+import sixOfWandsImage from "@assets/six of wands_1752575486104.webp";
+import sevenOfWandsImage from "@assets/seven of wands_1752575486104.webp";
+import eightOfWandsImage from "@assets/eight of wands_1752575486099.webp";
+import nineOfWandsImage from "@assets/nine of wands_1752575486103.webp";
+import tenOfWandsImage from "@assets/ten of wands_1752575486104.webp";
+import pageOfWandsImage from "@assets/page of wands_1752575486103.webp";
+import knightOfWandsImage from "@assets/knight of wands_1752575486102.webp";
+import queenOfWandsImage from "@assets/queen of wands_1752575486103.webp";
+import kingOfWandsImage from "@assets/king of wands_1752575486102.webp";
+import twoOfWandsImage from "@assets/two of wands_1752575546857.webp";
+import threeOfWandsImage from "@assets/three of wands_1752575546855.webp";
+
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
@@ -909,7 +925,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "새로운 창조적 프로젝트나 열정적인 시작을 알리는 시기입니다.",
     reversedInterpretation: "창조력이 부족하거나 시작이 지연되는 상태입니다.",
     keywords: ["새시작", "창조력", "영감", "에너지"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: aceOfWandsImage
   },
   {
     id: 65,
@@ -922,7 +938,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "미래를 계획하고 개인적 권력을 키우는 시기입니다.",
     reversedInterpretation: "계획이 부족하거나 미래에 대한 두려움이 있는 상태입니다.",
     keywords: ["계획", "미래전망", "개인권력", "진전"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: twoOfWandsImage
   },
   {
     id: 66,
@@ -935,7 +951,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "사업이나 계획이 확장되고 리더십을 발휘하는 시기입니다.",
     reversedInterpretation: "계획이 지연되거나 좌절을 겪는 상태입니다.",
     keywords: ["확장", "예견", "리더십", "진전"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: threeOfWandsImage
   },
   {
     id: 67,
@@ -948,7 +964,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "성취를 축하하고 조화로운 환경을 누리는 시기입니다.",
     reversedInterpretation: "불안정하거나 갈등으로 인한 불화가 있는 상태입니다.",
     keywords: ["축하", "조화", "성취", "안정"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fourOfWandsImage
   },
   {
     id: 68,
@@ -961,7 +977,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "경쟁이나 갈등 상황에서 도전을 받는 시기입니다.",
     reversedInterpretation: "갈등이 해결되거나 협력을 통해 문제를 푸는 상태입니다.",
     keywords: ["경쟁", "갈등", "도전", "다툼"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fiveOfWandsImage
   },
   {
     id: 69,
@@ -974,7 +990,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "승리와 성공으로 주변의 인정을 받는 시기입니다.",
     reversedInterpretation: "실패나 지연으로 자신감이 부족한 상태입니다.",
     keywords: ["승리", "성공", "인정", "자신감"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sixOfWandsImage
   },
   {
     id: 70,
@@ -987,7 +1003,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "자신의 위치를 방어하고 도전에 맞서는 시기입니다.",
     reversedInterpretation: "압도되거나 포기하고 싶은 상태입니다.",
     keywords: ["방어", "도전", "고집", "용기"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sevenOfWandsImage
   },
   {
     id: 71,
@@ -1000,7 +1016,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "빠른 속도로 일이 진전되고 소통이 활발한 시기입니다.",
     reversedInterpretation: "지연이나 소통 문제로 좌절하는 상태입니다.",
     keywords: ["속도", "진전", "소통", "여행"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: eightOfWandsImage
   },
   {
     id: 72,
@@ -1013,7 +1029,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "마지막 도전에서 인내와 끈기를 발휘하는 시기입니다.",
     reversedInterpretation: "피로하거나 고집으로 인해 포기하고 싶은 상태입니다.",
     keywords: ["인내", "끈기", "방어", "마지막도전"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: nineOfWandsImage
   },
   {
     id: 73,
@@ -1026,7 +1042,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "과도한 부담과 책임을 지고 있지만 성취가 가까운 시기입니다.",
     reversedInterpretation: "부담을 덜거나 번아웃 상태에 있는 상태입니다.",
     keywords: ["부담", "책임", "과로", "성취"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: tenOfWandsImage
   },
   {
     id: 74,
@@ -1039,7 +1055,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "열정과 모험심으로 새로운 아이디어를 추구하는 시기입니다.",
     reversedInterpretation: "계획 없이 충동적으로 행동하는 상태입니다.",
     keywords: ["열정", "모험", "새아이디어", "자유"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: pageOfWandsImage
   },
   {
     id: 75,
@@ -1052,7 +1068,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "열정적이고 충동적인 행동으로 모험을 시작하는 시기입니다.",
     reversedInterpretation: "무모하거나 조급한 행동으로 에너지를 낭비하는 상태입니다.",
     keywords: ["행동", "충동", "모험", "열정"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: knightOfWandsImage
   },
   {
     id: 76,
@@ -1065,7 +1081,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "자신감과 활력으로 독립적이고 따뜻한 모습을 보이는 시기입니다.",
     reversedInterpretation: "질투나 이기심으로 불안정한 상태입니다.",
     keywords: ["자신감", "활력", "독립", "따뜻함"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: queenOfWandsImage
   },
   {
     id: 77,
@@ -1078,7 +1094,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "강한 리더십과 비전으로 기업가 정신을 발휘하는 시기입니다.",
     reversedInterpretation: "독재적이거나 무책임한 태도를 보이는 상태입니다.",
     keywords: ["리더십", "비전", "명예", "기업가정신"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: kingOfWandsImage
   },
 
   // Special card
