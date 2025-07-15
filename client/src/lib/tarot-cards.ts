@@ -59,6 +59,22 @@ import knightOfPentaclesImage from "@assets/knight of pentacles_1752574548406.we
 import queenOfPentaclesImage from "@assets/queen of pentacle_1752574548407.webp";
 import kingOfPentaclesImage from "@assets/king of pentacles_1752574548406.webp";
 
+// Swords Suit - 14 cards
+import aceOfSwordsImage from "@assets/ace of swords_1752575210025.webp";
+import fourOfSwordsImage from "@assets/four of swords_1752575210026.webp";
+import fiveOfSwordsImage from "@assets/five of swords_1752575210026.webp";
+import sixOfSwordsImage from "@assets/six of swords_1752575210029.webp";
+import sevenOfSwordsImage from "@assets/seven of swords_1752575210028.webp";
+import eightOfSwordsImage from "@assets/eight of swords_1752575210026.webp";
+import nineOfSwordsImage from "@assets/nine of swords_1752575210027.webp";
+import tenOfSwordsImage from "@assets/ten of swords_1752575210029.webp";
+import pageOfSwordsImage from "@assets/page of swords_1752575210027.webp";
+import knightOfSwordsImage from "@assets/knight of swords_1752575210027.webp";
+import queenOfSwordsImage from "@assets/queen of swords_1752575210028.webp";
+import kingOfSwordsImage from "@assets/king of swords_1752575210027.webp";
+import twoOfSwordsImage from "@assets/two of swords_1752575255374.webp";
+import threeOfSwordsImage from "@assets/three of swords_1752575255373.webp";
+
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
@@ -709,7 +725,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "명확한 사고와 진실로 새로운 아이디어를 얻는 시기입니다.",
     reversedInterpretation: "사고가 혼란스럽거나 진실을 보지 못하는 상태입니다.",
     keywords: ["명확사고", "진실", "새아이디어", "정의"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: aceOfSwordsImage
   },
   {
     id: 51,
@@ -722,7 +738,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "어려운 결정을 앞두고 고민하는 시기입니다. 균형을 유지하며 신중히 판단하세요.",
     reversedInterpretation: "결정을 내리거나 혼란에서 벗어나는 상태입니다.",
     keywords: ["결정곤란", "균형", "고민", "평화"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: twoOfSwordsImage
   },
   {
     id: 52,
@@ -735,7 +751,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "깊은 상처나 슬픔을 경험하는 시기입니다. 치유의 시간이 필요합니다.",
     reversedInterpretation: "상처에서 회복되거나 용서를 통해 치유하는 상태입니다.",
     keywords: ["상처", "슬픔", "이별", "배신"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: threeOfSwordsImage
   },
   {
     id: 53,
@@ -748,7 +764,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "휴식과 회복이 필요한 시기입니다. 명상이나 평화로운 시간을 가지세요.",
     reversedInterpretation: "불안감이나 스트레스로 휴식을 취하지 못하는 상태입니다.",
     keywords: ["휴식", "회복", "명상", "평화"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fourOfSwordsImage
   },
   {
     id: 54,
@@ -761,7 +777,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "갈등이나 불공정한 상황에서 패배감을 느끼는 시기입니다.",
     reversedInterpretation: "갈등을 해결하거나 화해를 통해 성장하는 상태입니다.",
     keywords: ["갈등", "패배", "불공정", "이기심"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fiveOfSwordsImage
   },
   {
     id: 55,
@@ -774,7 +790,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "어려운 상황에서 벗어나 새로운 곳으로 이동하는 시기입니다.",
     reversedInterpretation: "변화에 저항하거나 과거에 집착하는 상태입니다.",
     keywords: ["이동", "변화", "회복", "여행"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sixOfSwordsImage
   },
   {
     id: 56,
@@ -787,7 +803,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "전략적 사고가 필요하지만 속임수나 회피는 피해야 하는 시기입니다.",
     reversedInterpretation: "정직하고 책임감 있는 태도를 보이는 상태입니다.",
     keywords: ["속임수", "회피", "전략", "독립"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sevenOfSwordsImage
   },
   {
     id: 57,
@@ -800,7 +816,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "제한이나 속박감을 느끼지만 실제로는 자유로울 수 있는 시기입니다.",
     reversedInterpretation: "제한에서 벗어나 자유를 찾는 상태입니다.",
     keywords: ["속박", "제한", "혼란", "두려움"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: eightOfSwordsImage
   },
   {
     id: 58,
@@ -813,7 +829,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "불안과 걱정으로 잠 못 이루는 시기입니다. 과도한 스트레스를 주의하세요.",
     reversedInterpretation: "불안에서 벗어나 문제를 해결하는 상태입니다.",
     keywords: ["불안", "걱정", "악몽", "고민"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: nineOfSwordsImage
   },
   {
     id: 59,
@@ -826,7 +842,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "한 시대의 끝과 고통스러운 경험을 하는 시기입니다. 하지만 새로운 시작이 기다립니다.",
     reversedInterpretation: "고통에서 벗어나 새로운 시작을 맞이하는 상태입니다.",
     keywords: ["끝", "배신", "파멸", "고통"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: tenOfSwordsImage
   },
   {
     id: 60,
@@ -839,7 +855,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "호기심이 많고 새로운 정보를 배우는 시기입니다.",
     reversedInterpretation: "잘못된 정보나 가십에 휘둘리는 상태입니다.",
     keywords: ["호기심", "학습", "소통", "새정보"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: pageOfSwordsImage
   },
   {
     id: 61,
@@ -852,7 +868,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "빠른 행동력과 용기로 목표를 향해 나아가는 시기입니다.",
     reversedInterpretation: "무모하거나 조급한 행동으로 실수를 하는 상태입니다.",
     keywords: ["행동력", "용기", "직진", "충동"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: knightOfSwordsImage
   },
   {
     id: 62,
@@ -865,7 +881,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "독립적이고 명확한 사고로 정직하게 행동하는 시기입니다.",
     reversedInterpretation: "지나치게 냉정하거나 비판적인 태도를 보이는 상태입니다.",
     keywords: ["독립성", "명확성", "정직", "지적"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: queenOfSwordsImage
   },
   {
     id: 63,
@@ -878,7 +894,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "지혜와 논리로 공정하게 판단하는 시기입니다.",
     reversedInterpretation: "권력을 남용하거나 지나치게 냉혹한 상태입니다.",
     keywords: ["지혜", "권위", "공정", "논리"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: kingOfSwordsImage
   },
 
   // Wands Suit - 14 cards
