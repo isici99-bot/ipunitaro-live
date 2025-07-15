@@ -419,6 +419,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Final Achievement**: Now truly complete 78-card tarot deck with all traditional cards included
   - **Total Collection**: 89 cards (22 Major Arcana + 14 Cups + 14 Pentacles + 14 Swords + 14 Wands + special Ipuni card)
   - All missing cards systematically located from attached_assets and integrated with consistent WebP format and Korean interpretations
+- July 15, 2025. **FIXING CARD DISPLAY ISSUES: Resolving image import problems**
+  - **Issue Identified**: Multiple cards not displaying properly due to incorrect imageUrl references
+  - **Root Cause**: Inconsistent image import patterns between string paths and imported variables
+  - **Solution In Progress**: Standardizing all card image imports with consistent variable naming
+  - **Current Status**: Working on comprehensive fix for all Major Arcana, Cups, Pentacles, Swords, and Wands card displays
 
 ## User Preferences
 
