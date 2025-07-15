@@ -19,6 +19,9 @@ import kingOfCups from "@assets/king of cups_1752564849351.webp";
 import aceOfPentacles from "@assets/ace of pentacles_1752565151574.webp";
 import nineOfPentacles from "@assets/nine of pentacles_1752565151578.webp";
 import kingOfPentacles from "@assets/king of pentacles_1752565151578.webp";
+import aceOfSwords from "@assets/ace of swords_1752565468162.webp";
+import nineOfSwords from "@assets/nine of swords_1752565468165.webp";
+import kingOfSwords from "@assets/king of swords_1752565468164.webp";
 import ipuni from "@assets/ipuni_1752564398944.webp";
 
 export const WELCOME_CARDS = [
@@ -121,6 +124,21 @@ export const WELCOME_CARDS = [
     image: kingOfPentacles,
     name: "King of Pentacles",
     nameKo: "펜타클 왕"
+  },
+  {
+    image: aceOfSwords,
+    name: "Ace of Swords",
+    nameKo: "소드 에이스"
+  },
+  {
+    image: nineOfSwords,
+    name: "Nine of Swords",
+    nameKo: "소드 9"
+  },
+  {
+    image: kingOfSwords,
+    name: "King of Swords",
+    nameKo: "소드 왕"
   },
   {
     image: ipuni,

@@ -3,6 +3,20 @@ import { TarotCard } from "@shared/schema";
 // 깨끗한 타로 카드 데이터 구조
 // WebP 형식의 새로운 카드들을 위한 준비
 
+// Swords Suit Imports
+import aceOfSwords from "@assets/ace of swords_1752565468162.webp";
+import fourOfSwords from "@assets/four of swords_1752565468164.webp";
+import fiveOfSwords from "@assets/five of swords_1752565468164.webp";
+import sixOfSwords from "@assets/six of swords_1752565468166.webp";
+import sevenOfSwords from "@assets/seven of swords_1752565468166.webp";
+import eightOfSwords from "@assets/eight of swords_1752565468163.webp";
+import nineOfSwords from "@assets/nine of swords_1752565468165.webp";
+import tenOfSwords from "@assets/ten of swords_1752565468167.webp";
+import pageOfSwords from "@assets/page of swords_1752565468165.webp";
+import knightOfSwords from "@assets/knight of swords_1752565468165.webp";
+import queenOfSwords from "@assets/queen of swords_1752565468165.webp";
+import kingOfSwords from "@assets/king of swords_1752565468164.webp";
+
 export const TAROT_CARDS: TarotCard[] = [
   // Major Arcana Cards - 새로운 WebP 형식
   {
@@ -460,6 +474,164 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "직감이 흐려지거나 순수함을 잃어가는 상태입니다.",
     keywords: ["순수", "직감", "마법", "안내"],
     imageUrl: "@assets/ipuni_1752564398944.webp"
+  },
+
+  // Minor Arcana - Swords Suit (소드 슈트)
+  {
+    id: 301,
+    name: "Ace of Swords",
+    nameKo: "소드 에이스",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "새로운 아이디어, 정신적 명료함, 진실, 돌파구",
+    reversedMeaning: "혼란, 잘못된 정보, 정신적 혼돈",
+    uprightInterpretation: "새로운 아이디어나 통찰력이 당신에게 다가오고 있습니다. 정신적으로 매우 명료한 상태이며, 진실이 드러나는 시기입니다. 중요한 결정을 내릴 때입니다.",
+    reversedInterpretation: "혼란스러운 상태에서 명확한 판단이 어려울 수 있습니다.",
+    keywords: ["새로운 아이디어", "명료함", "진실", "돌파구"],
+    imageUrl: aceOfSwords
+  },
+  {
+    id: 304,
+    name: "Four of Swords",
+    nameKo: "소드 4",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "휴식, 명상, 회복, 평화",
+    reversedMeaning: "불안, 스트레스, 회복 부족",
+    uprightInterpretation: "몸과 마음의 휴식이 필요한 시기입니다. 명상이나 조용한 시간을 통해 내면의 평화를 되찾으세요. 충분한 휴식 후에 다시 시작하는 것이 좋습니다.",
+    reversedInterpretation: "충분한 휴식을 취하지 못해 스트레스가 쌓이고 있습니다.",
+    keywords: ["휴식", "명상", "회복", "평화"],
+    imageUrl: fourOfSwords
+  },
+  {
+    id: 305,
+    name: "Five of Swords",
+    nameKo: "소드 5",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "갈등, 패배, 불공정한 승리, 자기 이익",
+    reversedMeaning: "화해, 용서, 갈등 해결",
+    uprightInterpretation: "갈등 상황에서 승리했지만 그 대가가 클 수 있습니다. 다른 사람과의 관계에서 발생한 문제를 해결하는 것이 중요합니다. 진정한 승리가 무엇인지 생각해보세요.",
+    reversedInterpretation: "갈등이 해결되고 화해의 기회가 다가오고 있습니다.",
+    keywords: ["갈등", "승리", "관계", "해결"],
+    imageUrl: fiveOfSwords
+  },
+  {
+    id: 306,
+    name: "Six of Swords",
+    nameKo: "소드 6",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "이전, 여행, 변화, 희망",
+    reversedMeaning: "정체, 변화 거부, 과거에 얽매임",
+    uprightInterpretation: "어려운 상황에서 벗어나 새로운 곳으로 향하는 시기입니다. 과거의 아픔을 뒤로 하고 희망적인 미래를 향해 나아가세요. 변화가 당신에게 도움이 될 것입니다.",
+    reversedInterpretation: "변화를 거부하거나 과거에 얽매여 있는 상태입니다.",
+    keywords: ["이전", "변화", "희망", "새로운 시작"],
+    imageUrl: sixOfSwords
+  },
+  {
+    id: 307,
+    name: "Seven of Swords",
+    nameKo: "소드 7",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "기만, 전략, 혼자만의 계획, 도둑질",
+    reversedMeaning: "진실, 정직, 협력",
+    uprightInterpretation: "신중한 계획과 전략이 필요한 시기입니다. 혼자만의 노력으로 문제를 해결하려 하지만, 때로는 도움을 요청하는 것이 현명할 수 있습니다. 정직한 방법을 선택하세요.",
+    reversedInterpretation: "진실이 드러나고 정직한 접근이 필요한 시기입니다.",
+    keywords: ["전략", "계획", "독립", "신중함"],
+    imageUrl: sevenOfSwords
+  },
+  {
+    id: 308,
+    name: "Eight of Swords",
+    nameKo: "소드 8",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "제약, 감금, 무력감, 자기 제한",
+    reversedMeaning: "자유, 해방, 자기 억압에서 벗어남",
+    uprightInterpretation: "현재 제약과 한계를 느끼고 있지만, 대부분은 스스로 만든 것입니다. 새로운 관점으로 상황을 바라보면 해결책을 찾을 수 있습니다. 자신의 힘을 믿으세요.",
+    reversedInterpretation: "제약에서 벗어나 자유를 되찾는 시기입니다.",
+    keywords: ["제약", "한계", "자유", "새로운 관점"],
+    imageUrl: eightOfSwords
+  },
+  {
+    id: 309,
+    name: "Nine of Swords",
+    nameKo: "소드 9",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "불안, 걱정, 악몽, 절망",
+    reversedMeaning: "희망, 회복, 불안 극복",
+    uprightInterpretation: "깊은 불안과 걱정에 사로잡혀 있는 상태입니다. 대부분의 두려움은 현실보다 과장되어 있습니다. 도움을 요청하고 부정적인 생각의 악순환에서 벗어나세요.",
+    reversedInterpretation: "불안이 줄어들고 희망이 되돌아오는 시기입니다.",
+    keywords: ["불안", "걱정", "두려움", "극복"],
+    imageUrl: nineOfSwords
+  },
+  {
+    id: 310,
+    name: "Ten of Swords",
+    nameKo: "소드 10",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "끝, 배신, 고통, 새로운 시작",
+    reversedMeaning: "회복, 재생, 최악의 상황 종료",
+    uprightInterpretation: "어려운 시기가 끝나고 새로운 시작을 위한 준비가 되었습니다. 과거의 고통을 받아들이고 앞으로 나아갈 때입니다. 최악의 상황은 지나갔습니다.",
+    reversedInterpretation: "고통의 시기가 끝나고 회복의 길이 열리고 있습니다.",
+    keywords: ["끝", "새로운 시작", "극복", "회복"],
+    imageUrl: tenOfSwords
+  },
+  {
+    id: 311,
+    name: "Page of Swords",
+    nameKo: "소드 시종",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "호기심, 정보 수집, 새로운 아이디어, 학습",
+    reversedMeaning: "허풍, 정보 부족, 경솔함",
+    uprightInterpretation: "새로운 지식과 정보를 탐구하는 시기입니다. 호기심을 가지고 배우려는 자세가 좋은 결과를 가져다줄 것입니다. 창의적인 아이디어를 실행해보세요.",
+    reversedInterpretation: "정보를 충분히 검토하지 않고 성급한 결정을 내릴 수 있습니다.",
+    keywords: ["호기심", "학습", "새로운 아이디어", "탐구"],
+    imageUrl: pageOfSwords
+  },
+  {
+    id: 312,
+    name: "Knight of Swords",
+    nameKo: "소드 기사",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "행동력, 충동성, 직진, 용기",
+    reversedMeaning: "무모함, 성급함, 폭력성",
+    uprightInterpretation: "강한 행동력과 추진력을 발휘하는 시기입니다. 목표를 향해 직진하되, 너무 성급하지 않도록 주의하세요. 용기 있는 행동이 좋은 결과를 가져다줄 것입니다.",
+    reversedInterpretation: "너무 성급하거나 무모한 행동을 피해야 합니다.",
+    keywords: ["행동력", "추진력", "용기", "직진"],
+    imageUrl: knightOfSwords
+  },
+  {
+    id: 313,
+    name: "Queen of Swords",
+    nameKo: "소드 여왕",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "지혜, 독립성, 직관, 명확한 의사소통",
+    reversedMeaning: "냉정함, 비판적, 감정 억제",
+    uprightInterpretation: "명확한 사고와 지혜로운 판단력을 발휘하는 시기입니다. 독립적으로 문제를 해결하고 정직하게 의사소통하세요. 감정보다는 이성적인 판단이 필요합니다.",
+    reversedInterpretation: "너무 냉정하거나 비판적인 태도를 피해야 합니다.",
+    keywords: ["지혜", "독립성", "명확함", "의사소통"],
+    imageUrl: queenOfSwords
+  },
+  {
+    id: 314,
+    name: "King of Swords",
+    nameKo: "소드 왕",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "권위, 지적 능력, 공정함, 리더십",
+    reversedMeaning: "독단적, 냉혹함, 권력 남용",
+    uprightInterpretation: "강한 리더십과 공정한 판단력을 발휘하는 시기입니다. 지적 능력을 활용하여 문제를 해결하고 다른 사람들을 이끌어가세요. 공정하고 합리적인 결정을 내리세요.",
+    reversedInterpretation: "권위를 남용하거나 너무 냉혹한 태도를 피해야 합니다.",
+    keywords: ["권위", "리더십", "공정함", "지적 능력"],
+    imageUrl: kingOfSwords
   }
 ];
 

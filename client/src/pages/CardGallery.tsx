@@ -20,6 +20,7 @@ export function CardGallery() {
   const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
   const cups = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "cups");
   const pentacles = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "pentacles");
+  const swords = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "swords");
 
   const gallerySections: GallerySection[] = [
     {
@@ -42,6 +43,13 @@ export function CardGallery() {
       cards: pentacles,
       color: "from-green-500 to-emerald-600",
       icon: "💰"
+    },
+    {
+      title: "소드 슈트 (Swords)",
+      description: "정신, 사고, 갈등, 커뮤니케이션을 나타내는 공기의 원소입니다. 지적 활동과 정신적 도전을 다룹니다.",
+      cards: swords,
+      color: "from-gray-500 to-slate-600",
+      icon: "⚔️"
     }
   ];
 

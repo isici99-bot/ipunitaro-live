@@ -392,6 +392,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Final Collection Status**: 44 total cards (22 Major Arcana + 10 Cups + 12 Pentacles) representing comprehensive tarot experience
   - All new cards follow consistent WebP format with high-quality Ghibli-inspired cat artwork
   - Users now have access to complete emotional (Cups) and material (Pentacles) guidance systems
+- July 15, 2025. **Added complete Swords suit for mental clarity and conflict resolution**
+  - Added comprehensive 12-card Swords suit: Ace, Four, Five, Six, Seven, Eight, Nine, Ten of Swords
+  - Included all court cards: Page, Knight, Queen, King of Swords with detailed Korean interpretations
+  - **Air Element Focus**: Covers mental processes, communication, conflict, intellectual challenges, and truth-seeking
+  - Enhanced card gallery with fourth section showing Swords suit (gray/slate color theme)
+  - Updated welcome page to include 3 representative Swords cards (Ace, Nine, King) for 24 total random cards
+  - **Enhanced Collection Status**: 56 total cards (22 Major Arcana + 10 Cups + 12 Pentacles + 12 Swords) representing near-complete tarot deck
+  - All new cards follow consistent WebP format with high-quality Ghibli-inspired cat artwork
+  - Users now have access to emotional (Cups), material (Pentacles), and mental (Swords) guidance systems
 
 ## User Preferences
 
