@@ -33,8 +33,45 @@ import knightOfWands from "@assets/knight of wands_1752565873509.webp";
 import queenOfWands from "@assets/queen of wands_1752565873510.webp";
 import kingOfWands from "@assets/king of wands_1752565873508.webp";
 
+// Additional Major Arcana Imports
+import theFool from "@assets/the fool_1752564398950.webp";
+import theHighPriestess from "@assets/the high priestess_1752564398950.webp";
+import theEmperor from "@assets/the emperor_1752564398948.webp";
+import theEmpress from "@assets/the empress_1752564398949.webp";
+import theHermit from "@assets/the hermit_1752564398950.webp";
+import theLovers from "@assets/the lovers_1752564398951.webp";
+import theMoon from "@assets/the moon_1752564398951.webp";
+import theStar from "@assets/the star_1752564398951.webp";
+
+// Additional Cups Imports
+import twoOfCups from "@assets/two of cups_1752564849356.webp";
+import threeOfCups from "@assets/three of cups_1752564849355.webp";
+import sixOfCups from "@assets/six of cups_1752564849354.webp";
+import sevenOfCups from "@assets/seven of cups_1752564849354.webp";
+import tenOfCups from "@assets/ten of cups_1752564849355.webp";
+
+// Additional Pentacles Imports
+import twoOfPentacles from "@assets/two of pentacles_1752565151580.webp";
+import threeOfPentacles from "@assets/three of pentacles_1752565151580.webp";
+
+// Additional Swords Imports
+import twoOfSwords from "@assets/two of swords_1752565468168.webp";
+import threeOfSwords from "@assets/three of swords_1752565468167.webp";
+
 export const TAROT_CARDS: TarotCard[] = [
   // Major Arcana Cards - 새로운 WebP 형식
+  {
+    id: 0,
+    name: "The Fool",
+    nameKo: "바보",
+    type: "major",
+    uprightMeaning: "새로운 시작, 순수함, 모험, 자유",
+    reversedMeaning: "무모함, 어리석음, 위험한 선택",
+    uprightInterpretation: "새로운 여행과 모험을 시작할 때입니다. 순수한 마음과 열린 자세로 미지의 세계에 발을 내딛으세요. 과거에 얽매이지 말고 자유롭게 새로운 경험을 받아들이세요.",
+    reversedInterpretation: "성급하거나 무모한 결정을 피해야 하는 시기입니다.",
+    keywords: ["새시작", "순수", "모험", "자유"],
+    imageUrl: theFool
+  },
   {
     id: 1,
     name: "The Magician",
@@ -48,6 +85,42 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: "@assets/magician_1752564398946.webp"
   },
   {
+    id: 2,
+    name: "The High Priestess",
+    nameKo: "여교황",
+    type: "major",
+    uprightMeaning: "직관, 내면의 지혜, 신비, 잠재의식",
+    reversedMeaning: "직관 무시, 혼란, 숨겨진 진실",
+    uprightInterpretation: "내면의 목소리에 귀를 기울이고 직감을 신뢰하는 시기입니다. 논리적 사고보다는 직관과 내재된 지혜를 통해 답을 찾을 수 있습니다. 명상과 성찰의 시간을 가져보세요.",
+    reversedInterpretation: "직관을 무시하거나 내면의 목소리를 듣지 못하는 상태입니다.",
+    keywords: ["직관", "내면지혜", "신비", "잠재의식"],
+    imageUrl: theHighPriestess
+  },
+  {
+    id: 3,
+    name: "The Empress",
+    nameKo: "여황제",
+    type: "major",
+    uprightMeaning: "풍요, 창조성, 모성, 자연",
+    reversedMeaning: "창조성 부족, 의존성, 과보호",
+    uprightInterpretation: "풍요로움과 창조적 에너지가 넘치는 시기입니다. 모성적 사랑과 보살핌을 통해 주변을 풍요롭게 만들 수 있습니다. 자연과 조화를 이루며 창조적인 활동에 전념하세요.",
+    reversedInterpretation: "창조적 에너지가 막히거나 과도한 의존성을 보이는 상태입니다.",
+    keywords: ["풍요", "창조성", "모성", "자연"],
+    imageUrl: theEmpress
+  },
+  {
+    id: 4,
+    name: "The Emperor",
+    nameKo: "황제",
+    type: "major",
+    uprightMeaning: "권위, 리더십, 안정, 질서",
+    reversedMeaning: "독재, 경직성, 권위 남용",
+    uprightInterpretation: "강한 리더십과 확고한 의지로 질서를 세우는 시기입니다. 책임감을 가지고 주변을 이끌며 안정된 기반을 구축하세요. 체계적이고 논리적인 접근이 필요합니다.",
+    reversedInterpretation: "지나치게 독단적이거나 경직된 사고를 보이는 상태입니다.",
+    keywords: ["권위", "리더십", "안정", "질서"],
+    imageUrl: theEmperor
+  },
+  {
     id: 5,
     name: "The Hierophant",
     nameKo: "교황",
@@ -58,6 +131,18 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "기존의 권위나 관습에 의문을 제기하는 시기입니다.",
     keywords: ["전통", "교육", "영성", "지혜"],
     imageUrl: "@assets/hierophant_1752564398943.webp"
+  },
+  {
+    id: 6,
+    name: "The Lovers",
+    nameKo: "연인",
+    type: "major",
+    uprightMeaning: "사랑, 관계, 선택, 조화",
+    reversedMeaning: "불화, 잘못된 선택, 관계 문제",
+    uprightInterpretation: "중요한 관계나 선택의 기로에 서 있는 시기입니다. 진정한 사랑과 조화로운 관계를 추구하며, 마음의 소리에 따라 올바른 선택을 하세요. 균형과 조화가 중요합니다.",
+    reversedInterpretation: "관계에서 갈등이나 잘못된 선택으로 인한 문제가 있는 상태입니다.",
+    keywords: ["사랑", "관계", "선택", "조화"],
+    imageUrl: theLovers
   },
   {
     id: 7,
@@ -82,6 +167,18 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "감정 조절이 어렵거나 내적 힘이 부족한 상태입니다.",
     keywords: ["용기", "인내", "자제력", "내적힘"],
     imageUrl: "@assets/strength_1752564398946.webp"
+  },
+  {
+    id: 9,
+    name: "The Hermit",
+    nameKo: "은둔자",
+    type: "major",
+    uprightMeaning: "내면 탐구, 지혜, 성찰, 고독",
+    reversedMeaning: "고립, 외로움, 내적 혼란",
+    uprightInterpretation: "내면을 성찰하고 진정한 지혜를 찾는 시기입니다. 혼자만의 시간을 통해 자신을 더 깊이 이해하고 영적 성장을 이룰 수 있습니다. 침묵과 명상의 시간을 가져보세요.",
+    reversedInterpretation: "과도한 고립이나 내적 혼란으로 길을 잃은 상태입니다.",
+    keywords: ["내면탐구", "지혜", "성찰", "고독"],
+    imageUrl: theHermit
   },
   {
     id: 11,
@@ -142,6 +239,30 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "속박에서 벗어나거나 나쁜 습관을 극복하는 시기입니다.",
     keywords: ["유혹", "속박", "물질주의", "극복"],
     imageUrl: "@assets/the devil_1752564398948.webp"
+  },
+  {
+    id: 17,
+    name: "The Star",
+    nameKo: "별",
+    type: "major",
+    uprightMeaning: "희망, 영감, 치유, 평화",
+    reversedMeaning: "절망, 실망, 방향감각 상실",
+    uprightInterpretation: "어둠 속에서 빛나는 희망의 별을 발견하는 시기입니다. 영적 치유와 평화가 찾아오며, 미래에 대한 긍정적인 비전을 가질 수 있습니다. 마음을 열고 우주의 지혜를 받아들이세요.",
+    reversedInterpretation: "희망을 잃거나 방향을 찾지 못하는 상태입니다.",
+    keywords: ["희망", "영감", "치유", "평화"],
+    imageUrl: theStar
+  },
+  {
+    id: 18,
+    name: "The Moon",
+    nameKo: "달",
+    type: "major",
+    uprightMeaning: "직관, 환상, 무의식, 신비",
+    reversedMeaning: "혼란, 착각, 두려움 극복",
+    uprightInterpretation: "무의식의 세계와 직관의 힘이 강해지는 시기입니다. 꿈과 상상력을 통해 새로운 통찰을 얻을 수 있지만, 환상과 현실을 구분하는 지혜가 필요합니다.",
+    reversedInterpretation: "착각이나 혼란에서 벗어나 명확함을 찾는 시기입니다.",
+    keywords: ["직관", "환상", "무의식", "신비"],
+    imageUrl: theMoon
   },
   {
     id: 19,
@@ -218,6 +339,32 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: "@assets/ace of cups_1752564849347.webp"
   },
   {
+    id: 102,
+    name: "Two of Cups",
+    nameKo: "컵 2",
+    type: "minor",
+    suit: "cups",
+    uprightMeaning: "사랑, 파트너십, 상호 연결, 조화",
+    reversedMeaning: "관계 불화, 단절, 불균형",
+    uprightInterpretation: "진정한 사랑이나 깊은 우정을 나누는 시기입니다. 상호 존중과 이해를 바탕으로 한 아름다운 관계가 형성됩니다. 마음을 열고 진정한 연결을 경험하세요.",
+    reversedInterpretation: "관계에서 불화나 오해가 생길 수 있는 시기입니다.",
+    keywords: ["사랑", "파트너십", "상호연결", "조화"],
+    imageUrl: twoOfCups
+  },
+  {
+    id: 103,
+    name: "Three of Cups",
+    nameKo: "컵 3",
+    type: "minor",
+    suit: "cups",
+    uprightMeaning: "우정, 축하, 공동체, 기쁨",
+    reversedMeaning: "고립, 사회적 불안, 과도한 방종",
+    uprightInterpretation: "친구들과 함께 기쁨을 나누고 축하하는 시기입니다. 공동체 의식과 우정이 깊어지며, 함께하는 즐거움을 만끽할 수 있습니다. 사회적 관계를 소중히 여기세요.",
+    reversedInterpretation: "사회적으로 고립되거나 과도한 방종으로 문제가 생길 수 있습니다.",
+    keywords: ["우정", "축하", "공동체", "기쁨"],
+    imageUrl: threeOfCups
+  },
+  {
     id: 104,
     name: "Four of Cups",
     nameKo: "컵 4",
@@ -244,6 +391,32 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: "@assets/five of cups_1752564849349.webp"
   },
   {
+    id: 106,
+    name: "Six of Cups",
+    nameKo: "컵 6",
+    type: "minor",
+    suit: "cups",
+    uprightMeaning: "추억, 향수, 순수함, 과거와의 재연결",
+    reversedMeaning: "과거에 얽매임, 현실 도피, 미성숙함",
+    uprightInterpretation: "좋은 추억을 되돌아보고 과거의 소중한 사람들과 다시 연결되는 시기입니다. 순수했던 시절의 기쁨을 되찾을 수 있습니다.",
+    reversedInterpretation: "과거에 너무 얽매여 현재를 놓치고 있는 상태입니다.",
+    keywords: ["추억", "향수", "순수", "재연결"],
+    imageUrl: sixOfCups
+  },
+  {
+    id: 107,
+    name: "Seven of Cups",
+    nameKo: "컵 7",
+    type: "minor",
+    suit: "cups",
+    uprightMeaning: "환상, 선택의 혼란, 꿈, 유혹",
+    reversedMeaning: "현실 직시, 명확한 선택, 결단력",
+    uprightInterpretation: "많은 선택지 앞에서 혼란스러워하는 시기입니다. 환상과 현실을 구분하고 진정으로 중요한 것이 무엇인지 명확히 해야 합니다.",
+    reversedInterpretation: "혼란에서 벗어나 명확한 목표를 설정하는 시기입니다.",
+    keywords: ["환상", "선택", "혼란", "결정"],
+    imageUrl: sevenOfCups
+  },
+  {
     id: 108,
     name: "Eight of Cups",
     nameKo: "컵 8",
@@ -268,6 +441,19 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "겉으로는 성공했지만 내적으로는 공허함을 느끼는 상태입니다.",
     keywords: ["만족", "성취", "행복", "결실"],
     imageUrl: "@assets/nine of cups_1752564849353.webp"
+  },
+  {
+    id: 110,
+    name: "Ten of Cups",
+    nameKo: "컵 10",
+    type: "minor",
+    suit: "cups",
+    uprightMeaning: "가족 행복, 완전한 만족, 조화, 영적 성취",
+    reversedMeaning: "가족 갈등, 불완전한 행복, 가치관 충돌",
+    uprightInterpretation: "가족과 사랑하는 사람들과 함께 완전한 행복을 누리는 시기입니다. 감정적으로 충만하고 평화로운 상태를 경험할 수 있습니다.",
+    reversedInterpretation: "가족이나 가까운 사람들과의 관계에서 어려움을 겪는 상태입니다.",
+    keywords: ["가족행복", "완전한만족", "조화", "평화"],
+    imageUrl: tenOfCups
   },
   {
     id: 111,
@@ -334,6 +520,32 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "기회를 놓치거나 물질에 지나치게 집착하는 상태입니다.",
     keywords: ["기회", "번영", "안정", "시작"],
     imageUrl: "@assets/ace of pentacles_1752565151574.webp"
+  },
+  {
+    id: 202,
+    name: "Two of Pentacles",
+    nameKo: "펜타클 2",
+    type: "minor",
+    suit: "pentacles",
+    uprightMeaning: "균형, 다중 작업, 적응력, 우선순위",
+    reversedMeaning: "불균형, 혼란, 시간 관리 부족",
+    uprightInterpretation: "여러 가지 일을 동시에 처리하며 균형을 맞춰가는 시기입니다. 우선순위를 정하고 유연하게 상황에 적응하면 모든 것을 잘 해낼 수 있습니다.",
+    reversedInterpretation: "너무 많은 일로 인해 균형을 잃고 혼란스러운 상태입니다.",
+    keywords: ["균형", "다중작업", "적응력", "우선순위"],
+    imageUrl: twoOfPentacles
+  },
+  {
+    id: 203,
+    name: "Three of Pentacles",
+    nameKo: "펜타클 3",
+    type: "minor",
+    suit: "pentacles",
+    uprightMeaning: "협력, 팀워크, 기술, 학습",
+    reversedMeaning: "협력 부족, 개인주의, 기술 부족",
+    uprightInterpretation: "다른 사람들과 협력하여 프로젝트를 성공시키는 시기입니다. 각자의 전문성을 인정하고 함께 일하면 훌륭한 결과를 얻을 수 있습니다.",
+    reversedInterpretation: "협력이 잘 이루어지지 않거나 개인주의로 인해 문제가 생기는 상태입니다.",
+    keywords: ["협력", "팀워크", "기술", "학습"],
+    imageUrl: threeOfPentacles
   },
   {
     id: 204,
@@ -505,6 +717,32 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedInterpretation: "혼란스러운 상태에서 명확한 판단이 어려울 수 있습니다.",
     keywords: ["새로운 아이디어", "명료함", "진실", "돌파구"],
     imageUrl: aceOfSwords
+  },
+  {
+    id: 302,
+    name: "Two of Swords",
+    nameKo: "소드 2",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "딜레마, 우유부단, 균형, 어려운 선택",
+    reversedMeaning: "결정, 명확함, 혼란 해결",
+    uprightInterpretation: "어려운 선택의 기로에서 결정을 내리지 못하고 있는 상태입니다. 감정과 이성 사이에서 균형을 찾고, 충분한 정보를 수집한 후 결정하세요.",
+    reversedInterpretation: "딜레마가 해결되고 명확한 결정을 내릴 수 있는 시기입니다.",
+    keywords: ["딜레마", "선택", "균형", "우유부단"],
+    imageUrl: twoOfSwords
+  },
+  {
+    id: 303,
+    name: "Three of Swords",
+    nameKo: "소드 3",
+    type: "minor",
+    suit: "swords",
+    uprightMeaning: "상심, 이별, 배신, 슬픔",
+    reversedMeaning: "치유, 용서, 회복, 화해",
+    uprightInterpretation: "감정적 상처나 이별의 아픔을 겪고 있는 시기입니다. 슬픔을 억누르지 말고 충분히 느끼고 표현한 후, 치유의 시간을 가지세요.",
+    reversedInterpretation: "상처가 치유되고 용서와 화해의 길이 열리는 시기입니다.",
+    keywords: ["상심", "이별", "슬픔", "치유"],
+    imageUrl: threeOfSwords
   },
   {
     id: 304,
