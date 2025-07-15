@@ -1,7 +1,22 @@
 import { TarotCard } from "@shared/schema";
 
-// This will be the clean version that will use actual image files
-// For now, using placeholder until 79 new files are uploaded
+// Import actual card images
+import chariotImage from "@assets/chariot_1752571327917.webp";
+import deathImage from "@assets/death_1752571327918.webp";
+import hangedManImage from "@assets/hanged man_1752571327918.webp";
+import hierophantImage from "@assets/hierophant_1752571327918.webp";
+import ipuniImage from "@assets/ipuni_1752571327919.webp";
+import judgementImage from "@assets/judgement_1752571327919.webp";
+import justiceImage from "@assets/justice_1752571327919.webp";
+import magicianImage from "@assets/magician_1752571327920.webp";
+import strengthImage from "@assets/strength_1752571327920.webp";
+import sunImage from "@assets/sun_1752571327921.webp";
+import temperanceImage from "@assets/temperance_1752571327921.webp";
+import devilImage from "@assets/the devil_1752571327921.webp";
+import emperorImage from "@assets/the emperor_1752571327922.webp";
+import empressImage from "@assets/the empress_1752571327922.webp";
+
+// Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
 export const COMPLETE_TAROT_DECK: TarotCard[] = [
@@ -28,7 +43,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "당신 안에 무한한 가능성이 있습니다. 의지와 집중력으로 원하는 것을 창조할 수 있는 시기입니다.",
     reversedInterpretation: "능력을 의심하거나 집중력이 부족한 상태입니다.",
     keywords: ["의지", "창조", "능력", "집중"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: magicianImage
   },
   {
     id: 2,
@@ -52,7 +67,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "풍요로움과 창조적 에너지가 넘치는 시기입니다. 모성적 사랑과 보살핌을 통해 주변을 풍요롭게 만들 수 있습니다.",
     reversedInterpretation: "창조적 에너지가 막히거나 과도한 의존성을 보이는 상태입니다.",
     keywords: ["풍요", "창조성", "모성", "자연"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: empressImage
   },
   {
     id: 4,
@@ -64,7 +79,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "강한 리더십과 확고한 의지로 질서를 세우는 시기입니다. 책임감을 가지고 주변을 이끌며 안정된 기반을 구축하세요.",
     reversedInterpretation: "지나치게 독단적이거나 경직된 사고를 보이는 상태입니다.",
     keywords: ["권위", "리더십", "안정", "질서"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: emperorImage
   },
   {
     id: 5,
@@ -76,7 +91,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "전통적 지혜와 교육을 통해 영적 성장을 이루는 시기입니다. 멘토나 스승의 조언을 구하는 것이 도움이 됩니다.",
     reversedInterpretation: "기존 관습에 얽매이거나 권위에 반항하는 상태입니다.",
     keywords: ["전통", "지혜", "교육", "영성"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: hierophantImage
   },
   {
     id: 6,
@@ -100,7 +115,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "강한 의지력과 결단력으로 목표를 향해 전진하는 시기입니다. 어려움을 극복하고 승리를 거둘 수 있습니다.",
     reversedInterpretation: "방향성을 잃거나 통제력이 부족한 상태입니다.",
     keywords: ["의지", "승리", "통제", "진전"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: chariotImage
   },
   {
     id: 8,
@@ -112,7 +127,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "내면의 힘과 용기로 어려움을 극복하는 시기입니다. 온화함과 인내로 상황을 다스리세요.",
     reversedInterpretation: "내면의 힘이 부족하거나 두려움에 휩싸인 상태입니다.",
     keywords: ["내적힘", "용기", "인내", "자제력"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: strengthImage
   },
   {
     id: 9,
@@ -148,7 +163,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "공정하고 균형잡힌 판단이 필요한 시기입니다. 진실과 정의가 승리할 것입니다.",
     reversedInterpretation: "불공정한 대우나 편견으로 인한 갈등이 있는 상태입니다.",
     keywords: ["공정성", "균형", "진실", "법적문제"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: justiceImage
   },
   {
     id: 12,
@@ -160,7 +175,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "잠깐 멈추고 다른 관점에서 상황을 바라보는 시기입니다. 인내와 기다림이 필요합니다.",
     reversedInterpretation: "불필요한 희생이나 지나친 지연이 있는 상태입니다.",
     keywords: ["희생", "대기", "새관점", "깨달음"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: hangedManImage
   },
   {
     id: 13,
@@ -172,7 +187,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "한 단계가 끝나고 새로운 시작이 기다리는 시기입니다. 변화를 받아들이고 과거를 놓아주세요.",
     reversedInterpretation: "변화를 거부하거나 과거에 매달리는 상태입니다.",
     keywords: ["변화", "변환", "새시작", "종료"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: deathImage
   },
   {
     id: 14,
@@ -184,7 +199,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "서로 다른 요소들을 조화롭게 융합하는 시기입니다. 균형과 절제가 중요합니다.",
     reversedInterpretation: "극단적이거나 불균형한 상태입니다.",
     keywords: ["조화", "균형", "절제", "융합"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: temperanceImage
   },
   {
     id: 15,
@@ -196,7 +211,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "물질적 욕망이나 유혹에 사로잡힌 상태입니다. 진정한 자유를 위해 속박에서 벗어나야 합니다.",
     reversedInterpretation: "속박에서 벗어나 자유를 되찾는 상태입니다.",
     keywords: ["속박", "유혹", "물질주의", "중독"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: devilImage
   },
   {
     id: 16,
@@ -244,7 +259,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "성공과 기쁨이 가득한 시기입니다. 활력과 긍정적 에너지로 모든 것이 밝게 빛납니다.",
     reversedInterpretation: "일시적인 어려움이나 과도한 자신감을 경계해야 하는 상태입니다.",
     keywords: ["성공", "기쁨", "활력", "성취"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sunImage
   },
   {
     id: 20,
@@ -256,7 +271,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "과거를 정리하고 새로운 시작을 맞이하는 시기입니다. 용서와 화해를 통해 재생할 수 있습니다.",
     reversedInterpretation: "과거에 대한 후회나 자기비판에 사로잡힌 상태입니다.",
     keywords: ["재생", "각성", "용서", "새시작"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: judgementImage
   },
   {
     id: 21,
@@ -1018,7 +1033,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "순수한 마음과 직관으로 신비로운 경험을 하는 시기입니다.",
     reversedInterpretation: "혼란스럽거나 신비주의에 과도하게 빠진 상태입니다.",
     keywords: ["순수", "마법", "신비", "직관"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: ipuniImage
   }
 ];
 
