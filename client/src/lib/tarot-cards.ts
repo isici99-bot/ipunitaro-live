@@ -29,17 +29,19 @@ import worldImage from "@assets/world_1752571831264.webp";
 
 // Cups Suit - 14 cards
 import aceOfCupsImage from "@assets/ace of cups_1752573837321.webp";
-import eightOfCupsImage from "@assets/eight of cups_1752573837322.webp";
-import fiveOfCupsImage from "@assets/five of cups_1752573837323.webp";
+import twoOfCupsImage from "@assets/two of cups_1752574117944.webp";
+import threeOfCupsImage from "@assets/three of cups_1752574117944.webp";
 import fourOfCupsImage from "@assets/four of cups_1752573837324.webp";
-import kingOfCupsImage from "@assets/king of cups_1752573837324.webp";
-import knightOfCupsImage from "@assets/knight of cups_1752573837324.webp";
-import nineOfCupsImage from "@assets/nine of cups_1752573837325.webp";
-import pageOfCupsImage from "@assets/page of cups_1752573837325.webp";
-import queenOfCupsImage from "@assets/queen of cups_1752573837325.webp";
-import sevenOfCupsImage from "@assets/seven of cups_1752573837325.webp";
+import fiveOfCupsImage from "@assets/five of cups_1752573837323.webp";
 import sixOfCupsImage from "@assets/six of cups_1752573837326.webp";
+import sevenOfCupsImage from "@assets/seven of cups_1752573837325.webp";
+import eightOfCupsImage from "@assets/eight of cups_1752573837322.webp";
+import nineOfCupsImage from "@assets/nine of cups_1752573837325.webp";
 import tenOfCupsImage from "@assets/ten of cups_1752573837326.webp";
+import pageOfCupsImage from "@assets/page of cups_1752573837325.webp";
+import knightOfCupsImage from "@assets/knight of cups_1752573837324.webp";
+import queenOfCupsImage from "@assets/queen of cups_1752573837325.webp";
+import kingOfCupsImage from "@assets/king of cups_1752573837324.webp";
 
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
@@ -336,7 +338,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "서로를 이해하고 조화로운 관계를 맺는 시기입니다. 사랑과 협력이 중요합니다.",
     reversedInterpretation: "관계에서 갈등이나 불화가 있는 상태입니다.",
     keywords: ["파트너십", "사랑", "협력", "조화"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: twoOfCupsImage
   },
   {
     id: 24,
@@ -349,7 +351,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "친구들과 함께 기쁨을 나누고 축하하는 시기입니다. 사회적 활동이 활발합니다.",
     reversedInterpretation: "사회적으로 고립되거나 우정에 문제가 있는 상태입니다.",
     keywords: ["축하", "우정", "사회적성공", "기쁨"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: threeOfCupsImage
   },
   {
     id: 25,
