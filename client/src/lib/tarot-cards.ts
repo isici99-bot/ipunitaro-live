@@ -43,6 +43,22 @@ import knightOfCupsImage from "@assets/knight of cups_1752573837324.webp";
 import queenOfCupsImage from "@assets/queen of cups_1752573837325.webp";
 import kingOfCupsImage from "@assets/king of cups_1752573837324.webp";
 
+// Pentacles Suit - 14 cards
+import aceOfPentaclesImage from "@assets/ace of pentacles_1752574548404.webp";
+import twoOfPentaclesImage from "@assets/two of pentacles_1752574609608.webp";
+import threeOfPentaclesImage from "@assets/three of pentacles_1752574609607.webp";
+import fourOfPentaclesImage from "@assets/four of pentacles_1752574548405.webp";
+import fiveOfPentaclesImage from "@assets/five of pentacles_1752574548404.webp";
+import sixOfPentaclesImage from "@assets/six of pentacles_1752574548408.webp";
+import sevenOfPentaclesImage from "@assets/seven of pentacles_1752574548407.webp";
+import eightOfPentaclesImage from "@assets/eight of pentacles_1752574548404.webp";
+import nineOfPentaclesImage from "@assets/nine of pentacles_1752574548406.webp";
+import tenOfPentaclesImage from "@assets/ten of pentacles_1752574548408.webp";
+import pageOfPentaclesImage from "@assets/page of pentacles_1752574548406.webp";
+import knightOfPentaclesImage from "@assets/knight of pentacles_1752574548406.webp";
+import queenOfPentaclesImage from "@assets/queen of pentacle_1752574548407.webp";
+import kingOfPentaclesImage from "@assets/king of pentacles_1752574548406.webp";
+
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
@@ -509,7 +525,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "새로운 물질적 기회나 사업의 시작을 알리는 시기입니다.",
     reversedInterpretation: "좋은 기회를 놓치거나 물질적 손실이 있는 상태입니다.",
     keywords: ["새기회", "물질시작", "번영", "잠재력"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: aceOfPentaclesImage
   },
   {
     id: 37,
@@ -522,7 +538,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "여러 가지 일을 균형있게 처리하는 시기입니다. 유연성이 필요합니다.",
     reversedInterpretation: "일의 균형을 잃거나 우선순위가 혼란스러운 상태입니다.",
     keywords: ["균형", "유연성", "적응", "다중업무"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: twoOfPentaclesImage
   },
   {
     id: 38,
@@ -535,7 +551,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "팀워크와 협력을 통해 성과를 이루는 시기입니다.",
     reversedInterpretation: "협력이 부족하거나 팀워크가 잘 안 되는 상태입니다.",
     keywords: ["협력", "팀워크", "기술", "학습"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: threeOfPentaclesImage
   },
   {
     id: 39,
@@ -548,7 +564,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "안정과 보안을 추구하지만 지나친 소유욕을 경계해야 하는 시기입니다.",
     reversedInterpretation: "관대함을 보이거나 투자를 고려하는 상태입니다.",
     keywords: ["안정", "보안", "절약", "소유욕"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fourOfPentaclesImage
   },
   {
     id: 40,
@@ -561,7 +577,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "물질적 어려움이나 곤궁한 상황에 있는 시기입니다. 도움을 요청하세요.",
     reversedInterpretation: "어려운 상황에서 회복되거나 도움을 받는 상태입니다.",
     keywords: ["곤궁", "물질어려움", "고립", "불안"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fiveOfPentaclesImage
   },
   {
     id: 41,
@@ -574,7 +590,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "관대함과 나눔을 통해 공정한 교환이 이루어지는 시기입니다.",
     reversedInterpretation: "이기적이거나 불공정한 거래가 있는 상태입니다.",
     keywords: ["관대함", "나눔", "공정교환", "도움"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sixOfPentaclesImage
   },
   {
     id: 42,
@@ -587,7 +603,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "인내심을 가지고 장기적인 투자나 계획을 평가하는 시기입니다.",
     reversedInterpretation: "조급함으로 인해 단기 이익만 추구하는 상태입니다.",
     keywords: ["인내", "장기투자", "평가", "지속성"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sevenOfPentaclesImage
   },
   {
     id: 43,
@@ -600,7 +616,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "근면하고 성실한 노력을 통해 전문성을 키우는 시기입니다.",
     reversedInterpretation: "게으름을 피우거나 과도한 완벽주의에 빠진 상태입니다.",
     keywords: ["숙련", "전문성", "근면", "완벽주의"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: eightOfPentaclesImage
   },
   {
     id: 44,
@@ -613,7 +629,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "독립적이고 자립적인 삶을 통해 풍요로움을 누리는 시기입니다.",
     reversedInterpretation: "의존적이거나 물질적 불안감을 느끼는 상태입니다.",
     keywords: ["독립", "자립", "풍요", "성취"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: nineOfPentaclesImage
   },
   {
     id: 45,
@@ -626,7 +642,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "가족의 번영과 안정된 유산을 누리는 시기입니다.",
     reversedInterpretation: "가족 간의 재정 문제나 갈등이 있는 상태입니다.",
     keywords: ["가족번영", "유산", "안정", "전통"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: tenOfPentaclesImage
   },
   {
     id: 46,
@@ -639,7 +655,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "새로운 것을 배우고 실용적인 접근을 하는 시기입니다.",
     reversedInterpretation: "학습 의욕이 부족하거나 실용성이 떨어지는 상태입니다.",
     keywords: ["학습", "새시작", "실용성", "근면"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: pageOfPentaclesImage
   },
   {
     id: 47,
@@ -652,7 +668,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "근면하고 신뢰할 수 있는 방식으로 일을 처리하는 시기입니다.",
     reversedInterpretation: "게으름을 피우거나 무책임한 태도를 보이는 상태입니다.",
     keywords: ["근면", "신뢰성", "책임감", "인내"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: knightOfPentaclesImage
   },
   {
     id: 48,
@@ -665,7 +681,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "실용적이고 보살핌이 많은 태도로 풍요로운 삶을 누리는 시기입니다.",
     reversedInterpretation: "물질주의에 빠지거나 질투심을 보이는 상태입니다.",
     keywords: ["실용성", "보살핌", "풍요", "가정적"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: queenOfPentaclesImage
   },
   {
     id: 49,
@@ -678,7 +694,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "성공과 풍요를 바탕으로 관대함을 베푸는 시기입니다.",
     reversedInterpretation: "탐욕이나 물질주의에 빠져 불안정한 상태입니다.",
     keywords: ["성공", "풍요", "관대함", "안정"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: kingOfPentaclesImage
   },
 
   // Swords Suit - 14 cards
