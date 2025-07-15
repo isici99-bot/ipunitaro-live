@@ -1,94 +1,118 @@
 import { TarotCard } from "@shared/schema";
 
-// Complete 78-card Tarot Deck using all provided files
-// Major Arcana - 22 cards
-import foolCard from "@assets/fool_1750753399569.webp";
-import magicianCard from "@assets/magician_1752564398946.webp";
-import highPriestessCard from "@assets/high priestess_1750753546935.webp";
-import empressCard from "@assets/empress_1750753399568.webp";
-import emperorCard from "@assets/emperor_1750753399568.webp";
-import hierophantCard from "@assets/hierophant_1752564398943.webp";
-import loversCard from "@assets/lovers2_1750754236246.webp";
-import chariotCard from "@assets/chariot_1752564398941.webp";
-import strengthCard from "@assets/strength_1752564398946.webp";
-import hermitCard from "@assets/hermit_1750753546935.webp";
-import wheelOfFortuneCard from "@assets/wheel of fortune_1752564826842.webp";
-import justiceCard from "@assets/justice_1752564398945.webp";
-import hangedManCard from "@assets/hanged man_1752564398942.webp";
-import deathCard from "@assets/death_1752564398942.webp";
-import temperanceCard from "@assets/temperance_1752564398947.webp";
-import devilCard from "@assets/devil_1750753399568.webp";
-import towerCard from "@assets/tower_1750756404177.webp";
-import starCard from "@assets/star_1750756185940.webp";
-import moonCard from "@assets/moon_1750754236247.webp";
-import sunCard from "@assets/sun_1752564398947.webp";
-import judgementCard from "@assets/judgement_1752564398945.webp";
-import worldCard from "@assets/world_1752564826843.webp";
-import ipuniCard from "@assets/ipuni_1752564398944.webp";
+// Temporary placeholder function to generate unique SVG-based card images
+const generateCardImage = (cardName: string, suit?: string) => {
+  const colors = {
+    major: '#6B46C1', // Purple for Major Arcana
+    cups: '#3B82F6',   // Blue for Cups
+    pentacles: '#10B981', // Green for Pentacles
+    swords: '#6B7280',  // Gray for Swords
+    wands: '#F59E0B'    // Orange for Wands
+  };
+  
+  const color = colors[suit as keyof typeof colors] || colors.major;
+  const svgContent = `
+    <svg width="120" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="120" height="200" fill="${color}" rx="10"/>
+      <rect x="5" y="5" width="110" height="190" fill="white" rx="5"/>
+      <text x="60" y="30" text-anchor="middle" font-family="serif" font-size="12" fill="${color}">${suit?.toUpperCase() || 'MAJOR'}</text>
+      <text x="60" y="100" text-anchor="middle" font-family="serif" font-size="10" fill="${color}" text-wrap="wrap">${cardName}</text>
+      <circle cx="60" cy="130" r="20" fill="${color}" opacity="0.3"/>
+      <circle cx="60" cy="170" r="8" fill="${color}"/>
+    </svg>
+  `;
+  
+  return `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
+};
 
-// Cups Suit - 14 cards (Ace through King)
-import aceOfCupsCard from "@assets/ace of cups_1752564849347.webp";
-import twoOfCupsCard from "@assets/two of cups_1752564849356.webp";
-import threeOfCupsCard from "@assets/three of cups_1752564849355.webp";
-import fourOfCupsCard from "@assets/four of cups_1752564849350.webp";
-import fiveOfCupsCard from "@assets/five of cups_1752564849349.webp";
-import sixOfCupsCard from "@assets/six of cups_1752564849354.webp";
-import sevenOfCupsCard from "@assets/seven of cups_1752564849354.webp";
-import eightOfCupsCard from "@assets/eight of cups_1752564849348.webp";
-import nineOfCupsCard from "@assets/nine of cups_1752564849353.webp";
-import tenOfCupsCard from "@assets/ten of cups_1752564849355.webp";
-import pageOfCupsCard from "@assets/page of cups_1752564849353.webp";
-import knightOfCupsCard from "@assets/knight of cups_1752564849352.webp";
-import queenOfCupsCard from "@assets/queen of cups_1752564849353.webp";
-import kingOfCupsCard from "@assets/king of cups_1752564849351.webp";
+// Generate placeholder images for all cards
+const foolCard = generateCardImage("The Fool");
+const magicianCard = generateCardImage("The Magician");
+const highPriestessCard = generateCardImage("High Priestess");
+const empressCard = generateCardImage("The Empress");
+const emperorCard = generateCardImage("The Emperor");
+const hierophantCard = generateCardImage("The Hierophant");
+const loversCard = generateCardImage("The Lovers");
+const chariotCard = generateCardImage("The Chariot");
+const strengthCard = generateCardImage("Strength");
+const hermitCard = generateCardImage("The Hermit");
+const wheelOfFortuneCard = generateCardImage("Wheel of Fortune");
+const justiceCard = generateCardImage("Justice");
+const hangedManCard = generateCardImage("Hanged Man");
+const deathCard = generateCardImage("Death");
+const temperanceCard = generateCardImage("Temperance");
+const devilCard = generateCardImage("The Devil");
+const towerCard = generateCardImage("The Tower");
+const starCard = generateCardImage("The Star");
+const moonCard = generateCardImage("The Moon");
+const sunCard = generateCardImage("The Sun");
+const judgementCard = generateCardImage("Judgement");
+const worldCard = generateCardImage("The World");
+const ipuniCard = generateCardImage("Ipuni");
 
-// Pentacles Suit - 14 cards (Ace through King)
-import aceOfPentaclesCard from "@assets/ace of pentacles_1752565151574.webp";
-import twoOfPentaclesCard from "@assets/two of pentacles_1752565151580.webp";
-import threeOfPentaclesCard from "@assets/three of pentacles_1752565151580.webp";
-import fourOfPentaclesCard from "@assets/four of pentacles_1752565151577.webp";
-import fiveOfPentaclesCard from "@assets/five of pentacles_1752565151577.webp";
-import sixOfPentaclesCard from "@assets/six of pentacles_1752565151579.webp";
-import sevenOfPentaclesCard from "@assets/seven of pentacles_1752565151579.webp";
-import eightOfPentaclesCard from "@assets/eight of pentacles_1752565151576.webp";
-import nineOfPentaclesCard from "@assets/nine of pentacles_1752565151578.webp";
-import tenOfPentaclesCard from "@assets/ten of pentacles_1752565151579.webp";
-import pageOfPentaclesCard from "@assets/page of pentacles_1752565151578.webp";
-import knightOfPentaclesCard from "@assets/knight of pentacles_1752565151578.webp";
-import queenOfPentaclesCard from "@assets/queen of pentacle_1752565151579.webp";
-import kingOfPentaclesCard from "@assets/king of pentacles_1752565151578.webp";
+// Cups Suit - 14 cards
+const aceOfCupsCard = generateCardImage("Ace of Cups", "cups");
+const twoOfCupsCard = generateCardImage("Two of Cups", "cups");
+const threeOfCupsCard = generateCardImage("Three of Cups", "cups");
+const fourOfCupsCard = generateCardImage("Four of Cups", "cups");
+const fiveOfCupsCard = generateCardImage("Five of Cups", "cups");
+const sixOfCupsCard = generateCardImage("Six of Cups", "cups");
+const sevenOfCupsCard = generateCardImage("Seven of Cups", "cups");
+const eightOfCupsCard = generateCardImage("Eight of Cups", "cups");
+const nineOfCupsCard = generateCardImage("Nine of Cups", "cups");
+const tenOfCupsCard = generateCardImage("Ten of Cups", "cups");
+const pageOfCupsCard = generateCardImage("Page of Cups", "cups");
+const knightOfCupsCard = generateCardImage("Knight of Cups", "cups");
+const queenOfCupsCard = generateCardImage("Queen of Cups", "cups");
+const kingOfCupsCard = generateCardImage("King of Cups", "cups");
 
-// Swords Suit - 14 cards (Ace through King)
-import aceOfSwordsCard from "@assets/ace of swords_1752565468162.webp";
-import twoOfSwordsCard from "@assets/two of swords_1752565468168.webp";
-import threeOfSwordsCard from "@assets/three of swords_1752565468167.webp";
-import fourOfSwordsCard from "@assets/four of swords_1752565468164.webp";
-import fiveOfSwordsCard from "@assets/five of swords_1752565468164.webp";
-import sixOfSwordsCard from "@assets/six of swords_1752565468166.webp";
-import sevenOfSwordsCard from "@assets/seven of swords_1752565468166.webp";
-import eightOfSwordsCard from "@assets/eight of swords_1752565468163.webp";
-import nineOfSwordsCard from "@assets/nine of swords_1752565468165.webp";
-import tenOfSwordsCard from "@assets/ten of swords_1752565468167.webp";
-import pageOfSwordsCard from "@assets/page of swords_1752565468165.webp";
-import knightOfSwordsCard from "@assets/knight of swords_1752565468165.webp";
-import queenOfSwordsCard from "@assets/queen of swords_1752565468165.webp";
-import kingOfSwordsCard from "@assets/king of swords_1752565468164.webp";
+// Pentacles Suit - 14 cards
+const aceOfPentaclesCard = generateCardImage("Ace of Pentacles", "pentacles");
+const twoOfPentaclesCard = generateCardImage("Two of Pentacles", "pentacles");
+const threeOfPentaclesCard = generateCardImage("Three of Pentacles", "pentacles");
+const fourOfPentaclesCard = generateCardImage("Four of Pentacles", "pentacles");
+const fiveOfPentaclesCard = generateCardImage("Five of Pentacles", "pentacles");
+const sixOfPentaclesCard = generateCardImage("Six of Pentacles", "pentacles");
+const sevenOfPentaclesCard = generateCardImage("Seven of Pentacles", "pentacles");
+const eightOfPentaclesCard = generateCardImage("Eight of Pentacles", "pentacles");
+const nineOfPentaclesCard = generateCardImage("Nine of Pentacles", "pentacles");
+const tenOfPentaclesCard = generateCardImage("Ten of Pentacles", "pentacles");
+const pageOfPentaclesCard = generateCardImage("Page of Pentacles", "pentacles");
+const knightOfPentaclesCard = generateCardImage("Knight of Pentacles", "pentacles");
+const queenOfPentaclesCard = generateCardImage("Queen of Pentacles", "pentacles");
+const kingOfPentaclesCard = generateCardImage("King of Pentacles", "pentacles");
 
-// Wands Suit - 14 cards (Ace through King)
-import aceOfWandsCard from "@assets/ace of wands_1752565873505.webp";
-import twoOfWandsCard from "@assets/two of wands_1752565873514.webp";
-import threeOfWandsCard from "@assets/three of wands_1752565873513.webp";
-import fourOfWandsCard from "@assets/four of wands_1752565873508.webp";
-import fiveOfWandsCard from "@assets/five of wands_1752565873507.webp";
-import sixOfWandsCard from "@assets/six of wands_1752565873512.webp";
-import sevenOfWandsCard from "@assets/seven of wands_1752565873511.webp";
-import eightOfWandsCard from "@assets/eight of wands_1752565873506.webp";
-import nineOfWandsCard from "@assets/nine of wands_1752565873509.webp";
-import tenOfWandsCard from "@assets/ten of wands_1752565873513.webp";
-import pageOfWandsCard from "@assets/page of wands_1752565873509.webp";
-import knightOfWandsCard from "@assets/knight of wands_1752565873509.webp";
-import queenOfWandsCard from "@assets/queen of wands_1752565873510.webp";
-import kingOfWandsCard from "@assets/king of wands_1752565873508.webp";
+// Swords Suit - 14 cards
+const aceOfSwordsCard = generateCardImage("Ace of Swords", "swords");
+const twoOfSwordsCard = generateCardImage("Two of Swords", "swords");
+const threeOfSwordsCard = generateCardImage("Three of Swords", "swords");
+const fourOfSwordsCard = generateCardImage("Four of Swords", "swords");
+const fiveOfSwordsCard = generateCardImage("Five of Swords", "swords");
+const sixOfSwordsCard = generateCardImage("Six of Swords", "swords");
+const sevenOfSwordsCard = generateCardImage("Seven of Swords", "swords");
+const eightOfSwordsCard = generateCardImage("Eight of Swords", "swords");
+const nineOfSwordsCard = generateCardImage("Nine of Swords", "swords");
+const tenOfSwordsCard = generateCardImage("Ten of Swords", "swords");
+const pageOfSwordsCard = generateCardImage("Page of Swords", "swords");
+const knightOfSwordsCard = generateCardImage("Knight of Swords", "swords");
+const queenOfSwordsCard = generateCardImage("Queen of Swords", "swords");
+const kingOfSwordsCard = generateCardImage("King of Swords", "swords");
+
+// Wands Suit - 14 cards
+const aceOfWandsCard = generateCardImage("Ace of Wands", "wands");
+const twoOfWandsCard = generateCardImage("Two of Wands", "wands");
+const threeOfWandsCard = generateCardImage("Three of Wands", "wands");
+const fourOfWandsCard = generateCardImage("Four of Wands", "wands");
+const fiveOfWandsCard = generateCardImage("Five of Wands", "wands");
+const sixOfWandsCard = generateCardImage("Six of Wands", "wands");
+const sevenOfWandsCard = generateCardImage("Seven of Wands", "wands");
+const eightOfWandsCard = generateCardImage("Eight of Wands", "wands");
+const nineOfWandsCard = generateCardImage("Nine of Wands", "wands");
+const tenOfWandsCard = generateCardImage("Ten of Wands", "wands");
+const pageOfWandsCard = generateCardImage("Page of Wands", "wands");
+const knightOfWandsCard = generateCardImage("Knight of Wands", "wands");
+const queenOfWandsCard = generateCardImage("Queen of Wands", "wands");
+const kingOfWandsCard = generateCardImage("King of Wands", "wands");
 
 export const COMPLETE_TAROT_DECK: TarotCard[] = [
   // Major Arcana - 22 cards

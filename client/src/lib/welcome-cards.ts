@@ -1,31 +1,55 @@
-// Random welcome card images for the first page - New WebP collection
-import magician from "@assets/magician_1752564398946.webp";
-import hierophant from "@assets/hierophant_1752564398943.webp";
-import chariot from "@assets/chariot_1752564398941.webp";
-import strength from "@assets/strength_1752564398946.webp";
-import justice from "@assets/justice_1752564398945.webp";
-import hangedMan from "@assets/hanged man_1752564398942.webp";
-import death from "@assets/death_1752564398942.webp";
-import temperance from "@assets/temperance_1752564398947.webp";
-import devil from "@assets/the devil_1752564398948.webp";
-import sun from "@assets/sun_1752564398947.webp";
-import judgement from "@assets/judgement_1752564398945.webp";
-import theTower from "@assets/the tower_1752564826841.webp";
-import wheelOfFortune from "@assets/wheel of fortune_1752564826842.webp";
-import world from "@assets/world_1752564826843.webp";
-import aceOfCups from "@assets/ace of cups_1752564849347.webp";
-import nineOfCups from "@assets/nine of cups_1752564849353.webp";
-import kingOfCups from "@assets/king of cups_1752564849351.webp";
-import aceOfPentacles from "@assets/ace of pentacles_1752565151574.webp";
-import nineOfPentacles from "@assets/nine of pentacles_1752565151578.webp";
-import kingOfPentacles from "@assets/king of pentacles_1752565151578.webp";
-import aceOfSwords from "@assets/ace of swords_1752565468162.webp";
-import nineOfSwords from "@assets/nine of swords_1752565468165.webp";
-import kingOfSwords from "@assets/king of swords_1752565468164.webp";
-import aceOfWands from "@assets/ace of wands_1752565873505.webp";
-import nineOfWands from "@assets/nine of wands_1752565873509.webp";
-import kingOfWands from "@assets/king of wands_1752565873508.webp";
-import ipuni from "@assets/ipuni_1752564398944.webp";
+// Random welcome card images for the first page - SVG placeholders
+const generateCardImage = (cardName: string, suit?: string) => {
+  const colors = {
+    major: '#6B46C1', // Purple for Major Arcana
+    cups: '#3B82F6',   // Blue for Cups
+    pentacles: '#10B981', // Green for Pentacles
+    swords: '#6B7280',  // Gray for Swords
+    wands: '#F59E0B'    // Orange for Wands
+  };
+  
+  const color = colors[suit as keyof typeof colors] || colors.major;
+  const svgContent = `
+    <svg width="120" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="120" height="200" fill="${color}" rx="10"/>
+      <rect x="5" y="5" width="110" height="190" fill="white" rx="5"/>
+      <text x="60" y="30" text-anchor="middle" font-family="serif" font-size="12" fill="${color}">${suit?.toUpperCase() || 'MAJOR'}</text>
+      <text x="60" y="100" text-anchor="middle" font-family="serif" font-size="10" fill="${color}" text-wrap="wrap">${cardName}</text>
+      <circle cx="60" cy="130" r="20" fill="${color}" opacity="0.3"/>
+      <circle cx="60" cy="170" r="8" fill="${color}"/>
+    </svg>
+  `;
+  
+  return `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
+};
+
+const magician = generateCardImage("The Magician");
+const hierophant = generateCardImage("The Hierophant");
+const chariot = generateCardImage("The Chariot");
+const strength = generateCardImage("Strength");
+const justice = generateCardImage("Justice");
+const hangedMan = generateCardImage("Hanged Man");
+const death = generateCardImage("Death");
+const temperance = generateCardImage("Temperance");
+const devil = generateCardImage("The Devil");
+const sun = generateCardImage("The Sun");
+const judgement = generateCardImage("Judgement");
+const theTower = generateCardImage("The Tower");
+const wheelOfFortune = generateCardImage("Wheel of Fortune");
+const world = generateCardImage("The World");
+const aceOfCups = generateCardImage("Ace of Cups", "cups");
+const nineOfCups = generateCardImage("Nine of Cups", "cups");
+const kingOfCups = generateCardImage("King of Cups", "cups");
+const aceOfPentacles = generateCardImage("Ace of Pentacles", "pentacles");
+const nineOfPentacles = generateCardImage("Nine of Pentacles", "pentacles");
+const kingOfPentacles = generateCardImage("King of Pentacles", "pentacles");
+const aceOfSwords = generateCardImage("Ace of Swords", "swords");
+const nineOfSwords = generateCardImage("Nine of Swords", "swords");
+const kingOfSwords = generateCardImage("King of Swords", "swords");
+const aceOfWands = generateCardImage("Ace of Wands", "wands");
+const nineOfWands = generateCardImage("Nine of Wands", "wands");
+const kingOfWands = generateCardImage("King of Wands", "wands");
+const ipuni = generateCardImage("Ipuni");
 
 export const WELCOME_CARDS = [
   {
