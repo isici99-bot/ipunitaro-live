@@ -16,6 +16,17 @@ import devilImage from "@assets/the devil_1752571327921.webp";
 import emperorImage from "@assets/the emperor_1752571327922.webp";
 import empressImage from "@assets/the empress_1752571327922.webp";
 
+// New batch of 9 Major Arcana cards
+import foolImage from "@assets/the fool_1752571831262.webp";
+import hermitImage from "@assets/the hermit_1752571831263.webp";
+import highPriestessImage from "@assets/the high priestess_1752571831263.webp";
+import loversImage from "@assets/the lovers_1752571831263.webp";
+import moonImage from "@assets/the moon_1752571831263.webp";
+import starImage from "@assets/the star_1752571831263.webp";
+import towerImage from "@assets/the tower_1752571831264.webp";
+import wheelOfFortuneImage from "@assets/wheel of fortune_1752571831264.webp";
+import worldImage from "@assets/world_1752571831264.webp";
+
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
@@ -31,7 +42,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "새로운 여행과 모험을 시작할 때입니다. 순수한 마음과 열린 자세로 미지의 세계에 발을 내딛으세요.",
     reversedInterpretation: "성급하거나 무모한 결정을 피해야 하는 시기입니다.",
     keywords: ["새시작", "순수", "모험", "자유"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: foolImage
   },
   {
     id: 1,
@@ -55,7 +66,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "내면의 목소리에 귀를 기울이고 직감을 신뢰하는 시기입니다.",
     reversedInterpretation: "직관을 무시하거나 내면의 목소리를 듣지 못하는 상태입니다.",
     keywords: ["직관", "내면지혜", "신비", "잠재의식"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: highPriestessImage
   },
   {
     id: 3,
@@ -103,7 +114,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "중요한 선택의 순간이 왔습니다. 사랑과 조화로운 관계를 바탕으로 현명한 결정을 내리세요.",
     reversedInterpretation: "관계에서 갈등이나 어려운 선택에 직면한 상태입니다.",
     keywords: ["사랑", "선택", "조화", "인간관계"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: loversImage
   },
   {
     id: 7,
@@ -139,7 +150,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "혼자만의 시간을 통해 내면을 탐구하고 지혜를 얻는 시기입니다. 성찰과 명상이 필요합니다.",
     reversedInterpretation: "과도한 고립이나 내적 혼란을 겪는 상태입니다.",
     keywords: ["성찰", "지혜", "혼자시간", "영적탐구"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: hermitImage
   },
   {
     id: 10,
@@ -151,7 +162,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "운명의 변화와 새로운 기회가 찾아오는 시기입니다. 변화를 받아들이고 흐름에 맞추세요.",
     reversedInterpretation: "운이 좋지 않거나 변화에 저항하는 상태입니다.",
     keywords: ["운명", "변화", "기회", "순환"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: wheelOfFortuneImage
   },
   {
     id: 11,
@@ -223,7 +234,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "갑작스런 변화와 파괴를 통해 새로운 깨달음을 얻는 시기입니다. 기존 구조의 붕괴는 새로운 시작을 의미합니다.",
     reversedInterpretation: "내적 혼란이나 변화에 대한 두려움이 있는 상태입니다.",
     keywords: ["파괴", "갑작스런변화", "깨달음", "해방"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: towerImage
   },
   {
     id: 17,
@@ -235,7 +246,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "희망과 영감이 넘치는 시기입니다. 치유와 평화가 찾아와 마음이 안정됩니다.",
     reversedInterpretation: "희망을 잃거나 불안감에 휩싸인 상태입니다.",
     keywords: ["희망", "영감", "치유", "평화"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: starImage
   },
   {
     id: 18,
@@ -247,7 +258,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "직관과 무의식의 목소리에 귀를 기울이는 시기입니다. 신비로운 경험과 깊은 통찰이 있을 수 있습니다.",
     reversedInterpretation: "환상에서 벗어나 현실을 직면하는 상태입니다.",
     keywords: ["환상", "직관", "무의식", "신비"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: moonImage
   },
   {
     id: 19,
@@ -283,7 +294,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "모든 것이 완성되고 성취되는 시기입니다. 하나의 사이클이 끝나고 새로운 여행이 시작됩니다.",
     reversedInterpretation: "목표 달성에 어려움이 있거나 미완성 상태입니다.",
     keywords: ["완성", "성취", "통합", "여행"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: worldImage
   },
 
   // Cups Suit - 14 cards
