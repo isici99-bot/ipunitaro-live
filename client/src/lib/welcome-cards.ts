@@ -10,6 +10,12 @@ import temperance from "@assets/temperance_1752564398947.webp";
 import devil from "@assets/the devil_1752564398948.webp";
 import sun from "@assets/sun_1752564398947.webp";
 import judgement from "@assets/judgement_1752564398945.webp";
+import theTower from "@assets/the tower_1752564826841.webp";
+import wheelOfFortune from "@assets/wheel of fortune_1752564826842.webp";
+import world from "@assets/world_1752564826843.webp";
+import aceOfCups from "@assets/ace of cups_1752564849347.webp";
+import nineOfCups from "@assets/nine of cups_1752564849353.webp";
+import kingOfCups from "@assets/king of cups_1752564849351.webp";
 import ipuni from "@assets/ipuni_1752564398944.webp";
 
 export const WELCOME_CARDS = [
@@ -67,6 +73,36 @@ export const WELCOME_CARDS = [
     image: judgement,
     name: "The Judgement",
     nameKo: "심판"
+  },
+  {
+    image: theTower,
+    name: "The Tower",
+    nameKo: "탑"
+  },
+  {
+    image: wheelOfFortune,
+    name: "Wheel of Fortune",
+    nameKo: "운명의 수레바퀴"
+  },
+  {
+    image: world,
+    name: "The World",
+    nameKo: "세계"
+  },
+  {
+    image: aceOfCups,
+    name: "Ace of Cups",
+    nameKo: "컵 에이스"
+  },
+  {
+    image: nineOfCups,
+    name: "Nine of Cups",
+    nameKo: "컵 9"
+  },
+  {
+    image: kingOfCups,
+    name: "King of Cups",
+    nameKo: "컵 왕"
   },
   {
     image: ipuni,

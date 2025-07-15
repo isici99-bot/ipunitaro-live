@@ -16,8 +16,9 @@ interface GallerySection {
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
 
-  // 메이저 아르카나만 표시
+  // 카드들을 타입과 슈트별로 분류
   const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
+  const cups = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "cups");
 
   const gallerySections: GallerySection[] = [
     {
@@ -26,6 +27,13 @@ export function CardGallery() {
       cards: majorArcana,
       color: "from-purple-500 to-indigo-600",
       icon: "👑"
+    },
+    {
+      title: "컵 슈트 (Cups)",
+      description: "감정, 사랑, 관계, 영성을 나타내는 물의 원소입니다. 마음의 세계와 감정적 경험을 다룹니다.",
+      cards: cups,
+      color: "from-blue-500 to-cyan-600",
+      icon: "🏆"
     }
   ];
 
