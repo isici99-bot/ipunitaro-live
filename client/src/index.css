@@ -232,6 +232,15 @@
   }
 }
 
+/* 3D Card Flip Animation Utilities */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
 @layer utilities {
   .text-ghibli-earth {
     color: hsl(var(--ghibli-earth));
