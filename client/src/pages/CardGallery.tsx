@@ -19,6 +19,7 @@ export function CardGallery() {
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
   const cups = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "cups");
+  const pentacles = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "pentacles");
 
   const gallerySections: GallerySection[] = [
     {
@@ -34,6 +35,13 @@ export function CardGallery() {
       cards: cups,
       color: "from-blue-500 to-cyan-600",
       icon: "🏆"
+    },
+    {
+      title: "펜타클 슈트 (Pentacles)",
+      description: "물질, 돈, 건강, 실용성을 나타내는 땅의 원소입니다. 현실적인 성취와 물질적 풍요를 다룹니다.",
+      cards: pentacles,
+      color: "from-green-500 to-emerald-600",
+      icon: "💰"
     }
   ];
 

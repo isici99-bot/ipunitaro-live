@@ -383,6 +383,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Total Collection**: Now 32 cards (22 Major Arcana + 10 Cups suit cards) with comprehensive WebP format
   - All cards feature consistent Ghibli-inspired cat artwork with high-quality visual design
   - **OpenAI Integration**: System shows quota exceeded but fallback interpretations working properly
+- July 15, 2025. **Added complete Pentacles suit for material prosperity readings**
+  - Added comprehensive 12-card Pentacles suit: Ace, Four, Five, Six, Seven, Eight, Nine, Ten of Pentacles
+  - Included all court cards: Page, Knight, Queen, King of Pentacles with detailed Korean interpretations
+  - **Earth Element Focus**: Covers material success, money, health, practical achievements, and earthly matters
+  - Enhanced card gallery with third section showing Pentacles suit (green/emerald color theme)
+  - Updated welcome page to include 3 representative Pentacles cards (Ace, Nine, King) for 21 total random cards
+  - **Final Collection Status**: 44 total cards (22 Major Arcana + 10 Cups + 12 Pentacles) representing comprehensive tarot experience
+  - All new cards follow consistent WebP format with high-quality Ghibli-inspired cat artwork
+  - Users now have access to complete emotional (Cups) and material (Pentacles) guidance systems
 
 ## User Preferences
 
