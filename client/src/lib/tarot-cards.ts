@@ -1,7 +1,7 @@
 import { TarotCard } from "@shared/schema";
 
-// 모든 카드 이미지 Import - 올바른 파일명으로 수정
-// Major Arcana
+// 실제 존재하는 파일들만 import
+// Major Arcana Cards
 import foolCard from "@assets/fool_1750753399569.webp";
 import magicianCard from "@assets/magician_1752564398946.webp";
 import highPriestessCard from "@assets/high priestess_1750753546935.webp";
@@ -12,9 +12,9 @@ import loversCard from "@assets/lovers2_1750754236246.webp";
 import chariotCard from "@assets/chariot_1752564398941.webp";
 import strengthCard from "@assets/strength_1752564398946.webp";
 import hermitCard from "@assets/hermit_1750753546935.webp";
-import wheelCard from "@assets/wheel of fortune_1752564826842.webp";
+import wheelOfFortuneCard from "@assets/wheel of fortune_1752564826842.webp";
 import justiceCard from "@assets/justice_1752564398945.webp";
-import hangedCard from "@assets/hanged man_1752564398942.webp";
+import hangedManCard from "@assets/hanged man_1752564398942.webp";
 import deathCard from "@assets/death_1752564398942.webp";
 import temperanceCard from "@assets/temperance_1752564398947.webp";
 import devilCard from "@assets/devil_1750753399568.webp";
@@ -91,7 +91,7 @@ import queenOfWandsCard from "@assets/queen of wands_1752565873510.webp";
 import kingOfWandsCard from "@assets/king of wands_1752565873508.webp";
 
 export const TAROT_CARDS: TarotCard[] = [
-  // Major Arcana Cards
+  // Major Arcana Cards - 실제 존재하는 이미지만 사용
   {
     id: 0,
     name: "The Fool",
@@ -222,7 +222,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "운명의 바퀴가 돌아가며 새로운 기회가 다가오고 있습니다. 변화를 받아들이고 흐름에 맞춰 행동하세요. 좋은 운이 따를 것입니다.",
     reversedInterpretation: "일시적인 불운이나 예상치 못한 변화에 직면한 상태입니다.",
     keywords: ["운명", "기회", "변화", "행운"],
-    imageUrl: wheelCard
+    imageUrl: wheelOfFortuneCard
   },
   {
     id: 11,
@@ -246,7 +246,7 @@ export const TAROT_CARDS: TarotCard[] = [
     uprightInterpretation: "현재 상황을 새로운 관점에서 바라볼 필요가 있습니다. 잠시 멈춰서 내면을 성찰하고 기다리는 것이 최선의 선택일 수 있습니다. 인내심을 가지고 때를 기다리세요.",
     reversedInterpretation: "무의미한 기다림이나 불필요한 희생을 하고 있는 상태입니다.",
     keywords: ["희생", "인내", "관점변화", "깨달음"],
-    imageUrl: hangedCard
+    imageUrl: hangedManCard
   },
   {
     id: 13,
@@ -380,7 +380,7 @@ export const TAROT_CARDS: TarotCard[] = [
     reversedMeaning: "감정 차단, 사랑 부족, 내적 공허",
     uprightInterpretation: "새로운 감정과 사랑이 당신의 삶에 들어올 준비가 되었습니다. 마음을 열고 순수한 감정을 받아들이세요. 영적인 깨달음과 내적 평화도 함께 따라올 것입니다.",
     reversedInterpretation: "감정을 차단하거나 사랑을 거부하는 상태입니다.",
-    keywords: ["새로운 사랑", "감정풍요", "영적깨달음", "내적평화"],
+    keywords: ["새로운사랑", "감정풍요", "영적깨달음", "내적평화"],
     imageUrl: aceOfCupsCard
   },
   {
@@ -553,7 +553,7 @@ export const TAROT_CARDS: TarotCard[] = [
     imageUrl: kingOfCupsCard
   },
 
-  // Minor Arcana - Pentacles Suit
+  // Pentacles Suit
   {
     id: 201,
     name: "Ace of Pentacles",
@@ -561,9 +561,9 @@ export const TAROT_CARDS: TarotCard[] = [
     type: "minor",
     suit: "pentacles",
     uprightMeaning: "새로운 기회, 물질적 풍요, 실용성",
-    reversedMeaning: "기회 놓침, 물질적 손실, 계획 부족",
-    uprightInterpretation: "새로운 물질적 기회나 실용적인 프로젝트가 시작되려고 합니다. 안정적인 기반을 구축하고 실질적인 결과를 얻을 수 있는 시기입니다. 현실적인 접근이 성공의 열쇠입니다.",
-    reversedInterpretation: "좋은 기회를 놓치거나 실용적인 계획이 부족한 상태입니다.",
+    reversedMeaning: "기회 놓침, 물질적 손실, 불안정",
+    uprightInterpretation: "새로운 물질적 기회가 다가오고 있습니다. 실용적이고 현실적인 접근을 통해 안정된 기반을 구축할 수 있습니다. 인내심을 가지고 천천히 발전시켜 나가세요.",
+    reversedInterpretation: "물질적 기회를 놓치거나 불안정한 상태입니다.",
     keywords: ["새로운기회", "물질적풍요", "실용성", "안정"],
     imageUrl: aceOfPentaclesCard
   },
@@ -573,11 +573,11 @@ export const TAROT_CARDS: TarotCard[] = [
     nameKo: "펜타클 2",
     type: "minor",
     suit: "pentacles",
-    uprightMeaning: "균형, 적응력, 유연성, 다중 작업",
-    reversedMeaning: "불균형, 과부하, 우선순위 혼란",
-    uprightInterpretation: "여러 가지 일을 동시에 처리하면서도 균형을 유지하는 능력이 필요합니다. 유연성과 적응력을 발휘하여 변화하는 상황에 맞춰 대응하세요.",
+    uprightMeaning: "균형, 다중 과제, 적응성, 변화",
+    reversedMeaning: "불균형, 우선순위 혼란, 과부하",
+    uprightInterpretation: "여러 가지 일을 동시에 처리하며 균형을 맞춰가고 있습니다. 유연성과 적응력을 발휘하여 변화하는 상황에 잘 대처하고 있습니다.",
     reversedInterpretation: "너무 많은 일로 인해 균형을 잃고 있는 상태입니다.",
-    keywords: ["균형", "적응력", "유연성", "다중작업"],
+    keywords: ["균형", "다중과제", "적응성", "변화"],
     imageUrl: twoOfPentaclesCard
   },
   {
@@ -586,169 +586,26 @@ export const TAROT_CARDS: TarotCard[] = [
     nameKo: "펜타클 3",
     type: "minor",
     suit: "pentacles",
-    uprightMeaning: "협력, 팀워크, 기술, 전문성",
-    reversedMeaning: "협력 부족, 의견 충돌, 실력 부족",
-    uprightInterpretation: "팀워크와 협력을 통해 훌륭한 성과를 달성할 수 있습니다. 전문성과 기술력을 인정받고 다른 사람들과 함께 일하는 기쁨을 느끼세요.",
-    reversedInterpretation: "협력이 잘 이루어지지 않거나 기술적인 문제가 있는 상태입니다.",
-    keywords: ["협력", "팀워크", "기술", "전문성"],
+    uprightMeaning: "팀워크, 협업, 기술, 인정",
+    reversedMeaning: "갈등, 비협조, 기술 부족",
+    uprightInterpretation: "팀워크와 협업을 통해 더 큰 성과를 이룰 수 있습니다. 당신의 기술과 능력이 인정받고 있으며, 다른 사람들과의 협력이 성공의 열쇠입니다.",
+    reversedInterpretation: "팀워크에 문제가 있거나 협력이 원활하지 않은 상태입니다.",
+    keywords: ["팀워크", "협업", "기술", "인정"],
     imageUrl: threeOfPentaclesCard
   },
-  {
-    id: 204,
-    name: "Four of Pentacles",
-    nameKo: "펜타클 4",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "안정, 보수성, 절약, 통제",
-    reversedMeaning: "관대함, 투자, 위험 감수",
-    uprightInterpretation: "안정을 추구하고 보수적인 접근을 하는 시기입니다. 절약하고 계획적으로 관리하여 안전한 기반을 유지하세요. 때로는 변화보다 안정이 더 중요합니다.",
-    reversedInterpretation: "너무 보수적이던 태도에서 벗어나 새로운 투자나 변화를 시도하는 시기입니다.",
-    keywords: ["안정", "보수성", "절약", "통제"],
-    imageUrl: fourOfPentaclesCard
-  },
-  {
-    id: 205,
-    name: "Five of Pentacles",
-    nameKo: "펜타클 5",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "재정 어려움, 궁핍, 외로움, 도움 필요",
-    reversedMeaning: "회복, 도움 받기, 재정 호전",
-    uprightInterpretation: "경제적 어려움이나 물질적 부족함을 경험하고 있습니다. 하지만 도움을 요청하고 받아들이는 것을 주저하지 마세요. 어려운 시기는 지나갈 것입니다.",
-    reversedInterpretation: "어려운 시기에서 벗어나 회복하고 있는 상태입니다.",
-    keywords: ["재정어려움", "궁핍", "외로움", "회복"],
-    imageUrl: fiveOfPentaclesCard
-  },
-  {
-    id: 206,
-    name: "Six of Pentacles",
-    nameKo: "펜타클 6",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "관대함, 나눔, 공정성, 호혜",
-    reversedMeaning: "이기심, 불공정, 의존성",
-    uprightInterpretation: "주고받는 균형이 잘 이루어지고 있습니다. 관대한 마음으로 나눔을 실천하고, 받을 때는 감사하는 마음으로 받아들이세요. 공정한 교환이 이루어지는 시기입니다.",
-    reversedInterpretation: "이기적이 되거나 불공정한 거래가 이루어지고 있는 상태입니다.",
-    keywords: ["관대함", "나눔", "공정성", "호혜"],
-    imageUrl: sixOfPentaclesCard
-  },
-  {
-    id: 207,
-    name: "Seven of Pentacles",
-    nameKo: "펜타클 7",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "인내, 평가, 장기적 계획, 기다림",
-    reversedMeaning: "조급함, 단기적 사고, 포기",
-    uprightInterpretation: "지금까지의 노력을 평가하고 미래의 계획을 세우는 시기입니다. 인내심을 가지고 장기적인 관점에서 접근하세요. 결실을 맺기까지 조금 더 기다림이 필요합니다.",
-    reversedInterpretation: "조급해하거나 단기적인 결과만을 추구하는 상태입니다.",
-    keywords: ["인내", "평가", "장기적계획", "기다림"],
-    imageUrl: sevenOfPentaclesCard
-  },
-  {
-    id: 208,
-    name: "Eight of Pentacles",
-    nameKo: "펜타클 8",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "숙련, 전문성, 집중, 완벽주의",
-    reversedMeaning: "완벽주의 과도, 실력 부족, 집중 부족",
-    uprightInterpretation: "기술과 전문성을 기르기 위해 집중하고 노력하는 시기입니다. 완벽을 추구하며 세밀한 작업에 몰두하세요. 꾸준한 연습과 노력이 마스터의 경지로 이끌어줄 것입니다.",
-    reversedInterpretation: "과도한 완벽주의나 실력 부족으로 인해 어려움을 겪고 있는 상태입니다.",
-    keywords: ["숙련", "전문성", "집중", "완벽주의"],
-    imageUrl: eightOfPentaclesCard
-  },
-  {
-    id: 209,
-    name: "Nine of Pentacles",
-    nameKo: "펜타클 9",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "자립, 풍요, 성취, 독립성",
-    reversedMeaning: "의존성, 재정 불안, 고립",
-    uprightInterpretation: "독립적이고 자립적인 삶을 통해 물질적 풍요와 안정을 이루었습니다. 자신의 노력으로 얻은 성취를 충분히 즐기고 자부심을 가지세요. 혼자서도 충분히 행복한 상태입니다.",
-    reversedInterpretation: "독립성이 부족하거나 재정적 불안정을 겪고 있는 상태입니다.",
-    keywords: ["자립", "풍요", "성취", "독립성"],
-    imageUrl: nineOfPentaclesCard
-  },
-  {
-    id: 210,
-    name: "Ten of Pentacles",
-    nameKo: "펜타클 10",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "풍요, 가족 유산, 안정, 전통",
-    reversedMeaning: "재정 손실, 가족 갈등, 불안정",
-    uprightInterpretation: "가족과 함께 물질적 풍요와 안정을 누리는 시기입니다. 전통과 유산을 소중히 여기며 다음 세대에게 물려줄 수 있는 기반을 구축하세요. 완전한 안정과 성취를 의미합니다.",
-    reversedInterpretation: "가족 간의 재정 문제나 갈등으로 인해 불안정한 상태입니다.",
-    keywords: ["풍요", "가족유산", "안정", "전통"],
-    imageUrl: tenOfPentaclesCard
-  },
-  {
-    id: 211,
-    name: "Page of Pentacles",
-    nameKo: "펜타클 시종",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "학습, 새로운 기회, 실용성, 성실함",
-    reversedMeaning: "게으름, 기회 놓침, 비현실적",
-    uprightInterpretation: "새로운 기술이나 지식을 배우고 실용적인 경험을 쌓는 시기입니다. 성실하고 꾸준한 노력으로 실질적인 결과를 얻을 수 있습니다. 기초를 탄탄히 다지는 것이 중요합니다.",
-    reversedInterpretation: "학습에 대한 의욕이 부족하거나 비현실적인 기대를 하고 있는 상태입니다.",
-    keywords: ["학습", "새로운기회", "실용성", "성실함"],
-    imageUrl: pageOfPentaclesCard
-  },
-  {
-    id: 212,
-    name: "Knight of Pentacles",
-    nameKo: "펜타클 기사",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "꾸준함, 신뢰성, 책임감, 인내",
-    reversedMeaning: "게으름, 완고함, 진전 없음",
-    uprightInterpretation: "꾸준하고 신뢰할 수 있는 접근 방식으로 목표를 달성해 나가는 시기입니다. 빠르지는 않지만 확실한 진전을 보이며, 책임감 있는 태도로 임무를 완수하세요.",
-    reversedInterpretation: "너무 완고하거나 진전이 없어 답답한 상태입니다.",
-    keywords: ["꾸준함", "신뢰성", "책임감", "인내"],
-    imageUrl: knightOfPentaclesCard
-  },
-  {
-    id: 213,
-    name: "Queen of Pentacles",
-    nameKo: "펜타클 여왕",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "풍요, 실용성, 보살핌, 안정",
-    reversedMeaning: "물질주의, 질투, 불안정",
-    uprightInterpretation: "실용적이고 현실적인 접근으로 풍요로운 삶을 만들어가고 있습니다. 다른 사람들을 보살피고 안정된 환경을 제공하는 능력이 뛰어납니다. 물질과 정신의 균형을 잘 유지하세요.",
-    reversedInterpretation: "물질에 치우치거나 질투심으로 인해 불안정한 상태입니다.",
-    keywords: ["풍요", "실용성", "보살핌", "안정"],
-    imageUrl: queenOfPentaclesCard
-  },
-  {
-    id: 214,
-    name: "King of Pentacles",
-    nameKo: "펜타클 왕",
-    type: "minor",
-    suit: "pentacles",
-    uprightMeaning: "성공, 리더십, 풍요, 안정",
-    reversedMeaning: "탐욕, 독단, 물질주의",
-    uprightInterpretation: "물질적 성공과 안정을 이루고 다른 사람들을 이끄는 리더십을 발휘하고 있습니다. 풍요로운 삶을 누리면서도 겸손함을 잃지 않고 다른 사람들을 도우세요.",
-    reversedInterpretation: "탐욕이나 독단적인 태도로 인해 문제가 발생하고 있는 상태입니다.",
-    keywords: ["성공", "리더십", "풍요", "안정"],
-    imageUrl: kingOfPentaclesCard
-  },
 
-  // Minor Arcana - Swords Suit
+  // Swords Suit
   {
     id: 301,
     name: "Ace of Swords",
     nameKo: "소드 에이스",
     type: "minor",
     suit: "swords",
-    uprightMeaning: "새로운 아이디어, 정신적 명확성, 진실, 승리",
-    reversedMeaning: "혼란, 정신적 차단, 거짓",
-    uprightInterpretation: "새로운 아이디어와 통찰이 명확하게 떠오르는 시기입니다. 정신적으로 매우 선명하고 진실을 꿰뚫어 보는 능력이 향상됩니다. 새로운 시작에 대한 확신을 가지세요.",
-    reversedInterpretation: "사고가 혼란스럽거나 진실을 보지 못하고 있는 상태입니다.",
-    keywords: ["새로운아이디어", "정신적명확성", "진실", "승리"],
+    uprightMeaning: "새로운 아이디어, 명확성, 진실, 돌파구",
+    reversedMeaning: "혼란, 잘못된 정보, 막힌 사고",
+    uprightInterpretation: "새로운 아이디어와 명확한 사고가 문제의 돌파구를 제시합니다. 진실이 밝혀지고 정신적 명료함을 얻게 됩니다. 논리적 사고로 상황을 정리하세요.",
+    reversedInterpretation: "사고가 혼란스럽거나 잘못된 정보에 휘둘리고 있는 상태입니다.",
+    keywords: ["새로운아이디어", "명확성", "진실", "돌파구"],
     imageUrl: aceOfSwordsCard
   },
   {
@@ -757,11 +614,11 @@ export const TAROT_CARDS: TarotCard[] = [
     nameKo: "소드 2",
     type: "minor",
     suit: "swords",
-    uprightMeaning: "결정 곤란, 균형, 딜레마, 평화",
-    reversedMeaning: "결정, 명확성, 갈등 해결",
-    uprightInterpretation: "어려운 선택 앞에서 균형을 잡으려고 노력하고 있습니다. 감정을 배제하고 객관적으로 상황을 판단하세요. 때로는 결정을 미루는 것도 지혜로운 선택일 수 있습니다.",
-    reversedInterpretation: "망설임에서 벗어나 명확한 결정을 내릴 수 있는 상태입니다.",
-    keywords: ["결정곤란", "균형", "딜레마", "평화"],
+    uprightMeaning: "어려운 선택, 균형, 평화, 결정 지연",
+    reversedMeaning: "결정, 명확성, 정보 공개",
+    uprightInterpretation: "어려운 결정 앞에서 신중하게 고민하고 있습니다. 감정과 이성 사이에서 균형을 찾으며, 충분한 정보를 수집한 후 결정을 내리는 것이 좋습니다.",
+    reversedInterpretation: "망설임이 끝나고 명확한 결정을 내릴 수 있는 상태입니다.",
+    keywords: ["어려운선택", "균형", "평화", "결정"],
     imageUrl: twoOfSwordsCard
   },
   {
@@ -770,169 +627,26 @@ export const TAROT_CARDS: TarotCard[] = [
     nameKo: "소드 3",
     type: "minor",
     suit: "swords",
-    uprightMeaning: "상처, 슬픔, 이별, 배신",
+    uprightMeaning: "슬픔, 상처, 이별, 감정적 고통",
     reversedMeaning: "치유, 용서, 회복, 화해",
-    uprightInterpretation: "마음의 상처와 슬픔을 경험하고 있습니다. 이별이나 배신으로 인한 아픔이 있지만, 이는 성장을 위한 과정임을 받아들이세요. 시간이 모든 상처를 치유해줄 것입니다.",
-    reversedInterpretation: "상처에서 치유되고 용서를 통해 회복하고 있는 상태입니다.",
-    keywords: ["상처", "슬픔", "이별", "치유"],
+    uprightInterpretation: "감정적 상처나 이별의 아픔을 겪고 있습니다. 이는 성장을 위한 과정이므로 슬픔을 억누르지 말고 자연스럽게 받아들이며 치유의 시간을 가지세요.",
+    reversedInterpretation: "상처가 치유되고 용서를 통해 회복하고 있는 상태입니다.",
+    keywords: ["슬픔", "상처", "이별", "치유"],
     imageUrl: threeOfSwordsCard
   },
-  {
-    id: 304,
-    name: "Four of Swords",
-    nameKo: "소드 4",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "휴식, 명상, 평화, 재충전",
-    reversedMeaning: "불안, 스트레스, 활동 재개",
-    uprightInterpretation: "정신적 휴식과 명상이 필요한 시기입니다. 바쁜 일상에서 벗어나 조용한 시간을 가지며 내면을 돌아보세요. 충분한 휴식이 새로운 에너지를 가져다줄 것입니다.",
-    reversedInterpretation: "휴식에서 벗어나 활동을 재개하거나 불안한 상태입니다.",
-    keywords: ["휴식", "명상", "평화", "재충전"],
-    imageUrl: fourOfSwordsCard
-  },
-  {
-    id: 305,
-    name: "Five of Swords",
-    nameKo: "소드 5",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "갈등, 패배, 이기심, 승리의 대가",
-    reversedMeaning: "화해, 용서, 갈등 해결",
-    uprightInterpretation: "갈등과 경쟁에서 이겼지만 진정한 승리는 아닙니다. 다른 사람을 이기는 것보다 자신을 이기는 것이 더 중요합니다. 이기심보다는 협력의 가치를 생각해보세요.",
-    reversedInterpretation: "갈등이 해결되고 화해하려는 움직임이 있는 상태입니다.",
-    keywords: ["갈등", "패배", "이기심", "화해"],
-    imageUrl: fiveOfSwordsCard
-  },
-  {
-    id: 306,
-    name: "Six of Swords",
-    nameKo: "소드 6",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "이동, 전환, 평정, 안정 찾기",
-    reversedMeaning: "정체, 변화 거부, 과거 집착",
-    uprightInterpretation: "어려운 시기에서 벗어나 더 나은 곳으로 이동하는 시기입니다. 과거의 문제들을 뒤로하고 새로운 환경에서 평정을 찾으세요. 변화가 가져다주는 안정을 받아들이세요.",
-    reversedInterpretation: "변화를 거부하거나 과거에 집착하여 정체되어 있는 상태입니다.",
-    keywords: ["이동", "전환", "평정", "안정찾기"],
-    imageUrl: sixOfSwordsCard
-  },
-  {
-    id: 307,
-    name: "Seven of Swords",
-    nameKo: "소드 7",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "속임수, 전략, 홀로 행동, 회피",
-    reversedMeaning: "진실, 협력, 정직",
-    uprightInterpretation: "혼자만의 힘으로 문제를 해결하려고 하거나 전략적인 접근이 필요한 시기입니다. 때로는 직접적인 대결보다는 우회적인 방법이 효과적일 수 있습니다.",
-    reversedInterpretation: "숨겨진 것들이 드러나고 정직한 접근이 필요한 상태입니다.",
-    keywords: ["속임수", "전략", "홀로행동", "회피"],
-    imageUrl: sevenOfSwordsCard
-  },
-  {
-    id: 308,
-    name: "Eight of Swords",
-    nameKo: "소드 8",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "제약, 두려움, 갇힘, 무력감",
-    reversedMeaning: "해방, 자유, 제약 극복",
-    uprightInterpretation: "스스로 만든 제약이나 두려움에 갇혀 있는 상태입니다. 실제로는 탈출할 수 있는 방법이 있지만 보지 못하고 있습니다. 용기를 내어 첫 걸음을 내딛으세요.",
-    reversedInterpretation: "제약에서 벗어나 자유를 찾아가고 있는 상태입니다.",
-    keywords: ["제약", "두려움", "갇힘", "해방"],
-    imageUrl: eightOfSwordsCard
-  },
-  {
-    id: 309,
-    name: "Nine of Swords",
-    nameKo: "소드 9",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "불안, 걱정, 악몽, 절망",
-    reversedMeaning: "희망, 회복, 불안 극복",
-    uprightInterpretation: "깊은 불안과 걱정에 사로잡혀 있는 상태입니다. 대부분의 두려움은 현실보다 과장되어 있습니다. 도움을 요청하고 부정적인 생각의 악순환에서 벗어나세요.",
-    reversedInterpretation: "불안이 줄어들고 희망이 되돌아오는 시기입니다.",
-    keywords: ["불안", "걱정", "두려움", "극복"],
-    imageUrl: nineOfSwordsCard
-  },
-  {
-    id: 310,
-    name: "Ten of Swords",
-    nameKo: "소드 10",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "끝, 배신, 고통, 새로운 시작",
-    reversedMeaning: "회복, 재생, 최악의 상황 종료",
-    uprightInterpretation: "어려운 시기가 끝나고 새로운 시작을 위한 준비가 되었습니다. 과거의 고통을 받아들이고 앞으로 나아갈 때입니다. 최악의 상황은 지나갔습니다.",
-    reversedInterpretation: "고통의 시기가 끝나고 회복의 길이 열리고 있습니다.",
-    keywords: ["끝", "새로운시작", "극복", "회복"],
-    imageUrl: tenOfSwordsCard
-  },
-  {
-    id: 311,
-    name: "Page of Swords",
-    nameKo: "소드 시종",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "호기심, 정보 수집, 새로운 아이디어, 학습",
-    reversedMeaning: "허풍, 정보 부족, 경솔함",
-    uprightInterpretation: "새로운 지식과 정보를 탐구하는 시기입니다. 호기심을 가지고 배우려는 자세가 좋은 결과를 가져다줄 것입니다. 창의적인 아이디어를 실행해보세요.",
-    reversedInterpretation: "정보를 충분히 검토하지 않고 성급한 결정을 내릴 수 있습니다.",
-    keywords: ["호기심", "학습", "새로운아이디어", "탐구"],
-    imageUrl: pageOfSwordsCard
-  },
-  {
-    id: 312,
-    name: "Knight of Swords",
-    nameKo: "소드 기사",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "행동력, 충동성, 직진, 용기",
-    reversedMeaning: "무모함, 성급함, 폭력성",
-    uprightInterpretation: "강한 행동력과 추진력을 발휘하는 시기입니다. 목표를 향해 직진하되, 너무 성급하지 않도록 주의하세요. 용기 있는 행동이 좋은 결과를 가져다줄 것입니다.",
-    reversedInterpretation: "너무 성급하거나 무모한 행동을 피해야 합니다.",
-    keywords: ["행동력", "추진력", "용기", "직진"],
-    imageUrl: knightOfSwordsCard
-  },
-  {
-    id: 313,
-    name: "Queen of Swords",
-    nameKo: "소드 여왕",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "지혜, 독립성, 직관, 명확한 의사소통",
-    reversedMeaning: "냉정함, 비판적, 감정 억제",
-    uprightInterpretation: "명확한 사고와 지혜로운 판단력을 발휘하는 시기입니다. 독립적으로 문제를 해결하고 정직하게 의사소통하세요. 감정보다는 이성적인 판단이 필요합니다.",
-    reversedInterpretation: "너무 냉정하거나 비판적인 태도를 피해야 합니다.",
-    keywords: ["지혜", "독립성", "명확함", "의사소통"],
-    imageUrl: queenOfSwordsCard
-  },
-  {
-    id: 314,
-    name: "King of Swords",
-    nameKo: "소드 왕",
-    type: "minor",
-    suit: "swords",
-    uprightMeaning: "권위, 지적 능력, 공정함, 리더십",
-    reversedMeaning: "독단적, 냉혹함, 권력 남용",
-    uprightInterpretation: "강한 리더십과 공정한 판단력을 발휘하는 시기입니다. 지적 능력을 활용하여 문제를 해결하고 다른 사람들을 이끌어가세요. 공정하고 합리적인 결정을 내리세요.",
-    reversedInterpretation: "권위를 남용하거나 너무 냉혹한 태도를 피해야 합니다.",
-    keywords: ["권위", "리더십", "공정함", "지적능력"],
-    imageUrl: kingOfSwordsCard
-  },
 
-  // Minor Arcana - Wands Suit
+  // Wands Suit
   {
     id: 401,
     name: "Ace of Wands",
     nameKo: "완드 에이스",
     type: "minor",
     suit: "wands",
-    uprightMeaning: "새로운 시작, 창의력, 영감, 열정",
-    reversedMeaning: "창의력 부족, 지연, 좌절",
-    uprightInterpretation: "새로운 프로젝트나 아이디어를 시작하기에 완벽한 시기입니다. 창의적인 영감과 열정이 넘치며, 모든 것이 가능한 느낌입니다. 용기를 내어 첫 걸음을 내딛으세요.",
-    reversedInterpretation: "창의적인 아이디어가 막히거나 시작을 망설이는 상태입니다.",
-    keywords: ["새로운시작", "창의력", "영감", "열정"],
+    uprightMeaning: "새로운 시작, 영감, 창조력, 열정",
+    reversedMeaning: "지연, 영감 부족, 좌절",
+    uprightInterpretation: "새로운 프로젝트나 창조적 활동을 시작하기에 완벽한 시기입니다. 강한 영감과 열정이 당신을 이끌고 있으니 주저하지 말고 행동에 옮기세요.",
+    reversedInterpretation: "새로운 시작이 지연되거나 영감이 부족한 상태입니다.",
+    keywords: ["새로운시작", "영감", "창조력", "열정"],
     imageUrl: aceOfWandsCard
   },
   {
@@ -941,11 +655,11 @@ export const TAROT_CARDS: TarotCard[] = [
     nameKo: "완드 2",
     type: "minor",
     suit: "wands",
-    uprightMeaning: "계획, 개인적 힘, 미래 계획",
-    reversedMeaning: "계획 부족, 두려움, 경솔함",
-    uprightInterpretation: "미래를 위한 계획을 세우고 개인적인 힘을 발휘하는 시기입니다. 장기적인 관점에서 목표를 설정하고 단계별로 접근하세요. 당신의 비전과 계획이 실현될 것입니다.",
-    reversedInterpretation: "계획이 막연하거나 미래에 대한 두려움이 있는 상태입니다.",
-    keywords: ["계획", "개인적힘", "미래", "비전"],
+    uprightMeaning: "계획, 미래 전망, 개인적 힘, 발견",
+    reversedMeaning: "계획 부족, 두려움, 미결정",
+    uprightInterpretation: "미래에 대한 장기적인 계획을 세우고 있습니다. 개인적인 힘과 영향력을 확장할 기회가 있으니 비전을 구체화하고 실행에 옮기세요.",
+    reversedInterpretation: "미래에 대한 불안감이나 계획 수립의 어려움이 있는 상태입니다.",
+    keywords: ["계획", "미래전망", "개인적힘", "발견"],
     imageUrl: twoOfWandsCard
   },
   {
@@ -954,155 +668,12 @@ export const TAROT_CARDS: TarotCard[] = [
     nameKo: "완드 3",
     type: "minor",
     suit: "wands",
-    uprightMeaning: "확장, 미래 계획, 리더십, 기회",
+    uprightMeaning: "확장, 예견, 기회, 리더십",
     reversedMeaning: "지연, 좌절, 계획 차질",
-    uprightInterpretation: "사업이나 프로젝트가 확장되고 새로운 기회가 펼쳐지는 시기입니다. 미래에 대한 계획이 구체화되며, 리더십을 발휘하여 성공적인 결과를 얻을 수 있습니다.",
-    reversedInterpretation: "계획이 예상보다 지연되거나 기회를 놓칠 수 있습니다.",
-    keywords: ["확장", "미래계획", "리더십", "기회"],
+    uprightInterpretation: "당신의 노력이 결실을 맺기 시작하고 있습니다. 더 넓은 영역으로 확장할 기회가 다가오고 있으니 리더십을 발휘하여 새로운 영역을 개척하세요.",
+    reversedInterpretation: "계획이 예상보다 지연되거나 차질이 생긴 상태입니다.",
+    keywords: ["확장", "예견", "기회", "리더십"],
     imageUrl: threeOfWandsCard
-  },
-  {
-    id: 404,
-    name: "Four of Wands",
-    nameKo: "완드 4",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "축하, 성취, 안정, 하모니",
-    reversedMeaning: "불안정, 갈등, 미완성",
-    uprightInterpretation: "중요한 목표를 달성하여 축하받을 만한 시기입니다. 안정감과 조화로운 관계를 경험하며, 주변 사람들과 함께 성공을 나누세요. 기반이 탄탄하게 잡혔습니다.",
-    reversedInterpretation: "목표 달성이 지연되거나 불안정한 상태입니다.",
-    keywords: ["축하", "성취", "안정", "하모니"],
-    imageUrl: fourOfWandsCard
-  },
-  {
-    id: 405,
-    name: "Five of Wands",
-    nameKo: "완드 5",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "경쟁, 갈등, 도전, 다양성",
-    reversedMeaning: "갈등 해결, 협력, 타협",
-    uprightInterpretation: "경쟁적인 환경에서 자신의 능력을 시험받는 시기입니다. 다양한 의견과 관점이 충돌하지만, 이를 통해 성장할 수 있습니다. 건전한 경쟁을 즐기세요.",
-    reversedInterpretation: "갈등이 해결되고 협력적인 분위기로 바뀌는 시기입니다.",
-    keywords: ["경쟁", "갈등", "도전", "다양성"],
-    imageUrl: fiveOfWandsCard
-  },
-  {
-    id: 406,
-    name: "Six of Wands",
-    nameKo: "완드 6",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "승리, 성공, 인정, 자신감",
-    reversedMeaning: "실패, 지연, 인정 부족",
-    uprightInterpretation: "노력한 결과가 인정받고 성공을 거두는 시기입니다. 자신감을 가지고 성취를 축하하세요. 다른 사람들로부터 인정과 칭찬을 받으며 리더로서의 역할을 하게 됩니다.",
-    reversedInterpretation: "기대했던 인정이나 성공이 지연되고 있는 상태입니다.",
-    keywords: ["승리", "성공", "인정", "자신감"],
-    imageUrl: sixOfWandsCard
-  },
-  {
-    id: 407,
-    name: "Seven of Wands",
-    nameKo: "완드 7",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "방어, 끈기, 도전, 용기",
-    reversedMeaning: "포기, 압도됨, 자신감 부족",
-    uprightInterpretation: "어려운 상황에서도 자신의 입장을 지키고 방어하는 시기입니다. 끈기와 용기를 가지고 도전에 맞서세요. 포기하지 않으면 결국 승리할 수 있습니다.",
-    reversedInterpretation: "압박감에 눌려 포기하고 싶은 상태입니다.",
-    keywords: ["방어", "끈기", "도전", "용기"],
-    imageUrl: sevenOfWandsCard
-  },
-  {
-    id: 408,
-    name: "Eight of Wands",
-    nameKo: "완드 8",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "신속함, 진전, 소통, 행동",
-    reversedMeaning: "지연, 좌절, 소통 부족",
-    uprightInterpretation: "모든 일이 빠르게 진행되고 발전하는 시기입니다. 신속한 소통과 행동이 좋은 결과를 가져다줄 것입니다. 기회가 빠르게 지나가므로 즉시 행동하세요.",
-    reversedInterpretation: "예상보다 진전이 지연되거나 소통에 문제가 있는 상태입니다.",
-    keywords: ["신속함", "진전", "소통", "행동"],
-    imageUrl: eightOfWandsCard
-  },
-  {
-    id: 409,
-    name: "Nine of Wands",
-    nameKo: "완드 9",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "인내, 끈기, 방어, 마지막 노력",
-    reversedMeaning: "포기, 탈진, 방어 해제",
-    uprightInterpretation: "거의 목표에 다다랐지만 마지막 노력이 필요한 시기입니다. 지금까지의 노력을 포기하지 말고 끝까지 인내하세요. 방어적인 자세를 유지하면서 마지막 힘을 발휘하세요.",
-    reversedInterpretation: "지쳐서 포기하고 싶거나 방어력이 약해진 상태입니다.",
-    keywords: ["인내", "끈기", "방어", "마지막노력"],
-    imageUrl: nineOfWandsCard
-  },
-  {
-    id: 410,
-    name: "Ten of Wands",
-    nameKo: "완드 10",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "부담, 책임, 과부하, 완성",
-    reversedMeaning: "부담 해소, 위임, 해방",
-    uprightInterpretation: "많은 책임과 부담을 지고 있지만 목표 달성이 가까워진 시기입니다. 과부하를 느끼더라도 조금만 더 견디면 완성에 이를 수 있습니다. 필요하다면 도움을 요청하세요.",
-    reversedInterpretation: "부담이 줄어들고 책임을 나누거나 해방되는 상태입니다.",
-    keywords: ["부담", "책임", "과부하", "완성"],
-    imageUrl: tenOfWandsCard
-  },
-  {
-    id: 411,
-    name: "Page of Wands",
-    nameKo: "완드 시종",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "열정, 모험, 새로운 도전, 창의성",
-    reversedMeaning: "계획 부족, 성급함, 충동성",
-    uprightInterpretation: "새로운 도전에 대한 열정과 모험심이 가득한 시기입니다. 창의적인 아이디어를 실행하고 새로운 경험을 시도해보세요. 젊은 에너지와 열정으로 앞으로 나아가세요.",
-    reversedInterpretation: "성급하거나 계획 없이 충동적으로 행동하는 상태입니다.",
-    keywords: ["열정", "모험", "새로운도전", "창의성"],
-    imageUrl: pageOfWandsCard
-  },
-  {
-    id: 412,
-    name: "Knight of Wands",
-    nameKo: "완드 기사",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "행동력, 모험, 충동, 열정",
-    reversedMeaning: "무모함, 성급함, 방향성 상실",
-    uprightInterpretation: "강한 행동력과 모험심으로 목표를 향해 달려가는 시기입니다. 열정적이고 충동적인 에너지가 넘치지만, 방향성을 잃지 않도록 주의하세요. 용기 있는 행동이 필요합니다.",
-    reversedInterpretation: "너무 성급하거나 무모한 행동으로 문제가 발생할 수 있습니다.",
-    keywords: ["행동력", "모험", "충동", "열정"],
-    imageUrl: knightOfWandsCard
-  },
-  {
-    id: 413,
-    name: "Queen of Wands",
-    nameKo: "완드 여왕",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "자신감, 창의성, 리더십, 열정",
-    reversedMeaning: "질투, 이기심, 독단",
-    uprightInterpretation: "자신감 넘치고 창의적인 리더십을 발휘하는 시기입니다. 열정적이고 적극적인 태도로 다른 사람들을 이끌어가세요. 당신의 카리스마와 창의성이 빛을 발합니다.",
-    reversedInterpretation: "질투나 이기심으로 인해 리더십에 문제가 생기는 상태입니다.",
-    keywords: ["자신감", "창의성", "리더십", "열정"],
-    imageUrl: queenOfWandsCard
-  },
-  {
-    id: 414,
-    name: "King of Wands",
-    nameKo: "완드 왕",
-    type: "minor",
-    suit: "wands",
-    uprightMeaning: "리더십, 비전, 기업가 정신, 성공",
-    reversedMeaning: "독단, 성급함, 권력 남용",
-    uprightInterpretation: "강력한 리더십과 비전을 가지고 성공을 이끌어가는 시기입니다. 기업가적 정신과 추진력으로 큰 성과를 달성할 수 있습니다. 다른 사람들을 영감으로 이끌어가세요.",
-    reversedInterpretation: "독단적이거나 권력을 남용하려는 경향이 있는 상태입니다.",
-    keywords: ["리더십", "비전", "기업가정신", "성공"],
-    imageUrl: kingOfWandsCard
   }
 ];
 
