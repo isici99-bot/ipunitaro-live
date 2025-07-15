@@ -435,6 +435,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Image Quality**: High-quality Ghibli-inspired cat artwork in consistent WEBP format
   - **Technical Implementation**: All imports and imageUrl references properly configured
   - **Current Status**: 23/79 cards using real images, 56 cards still using placeholders
+- July 15, 2025. **CUPS SUIT INTEGRATION: Added 12 real Cups cards with authentic artwork**
+  - **Real Images Added**: Ace, Four, Five, Six, Seven, Eight, Nine, Ten of Cups plus all court cards (Page, Knight, Queen, King)
+  - **Missing Cards**: Two and Three of Cups remain as placeholders (not included in provided assets)
+  - **Complete Cups Collection**: 12 out of 14 Cups cards now display real Ghibli-inspired cat artwork
+  - **Welcome Screen**: Maintains Major Arcana only display as requested
+  - **Card Gallery**: Enhanced with complete Cups suit section showing emotional and relationship guidance
+  - **Technical Implementation**: All WEBP imports properly configured with consistent naming convention
+  - **Current Status**: 35/79 cards using real images (23 Major Arcana + 12 Cups), 44 cards still using placeholders
 
 ## User Preferences
 

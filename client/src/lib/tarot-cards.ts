@@ -27,6 +27,20 @@ import towerImage from "@assets/the tower_1752571831264.webp";
 import wheelOfFortuneImage from "@assets/wheel of fortune_1752571831264.webp";
 import worldImage from "@assets/world_1752571831264.webp";
 
+// Cups Suit - 14 cards
+import aceOfCupsImage from "@assets/ace of cups_1752573837321.webp";
+import eightOfCupsImage from "@assets/eight of cups_1752573837322.webp";
+import fiveOfCupsImage from "@assets/five of cups_1752573837323.webp";
+import fourOfCupsImage from "@assets/four of cups_1752573837324.webp";
+import kingOfCupsImage from "@assets/king of cups_1752573837324.webp";
+import knightOfCupsImage from "@assets/knight of cups_1752573837324.webp";
+import nineOfCupsImage from "@assets/nine of cups_1752573837325.webp";
+import pageOfCupsImage from "@assets/page of cups_1752573837325.webp";
+import queenOfCupsImage from "@assets/queen of cups_1752573837325.webp";
+import sevenOfCupsImage from "@assets/seven of cups_1752573837325.webp";
+import sixOfCupsImage from "@assets/six of cups_1752573837326.webp";
+import tenOfCupsImage from "@assets/ten of cups_1752573837326.webp";
+
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
@@ -309,7 +323,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "새로운 감정적 경험이나 사랑이 시작되는 시기입니다. 마음을 열고 직관을 신뢰하세요.",
     reversedInterpretation: "감정적으로 불안정하거나 사랑에 실망한 상태입니다.",
     keywords: ["새사랑", "감정시작", "직관", "영적깨달음"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: aceOfCupsImage
   },
   {
     id: 23,
@@ -348,7 +362,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "현재 상황에 만족하지 못하거나 무관심한 상태입니다. 새로운 기회를 찾아보세요.",
     reversedInterpretation: "새로운 기회에 관심을 보이거나 동기를 되찾는 상태입니다.",
     keywords: ["무관심", "지루함", "기회놓침", "내성"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fourOfCupsImage
   },
   {
     id: 26,
@@ -361,7 +375,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "실망과 상실감에 빠진 상태입니다. 하지만 여전히 희망은 남아있습니다.",
     reversedInterpretation: "슬픔을 극복하고 희망을 되찾는 상태입니다.",
     keywords: ["슬픔", "실망", "상실", "후회"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: fiveOfCupsImage
   },
   {
     id: 27,
@@ -374,7 +388,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "과거의 좋은 기억이나 어린 시절의 순수함을 떠올리는 시기입니다.",
     reversedInterpretation: "과거에 너무 매달리거나 미래를 위한 계획이 필요한 상태입니다.",
     keywords: ["과거", "향수", "어린시절", "순수함"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sixOfCupsImage
   },
   {
     id: 28,
@@ -387,7 +401,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "너무 많은 선택지나 환상에 혼란스러운 상태입니다. 현실적인 판단이 필요합니다.",
     reversedInterpretation: "명확한 선택을 하거나 현실에 집중하는 상태입니다.",
     keywords: ["환상", "선택어려움", "꿈", "혼란"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: sevenOfCupsImage
   },
   {
     id: 29,
@@ -400,7 +414,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "현재 상황을 포기하고 새로운 길을 찾아 떠나는 시기입니다.",
     reversedInterpretation: "포기했던 것을 다시 시도하거나 돌아오는 상태입니다.",
     keywords: ["포기", "떠남", "영적탐구", "실망"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: eightOfCupsImage
   },
   {
     id: 30,
@@ -413,7 +427,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "소원이 이루어지고 만족감을 느끼는 시기입니다. 행복과 성취감이 가득합니다.",
     reversedInterpretation: "겉으로는 만족해 보이지만 내면의 불만족이 있는 상태입니다.",
     keywords: ["만족", "성취", "소원성취", "행복"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: nineOfCupsImage
   },
   {
     id: 31,
@@ -426,7 +440,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "가족과 함께하는 완전한 행복과 만족을 느끼는 시기입니다.",
     reversedInterpretation: "가족 간의 갈등이나 불화가 있는 상태입니다.",
     keywords: ["가족행복", "완전만족", "조화", "평화"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: tenOfCupsImage
   },
   {
     id: 32,
@@ -439,7 +453,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "새로운 창의적 아이디어나 감정적 메시지를 받는 시기입니다.",
     reversedInterpretation: "감정적으로 미숙하거나 창의성이 부족한 상태입니다.",
     keywords: ["창의성", "직관메시지", "감정시작", "예술영감"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: pageOfCupsImage
   },
   {
     id: 33,
@@ -452,7 +466,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "감정에 충실하고 로맨틱한 행동을 하는 시기입니다.",
     reversedInterpretation: "감정적으로 불안정하거나 현실을 외면하는 상태입니다.",
     keywords: ["로맨스", "감정행동", "예술추구", "이상주의"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: knightOfCupsImage
   },
   {
     id: 34,
@@ -465,7 +479,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "감정적으로 성숙하고 직관적인 지혜를 가진 시기입니다.",
     reversedInterpretation: "감정적으로 조작하거나 과도한 보살핌을 하는 상태입니다.",
     keywords: ["직관", "감정성숙", "보살핌", "공감"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: queenOfCupsImage
   },
   {
     id: 35,
@@ -478,7 +492,7 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
     uprightInterpretation: "감정을 잘 다스리고 지혜롭게 행동하는 시기입니다.",
     reversedInterpretation: "감정적 균형을 잃거나 냉담한 상태입니다.",
     keywords: ["감정균형", "지혜", "관대함", "자제력"],
-    imageUrl: PLACEHOLDER_IMAGE
+    imageUrl: kingOfCupsImage
   },
 
   // Pentacles Suit - 14 cards
