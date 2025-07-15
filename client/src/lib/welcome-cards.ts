@@ -1,55 +1,33 @@
-// Random welcome card images for the first page - SVG placeholders
-const generateCardImage = (cardName: string, suit?: string) => {
-  const colors = {
-    major: '#6B46C1', // Purple for Major Arcana
-    cups: '#3B82F6',   // Blue for Cups
-    pentacles: '#10B981', // Green for Pentacles
-    swords: '#6B7280',  // Gray for Swords
-    wands: '#F59E0B'    // Orange for Wands
-  };
-  
-  const color = colors[suit as keyof typeof colors] || colors.major;
-  const svgContent = `
-    <svg width="120" height="200" xmlns="http://www.w3.org/2000/svg">
-      <rect width="120" height="200" fill="${color}" rx="10"/>
-      <rect x="5" y="5" width="110" height="190" fill="white" rx="5"/>
-      <text x="60" y="30" text-anchor="middle" font-family="serif" font-size="12" fill="${color}">${suit?.toUpperCase() || 'MAJOR'}</text>
-      <text x="60" y="100" text-anchor="middle" font-family="serif" font-size="10" fill="${color}" text-wrap="wrap">${cardName}</text>
-      <circle cx="60" cy="130" r="20" fill="${color}" opacity="0.3"/>
-      <circle cx="60" cy="170" r="8" fill="${color}"/>
-    </svg>
-  `;
-  
-  return `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
-};
+// Simple placeholder for welcome cards until actual images are uploaded
+const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
-const magician = generateCardImage("The Magician");
-const hierophant = generateCardImage("The Hierophant");
-const chariot = generateCardImage("The Chariot");
-const strength = generateCardImage("Strength");
-const justice = generateCardImage("Justice");
-const hangedMan = generateCardImage("Hanged Man");
-const death = generateCardImage("Death");
-const temperance = generateCardImage("Temperance");
-const devil = generateCardImage("The Devil");
-const sun = generateCardImage("The Sun");
-const judgement = generateCardImage("Judgement");
-const theTower = generateCardImage("The Tower");
-const wheelOfFortune = generateCardImage("Wheel of Fortune");
-const world = generateCardImage("The World");
-const aceOfCups = generateCardImage("Ace of Cups", "cups");
-const nineOfCups = generateCardImage("Nine of Cups", "cups");
-const kingOfCups = generateCardImage("King of Cups", "cups");
-const aceOfPentacles = generateCardImage("Ace of Pentacles", "pentacles");
-const nineOfPentacles = generateCardImage("Nine of Pentacles", "pentacles");
-const kingOfPentacles = generateCardImage("King of Pentacles", "pentacles");
-const aceOfSwords = generateCardImage("Ace of Swords", "swords");
-const nineOfSwords = generateCardImage("Nine of Swords", "swords");
-const kingOfSwords = generateCardImage("King of Swords", "swords");
-const aceOfWands = generateCardImage("Ace of Wands", "wands");
-const nineOfWands = generateCardImage("Nine of Wands", "wands");
-const kingOfWands = generateCardImage("King of Wands", "wands");
-const ipuni = generateCardImage("Ipuni");
+const magician = PLACEHOLDER_IMAGE;
+const hierophant = PLACEHOLDER_IMAGE;
+const chariot = PLACEHOLDER_IMAGE;
+const strength = PLACEHOLDER_IMAGE;
+const justice = PLACEHOLDER_IMAGE;
+const hangedMan = PLACEHOLDER_IMAGE;
+const death = PLACEHOLDER_IMAGE;
+const temperance = PLACEHOLDER_IMAGE;
+const devil = PLACEHOLDER_IMAGE;
+const sun = PLACEHOLDER_IMAGE;
+const judgement = PLACEHOLDER_IMAGE;
+const theTower = PLACEHOLDER_IMAGE;
+const wheelOfFortune = PLACEHOLDER_IMAGE;
+const world = PLACEHOLDER_IMAGE;
+const aceOfCups = PLACEHOLDER_IMAGE;
+const nineOfCups = PLACEHOLDER_IMAGE;
+const kingOfCups = PLACEHOLDER_IMAGE;
+const aceOfPentacles = PLACEHOLDER_IMAGE;
+const nineOfPentacles = PLACEHOLDER_IMAGE;
+const kingOfPentacles = PLACEHOLDER_IMAGE;
+const aceOfSwords = PLACEHOLDER_IMAGE;
+const nineOfSwords = PLACEHOLDER_IMAGE;
+const kingOfSwords = PLACEHOLDER_IMAGE;
+const aceOfWands = PLACEHOLDER_IMAGE;
+const nineOfWands = PLACEHOLDER_IMAGE;
+const kingOfWands = PLACEHOLDER_IMAGE;
+const ipuni = PLACEHOLDER_IMAGE;
 
 export const WELCOME_CARDS = [
   {

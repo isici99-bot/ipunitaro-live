@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocation } from 'wouter';
 import { useState } from 'react';
-import worldImage from "@assets/world_1750756404179.webp";
+// Removed webp import - using placeholder system
 
 export default function Landing() {
   const [, navigate] = useLocation();
@@ -46,13 +46,16 @@ export default function Landing() {
               className="mb-4"
             >
               <div className="relative w-40 h-56 mx-auto mb-6">
-                <motion.img
-                  src={worldImage}
-                  alt="The World Tarot Card"
-                  className="w-full h-full object-cover rounded-xl shadow-2xl border-3 border-amber-300"
+                <motion.div
+                  className="w-full h-full bg-gradient-to-br from-purple-200 to-amber-200 rounded-xl shadow-2xl border-3 border-amber-300 flex items-center justify-center"
                   whileHover={{ scale: 1.05, rotate: 2 }}
                   transition={{ duration: 0.3 }}
-                />
+                >
+                  <div className="text-center text-amber-700">
+                    <div className="text-3xl mb-2">🃏</div>
+                    <div className="text-sm font-serif">The World</div>
+                  </div>
+                </motion.div>
                 <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-full flex items-center justify-center animate-glow-pulse">
                   <span className="text-sm">✨</span>
                 </div>
