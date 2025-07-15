@@ -40,9 +40,9 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
   const handleImageClick = () => {
     setModalImage({
       isOpen: true,
-      imageUrl: randomCard.image,
+      imageUrl: randomCard.imageUrl,
       cardName: randomCard.nameKo,
-      cardMeaning: randomCard.name
+      cardMeaning: randomCard.uprightMeaning
     });
   };
 
@@ -80,7 +80,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
         >
           <div className="relative cursor-pointer group" onClick={handleImageClick}>
             <img
-              src={randomCard.image}
+              src={randomCard.imageUrl}
               alt={randomCard.nameKo}
               className="w-48 h-auto rounded-2xl shadow-2xl ghibli-card hover:scale-105 hover:-translate-y-2 transition-transform duration-300"
             />
