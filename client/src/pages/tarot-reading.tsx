@@ -6,16 +6,12 @@ import { Button } from "@/components/ui/button";
 import WelcomeSection from "@/components/welcome-section";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
-import SubscriptionModal from "@/components/subscription-modal";
 import QuestionInput from "@/components/question-input";
 import SituationSelector from "@/components/situation-selector";
 import InstallPrompt from "@/components/install-prompt";
 import { TarotCard, SelectedCard, ReadingSituation } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { apiRequest } from "@/lib/queryClient";
-import { useSubscription } from "@/hooks/use-subscription";
-
-
 import { useToast } from "@/hooks/use-toast";
 
 type AppStep = 'welcome' | 'question' | 'situation' | 'selection' | 'results';
@@ -27,10 +23,8 @@ export default function TarotReading() {
   const [selectedSituation, setSelectedSituation] = useState<ReadingSituation | null>(null);
   const [userQuestion, setUserQuestion] = useState<string>('');
   const [questionCategory, setQuestionCategory] = useState<string>('');
-  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [aiInterpretation, setAiInterpretation] = useState<string>('');
   const [, setLocation] = useLocation();
-  const { subscriptionStatus, canPerformReading, recordReading, subscribe, getRemainingReadings } = useSubscription();
 
   const { toast } = useToast();
 
@@ -101,21 +95,7 @@ export default function TarotReading() {
     },
   });
 
-  const saveReadingMutation = useMutation({
-    mutationFn: async (readingData: any) => {
-      const response = await fetch("/api/tarot/reading", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(readingData),
-      });
-      if (!response.ok) {
-        throw new Error("Failed to save reading");
-      }
-      return response.json();
-    },
-  });
+
 
   const revealCards = async () => {
     // If no situation selected (question-based reading), use general
@@ -148,18 +128,6 @@ export default function TarotReading() {
       
       // Set AI interpretation for display
       setAiInterpretation(aiResult.interpretation);
-      
-      // Save the reading to database with AI interpretation
-      const readingData = {
-        userId: null,
-        cards: selectedCards.slice(0, 4),
-        interpretation: aiResult.interpretation,
-        situation: situation,
-        question: userQuestion || null,
-        createdAt: timestamp,
-      };
-      
-      saveReadingMutation.mutate(readingData);
     } catch (error) {
       console.error("AI 해석 생성 실패:", error);
       toast({
@@ -169,19 +137,8 @@ export default function TarotReading() {
       });
       
       // Fallback to original interpretation
-      const interpretation = generateOverallReading(selectedCards, subscriptionStatus.isSubscribed);
+      const interpretation = generateOverallReading(selectedCards);
       setAiInterpretation(interpretation);
-      
-      const readingData = {
-        userId: null,
-        cards: selectedCards.slice(0, 4),
-        interpretation,
-        situation: situation,
-        question: userQuestion || null,
-        createdAt: timestamp,
-      };
-      
-      saveReadingMutation.mutate(readingData);
     }
   };
 
@@ -194,24 +151,7 @@ export default function TarotReading() {
     setQuestionCategory('');
   };
 
-  const handleSubscribe = async (plan: 'monthly' | 'yearly') => {
-    try {
-      // In a real app, you would integrate with a payment processor here
-      subscribe(plan);
-      setShowSubscriptionModal(false);
-      
-      toast({
-        title: "구독 완료!",
-        description: `${plan === 'monthly' ? '월간' : '연간'} 프리미엄 플랜이 활성화되었습니다. 이제 무제한 리딩을 즐겨보세요!`,
-      });
-    } catch (error) {
-      toast({
-        title: "구독 실패",
-        description: "구독 처리 중 오류가 발생했습니다. 다시 시도해주세요.",
-        variant: "destructive"
-      });
-    }
-  };
+
 
   const overallReading = selectedCards.length === 4 ? generateOverallReading(selectedCards) : '';
 

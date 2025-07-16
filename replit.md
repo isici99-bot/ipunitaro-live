@@ -492,6 +492,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Daily Fortune Enhancement**: Applied same emotional storytelling to single-card readings with personalized daily messages
   - **Variability System**: Implemented random selection from multiple options to ensure fresh experience on each reading
   - **User Engagement Focus**: Shifted from information delivery to emotional connection and 'must-read-again' experience
+- July 16, 2025. **FINAL CLEANUP: Streamlined core tarot application**
+  - **Codebase Simplification**: Removed all authentication, payment, and subscription systems for cleaner focus
+  - **Core Features Only**: App now includes only essential functions - tarot reading, daily fortune, and card gallery
+  - **Routing Cleanup**: Simplified to 3 main routes: home (/), gallery (/gallery), daily fortune (/daily-fortune)
+  - **File Cleanup**: Removed unused components and pages (subscription-modal, checkout, payment-packages, reading-history, etc.)
+  - **Server Optimization**: Streamlined routes to only include AI interpretation endpoint
+  - **Dependencies Cleanup**: Removed authentication middleware and database storage operations
+  - **Button Reorganization**: Card gallery button moved to tarot reading results page (after completion)
+  - **Pure Tarot Experience**: App now provides distraction-free tarot reading with Ghibli aesthetic and emotional storytelling
 
 ## User Preferences
 
