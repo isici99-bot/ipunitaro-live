@@ -1,7 +1,6 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TarotCard, SelectedCard } from "@shared/schema";
-import { useState } from "react";
 
 interface CardSelectionProps {
   shuffledDeck: TarotCard[];
@@ -16,22 +15,19 @@ export default function CardSelection({
   onSelectCard, 
   onRevealCards 
 }: CardSelectionProps) {
-  const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
 
+  // 9장의 카드만 표시
+  const displayCards = shuffledDeck.slice(0, 9);
+  
   const handleCardClick = (card: TarotCard, index: number) => {
     if (selectedCards.some(sc => sc.id === card.id)) return;
+    if (selectedCards.length >= 4) return;
     
-    // Add flip animation
-    setFlippedCards(prev => new Set(prev).add(index));
-    
-    // Delay the selection to allow flip animation
-    setTimeout(() => {
-      onSelectCard(card, index);
-    }, 300);
+    // 즉시 선택 - 뒤집기 애니메이션 제거
+    onSelectCard(card, index);
   };
 
-  // Card back design - elegant mystical pattern
-  const cardBackDesign = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Cdefs%3E%3CradialGradient id='grad' cx='50%25' cy='50%25' r='70%25'%3E%3Cstop offset='0%25' style='stop-color:%23f59e0b;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23b45309;stop-opacity:1' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='200' height='300' fill='url(%23grad)' rx='15'/%3E%3Ccircle cx='100' cy='150' r='75' fill='none' stroke='%23fef3c7' stroke-width='2' opacity='0.8'/%3E%3Ccircle cx='100' cy='150' r='55' fill='none' stroke='%23fef3c7' stroke-width='1' opacity='0.6'/%3E%3Cpath d='M100 100 L115 130 L145 130 L125 150 L135 180 L100 165 L65 180 L75 150 L55 130 L85 130 Z' fill='%23fef3c7' opacity='0.7'/%3E%3Ctext x='100' y='220' text-anchor='middle' font-family='serif' font-size='16' fill='%23fef3c7' opacity='0.8'%3EIpuni%3C/text%3E%3Ctext x='100' y='240' text-anchor='middle' font-family='serif' font-size='12' fill='%23fef3c7' opacity='0.6'%3ETarot%3C/text%3E%3C/svg%3E";
+
   return (
     <div className="max-w-6xl mx-auto px-4 pt-1 pb-2 relative z-10">
       <motion.div
@@ -60,9 +56,8 @@ export default function CardSelection({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.3 }}
       >
-        {shuffledDeck.map((card, index) => {
+        {displayCards.map((card, index) => {
           const isSelected = selectedCards.some(sc => sc.id === card.id);
-          const isFlipped = flippedCards.has(index);
           
           return (
             <motion.div
@@ -83,62 +78,27 @@ export default function CardSelection({
               onClick={() => !isSelected && handleCardClick(card, index)}
               style={{ perspective: '1000px' }}
             >
-              <div className="relative w-full aspect-[2/3] rounded-xl shadow-lg preserve-3d">
-                <AnimatePresence mode="wait">
-                  {!isFlipped && !isSelected ? (
-                    // Card Back
-                    <motion.div
-                      key="back"
-                      className="absolute inset-0 w-full h-full backface-hidden ghibli-card"
-                      initial={{ rotateY: 0 }}
-                      animate={{ rotateY: 0 }}
-                      exit={{ rotateY: 180 }}
-                      transition={{ duration: 0.6, ease: "easeInOut" }}
-                      style={{ transformStyle: 'preserve-3d' }}
-                    >
-                      <img
-                        src={cardBackDesign}
-                        alt="Card Back"
-                        className="w-full h-full object-cover rounded-xl"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-br from-amber-400/30 via-transparent to-amber-600/30 rounded-xl"></div>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-amber-100 text-4xl opacity-80">
-                          ✨
-                        </div>
-                      </div>
-                    </motion.div>
-                  ) : (
-                    // Card Front
-                    <motion.div
-                      key="front"
-                      className="absolute inset-0 w-full h-full backface-hidden ghibli-card"
-                      initial={{ rotateY: -180 }}
-                      animate={{ rotateY: 0 }}
-                      transition={{ duration: 0.6, ease: "easeInOut" }}
-                      style={{ transformStyle: 'preserve-3d' }}
-                    >
-                      <img
-                        src={card.imageUrl}
-                        alt={card.nameKo}
-                        className="w-full h-full object-cover rounded-xl"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
-                      {isSelected && (
-                        <motion.div
-                          className="absolute inset-0 bg-amber-400/20 border-4 border-amber-400 rounded-xl flex items-center justify-center"
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ duration: 0.3, delay: 0.3 }}
-                        >
-                          <div className="bg-amber-400 text-white rounded-full p-2 text-xl">
-                            ✓
-                          </div>
-                        </motion.div>
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+              <div className={`relative w-full aspect-[2/3] rounded-xl shadow-lg ghibli-card transition-all duration-300 ${
+                isSelected ? 'ring-4 ring-amber-400 opacity-70' : ''
+              }`}>
+                <img
+                  src={card.imageUrl}
+                  alt={card.nameKo}
+                  className="w-full h-full object-cover rounded-xl"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
+                {isSelected && (
+                  <motion.div
+                    className="absolute inset-0 bg-amber-400/20 rounded-xl flex items-center justify-center"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="bg-amber-400 text-white rounded-full p-2 text-xl">
+                      ✓
+                    </div>
+                  </motion.div>
+                )}
               </div>
             </motion.div>
           );

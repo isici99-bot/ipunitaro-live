@@ -473,6 +473,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Final Achievement**: Complete 79-card tarot deck with all real Ghibli-inspired cat images (23 Major Arcana + 14 Cups + 14 Pentacles + 14 Swords + 14 Wands + 1 Ipuni)
   - **Ultimate Status**: ALL 79 cards now use authentic artwork - NO placeholders remaining
   - **Complete Elemental System**: Users have access to all four elements - emotional (Cups), material (Pentacles), mental (Swords), and creative/passionate (Wands) guidance
+- July 15, 2025. **UI/UX IMPROVEMENTS: Simplified card selection and added daily fortune feature**
+  - **Card Selection Optimization**: Removed flip animations for instant card selection experience
+  - **9-Card Grid System**: Limited card display to 9 cards in 3x3 grid for better visual clarity and decision making
+  - **Immediate Visual Feedback**: Cards show instant selection with ring highlight and checkmark overlay
+  - **Daily Fortune Feature**: Added new single-card reading page (/daily-fortune) for quick daily guidance
+  - **Enhanced Navigation**: Added "오늘의 운세" button to welcome section with purple gradient styling
+  - **Streamlined Experience**: Users can now choose between full 4-card spread or simple daily single-card reading
+  - **Improved Accessibility**: Cleaner card selection interface without complex animations for better usability
 
 ## User Preferences
 

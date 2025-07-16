@@ -124,16 +124,27 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.3 }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button
-              onClick={() => setLocation('/gallery')}
-              variant="outline"
-              className="ghibli-button bg-white/80 text-amber-700 border-amber-300 hover:bg-amber-50 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
-            >
-              🎴 카드 갤러리 둘러보기
-            </Button>
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                onClick={() => setLocation('/daily-fortune')}
+                variant="outline"
+                className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
+              >
+                🌙 오늘의 운세
+              </Button>
+            </motion.div>
+            
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button
+                onClick={() => setLocation('/gallery')}
+                variant="outline"
+                className="ghibli-button bg-white/80 text-amber-700 border-amber-300 hover:bg-amber-50 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
+              >
+                🎴 카드 갤러리 둘러보기
+              </Button>
+            </motion.div>
           </motion.div>
         </motion.div>
       </div>
