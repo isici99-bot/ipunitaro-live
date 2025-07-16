@@ -133,15 +133,11 @@ export default function CardSelection({
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
                       {isSelected && (
                         <motion.div
-                          className="absolute inset-0 bg-amber-400/20 border-4 border-amber-400 rounded-xl flex items-center justify-center"
+                          className="absolute inset-0 bg-amber-400/20 border-4 border-amber-400 rounded-xl"
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ duration: 0.3, delay: 0.3 }}
-                        >
-                          <div className="bg-amber-400 text-white rounded-full p-2 text-xl">
-                            ✓
-                          </div>
-                        </motion.div>
+                        />
                       )}
                     </motion.div>
                   )}
