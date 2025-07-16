@@ -48,6 +48,7 @@ export default function ReadingResults({
   const renderInterpretationWithCards = (interpretation: string, cards: SelectedCard[]) => {
     const lines = interpretation.split('\n');
     const result: React.ReactNode[] = [];
+    const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
     
     // Find the start of "마음으로 전하는 메시지" section
     const messageStartIndex = lines.findIndex(line => line.trim() === '마음으로 전하는 메시지');
@@ -68,26 +69,38 @@ export default function ReadingResults({
           </div>
         );
       }
+      // Check if this line matches any position title (현재 상황, 장애물, 조언, 미래 결과)
+      else if (positions.includes(line.trim())) {
+        result.push(
+          <div key={i} className="text-center my-8">
+            <div className="ghibli-card inline-block px-8 py-4 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-300 shadow-lg">
+              <h4 className="ghibli-title text-xl font-bold text-amber-700 tracking-wide">{line.trim()}</h4>
+            </div>
+          </div>
+        );
+      }
       // Check if this line is a card name
       else if (cards.find(card => card.nameKo === line.trim())) {
         const cardMatch = cards.find(card => card.nameKo === line.trim())!;
         
         result.push(
-          <div key={i} className="flex items-center justify-center gap-4 my-6">
-            <span className="text-xl font-semibold text-amber-800">{line}</span>
-            <img 
-              src={cardMatch.imageUrl} 
-              alt={cardMatch.nameKo}
-              className="w-24 h-36 object-cover rounded border border-amber-200 shadow-sm cursor-pointer hover:scale-110 transition-transform duration-200"
-              onClick={() => handleImageClick(cardMatch)}
-            />
+          <div key={i} className="text-center my-6">
+            <div className="inline-block bg-white rounded-xl p-3 shadow-lg border border-amber-200">
+              <img 
+                src={cardMatch.imageUrl} 
+                alt={cardMatch.nameKo}
+                className="w-20 h-28 object-cover rounded-lg mx-auto mb-2 cursor-pointer hover:scale-105 transition-transform duration-200"
+                onClick={() => handleImageClick(cardMatch)}
+              />
+              <div className="text-amber-600 text-sm font-bold">{cardMatch.nameKo}</div>
+            </div>
           </div>
         );
       }
       // Regular text content
       else if (line.trim()) {
         result.push(
-          <div key={i} className="mb-3 text-amber-800 leading-relaxed">
+          <div key={i} className="mb-4 text-amber-800 leading-relaxed text-center px-4">
             {line}
           </div>
         );
