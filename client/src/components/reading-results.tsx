@@ -264,7 +264,7 @@ export default function ReadingResults({
             <div className="absolute inset-0 shimmer opacity-10"></div>
           </div>
 
-          <div className="flex justify-center items-center mt-12">
+          <div className="flex flex-col items-center mt-12 space-y-4">
             <motion.div
               whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
@@ -277,6 +277,22 @@ export default function ReadingResults({
                   🌙 새로운 모험 시작하기 🌙
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-300 to-pink-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+              </Button>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Button
+                onClick={() => window.location.href = '/gallery'}
+                variant="outline"
+                className="ghibli-button bg-white/80 text-amber-700 border-amber-300 hover:bg-amber-50 font-medium py-3 px-8 rounded-full text-base shadow-md ghibli-text"
+              >
+                🎴 카드 갤러리 둘러보기
               </Button>
             </motion.div>
           </div>

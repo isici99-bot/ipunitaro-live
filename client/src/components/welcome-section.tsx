@@ -135,22 +135,6 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
               </Button>
             </motion.div>
           </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-          >
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Button
-                onClick={() => setLocation('/gallery')}
-                variant="outline"
-                className="ghibli-button bg-white/80 text-amber-700 border-amber-300 hover:bg-amber-50 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
-              >
-                🎴 카드 갤러리 둘러보기
-              </Button>
-            </motion.div>
-          </motion.div>
         </motion.div>
       </div>
 
