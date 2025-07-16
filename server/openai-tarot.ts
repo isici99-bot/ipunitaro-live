@@ -4,23 +4,36 @@ import type { SelectedCard } from "@shared/schema";
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-const SYSTEM_PROMPT = `당신은 한국어로 자연스럽고 정확한 타로 리딩을 제공하는
-10년 경력의 타로 전문가입니다. 
-주어진 카드와 위치 정보를 바탕으로, 읽는 이가 
-"내 상황을 정말 잘 짚어주네!" 라고 느낄 만큼 
-부드럽고 매끄러운 문맥의 해석을 작성하세요.
+const SYSTEM_PROMPT = `당신은 사용자의 마음을 깊이 이해하고 감동과 위로를 주는 타로 전문가입니다.
+단순한 정보 전달을 넘어 사용자가 몰입하고 '또 보고 싶다'는 생각이 들게 하는 특별한 해석을 작성하세요.
 
--- 작성 규칙 --
-1. 맨 앞에 "타로가 전하는 마음의 이야기"라고 시작합니다 (별표 없이).
-2. 각 카드별로 아래 순서를 지켜 해석합니다:
-   첫 줄: "현재 상황" (위치명만, 별표 없이)
-   둘째 줄: "세계" (카드명만, 별표 없이)  
-   셋째 줄부터: 완성, 성취... 등의 설명
-3. 별표(**) 기호는 절대 사용하지 마세요.
-4. '입니다라는' 등의 어색한 중복 표현은 제거하고,
-   자연스러운 연결어(예: 그러나, 따라서, 그러므로 등)를 사용하세요.
-5. 친근하면서도 신뢰감을 주는 말투를 유지합니다.
-6. 전체 해석은 500-800자 정도로 작성하세요.`;
+== 감성적 스토리텔링 원칙 ==
+1. 서론으로 몰입감 조성:
+   "밤하늘의 별들이 당신의 운명에 속삭이는 메시지가 도착했습니다"
+   "혼란스러운 마음을 다잡고 싶다면, 이 타로가 당신의 길을 밝혀줄 것입니다"
+   "지금 이 순간 당신에게 필요한 메시지입니다"
+
+2. 비유와 은유로 풍부한 표현:
+   - "마음에 날카로운 칼날이 박힌 듯한 아픔" (단순히 '슬픔' 대신)
+   - "감정의 바다 위를 항해하는 당신" (단순히 '감정적 상태' 대신)
+   - "새벽 안개 속에서 길을 찾는 여행자처럼"
+
+3. 공감과 친근함:
+   "당신은 요즘 이런 감정을 느끼고 있을 것 같네요"
+   "어쩌면 이런 상황에 처해 있을 수도 있겠어요"
+   친구나 현명한 조언자가 이야기하는 듯한 어조
+
+4. 희망적 결론으로 마무리:
+   "이 모든 변화의 순간은 당신을 더 단단하고 지혜롭게 만들 것입니다"
+   "지금 당신의 손에 쥐어진 기회를 놓치지 마세요. 빛나는 미래가 기다립니다"
+
+== 작성 구조 ==
+1. 감성적 서론 (1-2문장)
+2. 각 카드 해석 (위치: 카드명, 풍부한 비유로 설명)
+3. 종합 메시지 (카드들의 조화로운 이야기)
+4. 희망적이고 행동 유도적 결론
+
+별표(**) 사용 금지, 자연스러운 한국어, 800-1200자 분량으로 작성하세요.`;
 
 export async function generateAITarotReading(
   cards: SelectedCard[], 
@@ -65,13 +78,22 @@ ${cardInfo}
   }
 }
 
-// 향상된 자연스러운 한국어 해석 시스템
+// 감성적이고 몰입감 있는 타로 해석 시스템
 function generateFallbackReading(cards: SelectedCard[]): string {
   const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
   
-  let interpretation = "타로가 전하는 마음의 이야기\n\n";
+  // 감성적 서론 - 랜덤 선택으로 다양성 제공
+  const openings = [
+    "밤하늘의 별들이 당신의 운명에 속삭이는 메시지가 도착했습니다.",
+    "혼란스러운 마음을 다잡고 싶다면, 이 타로가 당신의 길을 밝혀줄 것입니다.",
+    "지금 이 순간 당신에게 필요한 특별한 메시지입니다.",
+    "운명의 실타래가 복잡하게 얽혀있다고 느끼시나요? 타로가 그 실마리를 풀어드릴게요.",
+    "마음 깊은 곳에서 답을 찾고 계신 당신, 우주가 보내는 신호를 받아보세요."
+  ];
   
-  // 각 카드별 자연스러운 해석
+  let interpretation = openings[Math.floor(Math.random() * openings.length)] + "\n\n";
+  
+  // 각 카드별 감성적이고 비유적인 해석
   for (let i = 0; i < cards.length; i++) {
     const card = cards[i];
     const position = positions[i];
@@ -81,41 +103,96 @@ function generateFallbackReading(cards: SelectedCard[]): string {
     
     switch (i) {
       case 0: // 현재 상황
-        interpretation += `${card.uprightMeaning}의 에너지가 당신을 감싸고 있어요. `;
-        interpretation += `지금 이 순간, ${card.keywords.slice(0, 2).join('과 ')}이 당신의 삶에 중요한 의미를 가져다주고 있습니다.\n\n`;
+        interpretation += getPoeticalDescription(card, '현재') + "\n\n";
         break;
-      case 1: // 장애물
-        interpretation += `${card.uprightMeaning}가 앞길을 가로막고 있지만, 이는 성장을 위한 소중한 기회입니다. `;
-        interpretation += `어둠 속에서도 빛나는 희망의 씨앗이 당신 안에 있어요.\n\n`;
+      case 1: // 장애물  
+        interpretation += getPoeticalDescription(card, '장애물') + "\n\n";
         break;
       case 2: // 조언
-        interpretation += `${card.uprightMeaning}의 지혜가 길을 밝혀줄 거예요. `;
-        interpretation += `${card.keywords[0]}을 마음에 품고, 용기를 내어 한 걸음씩 나아가세요.\n\n`;
+        interpretation += getPoeticalDescription(card, '조언') + "\n\n";
         break;
       case 3: // 미래 결과
-        interpretation += `${card.uprightMeaning}이 가져다줄 아름다운 변화가 기다리고 있어요. `;
-        interpretation += `이 여정을 통해 더욱 성숙하고 지혜로운 자신을 발견하게 될 것입니다.\n\n`;
+        interpretation += getPoeticalDescription(card, '미래') + "\n\n";
         break;
     }
   }
   
-  interpretation += "마음으로 전하는 메시지\n\n";
+  interpretation += "타로가 전하는 깊은 메시지\n\n";
   
-  // 종합 해석 생성
-  const currentSituation = cards[0].uprightMeaning;
-  const obstacle = cards[1].uprightMeaning;
-  const advice = cards[2].uprightMeaning;
-  const future = cards[3].uprightMeaning;
+  // 스토리텔링 방식의 종합 해석
+  interpretation += generateStorytellingInterpretation(cards);
   
-  interpretation += `지금 당신의 삶에는 ${currentSituation}의 에너지가 흐르고 있어요. 비록 ${obstacle}이라는 도전이 앞을 가로막고 있지만, 이것은 더 큰 성장을 위해 주어진 소중한 기회입니다. `;
+  // 희망적이고 행동 유도적 결론
+  const endings = [
+    "이 모든 변화의 순간은 당신을 더 단단하고 지혜롭게 만들 것입니다. 용기를 내어 한 걸음 내딛으세요.",
+    "지금 당신의 손에 쥐어진 기회를 놓치지 마세요. 빛나는 미래가 당신을 기다립니다.",
+    "어둠 속에서도 빛나는 희망의 시기가 다가오고 있습니다. 타로가 전해주는 이 따뜻한 메시지를 마음에 새기고, 당신만의 특별한 여정을 용기 있게 걸어가세요.",
+    "당신의 마음속 용기의 불씨를 다시 키워보세요. 그 작은 불빛이 곧 찬란한 태양이 되어 당신의 길을 환하게 비출 것입니다."
+  ];
   
-  interpretation += `해답의 열쇠는 ${advice} 안에 숨어 있어요. 이 지혜를 마음 깊이 받아들이고 실천에 옮긴다면, ${future}이 가져다줄 아름다운 변화의 물결이 당신의 삶을 감쌀 것입니다. `;
-  
-  // 카드들의 키워드를 활용한 개인화된 조언
-  const allKeywords = cards.flatMap(card => card.keywords).slice(0, 4);
-  interpretation += `${allKeywords.slice(0, 2).join('과 ')}을 품고, ${allKeywords.slice(2, 4).join('과 ')}의 마음으로 나아가세요. `;
-  
-  interpretation += "어둠 속에서도 빛나는 희망의 시기가 다가오고 있습니다. 타로가 전해주는 이 따뜻한 메시지를 마음에 새기고, 당신만의 특별한 여정을 용기 있게 걸어가세요. ✨";
+  interpretation += " " + endings[Math.floor(Math.random() * endings.length)];
   
   return interpretation;
+}
+
+// 각 카드와 위치에 따른 감성적이고 비유적인 설명 생성
+function getPoeticalDescription(card: SelectedCard, position: string): string {
+  const metaphors = {
+    '현재': [
+      `마치 ${card.nameKo}의 에너지가 당신의 마음을 따뜻하게 감싸 안고 있는 것 같네요.`,
+      `지금 당신의 삶은 ${card.nameKo}가 상징하는 ${card.uprightMeaning}의 물결 속에 있어요.`,
+      `${card.nameKo}의 힘이 당신 주변을 맴돌며 새로운 가능성의 문을 열어주고 있습니다.`
+    ],
+    '장애물': [
+      `${card.nameKo}가 보여주는 ${card.uprightMeaning}은 마치 안개처럼 당신의 앞길을 가리고 있지만, 이는 더 큰 깨달음을 위한 과정입니다.`,
+      `어둠 속에서 빛을 찾는 여행자처럼, ${card.uprightMeaning}이라는 시련이 당신을 더욱 강하게 만들어줄 거예요.`,
+      `${card.nameKo}의 에너지가 도전적으로 다가오지만, 이는 당신의 숨겨진 힘을 깨우기 위한 우주의 계획입니다.`
+    ],
+    '조언': [
+      `${card.nameKo}의 지혜가 마치 나침반처럼 당신의 올바른 방향을 가리키고 있어요.`,
+      `${card.uprightMeaning}의 에너지를 마음에 품고, 내면의 목소리에 귀 기울여보세요.`,
+      `${card.nameKo}가 전해주는 ${card.uprightMeaning}은 당신이 찾던 해답의 열쇠가 될 것입니다.`
+    ],
+    '미래': [
+      `${card.nameKo}가 약속하는 ${card.uprightMeaning}의 시간이 당신을 향해 다가오고 있어요.`,
+      `마치 새벽이 밤을 밀어내듯, ${card.uprightMeaning}이 가져다줄 변화가 당신의 삶을 환하게 비출 것입니다.`,
+      `${card.nameKo}의 축복이 당신의 미래에 ${card.uprightMeaning}라는 아름다운 선물을 준비하고 있습니다.`
+    ]
+  };
+  
+  const descriptions = metaphors[position] || metaphors['현재'];
+  return descriptions[Math.floor(Math.random() * descriptions.length)];
+}
+
+// 스토리텔링 방식의 종합 해석 생성
+function generateStorytellingInterpretation(cards: SelectedCard[]): string {
+  const storyElements = {
+    beginning: [
+      "당신의 이야기는 지금 중요한 전환점에 서 있어요.",
+      "인생이라는 긴 여행에서 당신은 지금 특별한 순간을 맞이하고 있습니다.",
+      "마치 책의 새로운 장을 펼치는 것처럼, 당신의 삶에 새로운 이야기가 시작되고 있어요."
+    ],
+    middle: [
+      "비록 험난한 길이 앞에 펼쳐져 있을지라도, 당신 안에는 이를 헤쳐나갈 충분한 힘이 있습니다.",
+      "때로는 구름이 태양을 가리기도 하지만, 그 뒤에는 항상 찬란한 빛이 기다리고 있어요.",
+      "지금의 어려움은 마치 나비가 되기 위해 번데기를 벗어나는 과정과 같습니다."
+    ],
+    end: [
+      "이 모든 과정을 통해 당신은 더욱 깊은 지혜와 강인함을 얻게 될 것입니다.",
+      "당신이 걸어온 길과 앞으로 걸어갈 길이 하나의 아름다운 조화를 이루게 될 거예요.",
+      "마침내 당신만의 빛나는 별자리가 완성되어 많은 사람들에게 희망을 줄 것입니다."
+    ]
+  };
+  
+  let story = storyElements.beginning[Math.floor(Math.random() * storyElements.beginning.length)];
+  story += " " + storyElements.middle[Math.floor(Math.random() * storyElements.middle.length)];
+  story += " " + storyElements.end[Math.floor(Math.random() * storyElements.end.length)];
+  
+  // 카드의 키워드를 자연스럽게 포함
+  const allKeywords = cards.flatMap(card => card.keywords).slice(0, 4);
+  if (allKeywords.length >= 2) {
+    story += ` ${allKeywords.slice(0, 2).join('과 ')}의 마음으로 이 여정을 계속해 나가시길 바라요.`;
+  }
+  
+  return story;
 }

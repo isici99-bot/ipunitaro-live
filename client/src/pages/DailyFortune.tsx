@@ -1,9 +1,49 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { TAROT_CARDS, generateRandomPosition, getCardInterpretation } from "@/lib/tarot-cards";
+import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
 import ImageModal from "@/components/image-modal";
+
+// 감성적이고 몰입감 있는 오늘의 운세 메시지 생성
+function generateDailyFortuneMessage(card: TarotCard, position: 'upright' | 'reversed'): string {
+  const openings = [
+    "오늘 하루를 위한 특별한 메시지가 도착했어요.",
+    "새로운 하루의 시작, 우주가 당신에게 보내는 신호입니다.",
+    "오늘 당신의 마음에 필요한 따뜻한 이야기예요.",
+    "하루를 밝혀줄 소중한 메시지를 받아보세요.",
+    "오늘의 에너지가 당신에게 속삭이는 말씀입니다."
+  ];
+
+  const metaphors = [
+    `마치 ${card.nameKo}의 빛이 당신의 하루를 환하게 비추고 있는 것 같아요.`,
+    `${card.nameKo}가 가진 특별한 에너지가 오늘 하루 동안 당신을 보호해줄 거예요.`,
+    `오늘은 ${card.nameKo}의 지혜가 당신의 걸음걸음을 인도할 날입니다.`,
+    `${card.nameKo}의 축복이 당신의 하루에 새로운 가능성을 열어줄 것 같네요.`
+  ];
+
+  const advice = [
+    "마음을 열고 새로운 기회들을 받아들여보세요.",
+    "내면의 목소리에 귀 기울이며 하루를 보내시길 바라요.",
+    "작은 순간들 속에서도 특별한 의미를 찾아보세요.",
+    "긍정적인 에너지로 하루를 시작해보시는 건 어떨까요?",
+    "오늘 만나는 모든 순간들이 당신에게 선물이 될 거예요."
+  ];
+
+  const closings = [
+    "오늘 하루도 당신답게, 아름답게 빛나세요. ✨",
+    "당신의 하루가 따뜻한 미소로 가득하길 바라요. 🌸",
+    "작은 행복들이 당신을 찾아갈 특별한 하루가 될 것 같아요. 🌟",
+    "오늘도 당신만의 빛깔로 세상을 물들여보세요. 🎋"
+  ];
+
+  const opening = openings[Math.floor(Math.random() * openings.length)];
+  const metaphor = metaphors[Math.floor(Math.random() * metaphors.length)];
+  const dailyAdvice = advice[Math.floor(Math.random() * advice.length)];
+  const closing = closings[Math.floor(Math.random() * closings.length)];
+
+  return `${opening}\n\n${metaphor}\n\n${dailyAdvice}\n\n${closing}`;
+}
 
 export function DailyFortune() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
@@ -133,12 +173,16 @@ export function DailyFortune() {
                   🌸 오늘의 메시지 🌸
                 </h3>
                 <div className="ghibli-text text-amber-700 text-lg leading-relaxed space-y-4">
-                  <p className="text-center text-xl font-semibold">
+                  <p className="text-center text-xl font-semibold mb-4">
                     {cardPosition === 'upright' ? selectedCard.uprightMeaning : selectedCard.reversedMeaning}
                   </p>
-                  <p className="text-center">
-                    {getCardInterpretation(selectedCard, cardPosition)}
-                  </p>
+                  <div className="space-y-3">
+                    {generateDailyFortuneMessage(selectedCard, cardPosition).split('\n').map((line, index) => (
+                      <p key={index} className="text-center leading-relaxed">
+                        {line}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             )}
