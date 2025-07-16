@@ -62,10 +62,26 @@ export default function ReadingResults({
       // Check if this line is the "마음으로 전하는 메시지" header
       if (line.trim() === '마음으로 전하는 메시지') {
         result.push(
-          <div key={i} className="text-center my-8 pt-6">
-            <h4 className="text-2xl font-bold text-amber-900 ghibli-title">
-              {line}
-            </h4>
+          <div key={i} className="text-center my-10 pt-8">
+            <div className="ghibli-card inline-block px-10 py-5 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 border-2 border-purple-300 shadow-xl">
+              <h3 className="ghibli-title text-2xl font-bold text-purple-700 tracking-wide">
+                ✨ {line} ✨
+              </h3>
+            </div>
+          </div>
+        );
+      }
+      // Check if this line contains important section headers
+      else if (line.trim().includes('타로가 전하는') || line.trim().includes('깊은 메세지') || line.trim().includes('깊은 메시지') ||
+               line.trim().includes('종합 해석') || line.trim().includes('전체적인 흐름') || line.trim().includes('마지막 조언') ||
+               line.trim().includes('당신에게 전하는') || line.trim().includes('카드들이 말하는')) {
+        result.push(
+          <div key={i} className="text-center my-10 pt-8">
+            <div className="ghibli-card inline-block px-10 py-5 rounded-full bg-gradient-to-r from-emerald-100 to-teal-100 border-2 border-emerald-300 shadow-xl">
+              <h3 className="ghibli-title text-2xl font-bold text-emerald-700 tracking-wide">
+                🌟 {line.trim()} 🌟
+              </h3>
+            </div>
           </div>
         );
       }
@@ -99,8 +115,17 @@ export default function ReadingResults({
       }
       // Regular text content
       else if (line.trim()) {
+        // Check if this line contains important keywords for emphasis
+        const isImportantLine = line.includes('당신의') || line.includes('미래') || line.includes('운명') || 
+                               line.includes('사랑') || line.includes('성공') || line.includes('희망') ||
+                               line.includes('축복') || line.includes('기회');
+        
         result.push(
-          <div key={i} className="mb-4 text-amber-800 leading-relaxed text-center px-4">
+          <div key={i} className={`mb-4 leading-relaxed text-center px-4 ${
+            isImportantLine 
+              ? 'text-amber-900 text-lg font-semibold ghibli-title' 
+              : 'text-amber-800 text-base'
+          }`}>
             {line}
           </div>
         );
