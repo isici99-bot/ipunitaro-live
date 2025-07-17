@@ -554,6 +554,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Card Optimization**: Reduced padding and font sizes for compact yet readable package cards
   - **Responsive Design**: 1 column (mobile) → 2 columns (small) → 3 columns (medium+) for optimal viewing
   - **User Experience**: All 9 packages now visible in organized grid format for easier comparison
+- July 17, 2025. **FREE TRIAL EXPANSION: Increased daily free readings from 1 to 3**
+  - **Enhanced Free Access**: Updated free trial from 1 to 3 daily readings for better user experience
+  - **Subscription Hook Update**: Modified useSubscription.ts to reflect new daily limits
+  - **User Onboarding**: Improved trial experience allowing users to properly test the service
+  - **Market Positioning**: More competitive free tier to attract and retain users before conversion
 - July 17, 2025. **ADDED ONE-TIME PAYMENT OPTION AND FINAL TESTING**
   - **One-time Payment**: Added ₩900 one-time payment option for single tarot reading access
   - **4-tier Pricing**: Free trial (3 daily) → ₩900 (1 reading) → ₩9,900/₩19,900/₩39,900 monthly subscriptions
