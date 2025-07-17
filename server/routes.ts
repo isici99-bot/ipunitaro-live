@@ -39,6 +39,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         amount: Math.round(amount * 100), // 센트 단위로 변환
         currency: "krw",
         payment_method_types: ['card'],
+        automatic_payment_methods: {
+          enabled: true,
+          allow_redirects: 'always'
+        },
         metadata: {
           tier: tier,
           service: type === 'onetime' ? 'tarot_onetime' : 'tarot_subscription',

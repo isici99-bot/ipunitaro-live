@@ -72,7 +72,18 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      <PaymentElement />
+      <PaymentElement 
+        options={{
+          layout: 'tabs',
+          defaultValues: {
+            billingDetails: {
+              address: {
+                country: 'KR'
+              }
+            }
+          }
+        }}
+      />
       <motion.button
         type="submit"
         disabled={!stripe || isProcessing}
@@ -167,6 +178,7 @@ export default function Checkout() {
 
           <Elements stripe={stripePromise} options={{ 
             clientSecret,
+            locale: 'ko',
             appearance: {
               theme: 'flat',
               variables: {
