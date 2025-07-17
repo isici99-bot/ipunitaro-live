@@ -110,6 +110,8 @@ export const useSubscription = () => {
         return { hasAccess: true, sections: ['major', 'cups', 'pentacles', 'swords', 'wands'], viewLimit: 'unlimited' };
       case '30': // 30회 - 메이저 + 마이너 무제한
         return { hasAccess: true, sections: ['major', 'cups', 'pentacles', 'swords', 'wands'], viewLimit: 'unlimited' };
+      case '100': // 100회 - 메이저 + 마이너 무제한
+        return { hasAccess: true, sections: ['major', 'cups', 'pentacles', 'swords', 'wands'], viewLimit: 'unlimited' };
       default:
         return { hasAccess: false, sections: [] };
     }

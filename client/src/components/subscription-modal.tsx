@@ -12,6 +12,7 @@ interface PricingTier {
   price: number;
   features: string[];
   popular?: boolean;
+  bestValue?: boolean;
   color: string;
 }
 
@@ -103,6 +104,19 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
         '메이저+마이너 무제한',
         '60일 이용 가능'
       ]
+    },
+    {
+      id: 'package100',
+      name: '100회 패키지',
+      price: 30000,
+      color: 'from-purple-200 to-pink-200',
+      bestValue: true,
+      features: [
+        '타로 리딩 100회',
+        '회당 ₩300',
+        '메이저+마이너 무제한',
+        '120일 이용 가능'
+      ]
     }
   ];
 
@@ -166,15 +180,22 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                   <motion.div
                     key={tier.id}
                     className={`relative ghibli-card bg-gradient-to-br ${tier.color} border-2 ${
-                      tier.popular ? 'border-purple-300 scale-105' : 'border-amber-200'
+                      tier.popular ? 'border-purple-300 scale-105' : tier.bestValue ? 'border-pink-300 scale-105' : 'border-amber-200'
                     } rounded-xl p-6 text-center`}
-                    whileHover={{ scale: tier.popular ? 1.08 : 1.05, y: -5 }}
+                    whileHover={{ scale: tier.popular || tier.bestValue ? 1.08 : 1.05, y: -5 }}
                     transition={{ duration: 0.2 }}
                   >
                     {tier.popular && (
                       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                         <span className="bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-bold">
                           인기 1위 🔥
+                        </span>
+                      </div>
+                    )}
+                    {tier.bestValue && (
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span className="bg-pink-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                          최고가성비 💎
                         </span>
                       </div>
                     )}
@@ -203,6 +224,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                       className={`w-full ghibli-button py-3 rounded-full font-bold text-white transition-all duration-300 ${
                         tier.popular
                           ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-lg'
+                          : tier.bestValue
+                          ? 'bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-lg'
                           : 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600'
                       }`}
                     >
