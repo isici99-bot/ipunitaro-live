@@ -14,22 +14,30 @@ export const useSubscription = () => {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   useEffect(() => {
-    // localStorage에서 구독 정보 로드
-    const savedSubscription = localStorage.getItem('subscription');
-    if (savedSubscription) {
-      const parsed = JSON.parse(savedSubscription);
-      setSubscription({
-        ...parsed,
-        expiresAt: parsed.expiresAt ? new Date(parsed.expiresAt) : null
-      });
-    }
-
     // 일일 사용량 초기화 (매일 자정)
     const lastReset = localStorage.getItem('lastReadingReset');
     const today = new Date().toDateString();
     if (lastReset !== today) {
-      setSubscription(prev => ({ ...prev, dailyReadingsUsed: 0 }));
+      // 새로운 날이므로 무료 사용자 초기화
+      const defaultSubscription = {
+        dailyReadingsUsed: 0,
+        maxDailyReadings: 1
+      };
+      setSubscription(defaultSubscription);
+      localStorage.setItem('subscription', JSON.stringify(defaultSubscription));
       localStorage.setItem('lastReadingReset', today);
+    } else {
+      // 저장된 구독 정보 로드
+      const savedSubscription = localStorage.getItem('subscription');
+      if (savedSubscription) {
+        const parsed = JSON.parse(savedSubscription);
+        // 최대 읽기 횟수가 1이 아닌 경우 수정
+        if (parsed.maxDailyReadings !== 1) {
+          parsed.maxDailyReadings = 1;
+          localStorage.setItem('subscription', JSON.stringify(parsed));
+        }
+        setSubscription(parsed);
+      }
     }
   }, []);
 
