@@ -154,7 +154,7 @@ export default function ReadingResults({
   };
 
   useEffect(() => {
-    if (selectedCards.length === 4) {
+    if (selectedCards.length >= 3) {
       setRevealedCards([]);
       setIsRevealing(true);
       
@@ -162,7 +162,7 @@ export default function ReadingResults({
       selectedCards.forEach((_, index) => {
         setTimeout(() => {
           setRevealedCards(prev => [...prev, index]);
-          if (index === 3) {
+          if (index === selectedCards.length - 1) {
             setIsRevealing(false);
           }
         }, (index + 1) * 800);
@@ -188,16 +188,27 @@ export default function ReadingResults({
         </div>
       </motion.div>
 
-      {/* 4-Card Spread Layout */}
+      {/* Variable Card Spread Layout */}
       <motion.div 
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 max-w-7xl mx-auto"
+        className={`grid gap-6 mb-16 max-w-7xl mx-auto ${
+          selectedCards.length === 3 ? 'grid-cols-1 md:grid-cols-3' :
+          selectedCards.length === 5 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-5' :
+          selectedCards.length === 7 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7' :
+          'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
+        }`}
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
-        {selectedCards.slice(0, 4).map((card, index) => {
+        {selectedCards.map((card, index) => {
           const isRevealed = revealedCards.includes(index);
-          const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+          const getPositions = (cardCount: number) => {
+            if (cardCount === 3) return ['현재 상황', '장애물', '조언'];
+            if (cardCount === 5) return ['현재 상황', '장애물', '조언', '미래 결과', '추가 통찰'];
+            if (cardCount === 7) return ['현재 상황', '장애물', '조언', '미래 결과', '숨겨진 영향', '행동 지침', '최종 결과'];
+            return ['현재 상황', '장애물', '조언', '미래 결과'];
+          };
+          const positions = getPositions(selectedCards.length);
           
           return (
             <motion.div

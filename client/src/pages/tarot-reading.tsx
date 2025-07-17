@@ -147,7 +147,7 @@ export default function TarotReading() {
     // Try to generate AI interpretation first
     try {
       const aiResult = await aiInterpretationMutation.mutateAsync({
-        cards: selectedCards.slice(0, 4),
+        cards: selectedCards,
         userQuestion: userQuestion || undefined,
         situation: situation
       });
