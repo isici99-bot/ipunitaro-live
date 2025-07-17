@@ -182,21 +182,7 @@ export function CardGallery() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
-      <div className="max-w-7xl mx-auto px-4">
-        {/* 패키지 등급 표시 */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-4"
-        >
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full">
-            <span className="text-purple-600 font-bold text-sm">
-              {galleryAccess.sections.includes('major') ? '💎 프리미엄 패키지' : '🔹 베이직 패키지'} • 
-              {galleryAccess.sections.length}개 섹션 이용 가능
-            </span>
-          </div>
-        </motion.div>
-        
+      <div className="max-w-7xl mx-auto px-4">        
         {/* 헤더 */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
