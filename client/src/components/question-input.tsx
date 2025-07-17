@@ -14,6 +14,7 @@ const situations = [
   { id: 'money', label: '금전/재물', icon: '💰' },
   { id: 'relationships', label: '가족/인간관계', icon: '👥' },
   { id: 'growth', label: '학업/성장', icon: '📚' },
+  { id: 'dreams', label: '꿈/영감', icon: '🌟' },
   { id: 'general', label: '일반운세', icon: '🔮' }
 ];
 

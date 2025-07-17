@@ -538,6 +538,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Production Ready**: Clean, optimized codebase ready for deployment
   - **File Structure**: Organized project structure with proper documentation and clean code
   - **Performance**: Optimized for production with minimal logging and efficient error handling
+- July 17, 2025. **ENHANCED SITUATION CATEGORIES: Added 8th category for complete user coverage**
+  - **New Category Addition**: Added "꿈/영감" (Dreams/Inspiration) category with 🌟 icon
+  - **Expanded User Options**: Now supports 8 comprehensive life categories for tarot readings
+  - **Complete Coverage**: Enhanced situation selection from 7 to 8 categories covering all major life areas
+  - **User Experience**: Improved accessibility to diverse reading types and spiritual guidance areas
 - July 17, 2025. **ADDED ONE-TIME PAYMENT OPTION AND FINAL TESTING**
   - **One-time Payment**: Added ₩900 one-time payment option for single tarot reading access
   - **4-tier Pricing**: Free trial (3 daily) → ₩900 (1 reading) → ₩9,900/₩19,900/₩39,900 monthly subscriptions
