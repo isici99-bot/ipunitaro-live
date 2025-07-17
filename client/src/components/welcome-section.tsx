@@ -102,7 +102,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           transition={{ duration: 0.8, delay: 0.9 }}
         >
           따뜻한 바람이 불어오는 언덕에서, 신비로운 타로카드들이 당신을 기다리고 있어요.
-          현재 상황, 장애물, 조언, 그리고 미래의 결과를 함께 확인해보세요.
+          구독 등급에 따라 3장, 5장, 또는 7장의 카드로 더 깊은 인사이트를 얻어보세요.
         </motion.p>
 
         <motion.div

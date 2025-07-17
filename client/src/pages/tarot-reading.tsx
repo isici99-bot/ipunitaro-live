@@ -155,7 +155,7 @@ export default function TarotReading() {
       // Set AI interpretation for display
       setAiInterpretation(aiResult.interpretation);
     } catch (error) {
-      console.error("AI 해석 생성 실패:", error);
+      // AI 해석 생성 실패 시 기본 해석 사용
       toast({
         title: "해석 생성 실패",
         description: "기본 해석을 사용합니다.",
