@@ -24,7 +24,13 @@ export function CardGallery() {
   // 디버깅용 로그
   const packageType = localStorage.getItem('packageType') || '';
   const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
-  console.log('Gallery Access Debug:', { packageType, packageUsage, hasAccess: hasPackageAccess() });
+  const galleryAccessData = getGalleryAccess();
+  console.log('Gallery Access Debug:', { 
+    packageType, 
+    packageUsage, 
+    hasAccess: hasPackageAccess(),
+    galleryAccess: galleryAccessData
+  });
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");

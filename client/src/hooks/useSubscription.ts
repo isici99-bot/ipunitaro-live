@@ -96,8 +96,11 @@ export const useSubscription = () => {
     // 패키지 사용권이 없고 패키지 타입도 없으면 접근 불가
     if (packageUsage === 0 && packageType === '') return { hasAccess: false, sections: [] };
     
+    // packageType에서 숫자 추출 (package3 -> 3)
+    const packageNumber = packageType.replace('package', '');
+    
     // 패키지별 갤러리 접근 권한
-    switch (packageType) {
+    switch (packageNumber) {
       case '1': // 1회 - 마이너 카드 중 1개 슈트
         return { hasAccess: true, sections: ['cups'] };
       case '3': // 3회 - 마이너 카드 중 2개 슈트
