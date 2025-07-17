@@ -109,21 +109,21 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
     <div className="text-center py-16 px-4 relative z-10">
       <div className="max-w-4xl mx-auto">
         <motion.h1 
-          className="ghibli-title text-5xl md:text-7xl font-bold mb-4 text-amber-700 glow-pulse"
+          className="ghibli-title text-3xl md:text-5xl lg:text-7xl font-bold mb-4 text-amber-700 glow-pulse"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
-          Ipuni's Tarot World
+          ✨ 이푸니의 타로 월드 ✨
         </motion.h1>
         
         <motion.h2 
-          className="ghibli-text text-xl md:text-2xl text-amber-600 mb-6 font-medium"
+          className="ghibli-text text-lg md:text-xl lg:text-2xl text-amber-600 mb-6 font-medium"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          마법 같은 카드로 알아보는 당신의 이야기
+          마법 같은 고양이 타로의 세계에 접속하는 것을 환영합니다
         </motion.h2>
         
         {/* Random Tarot Card Display */}
@@ -148,13 +148,12 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
         </motion.div>
         
         <motion.p 
-          className="ghibli-text text-amber-700/80 mb-8 max-w-2xl mx-auto leading-relaxed text-lg"
+          className="ghibli-text text-amber-700/80 mb-8 max-w-2xl mx-auto leading-relaxed text-sm md:text-base lg:text-lg"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.9 }}
         >
-          따뜻한 바람이 불어오는 언덕에서, 신비로운 타로카드들이 당신을 기다리고 있어요.
-          4장의 카드로 현재 상황부터 미래 결과까지 완벽한 인사이트를 얻어보세요.
+          따뜻한 바람이 불어오는 곳에서, 신비로운 타로카드들이 당신을 기다리고 있습니다. 4장의 카드로 현재 상황부터 미래 결과까지 완벽한 인사이트를 얻어보세요.
         </motion.p>
 
         <motion.div
@@ -182,7 +181,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           >
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button
-                onClick={() => setLocation('/daily-fortune')}
+                onClick={onStartReading}
                 variant="outline"
                 className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
               >

@@ -559,6 +559,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Subscription Hook**: Updated useSubscription.ts to maintain original 1-reading limit
   - **Monetization Strategy**: Maintained restrictive free tier to encourage package purchases
   - **User Flow**: Single daily reading drives users toward paid packages for continued usage
+- July 17, 2025. **DEPLOYMENT FIXES: Mobile layout and text improvements**
+  - **Branding Fix**: Changed title from "Ipuni's Tarot World" to "이푸니의 타로 월드" for Korean users
+  - **Mobile Layout**: Improved responsive typography with proper text scaling for mobile devices
+  - **Text Corrections**: Fixed awkward Korean expressions and improved natural language flow
+  - **Button Functionality**: Removed non-existent daily-fortune page link and redirected to main reading
+  - **User Experience**: Enhanced mobile responsiveness with proper font sizes and layout adjustments
 - July 17, 2025. **ADDED ONE-TIME PAYMENT OPTION AND FINAL TESTING**
   - **One-time Payment**: Added ₩900 one-time payment option for single tarot reading access
   - **4-tier Pricing**: Free trial (3 daily) → ₩900 (1 reading) → ₩9,900/₩19,900/₩39,900 monthly subscriptions
