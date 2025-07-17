@@ -530,6 +530,16 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Final Backup**: Created final-clean-backup with polished, production-ready codebase
   - **Quality Assurance**: Complete app functionality verified across all subscription tiers
   - **Deployment Ready**: Clean, professional codebase ready for production deployment
+- July 17, 2025. **ADDED ONE-TIME PAYMENT OPTION AND FINAL TESTING**
+  - **One-time Payment**: Added ₩900 one-time payment option for single tarot reading access
+  - **4-tier Pricing**: Free trial (3 daily) → ₩900 (1 reading) → ₩9,900/₩19,900/₩39,900 monthly subscriptions
+  - **Payment Processing**: Enhanced Stripe integration to handle both one-time and subscription payments
+  - **Usage Tracking**: Implemented separate tracking for one-time usage vs subscription benefits
+  - **Realistic Service Limits**: Removed impossible real-time consultation services from VIP tier
+  - **Card Selection Fix**: Resolved card click navigation issue by removing setTimeout delay
+  - **AI Fallback System**: Confirmed OpenAI quota exceeded fallback to basic interpretations works properly
+  - **Final Testing**: Verified complete functionality including card selection, interpretation generation, and payment flow
+  - **Production Ready**: Fully automated tarot service ready for deployment and revenue generation
 
 ## User Preferences
 
