@@ -171,6 +171,7 @@ export default function Checkout() {
                 <span className="bg-white px-2 py-1 rounded text-gray-700">신용카드/체크카드</span>
                 <span className="bg-gray-100 px-2 py-1 rounded text-gray-500">카카오페이 (실제 서비스 시)</span>
                 <span className="bg-gray-100 px-2 py-1 rounded text-gray-500">네이버페이 (실제 서비스 시)</span>
+                <span className="bg-gray-100 px-2 py-1 rounded text-gray-500">토스페이 (실제 서비스 시)</span>
               </div>
               <p className="text-xs text-gray-500 mt-2">* 현재 테스트 환경에서는 카드 결제만 가능합니다</p>
             </div>
