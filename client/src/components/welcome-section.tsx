@@ -123,7 +123,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          마법 같은 고양이 타로의 세계에 접속하는 것을 환영합니다
+          마법같은 고양이 타로의 세계에 오신것을 환영합니다
         </motion.h2>
         
         {/* Random Tarot Card Display */}
