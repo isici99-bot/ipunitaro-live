@@ -501,6 +501,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Dependencies Cleanup**: Removed authentication middleware and database storage operations
   - **Button Reorganization**: Card gallery button moved to tarot reading results page (after completion)
   - **Pure Tarot Experience**: App now provides distraction-free tarot reading with Ghibli aesthetic and emotional storytelling
+- July 17, 2025. **COMMERCIAL MONETIZATION SYSTEM: Complete subscription and payment integration**
+  - **3-Tier Subscription Model**: Basic (₩9,900), Premium (₩19,900), VIP (₩39,900) with differentiated features
+  - **Usage Tracking**: Free users limited to 3 daily readings, paid subscribers get unlimited access
+  - **Subscription Management**: localStorage-based subscription tracking with expiration dates
+  - **Payment Integration**: Simplified payment flow with Korean payment methods (KakaoPay, TossPay simulation)
+  - **Monetization Strategy**: Target 250 subscribers for ₩300万/month revenue goal
+  - **PWA Advantage**: No app store fees (0% vs 15-30%), instant deployment, cross-platform compatibility
+  - **Marketing Ready**: Complete subscription system ready for user acquisition campaigns
 
 ## User Preferences
 

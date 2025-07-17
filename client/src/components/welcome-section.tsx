@@ -4,6 +4,8 @@ import { getRandomWelcomeCard } from "@/lib/welcome-cards";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
+import { SubscriptionModal } from './subscription-modal';
+import { useSubscription } from '../hooks/useSubscription';
 
 
 interface WelcomeSectionProps {
@@ -13,6 +15,7 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
+  const { subscription, canUseService, remainingReadings, showUpgradeModal, setShowUpgradeModal } = useSubscription();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -135,6 +138,26 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
               </Button>
             </motion.div>
           </motion.div>
+
+          {/* Subscription Status Display */}
+          {!subscription.isSubscribed && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.5 }}
+              className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
+            >
+              <p className="ghibli-text text-amber-700 text-sm">
+                💫 무료 체험: 오늘 {remainingReadings}회 남음
+              </p>
+              <button
+                onClick={() => setShowUpgradeModal(true)}
+                className="mt-2 px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
+              >
+                프리미엄 구독하기 ✨
+              </button>
+            </motion.div>
+          )}
         </motion.div>
       </div>
 
@@ -145,6 +168,11 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
         imageUrl={modalImage.imageUrl}
         cardName={modalImage.cardName}
         cardMeaning={modalImage.cardMeaning}
+      />
+
+      <SubscriptionModal
+        isOpen={showUpgradeModal}
+        onClose={() => setShowUpgradeModal(false)}
       />
     </div>
   );
