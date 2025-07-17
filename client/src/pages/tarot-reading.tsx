@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import WelcomeSection from "@/components/welcome-section";
+import QuestionInput from "@/components/question-input";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import SubscriptionModal from "@/components/subscription-modal";
@@ -12,32 +13,35 @@ import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReadi
 import { useToast } from "@/hooks/use-toast";
 import { useSubscription } from "@/hooks/useSubscription";
 
-type AppStep = 'welcome' | 'selection' | 'results';
+type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
 export default function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
   const [aiInterpretation, setAiInterpretation] = useState<string>('');
+  const [question, setQuestion] = useState<string>('');
+  const [situation, setSituation] = useState<string>('');
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
   const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal } = useSubscription();
 
   const startReading = () => {
-    console.log('startReading called');
-    console.log('canUseService():', canUseService());
-    
     if (!canUseService()) {
-      console.log('Cannot use service, showing upgrade modal');
       setShowUpgradeModal(true);
       return;
     }
     
+    setCurrentStep('question');
+  };
+
+  const handleQuestionSubmit = (inputQuestion: string, inputSituation: string) => {
+    setQuestion(inputQuestion);
+    setSituation(inputSituation);
+    
     // 타로 카드 배열 확인 및 초기화
-    console.log('TAROT_CARDS length:', TAROT_CARDS?.length);
     if (!TAROT_CARDS || TAROT_CARDS.length === 0) {
-      console.log('TAROT_CARDS is empty or null');
       toast({
         title: "오류",
         description: "타로 카드 데이터를 불러올 수 없습니다.",
@@ -47,11 +51,8 @@ export default function TarotReading() {
     }
     
     const shuffled = shuffleCards(TAROT_CARDS);
-    console.log('Shuffled cards:', shuffled?.length);
-    console.log('Setting shuffled deck and moving to selection');
     setShuffledDeck(shuffled.slice(0, 12));
     setCurrentStep('selection');
-    console.log('Current step should now be selection');
   };
 
   const selectCard = (card: TarotCard, index: number) => {
@@ -197,6 +198,18 @@ export default function TarotReading() {
               transition={{ duration: 0.5 }}
             >
               <WelcomeSection onStartReading={startReading} />
+            </motion.div>
+          )}
+
+          {currentStep === 'question' && (
+            <motion.div
+              key="question"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+            >
+              <QuestionInput onSubmit={handleQuestionSubmit} />
             </motion.div>
           )}
 
