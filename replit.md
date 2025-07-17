@@ -543,6 +543,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Expanded User Options**: Now supports 8 comprehensive life categories for tarot readings
   - **Complete Coverage**: Enhanced situation selection from 7 to 8 categories covering all major life areas
   - **User Experience**: Improved accessibility to diverse reading types and spiritual guidance areas
+- July 17, 2025. **FONT CONSISTENCY FIX: Unified card name display typography**
+  - **Typography Fix**: Fixed card name display in reading results to use consistent 궁서 font styling
+  - **Class Update**: Changed card name styling from `ghibli-text` to `ghibli-title` for uniform appearance
+  - **UI Consistency**: All card names now display with same font weight and styling as other UI elements
+  - **User Experience**: Eliminated font inconsistency that was causing visual disruption in reading results
 - July 17, 2025. **ADDED ONE-TIME PAYMENT OPTION AND FINAL TESTING**
   - **One-time Payment**: Added ₩900 one-time payment option for single tarot reading access
   - **4-tier Pricing**: Free trial (3 daily) → ₩900 (1 reading) → ₩9,900/₩19,900/₩39,900 monthly subscriptions

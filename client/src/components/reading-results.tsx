@@ -122,7 +122,7 @@ export default function ReadingResults({
                 className="w-20 h-28 object-cover rounded-lg mx-auto mb-2 cursor-pointer hover:scale-105 transition-transform duration-200"
                 onClick={() => handleImageClick(cardMatch)}
               />
-              <div className="text-amber-600 text-base font-bold ghibli-text">{cardMatch.nameKo}</div>
+              <div className="text-amber-600 text-base font-bold ghibli-title">{cardMatch.nameKo}</div>
             </div>
           </div>
         );
