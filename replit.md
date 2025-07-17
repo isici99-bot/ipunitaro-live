@@ -509,6 +509,8 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Korean Payment Integration**: Support for KakaoPay, Naver Pay, and other local payment methods
   - **No Service Differentiation**: All users receive same quality tarot reading experience
   - **Pricing Strategy**: Decreasing cost per reading (₩900→₩660) to incentivize larger packages
+  - **Free User Limitations**: Reduced from 3 to 1 daily free reading, gallery access blocked for free users
+  - **Gallery Access Control**: Only package purchasers can access card gallery, regardless of package size
 - July 17, 2025. **FINAL APP OPTIMIZATION AND BACKUP SYSTEM**
   - **Complete System Integration**: All tier-based features working seamlessly with dynamic card counts (3/5/7)
   - **Code Cleanup**: Removed debug console.log statements and optimized error handling

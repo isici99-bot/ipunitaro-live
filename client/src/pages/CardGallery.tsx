@@ -16,7 +16,7 @@ interface GallerySection {
 
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
-  const { subscription, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const { hasPackageAccess, showUpgradeModal, setShowUpgradeModal } = useSubscription();
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
@@ -65,8 +65,8 @@ export function CardGallery() {
 
   const totalCards = TAROT_CARDS.length;
 
-  // 구독 등급별 갤러리 접근 제한
-  if (!subscription.isSubscribed) {
+  // 무료 사용자 갤러리 접근 제한
+  if (!hasPackageAccess()) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
         <div className="max-w-4xl mx-auto px-4">
@@ -76,28 +76,28 @@ export function CardGallery() {
             className="text-center py-16"
           >
             <h1 className="ghibli-title text-5xl md:text-6xl mb-8 text-amber-900">
-              🔒 구독하고 카드 갤러리 보기
+              🔒 패키지 구매하고 카드 갤러리 보기
             </h1>
             
             <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-amber-200 mb-8">
               <div className="text-6xl mb-6">🌟</div>
               
               <h2 className="ghibli-text text-2xl text-amber-800 mb-4">
-                구독 등급별 차별화된 갤러리 경험
+                패키지 구매 시 전체 갤러리 이용 가능
               </h2>
               
               <div className="grid md:grid-cols-3 gap-4 mb-6 text-sm">
                 <div className="bg-amber-50 p-4 rounded-xl border">
-                  <h3 className="font-bold text-amber-800 mb-2">기본형 ₩9,900</h3>
-                  <p className="text-amber-700">메이저 아르카나 22장만</p>
+                  <h3 className="font-bold text-amber-800 mb-2">1회 패키지 ₩900</h3>
+                  <p className="text-amber-700">전체 79장 카드 갤러리</p>
                 </div>
                 <div className="bg-purple-50 p-4 rounded-xl border">
-                  <h3 className="font-bold text-purple-800 mb-2">프리미엄 ₩19,900</h3>
-                  <p className="text-purple-700">메이저 + 마이너 1개 슈트</p>
+                  <h3 className="font-bold text-purple-800 mb-2">7회 패키지 ₩5,000</h3>
+                  <p className="text-purple-700">전체 갤러리 + 7회 리딩</p>
                 </div>
                 <div className="bg-emerald-50 p-4 rounded-xl border">
-                  <h3 className="font-bold text-emerald-800 mb-2">VIP ₩39,900</h3>
-                  <p className="text-emerald-700">전체 79장 모든 카드</p>
+                  <h3 className="font-bold text-emerald-800 mb-2">15회 패키지 ₩9,900</h3>
+                  <p className="text-emerald-700">전체 갤러리 + 15회 리딩</p>
                 </div>
               </div>
               
@@ -108,11 +108,11 @@ export function CardGallery() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  ✨ 프리미엄 구독하고 갤러리 보기 ✨
+                  ✨ 패키지 구매하고 갤러리 보기 ✨
                 </motion.button>
                 
                 <div className="text-sm text-amber-600">
-                  월 ₩9,900부터 시작 • 언제든 해지 가능
+                  ₩900부터 시작 • 모든 카드 갤러리 이용 가능
                 </div>
               </div>
             </div>
@@ -137,12 +137,8 @@ export function CardGallery() {
     );
   }
 
-  // 기본형: 메이저 아르카나만
-  const allowedSections = subscription.tier === 'basic' 
-    ? gallerySections.slice(0, 1) // 메이저 아르카나만
-    : subscription.tier === 'premium' 
-    ? gallerySections.slice(0, 2) // 메이저 + 컵 슈트
-    : gallerySections; // VIP: 모든 섹션
+  // 패키지 구매 시 모든 갤러리 접근 가능
+  const allowedSections = gallerySections;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">

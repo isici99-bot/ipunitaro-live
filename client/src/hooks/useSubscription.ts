@@ -8,7 +8,7 @@ interface SubscriptionStatus {
 export const useSubscription = () => {
   const [subscription, setSubscription] = useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
-    maxDailyReadings: 3 // 무료 사용자는 하루 3회
+    maxDailyReadings: 1 // 무료 사용자는 하루 1회
   });
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -68,6 +68,11 @@ export const useSubscription = () => {
     localStorage.setItem('packageUsage', (currentUsage + count).toString());
   };
 
+  const hasPackageAccess = () => {
+    const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
+    return packageUsage > 0;
+  };
+
   const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
   const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
 
@@ -76,6 +81,7 @@ export const useSubscription = () => {
     canUseService,
     useReading,
     addPackageUsage,
+    hasPackageAccess,
     remainingReadings,
     packageUsage,
     showUpgradeModal,

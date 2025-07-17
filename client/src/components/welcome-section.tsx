@@ -15,7 +15,7 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const { subscription, canUseService, remainingReadings, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const { packageUsage, remainingReadings, showUpgradeModal, setShowUpgradeModal } = useSubscription();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -139,8 +139,8 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
             </motion.div>
           </motion.div>
 
-          {/* Subscription Status Display */}
-          {!subscription.isSubscribed && (
+          {/* Package Status Display */}
+          {packageUsage === 0 && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -154,7 +154,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
                 onClick={() => setShowUpgradeModal(true)}
                 className="mt-2 px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
               >
-                프리미엄 구독하기 ✨
+                패키지 구매하기 ✨
               </button>
             </motion.div>
           )}

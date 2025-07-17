@@ -66,8 +66,6 @@ export default function CardSelection({
           {selectedCards.length === 2 && "좋습니다! 2장 더 선택해주세요 🍃"}
           {selectedCards.length === 3 && "거의 다 왔어요! 마지막 1장을 선택해주세요 🌟"}
           {selectedCards.length === 4 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
-          {selectedCards.length === 6 && "마지막 1장을 선택해주세요 🌟"}
-          {selectedCards.length === 7 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
         </h2>
         <div className="ghibli-card inline-block px-6 py-3 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
           <p className="ghibli-text text-amber-600 font-medium">
