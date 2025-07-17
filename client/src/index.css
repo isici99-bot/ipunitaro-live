@@ -44,7 +44,7 @@
 
   body {
     @apply antialiased;
-    font-family: 'Gowun Batang', serif;
+    font-family: 'Gowun Batang', '궁서', serif;
     background: linear-gradient(135deg, 
       hsl(var(--ghibli-cream)) 0%, 
       hsl(var(--ghibli-sunset)) 25%, 
@@ -104,19 +104,20 @@
 @layer components {
   /* Custom font classes */
   .ghibli-title {
-    font-family: 'Nanum Brush Script', cursive;
+    font-family: 'Gowun Batang', '궁서', serif;
     text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 40px rgba(255, 255, 255, 0.3);
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    font-weight: 700;
   }
 
   .ghibli-text {
-    font-family: 'Gowun Batang', serif;
+    font-family: 'Gowun Batang', '궁서', serif;
     line-height: 1.7;
     font-size: 1.125rem; /* 18px */
   }
 
   .ghibli-serif {
-    font-family: 'Noto Serif KR', serif;
+    font-family: 'Gowun Batang', '궁서', serif;
     line-height: 1.8;
     font-size: 1.125rem; /* 18px */
   }
