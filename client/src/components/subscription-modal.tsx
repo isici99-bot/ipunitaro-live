@@ -110,12 +110,24 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       name: '100회 패키지',
       price: 30000,
       color: 'from-purple-200 to-pink-200',
-      bestValue: true,
       features: [
         '타로 리딩 100회',
         '회당 ₩300',
         '메이저+마이너 무제한',
         '120일 이용 가능'
+      ]
+    },
+    {
+      id: 'package500',
+      name: '500회 패키지',
+      price: 50000,
+      color: 'from-yellow-200 to-amber-200',
+      bestValue: true,
+      features: [
+        '타로 리딩 500회',
+        '회당 ₩100',
+        '메이저+마이너 무제한',
+        '365일 이용 가능'
       ]
     }
   ];
@@ -175,7 +187,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
             {/* Pricing Tiers */}
             <div className="p-6">
-              <div className="grid md:grid-cols-3 gap-4">
+              <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {pricingTiers.map((tier) => (
                   <motion.div
                     key={tier.id}
