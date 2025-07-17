@@ -51,7 +51,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 5회',
         '회당 ₩780',
-        '마이너 3슈트 갤러리',
+        '컵/펜타클/소드 갤러리',
         '14일 이용 가능'
       ]
     },
@@ -64,7 +64,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 7회',
         '회당 ₩714',
-        '마이너 전체 갤러리',
+        '컵/펜타클/소드/완즈 전체',
         '21일 이용 가능'
       ]
     },

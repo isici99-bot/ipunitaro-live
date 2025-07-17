@@ -109,14 +109,22 @@ export function CardGallery() {
                 패키지 구매 시 전체 갤러리 이용 가능
               </h2>
               
-              <div className="grid md:grid-cols-4 gap-4 mb-6 text-sm">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 text-sm">
                 <div className="bg-amber-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-amber-800 mb-2">1회 패키지 ₩900</h3>
                   <p className="text-amber-700">컵 슈트 갤러리</p>
                 </div>
+                <div className="bg-blue-50 p-4 rounded-xl border">
+                  <h3 className="font-bold text-blue-800 mb-2">3회 패키지 ₩2,500</h3>
+                  <p className="text-blue-700">컵+펜타클 갤러리</p>
+                </div>
+                <div className="bg-indigo-50 p-4 rounded-xl border">
+                  <h3 className="font-bold text-indigo-800 mb-2">5회 패키지 ₩3,900</h3>
+                  <p className="text-indigo-700">컵/펜타클/소드 갤러리</p>
+                </div>
                 <div className="bg-purple-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-purple-800 mb-2">7회 패키지 ₩5,000</h3>
-                  <p className="text-purple-700">마이너 전체 갤러리</p>
+                  <p className="text-purple-700">컵/펜타클/소드/완즈 전체</p>
                 </div>
                 <div className="bg-pink-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-pink-800 mb-2">10회 패키지 ₩7,000</h3>
