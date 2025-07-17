@@ -25,8 +25,25 @@ export default function CardSelection({
     return 4;
   };
 
-  // 9장의 카드만 표시
-  const displayCards = shuffledDeck.slice(0, 9);
+  // 9장의 카드만 표시 (shuffledDeck이 없을 경우 빈 배열 처리)
+  const displayCards = shuffledDeck ? shuffledDeck.slice(0, 9) : [];
+  
+  // shuffledDeck이 없거나 비어있는 경우 로딩 상태 표시
+  if (!shuffledDeck || shuffledDeck.length === 0) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 pt-1 pb-2 relative z-10">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center"
+        >
+          <div className="h-screen flex items-center justify-center">
+            <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" aria-label="Loading"/>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
   
   // Card back design - elegant mystical pattern
   const cardBackDesign = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Cdefs%3E%3CradialGradient id='grad' cx='50%25' cy='50%25' r='70%25'%3E%3Cstop offset='0%25' style='stop-color:%23f59e0b;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23b45309;stop-opacity:1' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='200' height='300' fill='url(%23grad)' rx='15'/%3E%3Ccircle cx='100' cy='150' r='75' fill='none' stroke='%23fef3c7' stroke-width='2' opacity='0.8'/%3E%3Ccircle cx='100' cy='150' r='55' fill='none' stroke='%23fef3c7' stroke-width='1' opacity='0.6'/%3E%3Cpath d='M100 100 L115 130 L145 130 L125 150 L135 180 L100 165 L65 180 L75 150 L55 130 L85 130 Z' fill='%23fef3c7' opacity='0.7'/%3E%3Ctext x='100' y='220' text-anchor='middle' font-family='serif' font-size='16' fill='%23fef3c7' opacity='0.8'%3EIpuni%3C/text%3E%3Ctext x='100' y='240' text-anchor='middle' font-family='serif' font-size='12' fill='%23fef3c7' opacity='0.6'%3ETarot%3C/text%3E%3C/svg%3E";
