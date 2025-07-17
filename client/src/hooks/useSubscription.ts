@@ -84,15 +84,17 @@ export const useSubscription = () => {
 
   const hasPackageAccess = () => {
     const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
-    return packageUsage > 0;
+    const packageType = localStorage.getItem('packageType') || '';
+    // 패키지 사용권이 있거나 패키지 타입이 설정되어 있으면 접근 가능
+    return packageUsage > 0 || packageType !== '';
   };
 
   const getGalleryAccess = () => {
     const packageType = localStorage.getItem('packageType') || '';
     const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
     
-    // 패키지 사용권이 없으면 접근 불가
-    if (packageUsage === 0) return { hasAccess: false, sections: [] };
+    // 패키지 사용권이 없고 패키지 타입도 없으면 접근 불가
+    if (packageUsage === 0 && packageType === '') return { hasAccess: false, sections: [] };
     
     // 패키지별 갤러리 접근 권한
     switch (packageType) {

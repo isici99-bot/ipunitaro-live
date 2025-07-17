@@ -20,6 +20,11 @@ export function CardGallery() {
     new Set(JSON.parse(localStorage.getItem('viewedCards') || '[]'))
   );
   const { hasPackageAccess, getGalleryAccess, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  
+  // 디버깅용 로그
+  const packageType = localStorage.getItem('packageType') || '';
+  const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
+  console.log('Gallery Access Debug:', { packageType, packageUsage, hasAccess: hasPackageAccess() });
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");
