@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import TarotReading from "@/pages/tarot-reading";
 import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
+import Checkout from "@/pages/checkout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import "@/utils/errorSuppression";
 
@@ -17,6 +18,7 @@ function Router() {
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
       <Route path="/daily-fortune" component={DailyFortune} />
+      <Route path="/checkout" component={Checkout} />
       <Route component={NotFound} />
     </Switch>
   );

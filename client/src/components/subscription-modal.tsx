@@ -64,21 +64,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
   const handleSubscribe = (tierId: string) => {
     const tier = pricingTiers.find(t => t.id === tierId);
     if (tier) {
-      // 실제 결제 완료 시뮬레이션
-      const confirmPayment = confirm(`${tier.name} (월 ₩${tier.price.toLocaleString()})를 구독하시겠습니까?`);
-      if (confirmPayment) {
-        // localStorage에 구독 정보 저장
-        const subscription = {
-          isSubscribed: true,
-          tier: tierId,
-          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30일 후
-          dailyReadingsUsed: 0,
-          maxDailyReadings: tierId === 'basic' ? 50 : tierId === 'premium' ? 100 : 999
-        };
-        localStorage.setItem('subscription', JSON.stringify(subscription));
-        alert(`${tier.name} 구독이 완료되었습니다! 이제 프리미엄 기능을 이용하실 수 있습니다.`);
-        window.location.reload(); // 페이지 새로고침으로 구독 상태 반영
-      }
+      // 실제 결제 페이지로 이동
+      window.location.href = `/checkout?tier=${tierId}&amount=${tier.price}`;
     }
   };
 

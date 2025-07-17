@@ -1,6 +1,14 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { generateAITarotReading } from "./openai-tarot";
+import Stripe from "stripe";
+
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+}
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2024-06-20",
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Generate enhanced AI tarot interpretation
@@ -19,6 +27,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       // AI 타로 해석 생성 오류 - 기본 해석 사용
       res.status(500).json({ message: "AI 타로 해석을 생성할 수 없습니다." });
+    }
+  });
+
+  // Stripe 결제 인텐트 생성
+  app.post("/api/create-payment-intent", async (req, res) => {
+    try {
+      const { amount, tier } = req.body;
+      
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // 센트 단위로 변환
+        currency: "krw",
+        metadata: {
+          tier: tier,
+          service: "tarot_subscription"
+        }
+      });
+      
+      res.json({ clientSecret: paymentIntent.client_secret });
+    } catch (error: any) {
+      res.status(500).json({ 
+        message: "결제 인텐트 생성 실패: " + error.message 
+      });
+    }
+  });
+
+  // 결제 상태 확인
+  app.post("/api/verify-payment", async (req, res) => {
+    try {
+      const { paymentIntentId } = req.body;
+      
+      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      
+      if (paymentIntent.status === 'succeeded') {
+        res.json({ 
+          success: true, 
+          tier: paymentIntent.metadata.tier,
+          amount: paymentIntent.amount / 100
+        });
+      } else {
+        res.json({ success: false, status: paymentIntent.status });
+      }
+    } catch (error: any) {
+      res.status(500).json({ 
+        message: "결제 확인 실패: " + error.message 
+      });
     }
   });
 
