@@ -119,7 +119,8 @@ export default function Checkout() {
       // 결제 인텐트 생성
       apiRequest("POST", "/api/create-payment-intent", { 
         amount: packageData.price, 
-        package: packageData
+        tier: packageData.id,
+        type: 'subscription'
       })
         .then((res) => res.json())
         .then((data) => {

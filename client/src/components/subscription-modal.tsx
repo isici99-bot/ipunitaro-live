@@ -104,7 +104,10 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
         price: tier.price,
         count: parseInt(tierId.replace('package', '')) || 1
       };
-      window.location.href = `/checkout?package=${encodeURIComponent(JSON.stringify(packageInfo))}`;
+      onClose();
+      setTimeout(() => {
+        window.location.href = `/checkout?package=${encodeURIComponent(JSON.stringify(packageInfo))}`;
+      }, 100);
     }
   };
 
