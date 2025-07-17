@@ -21,16 +21,10 @@ export function CardGallery() {
   );
   const { hasPackageAccess, getGalleryAccess, showUpgradeModal, setShowUpgradeModal } = useSubscription();
   
-  // 디버깅용 로그
+  // 갤러리 접근 권한 확인
   const packageType = localStorage.getItem('packageType') || '';
   const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
   const galleryAccessData = getGalleryAccess();
-  console.log('Gallery Access Debug:', { 
-    packageType, 
-    packageUsage, 
-    hasAccess: hasPackageAccess(),
-    galleryAccess: galleryAccessData
-  });
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");

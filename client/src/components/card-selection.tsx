@@ -30,7 +30,7 @@ export default function CardSelection({
   
   // shuffledDeck이 없거나 비어있는 경우 로딩 상태 표시
   if (!shuffledDeck || shuffledDeck.length === 0) {
-    console.log('CardSelection: shuffledDeck is empty or null:', shuffledDeck);
+    // 카드 덱이 비어있음
     return (
       <div className="max-w-6xl mx-auto px-4 pt-1 pb-2 relative z-10">
         <motion.div

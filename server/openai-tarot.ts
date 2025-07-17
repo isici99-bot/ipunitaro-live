@@ -80,8 +80,7 @@ ${cardInfo}
 
     return response.choices[0].message.content || "타로 해석을 생성할 수 없습니다.";
   } catch (error) {
-    console.error("OpenAI 타로 해석 생성 오류:", error);
-    // 기존 해석 시스템으로 폴백
+    // OpenAI 할당량 초과 또는 오류 발생 시 기본 해석 시스템으로 폴백
     return generateFallbackReading(cards);
   }
 }
