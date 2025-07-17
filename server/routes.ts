@@ -38,6 +38,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const paymentIntent = await stripe.paymentIntents.create({
         amount: Math.round(amount * 100), // 센트 단위로 변환
         currency: "krw",
+        payment_method_types: [
+          'card',           // 신용카드/체크카드
+          'kakaopay',       // 카카오페이 (51% 시장점유율)
+          'naverpay',       // 네이버페이 (30% 시장점유율)
+          'payco',          // 페이코 (NHN)
+          'samsung_pay'     // 삼성페이
+        ],
         metadata: {
           tier: tier,
           service: "tarot_subscription"

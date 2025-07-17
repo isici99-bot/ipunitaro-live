@@ -160,9 +160,33 @@ export default function Checkout() {
             <p className="text-2xl font-bold text-purple-600 mt-2">
               월 ₩{amount.toLocaleString()}
             </p>
+            <div className="mt-4 p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg">
+              <p className="text-sm text-gray-600 mb-2">💳 지원되는 결제 수단:</p>
+              <div className="flex flex-wrap justify-center gap-2 text-xs">
+                <span className="bg-white px-2 py-1 rounded text-gray-700">신용카드</span>
+                <span className="bg-yellow-100 px-2 py-1 rounded text-gray-700">카카오페이</span>
+                <span className="bg-green-100 px-2 py-1 rounded text-gray-700">네이버페이</span>
+                <span className="bg-blue-100 px-2 py-1 rounded text-gray-700">페이코</span>
+                <span className="bg-purple-100 px-2 py-1 rounded text-gray-700">삼성페이</span>
+              </div>
+            </div>
           </div>
 
-          <Elements stripe={stripePromise} options={{ clientSecret }}>
+          <Elements stripe={stripePromise} options={{ 
+            clientSecret,
+            appearance: {
+              theme: 'flat',
+              variables: {
+                colorPrimary: '#8B5CF6',
+                colorBackground: '#ffffff',
+                colorText: '#374151',
+                colorDanger: '#EF4444',
+                fontFamily: 'system-ui, sans-serif',
+                spacingUnit: '4px',
+                borderRadius: '8px',
+              }
+            }
+          }}>
             <CheckoutForm tier={tier} amount={amount} />
           </Elements>
         </motion.div>
