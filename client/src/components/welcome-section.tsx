@@ -37,6 +37,52 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
       setRandomCard(getRandomWelcomeCard());
     }, 9000);
 
+    // 결제 성공 시 패키지 정보 처리
+    const urlParams = new URLSearchParams(window.location.search);
+    const paymentIntentId = urlParams.get('payment_intent');
+    const paymentIntentClientSecret = urlParams.get('payment_intent_client_secret');
+    
+    if (paymentIntentId && paymentIntentClientSecret) {
+      // 결제 정보 확인 및 패키지 저장
+      const verifyPayment = async () => {
+        try {
+          const response = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ paymentIntentId }),
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            // 패키지 정보 저장
+            const packageCount = result.tier ? parseInt(result.tier.replace('package', '')) : 1;
+            const currentPackageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
+            const newPackageUsage = currentPackageUsage + packageCount;
+            
+            localStorage.setItem('packageUsage', newPackageUsage.toString());
+            localStorage.setItem('packageType', packageCount.toString());
+            localStorage.setItem('packagePurchaseDate', new Date().toISOString());
+            
+            alert(`결제가 성공적으로 완료되었습니다! ${packageCount}회 타로 패키지를 이용해보세요.`);
+          } else {
+            alert('결제 확인 중 오류가 발생했습니다.');
+          }
+        } catch (error) {
+          console.error('결제 확인 오류:', error);
+          alert('결제 확인 중 오류가 발생했습니다.');
+        }
+        
+        // URL 파라미터 정리
+        const newUrl = window.location.pathname;
+        window.history.replaceState({}, '', newUrl);
+      };
+      
+      verifyPayment();
+    }
+
     return () => clearInterval(interval);
   }, []);
 

@@ -40,7 +40,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo }) => {
       const { error } = await stripe.confirmPayment({
         elements,
         confirmParams: {
-          return_url: `${window.location.origin}/payment-success`,
+          return_url: `${window.location.origin}/`,
         },
       });
 
@@ -51,19 +51,8 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo }) => {
           variant: "destructive",
         });
       } else {
-        // 패키지 결제 성공 처리
-        const currentPackageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
-        const newPackageUsage = currentPackageUsage + packageInfo.count;
-        localStorage.setItem('packageUsage', newPackageUsage.toString());
-        // 패키지 타입 저장 (갤러리 접근 권한용)
-        localStorage.setItem('packageType', packageInfo.count.toString());
-        
-        toast({
-          title: "결제 성공",
-          description: `${packageInfo.name}이 구매되었습니다! (${packageInfo.count}회 이용권)`,
-        });
-        
-        setLocation('/');
+        // 결제 성공 처리는 return_url로 리디렉션된 페이지에서 처리됩니다
+        console.log("결제 처리 완료");
       }
     } catch (error) {
       toast({
