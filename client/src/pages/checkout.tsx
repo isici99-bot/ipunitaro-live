@@ -168,12 +168,11 @@ export default function Checkout() {
             <div className="mt-4 p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg">
               <p className="text-sm text-gray-600 mb-2">💳 지원되는 결제 수단:</p>
               <div className="flex flex-wrap justify-center gap-2 text-xs">
-                <span className="bg-white px-2 py-1 rounded text-gray-700">신용카드</span>
-                <span className="bg-yellow-100 px-2 py-1 rounded text-gray-700">카카오페이</span>
-                <span className="bg-green-100 px-2 py-1 rounded text-gray-700">네이버페이</span>
-                <span className="bg-blue-100 px-2 py-1 rounded text-gray-700">페이코</span>
-                <span className="bg-purple-100 px-2 py-1 rounded text-gray-700">삼성페이</span>
+                <span className="bg-white px-2 py-1 rounded text-gray-700">신용카드/체크카드</span>
+                <span className="bg-gray-100 px-2 py-1 rounded text-gray-500">카카오페이 (실제 서비스 시)</span>
+                <span className="bg-gray-100 px-2 py-1 rounded text-gray-500">네이버페이 (실제 서비스 시)</span>
               </div>
+              <p className="text-xs text-gray-500 mt-2">* 현재 테스트 환경에서는 카드 결제만 가능합니다</p>
             </div>
           </div>
 
