@@ -183,7 +183,7 @@ export default function ReadingResults({
         </h2>
         <div className="ghibli-card inline-block px-8 py-4 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
           <p className="ghibli-text text-amber-600 text-lg">
-            4장의 카드가 전하는 따뜻한 메시지를 확인해보세요
+            {selectedCards.length}장의 카드가 전하는 따뜻한 메시지를 확인해보세요
           </p>
         </div>
       </motion.div>

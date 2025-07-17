@@ -71,7 +71,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          마법 같은 4장의 카드로 알아보는 당신의 이야기
+          마법 같은 카드로 알아보는 당신의 이야기
         </motion.h2>
         
         {/* Random Tarot Card Display */}
