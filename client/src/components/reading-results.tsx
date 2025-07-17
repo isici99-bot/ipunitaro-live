@@ -326,7 +326,7 @@ export default function ReadingResults({
                 variant="outline"
                 className="ghibli-button bg-white/80 text-amber-700 border-amber-300 hover:bg-amber-50 font-medium py-3 px-8 rounded-full text-base shadow-md ghibli-text"
               >
-                🎴 카드 갤러리 둘러보기
+                🔒 프리미엄 카드 갤러리
               </Button>
             </motion.div>
           </div>

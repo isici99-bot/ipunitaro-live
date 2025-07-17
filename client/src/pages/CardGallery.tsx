@@ -3,6 +3,8 @@ import { useState } from "react";
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
 import ImageModal from "@/components/image-modal";
+import { useSubscription } from "@/hooks/useSubscription";
+import { SubscriptionModal } from "@/components/subscription-modal";
 
 interface GallerySection {
   title: string;
@@ -14,6 +16,7 @@ interface GallerySection {
 
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
+  const { subscription, showUpgradeModal, setShowUpgradeModal } = useSubscription();
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
@@ -61,6 +64,70 @@ export function CardGallery() {
   ];
 
   const totalCards = TAROT_CARDS.length;
+
+  // 비구독자에게는 프리미엄 안내 화면 표시
+  if (!subscription.isSubscribed) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
+        <div className="max-w-4xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center py-16"
+          >
+            <h1 className="ghibli-title text-5xl md:text-6xl mb-8 text-amber-900">
+              🔒 프리미엄 전용 갤러리
+            </h1>
+            
+            <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-amber-200 mb-8">
+              <div className="text-6xl mb-6">🌟</div>
+              
+              <h2 className="ghibli-text text-2xl text-amber-800 mb-4">
+                79장의 아름다운 타로카드를 모두 만나보세요
+              </h2>
+              
+              <p className="ghibli-text text-amber-700 mb-6 leading-relaxed">
+                • 메이저 아르카나 22장 완전 컬렉션<br/>
+                • 4개 슈트(컵,펜타클,소드,완드) 57장<br/>
+                • 고품질 지브리 스타일 일러스트<br/>
+                • 각 카드의 상세한 의미와 해석
+              </p>
+              
+              <div className="space-y-4">
+                <motion.button
+                  onClick={() => setShowUpgradeModal(true)}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  ✨ 프리미엄 구독하고 갤러리 보기 ✨
+                </motion.button>
+                
+                <div className="text-sm text-amber-600">
+                  월 ₩9,900부터 시작 • 언제든 해지 가능
+                </div>
+              </div>
+            </div>
+            
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              <a href="/" className="inline-flex items-center text-amber-700 hover:text-amber-900 transition-colors">
+                ← 타로 리딩으로 돌아가기
+              </a>
+            </motion.div>
+          </motion.div>
+        </div>
+        
+        <SubscriptionModal
+          isOpen={showUpgradeModal}
+          onClose={() => setShowUpgradeModal(false)}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
