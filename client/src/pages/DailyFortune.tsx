@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
@@ -50,6 +51,7 @@ export function DailyFortune() {
   const [cardPosition, setCardPosition] = useState<'upright' | 'reversed' | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
+  const [, setLocation] = useLocation();
 
   const drawCard = () => {
     const randomIndex = Math.floor(Math.random() * TAROT_CARDS.length);
@@ -61,11 +63,7 @@ export function DailyFortune() {
     setIsRevealed(true);
   };
 
-  const resetReading = () => {
-    setSelectedCard(null);
-    setCardPosition(null);
-    setIsRevealed(false);
-  };
+
 
   const handleCardClick = () => {
     if (selectedCard) {
@@ -187,18 +185,18 @@ export function DailyFortune() {
               </motion.div>
             )}
 
-            {/* 새로 뽑기 버튼 */}
+            {/* 액션 버튼들 */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
-              className="text-center"
+              className="text-center space-y-4"
             >
               <Button
-                onClick={resetReading}
-                className="ghibli-button text-lg px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                onClick={() => setLocation('/')}
+                className="ghibli-button text-xl px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                🔄 새로운 카드 뽑기
+                🌟 마법의 여행 시작하기 🌟
               </Button>
             </motion.div>
           </motion.div>
