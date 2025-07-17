@@ -323,21 +323,51 @@ export default function ReadingResults({
             <div className="absolute inset-0 shimmer opacity-10"></div>
           </div>
 
-          <div className="flex flex-col items-center mt-12 space-y-4">
-            <motion.div
-              whileHover={{ scale: 1.05, y: -3 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button
-                onClick={onNewReading}
-                className="ghibli-button ghibli-text text-white font-bold py-4 px-10 rounded-full shadow-xl border-0 text-lg relative overflow-hidden group"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  🌙 새로운 모험 시작하기 🌙
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-300 to-pink-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-              </Button>
-            </motion.div>
+          {/* 새로운 모험 떠나기 배너 */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-12 mb-8"
+          >
+            <div className="ghibli-card bg-gradient-to-r from-amber-100 via-rose-100 to-purple-100 rounded-2xl border-2 border-amber-200 shadow-xl p-8 relative overflow-hidden">
+              {/* 배경 장식 */}
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-200/30 via-rose-200/30 to-purple-200/30"></div>
+              <div className="absolute top-4 left-4 text-amber-400 text-3xl gentle-bounce">🌟</div>
+              <div className="absolute top-4 right-4 text-purple-400 text-3xl gentle-bounce" style={{ animationDelay: '0.5s' }}>✨</div>
+              <div className="absolute bottom-4 left-4 text-rose-400 text-3xl gentle-bounce" style={{ animationDelay: '1s' }}>🌸</div>
+              <div className="absolute bottom-4 right-4 text-amber-400 text-3xl gentle-bounce" style={{ animationDelay: '1.5s' }}>🍃</div>
+              
+              <div className="relative z-10 text-center">
+                <h3 className="ghibli-title text-3xl font-bold text-amber-700 mb-4 glow-pulse">
+                  🌙 새로운 모험을 떠나보세요 🌙
+                </h3>
+                <p className="ghibli-text text-amber-600 text-lg mb-6 leading-relaxed">
+                  마법 같은 이야기가 또 다른 여행을 기다리고 있어요.<br />
+                  카드들이 전하는 새로운 메시지를 만나보세요.
+                </p>
+                
+                <motion.div
+                  whileHover={{ scale: 1.05, y: -3 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button
+                    onClick={onNewReading}
+                    className="ghibli-button ghibli-text text-white font-bold py-5 px-12 rounded-full shadow-xl border-0 text-xl relative overflow-hidden group"
+                  >
+                    <span className="relative z-10 flex items-center gap-3">
+                      🎋 새로운 모험 떠나기 🎋
+                    </span>
+                    <div className="absolute inset-0 bg-gradient-to-r from-rose-400 to-purple-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                  </Button>
+                </motion.div>
+              </div>
+              
+              <div className="absolute inset-0 shimmer opacity-5"></div>
+            </div>
+          </motion.div>
+
+          <div className="flex flex-col items-center space-y-4">
             
             <motion.div
               initial={{ opacity: 0, y: 10 }}
