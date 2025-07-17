@@ -4,7 +4,7 @@ import { TAROT_CARDS } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
 import ImageModal from "@/components/image-modal";
 import { useSubscription } from "@/hooks/useSubscription";
-import { SubscriptionModal } from "@/components/subscription-modal";
+import SubscriptionModal from "@/components/subscription-modal";
 
 interface GallerySection {
   title: string;
@@ -65,7 +65,7 @@ export function CardGallery() {
 
   const totalCards = TAROT_CARDS.length;
 
-  // 비구독자에게는 프리미엄 안내 화면 표시
+  // 구독 등급별 갤러리 접근 제한
   if (!subscription.isSubscribed) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
@@ -76,22 +76,30 @@ export function CardGallery() {
             className="text-center py-16"
           >
             <h1 className="ghibli-title text-5xl md:text-6xl mb-8 text-amber-900">
-              🔒 프리미엄 전용 갤러리
+              🔒 구독하고 카드 갤러리 보기
             </h1>
             
             <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-amber-200 mb-8">
               <div className="text-6xl mb-6">🌟</div>
               
               <h2 className="ghibli-text text-2xl text-amber-800 mb-4">
-                79장의 아름다운 타로카드를 모두 만나보세요
+                구독 등급별 차별화된 갤러리 경험
               </h2>
               
-              <p className="ghibli-text text-amber-700 mb-6 leading-relaxed">
-                • 메이저 아르카나 22장 완전 컬렉션<br/>
-                • 4개 슈트(컵,펜타클,소드,완드) 57장<br/>
-                • 고품질 지브리 스타일 일러스트<br/>
-                • 각 카드의 상세한 의미와 해석
-              </p>
+              <div className="grid md:grid-cols-3 gap-4 mb-6 text-sm">
+                <div className="bg-amber-50 p-4 rounded-xl border">
+                  <h3 className="font-bold text-amber-800 mb-2">기본형 ₩9,900</h3>
+                  <p className="text-amber-700">메이저 아르카나 22장만</p>
+                </div>
+                <div className="bg-purple-50 p-4 rounded-xl border">
+                  <h3 className="font-bold text-purple-800 mb-2">프리미엄 ₩19,900</h3>
+                  <p className="text-purple-700">메이저 + 마이너 1개 슈트</p>
+                </div>
+                <div className="bg-emerald-50 p-4 rounded-xl border">
+                  <h3 className="font-bold text-emerald-800 mb-2">VIP ₩39,900</h3>
+                  <p className="text-emerald-700">전체 79장 모든 카드</p>
+                </div>
+              </div>
               
               <div className="space-y-4">
                 <motion.button
@@ -129,9 +137,29 @@ export function CardGallery() {
     );
   }
 
+  // 기본형: 메이저 아르카나만
+  const allowedSections = subscription.tier === 'basic' 
+    ? gallerySections.slice(0, 1) // 메이저 아르카나만
+    : subscription.tier === 'premium' 
+    ? gallerySections.slice(0, 2) // 메이저 + 컵 슈트
+    : gallerySections; // VIP: 모든 섹션
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
       <div className="max-w-7xl mx-auto px-4">
+        {/* 구독 등급 표시 */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-4"
+        >
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full">
+            <span className="text-purple-600 font-bold text-sm">
+              {subscription.tier === 'basic' ? '🥉 기본형' : 
+               subscription.tier === 'premium' ? '🥈 프리미엄' : '🥇 VIP'} 구독 중
+            </span>
+          </div>
+        </motion.div>
         {/* 헤더 */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -164,7 +192,7 @@ export function CardGallery() {
               📊 카드 컬렉션 현황
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-              {gallerySections.map((section, index) => (
+              {allowedSections.map((section, index) => (
                 <motion.div
                   key={section.title}
                   initial={{ opacity: 0, scale: 0.8 }}
@@ -188,7 +216,7 @@ export function CardGallery() {
         </motion.div>
 
         {/* 갤러리 섹션들 */}
-        {gallerySections.map((section, sectionIndex) => (
+        {allowedSections.map((section, sectionIndex) => (
           <motion.section
             key={section.title}
             initial={{ opacity: 0, y: 30 }}

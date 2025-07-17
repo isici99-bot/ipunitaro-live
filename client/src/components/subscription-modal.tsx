@@ -15,7 +15,7 @@ interface PricingTier {
   color: string;
 }
 
-export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }) => {
+const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }) => {
   const [selectedTier, setSelectedTier] = useState<string>('');
 
   const pricingTiers: PricingTier[] = [
@@ -25,10 +25,11 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, on
       price: 9900,
       color: 'from-amber-100 to-orange-100',
       features: [
-        '일일 타로 리딩 무제한',
-        '기본 카드 해석',
-        '4장 스프레드 읽기',
-        '카드 갤러리 이용'
+        '3장 카드 스프레드 해석',
+        '메이저 아르카나 갤러리만',
+        '일일 50회 리딩',
+        '기본 해석 제공',
+        '광고 제거'
       ]
     },
     {
@@ -38,11 +39,11 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, on
       popular: true,
       color: 'from-purple-100 to-pink-100',
       features: [
-        '✨ AI 전문 타로 해석',
-        '무제한 질문 기반 리딩',
-        '상세한 심리 분석',
-        '개인화된 조언',
-        '월 20회 질문 리딩'
+        '5장 카드 전문 해석',
+        '메이저 + 마이너 1개 슈트 갤러리',
+        '✨ AI 심화 분석',
+        '무제한 리딩',
+        '상세한 심리 해석'
       ]
     },
     {
@@ -51,11 +52,11 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, on
       price: 39900,
       color: 'from-emerald-100 to-teal-100',
       features: [
-        '🌟 모든 프리미엄 기능',
-        '실시간 타로 상담 (월 2회)',
+        '🌟 7-9장 마스터 리딩',
+        '전체 79장 카드 갤러리',
+        '실시간 전문가 상담',
         '맞춤형 운세 분석',
-        '우선 고객 지원',
-        '무제한 질문 리딩'
+        '월 2회 1:1 상담'
       ]
     }
   ];
@@ -198,3 +199,5 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, on
     </AnimatePresence>
   );
 };
+
+export default SubscriptionModal;

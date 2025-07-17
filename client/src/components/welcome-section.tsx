@@ -4,7 +4,7 @@ import { getRandomWelcomeCard } from "@/lib/welcome-cards";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
-import { SubscriptionModal } from './subscription-modal';
+import SubscriptionModal from './subscription-modal';
 import { useSubscription } from '../hooks/useSubscription';
 
 

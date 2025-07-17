@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { useState } from "react";
+import { useSubscription } from "@/hooks/useSubscription";
 
 interface CardSelectionProps {
   shuffledDeck: TarotCard[];
@@ -17,6 +18,15 @@ export default function CardSelection({
   onRevealCards 
 }: CardSelectionProps) {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
+  const { subscription } = useSubscription();
+
+  // 구독 등급별 카드 수 결정
+  const getMaxCards = () => {
+    if (!subscription.isSubscribed) return 3;
+    if (subscription.tier === 'basic') return 3;
+    if (subscription.tier === 'premium') return 5;
+    return 7; // VIP
+  };
 
   // 9장의 카드만 표시
   const displayCards = shuffledDeck.slice(0, 9);
@@ -26,7 +36,7 @@ export default function CardSelection({
 
   const handleCardClick = (card: TarotCard, index: number) => {
     if (selectedCards.some(sc => sc.id === card.id)) return;
-    if (selectedCards.length >= 4) return;
+    if (selectedCards.length >= getMaxCards()) return;
     
     // 카드 뒤집기 애니메이션 시작
     setFlippedCards(prev => new Set(prev).add(index));
@@ -46,16 +56,34 @@ export default function CardSelection({
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="text-center mb-2"
       >
+        <div className="mb-4">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full">
+            <span className="text-purple-600 font-bold text-sm">
+              {!subscription.isSubscribed ? '🆓 무료 체험' :
+               subscription.tier === 'basic' ? '🥉 기본형' : 
+               subscription.tier === 'premium' ? '🥈 프리미엄' : '🥇 VIP'} 
+              • {getMaxCards()}장 카드 선택
+            </span>
+          </div>
+        </div>
+
         <h2 className="ghibli-title text-2xl md:text-3xl font-bold text-amber-700 mb-1 leading-relaxed">
-          {selectedCards.length === 0 && "마음이 이끄는 대로 4장의 카드를 선택해주세요 ✨"}
-          {selectedCards.length === 1 && "훌륭해요! 3장 더 선택해주세요 🌸"}
-          {selectedCards.length === 2 && "좋습니다! 2장 더 선택해주세요 🍃"}
-          {selectedCards.length === 3 && "거의 다 왔어요! 마지막 1장을 선택해주세요 🌟"}
-          {selectedCards.length === 4 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
+          {selectedCards.length === 0 && `마음이 이끄는 대로 ${getMaxCards()}장의 카드를 선택해주세요 ✨`}
+          {selectedCards.length === 1 && getMaxCards() > 3 && `훌륭해요! ${getMaxCards()-1}장 더 선택해주세요 🌸`}
+          {selectedCards.length === 1 && getMaxCards() === 3 && "훌륭해요! 2장 더 선택해주세요 🌸"}
+          {selectedCards.length === 2 && getMaxCards() > 3 && `좋습니다! ${getMaxCards()-2}장 더 선택해주세요 🍃`}
+          {selectedCards.length === 2 && getMaxCards() === 3 && "거의 다 왔어요! 마지막 1장을 선택해주세요 🌟"}
+          {selectedCards.length === 3 && getMaxCards() > 3 && `좋습니다! ${getMaxCards()-3}장 더 선택해주세요 🍃`}
+          {selectedCards.length === 3 && getMaxCards() === 3 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
+          {selectedCards.length === 4 && "좋습니다! 마지막 카드들을 선택해주세요 🌟"}
+          {selectedCards.length === 5 && getMaxCards() > 5 && "거의 다 왔어요! 마지막 카드들을 선택해주세요 🌟"}
+          {selectedCards.length === 5 && getMaxCards() === 5 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
+          {selectedCards.length === 6 && "마지막 1장을 선택해주세요 🌟"}
+          {selectedCards.length === 7 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
         </h2>
         <div className="ghibli-card inline-block px-6 py-3 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
           <p className="ghibli-text text-amber-600 font-medium">
-            선택한 카드: {selectedCards.length}/4
+            선택한 카드: {selectedCards.length}/{getMaxCards()}
           </p>
         </div>
       </motion.div>
@@ -148,7 +176,7 @@ export default function CardSelection({
         })}
       </motion.div>
 
-      {selectedCards.length === 4 && (
+      {selectedCards.length === getMaxCards() && (
         <motion.div
           className="text-center"
           initial={{ opacity: 0, y: 30, scale: 0.9 }}

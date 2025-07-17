@@ -4,6 +4,7 @@ import { RefreshCw } from "lucide-react";
 import { SelectedCard } from "@shared/schema";
 import { useState, useEffect } from "react";
 import ImageModal from "./image-modal";
+import { useSubscription } from "@/hooks/useSubscription";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -32,6 +33,19 @@ export default function ReadingResults({
     cardMeaning: ''
   });
 
+  const { subscription } = useSubscription();
+
+  // 구독 등급별 카드 포지션 이름
+  const getPositionNames = () => {
+    if (subscription.tier === 'vip') {
+      return ['현재 상황', '장애물', '조언', '미래 결과', '숨겨진 영향', '행동 지침', '최종 결과'];
+    } else if (subscription.tier === 'premium') {
+      return ['현재 상황', '장애물', '조언', '미래 결과', '추가 통찰'];
+    } else {
+      return ['현재 상황', '장애물', '조언'];
+    }
+  };
+
   const handleImageClick = (card: SelectedCard) => {
     setModalImage({
       isOpen: true,
@@ -48,7 +62,7 @@ export default function ReadingResults({
   const renderInterpretationWithCards = (interpretation: string, cards: SelectedCard[]) => {
     const lines = interpretation.split('\n');
     const result: React.ReactNode[] = [];
-    const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+    const positions = getPositionNames();
     
     // Find the start of "마음으로 전하는 메시지" section
     const messageStartIndex = lines.findIndex(line => line.trim() === '마음으로 전하는 메시지');
