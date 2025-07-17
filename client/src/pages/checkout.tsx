@@ -48,19 +48,32 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ tier, amount }) => {
         });
       } else {
         // 결제 성공 처리
-        const subscription = {
-          isSubscribed: true,
-          tier: tier,
-          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30일 후
-          dailyReadingsUsed: 0,
-          maxDailyReadings: tier === 'basic' ? 50 : tier === 'premium' ? 100 : 999
-        };
-        localStorage.setItem('subscription', JSON.stringify(subscription));
-        
-        toast({
-          title: "결제 성공",
-          description: "구독이 완료되었습니다!",
-        });
+        if (paymentType === 'onetime') {
+          // 1회성 결제 - 1회 사용권 추가
+          const currentUsage = JSON.parse(localStorage.getItem('subscription') || '{}');
+          const oneTimeUsage = parseInt(localStorage.getItem('oneTimeUsage') || '0') + 1;
+          localStorage.setItem('oneTimeUsage', oneTimeUsage.toString());
+          
+          toast({
+            title: "결제 성공",
+            description: "1회 타로 리딩이 추가되었습니다!",
+          });
+        } else {
+          // 구독 결제
+          const subscription = {
+            isSubscribed: true,
+            tier: tier,
+            expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30일 후
+            dailyReadingsUsed: 0,
+            maxDailyReadings: tier === 'basic' ? 50 : tier === 'premium' ? 100 : 999
+          };
+          localStorage.setItem('subscription', JSON.stringify(subscription));
+          
+          toast({
+            title: "결제 성공",
+            description: "구독이 완료되었습니다!",
+          });
+        }
         
         setLocation('/');
       }
@@ -100,6 +113,7 @@ export default function Checkout() {
   const [clientSecret, setClientSecret] = useState("");
   const [tier, setTier] = useState<string>('');
   const [amount, setAmount] = useState<number>(0);
+  const [paymentType, setPaymentType] = useState<string>('subscription');
   const [, setLocation] = useLocation();
 
   useEffect(() => {
@@ -107,6 +121,7 @@ export default function Checkout() {
     const params = new URLSearchParams(window.location.search);
     const tierParam = params.get('tier');
     const amountParam = params.get('amount');
+    const typeParam = params.get('type') || 'subscription';
     
     if (!tierParam || !amountParam) {
       setLocation('/');
@@ -115,11 +130,13 @@ export default function Checkout() {
     
     setTier(tierParam);
     setAmount(parseInt(amountParam));
+    setPaymentType(typeParam);
     
     // 결제 인텐트 생성
     apiRequest("POST", "/api/create-payment-intent", { 
       amount: parseInt(amountParam), 
-      tier: tierParam 
+      tier: tierParam,
+      type: typeParam
     })
       .then((res) => res.json())
       .then((data) => {
@@ -155,10 +172,11 @@ export default function Checkout() {
               결제하기
             </h1>
             <p className="ghibli-text text-amber-600">
-              {tier === 'basic' ? '기본형' : tier === 'premium' ? '프리미엄' : 'VIP'} 구독
+              {tier === 'onetime' ? '1회 체험' : tier === 'basic' ? '기본형' : tier === 'premium' ? '프리미엄' : 'VIP'} 
+              {paymentType === 'onetime' ? ' 결제' : ' 구독'}
             </p>
             <p className="text-2xl font-bold text-purple-600 mt-2">
-              월 ₩{amount.toLocaleString()}
+              {paymentType === 'onetime' ? '₩' : '월 ₩'}{amount.toLocaleString()}
             </p>
             <div className="mt-4 p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg">
               <p className="text-sm text-gray-600 mb-2">💳 지원되는 결제 수단:</p>

@@ -20,6 +20,19 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
   const pricingTiers: PricingTier[] = [
     {
+      id: 'onetime',
+      name: '1회 체험',
+      price: 900,
+      color: 'from-green-100 to-emerald-100',
+      features: [
+        '3장 카드 리딩 1회',
+        '기본 해석 제공',
+        '즉시 이용 가능',
+        '부담없는 체험',
+        '추가 결제 없음'
+      ]
+    },
+    {
       id: 'basic',
       name: '기본형',
       price: 9900,
@@ -64,8 +77,9 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
   const handleSubscribe = (tierId: string) => {
     const tier = pricingTiers.find(t => t.id === tierId);
     if (tier) {
-      // 실제 결제 페이지로 이동
-      window.location.href = `/checkout?tier=${tierId}&amount=${tier.price}`;
+      // 1회성 결제와 구독 결제 구분
+      const isOneTime = tierId === 'onetime';
+      window.location.href = `/checkout?tier=${tierId}&amount=${tier.price}&type=${isOneTime ? 'onetime' : 'subscription'}`;
     }
   };
 
@@ -107,7 +121,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
             {/* Pricing Tiers */}
             <div className="p-6">
-              <div className="grid md:grid-cols-3 gap-6">
+              <div className="grid md:grid-cols-4 gap-4">
                 {pricingTiers.map((tier) => (
                   <motion.div
                     key={tier.id}
@@ -133,7 +147,9 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                       <span className="text-3xl font-bold text-amber-800">
                         ₩{tier.price.toLocaleString()}
                       </span>
-                      <span className="text-amber-600 text-sm">/월</span>
+                      <span className="text-amber-600 text-sm">
+                        {tier.id === 'onetime' ? '/회' : '/월'}
+                      </span>
                     </div>
 
                     <ul className="space-y-2 mb-6 text-sm">
@@ -153,7 +169,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                           : 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600'
                       }`}
                     >
-                      {tier.name} 구독하기
+                      {tier.id === 'onetime' ? '1회 결제하기' : `${tier.name} 구독하기`}
                     </button>
                   </motion.div>
                 ))}

@@ -41,6 +41,11 @@ export const useSubscription = () => {
 
   const canUseService = () => {
     if (subscription.isSubscribed) return true;
+    
+    // 1회성 결제 사용권 확인
+    const oneTimeUsage = parseInt(localStorage.getItem('oneTimeUsage') || '0');
+    if (oneTimeUsage > 0) return true;
+    
     return subscription.dailyReadingsUsed < subscription.maxDailyReadings;
   };
 
@@ -50,12 +55,23 @@ export const useSubscription = () => {
       return false;
     }
 
-    if (!subscription.isSubscribed) {
-      const newUsed = subscription.dailyReadingsUsed + 1;
-      const updated = { ...subscription, dailyReadingsUsed: newUsed };
-      setSubscription(updated);
-      localStorage.setItem('subscription', JSON.stringify(updated));
+    if (subscription.isSubscribed) {
+      // 구독 사용자는 별도 처리 없음
+      return true;
     }
+
+    // 1회성 결제 사용권 확인 및 차감
+    const oneTimeUsage = parseInt(localStorage.getItem('oneTimeUsage') || '0');
+    if (oneTimeUsage > 0) {
+      localStorage.setItem('oneTimeUsage', (oneTimeUsage - 1).toString());
+      return true;
+    }
+
+    // 무료 일일 사용량 차감
+    const newUsed = subscription.dailyReadingsUsed + 1;
+    const updated = { ...subscription, dailyReadingsUsed: newUsed };
+    setSubscription(updated);
+    localStorage.setItem('subscription', JSON.stringify(updated));
 
     return true;
   };

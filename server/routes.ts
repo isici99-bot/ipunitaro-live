@@ -33,7 +33,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Stripe 결제 인텐트 생성
   app.post("/api/create-payment-intent", async (req, res) => {
     try {
-      const { amount, tier } = req.body;
+      const { amount, tier, type = 'subscription' } = req.body;
       
       const paymentIntent = await stripe.paymentIntents.create({
         amount: Math.round(amount * 100), // 센트 단위로 변환
@@ -47,7 +47,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ],
         metadata: {
           tier: tier,
-          service: "tarot_subscription"
+          service: type === 'onetime' ? 'tarot_onetime' : 'tarot_subscription',
+          payment_type: type
         }
       });
       
