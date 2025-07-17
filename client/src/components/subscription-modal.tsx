@@ -247,26 +247,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                 ))}
               </div>
 
-              {/* Benefits Section */}
-              <div className="mt-8 p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl border border-purple-200">
-                <h3 className="ghibli-title text-lg font-bold text-purple-700 mb-4 text-center">
-                  🌟 프리미엄 구독 혜택 🌟
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="ghibli-text text-purple-600">
-                    ✨ 전문 타로 마스터 해석 방식
-                  </div>
-                  <div className="ghibli-text text-purple-600">
-                    🎯 개인 맞춤형 상세 분석
-                  </div>
-                  <div className="ghibli-text text-purple-600">
-                    💫 AI 기반 심층 심리 분석
-                  </div>
-                  <div className="ghibli-text text-purple-600">
-                    🔮 언제든 해지 가능 (위약금 없음)
-                  </div>
-                </div>
-              </div>
+
             </div>
           </motion.div>
         </motion.div>
