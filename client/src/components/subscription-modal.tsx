@@ -28,7 +28,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 1회',
         '기본 해석 제공',
-        '컵 갤러리 접근',
+        '컵 갤러리 접근 1회',
         '즉시 이용 가능'
       ]
     },
@@ -40,7 +40,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 3회',
         '회당 ₩833',
-        '컵+펜타클 갤러리',
+        '컵+펜타클 갤러리 1회',
         '7일 이용 가능'
       ]
     },
@@ -52,7 +52,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 5회',
         '회당 ₩780',
-        '컵/펜타클/소드 갤러리',
+        '컵/펜타클/소드 갤러리 1회',
         '14일 이용 가능'
       ]
     },
@@ -65,7 +65,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 7회',
         '회당 ₩714',
-        '컵/펜타클/소드/완즈 전체',
+        '컵/펜타클/소드/완즈 갤러리 1회',
         '21일 이용 가능'
       ]
     },
@@ -77,7 +77,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 10회',
         '회당 ₩700',
-        '메이저+마이너 전체 1회',
+        '메이저+마이너 갤러리 1회',
         '30일 이용 가능'
       ]
     },
