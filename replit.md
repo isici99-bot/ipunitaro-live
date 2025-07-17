@@ -509,6 +509,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Monetization Strategy**: Target 250 subscribers for ₩300万/month revenue goal
   - **PWA Advantage**: No app store fees (0% vs 15-30%), instant deployment, cross-platform compatibility
   - **Marketing Ready**: Complete subscription system ready for user acquisition campaigns
+- July 17, 2025. **SUBSCRIPTION TIER DIFFERENTIATION: Card count and feature limitations**
+  - **Tier-based Card Selection**: Free/Basic (3 cards), Premium (5 cards), VIP (7 cards) for deeper insights
+  - **Gallery Access Control**: Basic users see Major Arcana only, Premium gets Major + one Minor suit, VIP accesses all 79 cards
+  - **Position-based Readings**: VIP users get 7 unique card positions (현재 상황, 장애물, 조언, 미래 결과, 숨겨진 영향, 행동 지침, 최종 결과)
+  - **Usage Limitation System**: Automatic subscription modal display when free limits exceeded
+  - **Visual Tier Indicators**: Clear subscription badge display on card selection screen (🆓 무료 체험 • 3장 카드 선택)
+  - **Upgrade Flow Integration**: Seamless transition from limitation to payment for improved conversion rates
 
 ## User Preferences
 

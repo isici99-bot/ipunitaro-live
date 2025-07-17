@@ -188,7 +188,7 @@ export default function CardSelection({
             className="ghibli-button ghibli-text text-white font-bold py-6 px-12 rounded-full text-xl shadow-xl border-0 relative overflow-hidden group"
           >
             <span className="relative z-10 flex items-center gap-2">
-              🌸 카드의 비밀을 확인하기 🌸
+              🌸 {getMaxCards()}장의 카드가 전하는 메시지 확인하기 🌸
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-rose-300 to-amber-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
           </Button>
