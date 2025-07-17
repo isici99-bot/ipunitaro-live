@@ -8,9 +8,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { cards, userQuestion, situation } = req.body;
       
-      if (!cards || !Array.isArray(cards) || cards.length !== 4) {
+      if (!cards || !Array.isArray(cards) || cards.length < 3) {
         return res.status(400).json({ 
-          error: "4장의 카드 정보가 필요합니다." 
+          error: "최소 3장의 카드 정보가 필요합니다." 
         });
       }
 

@@ -41,9 +41,17 @@ export async function generateAITarotReading(
   situation?: string
 ): Promise<string> {
   try {
+    // 카드 수에 따른 포지션 설정
+    const getPositions = (cardCount: number) => {
+      if (cardCount === 3) return ['현재 상황', '장애물', '조언'];
+      if (cardCount === 5) return ['현재 상황', '장애물', '조언', '미래 결과', '추가 통찰'];
+      if (cardCount === 7) return ['현재 상황', '장애물', '조언', '미래 결과', '숨겨진 영향', '행동 지침', '최종 결과'];
+      return ['현재 상황', '장애물', '조언', '미래 결과']; // 기본 4장
+    };
+
+    const positions = getPositions(cards.length);
     // 카드 정보를 구조화
     const cardInfo = cards.map((card, index) => {
-      const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
       return `${positions[index]}: ${card.name} (${card.nameKo}) - ${card.uprightMeaning}`;
     }).join('\n');
 
