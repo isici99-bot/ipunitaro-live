@@ -122,7 +122,7 @@ export default function ReadingResults({
                 className="w-20 h-28 object-cover rounded-lg mx-auto mb-2 cursor-pointer hover:scale-105 transition-transform duration-200"
                 onClick={() => handleImageClick(cardMatch)}
               />
-              <div className="text-amber-600 text-sm font-bold">{cardMatch.nameKo}</div>
+              <div className="text-amber-600 text-base font-bold ghibli-text">{cardMatch.nameKo}</div>
             </div>
           </div>
         );
@@ -137,8 +137,8 @@ export default function ReadingResults({
         result.push(
           <div key={i} className={`mb-4 leading-relaxed text-center px-4 ${
             isImportantLine 
-              ? 'text-amber-900 text-lg font-semibold ghibli-title' 
-              : 'text-amber-800 text-base'
+              ? 'text-amber-900 text-xl font-semibold ghibli-title' 
+              : 'text-amber-800 text-lg ghibli-text'
           }`}>
             {line}
           </div>
@@ -267,16 +267,16 @@ export default function ReadingResults({
                   </div>
                   <div className="p-8 text-center bg-gradient-to-b from-amber-50 to-white">
                     <h3 className="ghibli-text font-bold text-amber-800 mb-3 text-2xl">{card.nameKo}</h3>
-                    <p className="ghibli-text text-amber-600 text-base mb-4 italic">{card.name}</p>
+                    <p className="ghibli-text text-amber-600 text-lg mb-4 italic">{card.name}</p>
                     <div className="ghibli-card inline-block px-5 py-3 rounded-full bg-amber-100 border border-amber-300 mb-4">
-                      <div className="ghibli-text text-amber-700 text-base font-bold">
+                      <div className="ghibli-text text-amber-700 text-lg font-bold">
                         {positions[index]}
                       </div>
                     </div>
-                    <div className="ghibli-text text-amber-600/80 text-sm leading-relaxed">
+                    <div className="ghibli-text text-amber-600/80 text-lg leading-relaxed">
                       {card.keywords.join(' • ')}
                     </div>
-                    <div className="ghibli-text text-amber-700 text-xs mt-3 px-2 leading-relaxed">
+                    <div className="ghibli-text text-amber-700 text-lg mt-3 px-2 leading-relaxed">
                       {card.uprightInterpretation}
                     </div>
                   </div>
@@ -314,7 +314,7 @@ export default function ReadingResults({
               </div>
             ) : (
               <div className="prose prose-amber max-w-none">
-                <div className="ghibli-serif text-amber-800 leading-relaxed text-lg">
+                <div className="ghibli-text text-amber-800 leading-relaxed text-xl">
                   {renderInterpretationWithCards(overallReading, selectedCards)}
                 </div>
               </div>

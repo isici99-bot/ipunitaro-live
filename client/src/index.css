@@ -111,12 +111,14 @@
 
   .ghibli-text {
     font-family: 'Gowun Batang', serif;
-    line-height: 1.6;
+    line-height: 1.7;
+    font-size: 1.125rem; /* 18px */
   }
 
   .ghibli-serif {
     font-family: 'Noto Serif KR', serif;
-    line-height: 1.7;
+    line-height: 1.8;
+    font-size: 1.125rem; /* 18px */
   }
 
   /* Card styles */
