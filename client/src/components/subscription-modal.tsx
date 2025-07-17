@@ -187,7 +187,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
             {/* Pricing Tiers */}
             <div className="p-6">
-              <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {pricingTiers.map((tier) => (
                   <motion.div
                     key={tier.id}
