@@ -102,7 +102,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           transition={{ duration: 0.8, delay: 0.9 }}
         >
           따뜻한 바람이 불어오는 언덕에서, 신비로운 타로카드들이 당신을 기다리고 있어요.
-          구독 등급에 따라 3장, 5장, 또는 7장의 카드로 더 깊은 인사이트를 얻어보세요.
+          4장의 카드로 현재 상황부터 미래 결과까지 완벽한 인사이트를 얻어보세요.
         </motion.p>
 
         <motion.div
@@ -140,24 +140,38 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
           </motion.div>
 
           {/* Package Status Display */}
-          {packageUsage === 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.5 }}
-              className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
-            >
-              <p className="ghibli-text text-amber-700 text-sm">
-                💫 무료 체험: 오늘 {remainingReadings}회 남음
-              </p>
-              <button
-                onClick={() => setShowUpgradeModal(true)}
-                className="mt-2 px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
-              >
-                패키지 구매하기 ✨
-              </button>
-            </motion.div>
-          )}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.5 }}
+            className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
+          >
+            {packageUsage === 0 ? (
+              <>
+                <p className="ghibli-text text-amber-700 text-sm">
+                  💫 무료 체험: 오늘 {remainingReadings}회 남음 • 갤러리 접근 불가
+                </p>
+                <button
+                  onClick={() => setShowUpgradeModal(true)}
+                  className="mt-2 px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
+                >
+                  패키지 구매하고 모든 기능 이용하기 ✨
+                </button>
+              </>
+            ) : (
+              <>
+                <p className="ghibli-text text-amber-700 text-sm">
+                  💎 패키지 이용중: {packageUsage}회 남음 • 갤러리 접근 가능
+                </p>
+                <button
+                  onClick={() => setLocation('/gallery')}
+                  className="mt-2 px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
+                >
+                  카드 갤러리 보기 🎨
+                </button>
+              </>
+            )}
+          </motion.div>
         </motion.div>
       </div>
 
