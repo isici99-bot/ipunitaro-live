@@ -37,22 +37,36 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo }) => {
     setIsProcessing(true);
 
     try {
-      const { error } = await stripe.confirmPayment({
+      const { error, paymentIntent } = await stripe.confirmPayment({
         elements,
-        confirmParams: {
-          return_url: `${window.location.origin}/`,
-        },
+        redirect: 'if_required',
       });
 
       if (error) {
         toast({
           title: "결제 실패",
-          description: error.message,
+          description: error.message || "결제 처리 중 오류가 발생했습니다.",
           variant: "destructive",
         });
-      } else {
-        // 결제 성공 처리는 return_url로 리디렉션된 페이지에서 처리됩니다
-        console.log("결제 처리 완료");
+      } else if (paymentIntent && paymentIntent.status === 'succeeded') {
+        // 결제 성공 처리
+        const { updateSubscription } = await import("../hooks/useSubscription");
+        const packageData = packageInfo;
+        
+        if (packageData) {
+          updateSubscription(packageData.id, packageData.count);
+        }
+        
+        toast({
+          title: "결제 완료",
+          description: `${packageInfo.name} 구독이 활성화되었습니다!`,
+          variant: "default",
+        });
+        
+        // 1초 후 메인 페이지로 이동
+        setTimeout(() => {
+          setLocation('/');
+        }, 1000);
       }
     } catch (error) {
       toast({

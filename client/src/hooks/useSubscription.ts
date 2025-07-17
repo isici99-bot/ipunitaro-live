@@ -78,6 +78,10 @@ export const useSubscription = () => {
     localStorage.setItem('packageType', packageType);
   };
 
+  const updateSubscription = (packageType: string, count: number) => {
+    addPackageUsage(count, packageType);
+  };
+
   const hasPackageAccess = () => {
     const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
     return packageUsage > 0;
@@ -117,6 +121,7 @@ export const useSubscription = () => {
     canUseService,
     useReading,
     addPackageUsage,
+    updateSubscription,
     hasPackageAccess,
     getGalleryAccess,
     remainingReadings,
@@ -124,4 +129,11 @@ export const useSubscription = () => {
     showUpgradeModal,
     setShowUpgradeModal
   };
+};
+
+// 독립적인 구독 업데이트 함수
+export const updateSubscription = (packageType: string, count: number) => {
+  const currentUsage = parseInt(localStorage.getItem('packageUsage') || '0');
+  localStorage.setItem('packageUsage', (currentUsage + count).toString());
+  localStorage.setItem('packageType', packageType);
 };
