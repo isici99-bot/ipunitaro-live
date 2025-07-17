@@ -82,7 +82,7 @@ export const useSubscription = () => {
 
   return {
     subscription,
-    canUseService: canUseService(),
+    canUseService,
     useReading,
     subscribe,
     remainingReadings,
