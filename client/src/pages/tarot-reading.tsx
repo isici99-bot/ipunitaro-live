@@ -25,14 +25,33 @@ export default function TarotReading() {
   const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal } = useSubscription();
 
   const startReading = () => {
+    console.log('startReading called');
+    console.log('canUseService():', canUseService());
+    
     if (!canUseService()) {
+      console.log('Cannot use service, showing upgrade modal');
       setShowUpgradeModal(true);
       return;
     }
     
+    // 타로 카드 배열 확인 및 초기화
+    console.log('TAROT_CARDS length:', TAROT_CARDS?.length);
+    if (!TAROT_CARDS || TAROT_CARDS.length === 0) {
+      console.log('TAROT_CARDS is empty or null');
+      toast({
+        title: "오류",
+        description: "타로 카드 데이터를 불러올 수 없습니다.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     const shuffled = shuffleCards(TAROT_CARDS);
+    console.log('Shuffled cards:', shuffled?.length);
+    console.log('Setting shuffled deck and moving to selection');
     setShuffledDeck(shuffled.slice(0, 12));
     setCurrentStep('selection');
+    console.log('Current step should now be selection');
   };
 
   const selectCard = (card: TarotCard, index: number) => {
@@ -190,11 +209,10 @@ export default function TarotReading() {
               transition={{ duration: 0.5 }}
             >
               <CardSelection
-                cards={shuffledDeck}
+                shuffledDeck={shuffledDeck}
                 selectedCards={selectedCards}
-                onCardSelect={selectCard}
-                onReveal={revealCards}
-                isRevealing={aiInterpretationMutation.isPending}
+                onSelectCard={selectCard}
+                onRevealCards={revealCards}
               />
             </motion.div>
           )}

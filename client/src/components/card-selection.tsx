@@ -30,6 +30,7 @@ export default function CardSelection({
   
   // shuffledDeck이 없거나 비어있는 경우 로딩 상태 표시
   if (!shuffledDeck || shuffledDeck.length === 0) {
+    console.log('CardSelection: shuffledDeck is empty or null:', shuffledDeck);
     return (
       <div className="max-w-6xl mx-auto px-4 pt-1 pb-2 relative z-10">
         <motion.div
@@ -39,6 +40,7 @@ export default function CardSelection({
         >
           <div className="h-screen flex items-center justify-center">
             <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" aria-label="Loading"/>
+            <p className="ml-4 text-gray-600">카드를 준비하는 중...</p>
           </div>
         </motion.div>
       </div>
