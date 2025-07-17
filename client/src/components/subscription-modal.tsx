@@ -91,6 +91,18 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
         '메이저+마이너 무제한',
         '45일 이용 가능'
       ]
+    },
+    {
+      id: 'package30',
+      name: '30회 패키지',
+      price: 15000,
+      color: 'from-emerald-100 to-teal-100',
+      features: [
+        '타로 리딩 30회',
+        '회당 ₩500',
+        '메이저+마이너 무제한',
+        '60일 이용 가능'
+      ]
     }
   ];
 

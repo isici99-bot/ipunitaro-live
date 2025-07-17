@@ -134,6 +134,10 @@ export function CardGallery() {
                   <h3 className="font-bold text-emerald-800 mb-2">15회 패키지 ₩9,900</h3>
                   <p className="text-emerald-700">메이저+마이너 무제한</p>
                 </div>
+                <div className="bg-teal-50 p-4 rounded-xl border">
+                  <h3 className="font-bold text-teal-800 mb-2">30회 패키지 ₩15,000</h3>
+                  <p className="text-teal-700">메이저+마이너 무제한</p>
+                </div>
               </div>
               
               <div className="space-y-4">

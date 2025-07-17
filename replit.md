@@ -535,6 +535,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **AI Fallback System**: Confirmed OpenAI quota exceeded fallback to basic interpretations works properly
   - **Final Testing**: Verified complete functionality including card selection, interpretation generation, and payment flow
   - **Production Ready**: Fully automated tarot service ready for deployment and revenue generation
+- July 17, 2025. **EXPANDED PRICING TIERS WITH 30-READING PACKAGE**
+  - **30-Reading Package**: Added ₩15,000 package for 30 tarot readings (₩500 per reading)
+  - **Complete 7-Tier System**: ₩900(1회)/₩2,500(3회)/₩3,900(5회)/₩5,000(7회)/₩7,000(10회)/₩9,900(15회)/₩15,000(30회)
+  - **Enhanced Gallery Access**: 30-reading package includes full major+minor arcana unlimited access
+  - **Improved Value Proposition**: Best value per reading at ₩500 for bulk purchase users
+  - **UI Updates**: Added 30-reading package to subscription modal and gallery access descriptions
+  - **Gallery Banner Removal**: Removed package grade display banner from gallery page for cleaner UI
 
 ## User Preferences
 
