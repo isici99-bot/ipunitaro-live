@@ -29,7 +29,7 @@ export function useInstallPrompt() {
     };
 
     const handleAppInstalled = () => {
-      console.log('PWA was installed');
+      // PWA 설치 완료
       setIsInstalled(true);
       setIsInstallable(false);
       setDeferredPrompt(null);
@@ -62,7 +62,7 @@ export function useInstallPrompt() {
       
       return outcome === 'accepted';
     } catch (error) {
-      console.error('Error showing install prompt:', error);
+      // 설치 프롬프트 표시 오류
       return false;
     }
   };

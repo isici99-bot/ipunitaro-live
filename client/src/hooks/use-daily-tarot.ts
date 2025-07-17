@@ -53,7 +53,7 @@ export function useDailyTarot() {
         localStorage.setItem(DAILY_TAROT_KEY, JSON.stringify(newStatus));
       }
     } catch (error) {
-      console.error('Failed to load daily tarot status:', error);
+      // 일일 타로 상태 로드 실패
       const defaultStatus = getDefaultDailyStatus();
       setDailyStatus(defaultStatus);
     } finally {
@@ -67,7 +67,7 @@ export function useDailyTarot() {
       try {
         localStorage.setItem(DAILY_TAROT_KEY, JSON.stringify(dailyStatus));
       } catch (error) {
-        console.error('Failed to save daily tarot status:', error);
+        // 일일 타로 상태 저장 실패
       }
     }
   }, [dailyStatus, isLoading]);

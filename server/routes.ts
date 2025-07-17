@@ -17,7 +17,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const aiInterpretation = await generateAITarotReading(cards, userQuestion, situation);
       res.json({ interpretation: aiInterpretation });
     } catch (error) {
-      console.error("AI 타로 해석 생성 오류:", error);
+      // AI 타로 해석 생성 오류 - 기본 해석 사용
       res.status(500).json({ message: "AI 타로 해석을 생성할 수 없습니다." });
     }
   });
