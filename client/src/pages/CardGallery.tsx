@@ -109,7 +109,7 @@ export function CardGallery() {
                 패키지 구매 시 전체 갤러리 이용 가능
               </h2>
               
-              <div className="grid md:grid-cols-3 gap-4 mb-6 text-sm">
+              <div className="grid md:grid-cols-4 gap-4 mb-6 text-sm">
                 <div className="bg-amber-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-amber-800 mb-2">1회 패키지 ₩900</h3>
                   <p className="text-amber-700">컵 슈트 갤러리</p>
@@ -118,9 +118,13 @@ export function CardGallery() {
                   <h3 className="font-bold text-purple-800 mb-2">7회 패키지 ₩5,000</h3>
                   <p className="text-purple-700">마이너 전체 갤러리</p>
                 </div>
+                <div className="bg-pink-50 p-4 rounded-xl border">
+                  <h3 className="font-bold text-pink-800 mb-2">10회 패키지 ₩7,000</h3>
+                  <p className="text-pink-700">메이저+마이너 전체 1회</p>
+                </div>
                 <div className="bg-emerald-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-emerald-800 mb-2">15회 패키지 ₩9,900</h3>
-                  <p className="text-emerald-700">전체 갤러리 무제한</p>
+                  <p className="text-emerald-700">메이저+마이너 무제한</p>
                 </div>
               </div>
               
