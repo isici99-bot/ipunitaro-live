@@ -40,7 +40,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 3회',
         '회당 ₩833',
-        '컵+펜타클 갤러리 1회',
+        '컵·펜타클·소드·완즈',
+        '갤러리 1회 열람',
         '7일 이용 가능'
       ]
     },
@@ -224,7 +225,11 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
                     <ul className="space-y-2 mb-6 text-sm">
                       {tier.features.map((feature, index) => (
-                        <li key={index} className="ghibli-text text-amber-700 flex items-center">
+                        <li key={index} className={`ghibli-text text-amber-700 flex items-center ${
+                          (tier.id === 'package3' && (feature.includes('컵·펜타클·소드·완즈') || feature.includes('갤러리 1회 열람'))) 
+                            ? 'text-xs' 
+                            : ''
+                        }`}>
                           <span className="mr-2">✓</span>
                           {feature}
                         </li>
