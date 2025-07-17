@@ -94,7 +94,7 @@ export default function CardSelection({
       </motion.div>
 
       <motion.div 
-        className="grid grid-cols-3 gap-4 max-w-5xl mx-auto mb-2 px-4"
+        className="grid grid-cols-3 gap-2 md:gap-3 max-w-2xl md:max-w-3xl mx-auto mb-2 px-2 md:px-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.3 }}
@@ -122,7 +122,7 @@ export default function CardSelection({
               onClick={() => !isSelected && handleCardClick(card, index)}
               style={{ perspective: '1000px' }}
             >
-              <div className="relative w-full aspect-[2/3] rounded-xl shadow-lg preserve-3d">
+              <div className="relative w-full aspect-[2/3] rounded-lg shadow-md preserve-3d max-w-[120px] md:max-w-[140px] mx-auto">
                 <AnimatePresence mode="wait">
                   {!isFlipped ? (
                     // Card Back (화살표 표시 제거)
@@ -190,10 +190,11 @@ export default function CardSelection({
         >
           <Button 
             onClick={onRevealCards}
-            className="ghibli-button ghibli-text text-white font-bold py-6 px-12 rounded-full text-xl shadow-xl border-0 relative overflow-hidden group"
+            className="ghibli-button ghibli-text text-white font-bold py-4 md:py-6 px-6 md:px-12 rounded-full text-lg md:text-xl shadow-xl border-0 relative overflow-hidden group"
           >
             <span className="relative z-10 flex items-center gap-2">
-              🌸 {getMaxCards()}장의 카드가 전하는 따뜻한 메시지를 확인해보세요 🌸
+              <span className="hidden md:inline">🌸 {getMaxCards()}장의 카드가 전하는 따뜻한 메시지를 확인해보세요 🌸</span>
+              <span className="md:hidden">🌸 카드 제출하기 🌸</span>
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-rose-300 to-amber-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
           </Button>
