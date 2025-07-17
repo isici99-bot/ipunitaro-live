@@ -28,25 +28,25 @@ import wheelOfFortuneImage from "@assets/wheel of fortune_1752571831264.webp";
 import worldImage from "@assets/world_1752571831264.webp";
 
 // Cups Suit - 14 cards
-import aceOfCupsImage from "@assets/ace of cups_1752573837321.webp";
-import twoOfCupsImage from "@assets/two of cups_1752574117944.webp";
-import threeOfCupsImage from "@assets/three of cups_1752574117944.webp";
-import fourOfCupsImage from "@assets/four of cups_1752573837324.webp";
-import fiveOfCupsImage from "@assets/five of cups_1752573837323.webp";
-import sixOfCupsImage from "@assets/six of cups_1752573837326.webp";
-import sevenOfCupsImage from "@assets/seven of cups_1752573837325.webp";
-import eightOfCupsImage from "@assets/eight of cups_1752573837322.webp";
-import nineOfCupsImage from "@assets/nine of cups_1752573837325.webp";
-import tenOfCupsImage from "@assets/ten of cups_1752573837326.webp";
-import pageOfCupsImage from "@assets/page of cups_1752573837325.webp";
-import knightOfCupsImage from "@assets/knight of cups_1752573837324.webp";
-import queenOfCupsImage from "@assets/queen of cups_1752573837325.webp";
-import kingOfCupsImage from "@assets/king of cups_1752573837324.webp";
+import aceOfCupsImage from "@assets/ace of cups_1752572919615.webp";
+import twoOfCupsImage from "@assets/two of cups_1752572919623.webp";
+import threeOfCupsImage from "@assets/three of cups_1752572919623.webp";
+import fourOfCupsImage from "@assets/four of cups_1752572919618.webp";
+import fiveOfCupsImage from "@assets/five of cups_1752572919617.webp";
+import sixOfCupsImage from "@assets/six of cups_1752572919623.webp";
+import sevenOfCupsImage from "@assets/seven of cups_1752572919622.webp";
+import eightOfCupsImage from "@assets/eight of cups_1752572919616.webp";
+import nineOfCupsImage from "@assets/nine of cups_1752572919620.webp";
+import tenOfCupsImage from "@assets/ten of cups_1752572919623.webp";
+import pageOfCupsImage from "@assets/page of cups_1752572919621.webp";
+import knightOfCupsImage from "@assets/knight of cups_1752572919620.webp";
+import queenOfCupsImage from "@assets/queen of cups_1752572919622.webp";
+import kingOfCupsImage from "@assets/king of cups_1752572919619.webp";
 
 // Pentacles Suit - 14 cards
 import aceOfPentaclesImage from "@assets/ace of pentacles_1752574548404.webp";
-import twoOfPentaclesImage from "@assets/two of pentacles_1752574609608.webp";
-import threeOfPentaclesImage from "@assets/three of pentacles_1752574609607.webp";
+import twoOfPentaclesImage from "@assets/two of pentacles_1752574548408.webp";
+import threeOfPentaclesImage from "@assets/three of pentacles_1752574548408.webp";
 import fourOfPentaclesImage from "@assets/four of pentacles_1752574548405.webp";
 import fiveOfPentaclesImage from "@assets/five of pentacles_1752574548404.webp";
 import sixOfPentaclesImage from "@assets/six of pentacles_1752574548408.webp";
@@ -72,8 +72,8 @@ import pageOfSwordsImage from "@assets/page of swords_1752575210027.webp";
 import knightOfSwordsImage from "@assets/knight of swords_1752575210027.webp";
 import queenOfSwordsImage from "@assets/queen of swords_1752575210028.webp";
 import kingOfSwordsImage from "@assets/king of swords_1752575210027.webp";
-import twoOfSwordsImage from "@assets/two of swords_1752575255374.webp";
-import threeOfSwordsImage from "@assets/three of swords_1752575255373.webp";
+import twoOfSwordsImage from "@assets/two of swords_1752575210029.webp";
+import threeOfSwordsImage from "@assets/three of swords_1752575210029.webp";
 
 // Wands Suit - 14 cards
 import aceOfWandsImage from "@assets/ace of wands_1752575486097.webp";
@@ -88,8 +88,8 @@ import pageOfWandsImage from "@assets/page of wands_1752575486103.webp";
 import knightOfWandsImage from "@assets/knight of wands_1752575486102.webp";
 import queenOfWandsImage from "@assets/queen of wands_1752575486103.webp";
 import kingOfWandsImage from "@assets/king of wands_1752575486102.webp";
-import twoOfWandsImage from "@assets/two of wands_1752575546857.webp";
-import threeOfWandsImage from "@assets/three of wands_1752575546855.webp";
+import twoOfWandsImage from "@assets/two of wands_1752575486105.webp";
+import threeOfWandsImage from "@assets/three of wands_1752575486105.webp";
 
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";

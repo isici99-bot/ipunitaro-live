@@ -1,18 +1,24 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { getRandomWelcomeCard } from "@/lib/welcome-cards";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
 import SubscriptionModal from './subscription-modal';
 import { useSubscription } from '../hooks/useSubscription';
+import { TAROT_CARDS } from "@/lib/tarot-cards";
 
-
-interface WelcomeSectionProps {
-  onStart: () => void;
+// 랜덤 카드 선택 함수
+function getRandomWelcomeCard() {
+  const majorArcanaCards = TAROT_CARDS.filter(card => card.type === 'major');
+  const randomIndex = Math.floor(Math.random() * majorArcanaCards.length);
+  return majorArcanaCards[randomIndex];
 }
 
-export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
+interface WelcomeSectionProps {
+  onStartReading: () => void;
+}
+
+export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
   const { packageUsage, remainingReadings, showUpgradeModal, setShowUpgradeModal } = useSubscription();
@@ -162,7 +168,7 @@ export default function WelcomeSection({ onStart }: WelcomeSectionProps) {
             whileTap={{ scale: 0.95 }}
           >
             <Button 
-              onClick={onStart}
+              onClick={onStartReading}
               className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
             >
               <span className="relative z-10">🌟 마법의 여행 시작하기 🌟</span>

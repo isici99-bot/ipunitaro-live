@@ -2,14 +2,12 @@ import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
+
 import TarotReading from "@/pages/tarot-reading";
 import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
 import Checkout from "@/pages/checkout";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import "@/utils/errorSuppression";
-
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -28,10 +26,8 @@ function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+        <Toaster />
+        <Router />
       </QueryClientProvider>
     </ErrorBoundary>
   );
