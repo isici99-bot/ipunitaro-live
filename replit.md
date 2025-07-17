@@ -501,21 +501,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Dependencies Cleanup**: Removed authentication middleware and database storage operations
   - **Button Reorganization**: Card gallery button moved to tarot reading results page (after completion)
   - **Pure Tarot Experience**: App now provides distraction-free tarot reading with Ghibli aesthetic and emotional storytelling
-- July 17, 2025. **COMMERCIAL MONETIZATION SYSTEM: Complete subscription and payment integration**
-  - **3-Tier Subscription Model**: Basic (₩9,900), Premium (₩19,900), VIP (₩39,900) with differentiated features
-  - **Usage Tracking**: Free users limited to 3 daily readings, paid subscribers get unlimited access
-  - **Subscription Management**: localStorage-based subscription tracking with expiration dates
-  - **Payment Integration**: Simplified payment flow with Korean payment methods (KakaoPay, TossPay simulation)
-  - **Monetization Strategy**: Target 250 subscribers for ₩300万/month revenue goal
-  - **PWA Advantage**: No app store fees (0% vs 15-30%), instant deployment, cross-platform compatibility
-  - **Marketing Ready**: Complete subscription system ready for user acquisition campaigns
-- July 17, 2025. **SUBSCRIPTION TIER DIFFERENTIATION: Card count and feature limitations**
-  - **Tier-based Card Selection**: Free/Basic (3 cards), Premium (5 cards), VIP (7 cards) for deeper insights
-  - **Gallery Access Control**: Basic users see Major Arcana only, Premium gets Major + one Minor suit, VIP accesses all 79 cards
-  - **Position-based Readings**: VIP users get 7 unique card positions (현재 상황, 장애물, 조언, 미래 결과, 숨겨진 영향, 행동 지침, 최종 결과)
-  - **Usage Limitation System**: Automatic subscription modal display when free limits exceeded
-  - **Visual Tier Indicators**: Clear subscription badge display on card selection screen (🆓 무료 체험 • 3장 카드 선택)
-  - **Upgrade Flow Integration**: Seamless transition from limitation to payment for improved conversion rates
+- July 17, 2025. **SIMPLIFIED PACKAGE SYSTEM: 6-tier pricing with 4-card fixed format**
+  - **Package-based Pricing**: 6 tiers (₩900/₩2,500/₩3,900/₩5,000/₩7,000/₩9,900) for 1/3/5/7/10/15 readings
+  - **Unified Card Format**: All users get 4-card spread (현재 상황, 장애물, 조언, 미래 결과) regardless of payment tier
+  - **Simplified User Experience**: Removed subscription complexity, removed Basic/Premium/VIP tiers
+  - **Package Usage Tracking**: localStorage-based usage tracking with credit system deduction
+  - **Korean Payment Integration**: Support for KakaoPay, Naver Pay, and other local payment methods
+  - **No Service Differentiation**: All users receive same quality tarot reading experience
+  - **Pricing Strategy**: Decreasing cost per reading (₩900→₩660) to incentivize larger packages
 - July 17, 2025. **FINAL APP OPTIMIZATION AND BACKUP SYSTEM**
   - **Complete System Integration**: All tier-based features working seamlessly with dynamic card counts (3/5/7)
   - **Code Cleanup**: Removed debug console.log statements and optimized error handling

@@ -172,9 +172,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                       <span className="text-3xl font-bold text-amber-800">
                         ₩{tier.price.toLocaleString()}
                       </span>
-                      <span className="text-amber-600 text-sm">
-                        {tier.id === 'onetime' ? '/회' : '/월'}
-                      </span>
                     </div>
 
                     <ul className="space-y-2 mb-6 text-sm">
@@ -194,7 +191,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                           : 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600'
                       }`}
                     >
-                      {tier.id === 'onetime' ? '1회 결제하기' : `${tier.name} 구독하기`}
+                      {tier.name} 구매하기
                     </button>
                   </motion.div>
                 ))}

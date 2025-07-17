@@ -29,15 +29,7 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { subscription, canUseService, useReading, showUpgradeModal, setShowUpgradeModal } = useSubscription();
-
-  // 구독 등급별 카드 수 결정
-  const getCardCount = () => {
-    if (!subscription.isSubscribed) return 3; // 무료: 3장
-    if (subscription.tier === 'basic') return 3; // 기본형: 3장
-    if (subscription.tier === 'premium') return 5; // 프리미엄: 5장
-    return 7; // VIP: 7장 (최대 9장도 가능)
-  };
+  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal } = useSubscription();
 
   const startReading = () => {
     setCurrentStep('question');
@@ -51,7 +43,7 @@ export default function TarotReading() {
     
     setUserQuestion(question);
     setQuestionCategory(category);
-    // 질문이 있으면 바로 카드 선택으로 (구독 등급별 카드 수)
+    // 질문이 있으면 바로 카드 선택으로 (4장 고정)
     const shuffled = shuffleCards(TAROT_CARDS);
     setShuffledDeck(shuffled.slice(0, 12));
     setCurrentStep('selection');
@@ -86,15 +78,9 @@ export default function TarotReading() {
   };
 
   const selectCard = (card: TarotCard, index: number) => {
-    const maxCards = getCardCount();
-    if (selectedCards.length >= maxCards) return;
+    if (selectedCards.length >= 4) return; // 4장 고정
     
     const position = generateRandomPosition();
-    const positionNames = subscription.tier === 'vip' 
-      ? ['현재 상황', '장애물', '조언', '미래 결과', '숨겨진 영향', '행동 지침', '최종 결과']
-      : subscription.tier === 'premium'
-      ? ['현재 상황', '장애물', '조언', '미래 결과', '추가 통찰']
-      : ['현재 상황', '장애물', '조언'];
     
     const selectedCard: SelectedCard = {
       ...card,

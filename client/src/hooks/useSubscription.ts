@@ -1,18 +1,12 @@
 import { useState, useEffect } from 'react';
 
 interface SubscriptionStatus {
-  isSubscribed: boolean;
-  tier: 'free' | 'basic' | 'premium' | 'vip';
-  expiresAt: Date | null;
   dailyReadingsUsed: number;
   maxDailyReadings: number;
 }
 
 export const useSubscription = () => {
   const [subscription, setSubscription] = useState<SubscriptionStatus>({
-    isSubscribed: false,
-    tier: 'free',
-    expiresAt: null,
     dailyReadingsUsed: 0,
     maxDailyReadings: 3 // 무료 사용자는 하루 3회
   });
@@ -40,8 +34,6 @@ export const useSubscription = () => {
   }, []);
 
   const canUseService = () => {
-    if (subscription.isSubscribed) return true;
-    
     // 패키지 사용권 확인
     const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
     if (packageUsage > 0) return true;
@@ -53,11 +45,6 @@ export const useSubscription = () => {
     if (!canUseService()) {
       setShowUpgradeModal(true);
       return false;
-    }
-
-    if (subscription.isSubscribed) {
-      // 구독 사용자는 별도 처리 없음
-      return true;
     }
 
     // 패키지 사용권 확인 및 차감
@@ -76,22 +63,9 @@ export const useSubscription = () => {
     return true;
   };
 
-  const subscribe = (tier: 'basic' | 'premium' | 'vip') => {
-    const expiresAt = new Date();
-    expiresAt.setMonth(expiresAt.getMonth() + 1); // 1개월 후
-
-    const maxReadings = tier === 'basic' ? 50 : tier === 'premium' ? 100 : 999;
-
-    const updated = {
-      isSubscribed: true,
-      tier,
-      expiresAt,
-      dailyReadingsUsed: 0,
-      maxDailyReadings: maxReadings
-    };
-
-    setSubscription(updated);
-    localStorage.setItem('subscription', JSON.stringify(updated));
+  const addPackageUsage = (count: number) => {
+    const currentUsage = parseInt(localStorage.getItem('packageUsage') || '0');
+    localStorage.setItem('packageUsage', (currentUsage + count).toString());
   };
 
   const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
@@ -101,7 +75,7 @@ export const useSubscription = () => {
     subscription,
     canUseService,
     useReading,
-    subscribe,
+    addPackageUsage,
     remainingReadings,
     packageUsage,
     showUpgradeModal,

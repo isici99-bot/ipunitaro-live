@@ -18,14 +18,11 @@ export default function CardSelection({
   onRevealCards 
 }: CardSelectionProps) {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
-  const { subscription } = useSubscription();
+  const { packageUsage } = useSubscription();
 
-  // 구독 등급별 카드 수 결정
+  // 모든 사용자에게 4장 고정
   const getMaxCards = () => {
-    if (!subscription.isSubscribed) return 3;
-    if (subscription.tier === 'basic') return 3;
-    if (subscription.tier === 'premium') return 5;
-    return 7; // VIP
+    return 4;
   };
 
   // 9장의 카드만 표시
@@ -57,25 +54,18 @@ export default function CardSelection({
         <div className="mb-4">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full">
             <span className="text-purple-600 font-bold text-sm">
-              {!subscription.isSubscribed ? '🆓 무료 체험' :
-               subscription.tier === 'basic' ? '🥉 기본형' : 
-               subscription.tier === 'premium' ? '🥈 프리미엄' : '🥇 VIP'} 
+              {packageUsage > 0 ? `💎 패키지 (${packageUsage}회 남음)` : '🆓 무료 체험'} 
               • {getMaxCards()}장 카드 선택
             </span>
           </div>
         </div>
 
         <h2 className="ghibli-title text-2xl md:text-3xl font-bold text-amber-700 mb-1 leading-relaxed">
-          {selectedCards.length === 0 && `마음이 이끄는 대로 ${getMaxCards()}장의 카드를 선택해주세요 ✨`}
-          {selectedCards.length === 1 && getMaxCards() > 3 && `훌륭해요! ${getMaxCards()-1}장 더 선택해주세요 🌸`}
-          {selectedCards.length === 1 && getMaxCards() === 3 && "훌륭해요! 2장 더 선택해주세요 🌸"}
-          {selectedCards.length === 2 && getMaxCards() > 3 && `좋습니다! ${getMaxCards()-2}장 더 선택해주세요 🍃`}
-          {selectedCards.length === 2 && getMaxCards() === 3 && "거의 다 왔어요! 마지막 1장을 선택해주세요 🌟"}
-          {selectedCards.length === 3 && getMaxCards() > 3 && `좋습니다! ${getMaxCards()-3}장 더 선택해주세요 🍃`}
-          {selectedCards.length === 3 && getMaxCards() === 3 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
-          {selectedCards.length === 4 && "좋습니다! 마지막 카드들을 선택해주세요 🌟"}
-          {selectedCards.length === 5 && getMaxCards() > 5 && "거의 다 왔어요! 마지막 카드들을 선택해주세요 🌟"}
-          {selectedCards.length === 5 && getMaxCards() === 5 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
+          {selectedCards.length === 0 && `마음이 이끄는 대로 4장의 카드를 선택해주세요 ✨`}
+          {selectedCards.length === 1 && "훌륭해요! 3장 더 선택해주세요 🌸"}
+          {selectedCards.length === 2 && "좋습니다! 2장 더 선택해주세요 🍃"}
+          {selectedCards.length === 3 && "거의 다 왔어요! 마지막 1장을 선택해주세요 🌟"}
+          {selectedCards.length === 4 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
           {selectedCards.length === 6 && "마지막 1장을 선택해주세요 🌟"}
           {selectedCards.length === 7 && "완벽합니다! 이제 카드를 공개해보세요 🎋"}
         </h2>
