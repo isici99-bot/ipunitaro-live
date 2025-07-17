@@ -27,8 +27,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 1회',
         '기본 해석 제공',
-        '즉시 이용 가능',
-        '부담없는 체험'
+        '컵 슈트 갤러리 접근',
+        '즉시 이용 가능'
       ]
     },
     {
@@ -39,7 +39,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 3회',
         '회당 ₩833',
-        '기본 해석 제공',
+        '컵+펜타클 갤러리',
         '7일 이용 가능'
       ]
     },
@@ -51,7 +51,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 5회',
         '회당 ₩780',
-        '기본 해석 제공',
+        '마이너 3슈트 갤러리',
         '14일 이용 가능'
       ]
     },
@@ -64,7 +64,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 7회',
         '회당 ₩714',
-        '✨ AI 심화 해석',
+        '마이너 전체 갤러리',
         '21일 이용 가능'
       ]
     },
@@ -76,7 +76,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 10회',
         '회당 ₩700',
-        '✨ AI 심화 해석',
+        '전체 갤러리 1회 열람',
         '30일 이용 가능'
       ]
     },
@@ -88,7 +88,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 15회',
         '회당 ₩660',
-        '🌟 프리미엄 AI 해석',
+        '전체 갤러리 무제한',
         '45일 이용 가능'
       ]
     }

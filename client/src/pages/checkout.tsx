@@ -55,6 +55,8 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo }) => {
         const currentPackageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
         const newPackageUsage = currentPackageUsage + packageInfo.count;
         localStorage.setItem('packageUsage', newPackageUsage.toString());
+        // 패키지 타입 저장 (갤러리 접근 권한용)
+        localStorage.setItem('packageType', packageInfo.count.toString());
         
         toast({
           title: "결제 성공",

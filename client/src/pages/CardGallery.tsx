@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
-import { TAROT_CARDS } from "@/lib/tarot-cards";
-import { TarotCard } from "@shared/schema";
-import ImageModal from "@/components/image-modal";
-import { useSubscription } from "@/hooks/useSubscription";
-import SubscriptionModal from "@/components/subscription-modal";
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { COMPLETE_TAROT_DECK } from '@/lib/tarot-cards';
+import { TarotCard } from '@shared/schema';
+import ImageModal from '@/components/image-modal';
+import { useSubscription } from '@/hooks/useSubscription';
+import SubscriptionModal from '@/components/subscription-modal';
 
 interface GallerySection {
   title: string;
@@ -16,54 +16,77 @@ interface GallerySection {
 
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
-  const { hasPackageAccess, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const [viewedCards, setViewedCards] = useState<Set<string>>(
+    new Set(JSON.parse(localStorage.getItem('viewedCards') || '[]'))
+  );
+  const { hasPackageAccess, getGalleryAccess, showUpgradeModal, setShowUpgradeModal } = useSubscription();
 
   // 카드들을 타입과 슈트별로 분류
-  const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
-  const cups = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "cups");
-  const pentacles = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "pentacles");
-  const swords = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "swords");
-  const wands = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "wands");
+  const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");
+  const cups = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "cups");
+  const pentacles = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "pentacles");
+  const swords = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "swords");
+  const wands = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "wands");
 
   const gallerySections: GallerySection[] = [
     {
       title: "메이저 아르카나",
-      description: "인생의 큰 여정과 영적 성장을 나타내는 카드들입니다. 각 카드는 중요한 인생의 교훈과 깊은 의미를 담고 있습니다.",
+      description: "인생의 큰 주제와 영적 여정을 담은 22장의 카드",
       cards: majorArcana,
-      color: "from-purple-500 to-indigo-600",
-      icon: "👑"
+      color: "from-purple-400 to-pink-400",
+      icon: "✨"
     },
     {
-      title: "컵 슈트 (Cups)",
-      description: "감정, 사랑, 관계, 영성을 나타내는 물의 원소입니다. 마음의 세계와 감정적 경험을 다룹니다.",
+      title: "컵 (Cups)",
+      description: "감정, 사랑, 인간관계, 직관의 영역",
       cards: cups,
-      color: "from-blue-500 to-cyan-600",
-      icon: "🏆"
+      color: "from-blue-400 to-cyan-400",
+      icon: "💧"
     },
     {
-      title: "펜타클 슈트 (Pentacles)",
-      description: "물질, 돈, 건강, 실용성을 나타내는 땅의 원소입니다. 현실적인 성취와 물질적 풍요를 다룹니다.",
+      title: "펜타클 (Pentacles)",
+      description: "물질, 돈, 건강, 실용적인 영역",
       cards: pentacles,
-      color: "from-green-500 to-emerald-600",
+      color: "from-green-400 to-emerald-400",
       icon: "💰"
     },
     {
-      title: "소드 슈트 (Swords)",
-      description: "정신, 사고, 갈등, 커뮤니케이션을 나타내는 공기의 원소입니다. 지적 활동과 정신적 도전을 다룹니다.",
+      title: "소드 (Swords)",
+      description: "지성, 소통, 갈등, 진실의 영역",
       cards: swords,
-      color: "from-gray-500 to-slate-600",
+      color: "from-gray-400 to-slate-400",
       icon: "⚔️"
     },
     {
-      title: "완드 슈트 (Wands)",
-      description: "열정, 창의력, 에너지, 행동을 나타내는 불의 원소입니다. 영감과 의지력, 창조적 활동을 다룹니다.",
+      title: "완드 (Wands)",
+      description: "열정, 창의성, 에너지, 의지의 영역",
       cards: wands,
-      color: "from-orange-500 to-red-600",
+      color: "from-orange-400 to-red-400",
       icon: "🔥"
     }
   ];
 
-  const totalCards = TAROT_CARDS.length;
+  const totalCards = COMPLETE_TAROT_DECK.length;
+
+  const handleCardClick = (card: TarotCard) => {
+    const galleryAccess = getGalleryAccess();
+    
+    // 10회 패키지 - 1회 제한 확인
+    if (galleryAccess.viewLimit === 1) {
+      const cardId = `${card.name}_${card.suit || 'major'}`;
+      if (viewedCards.has(cardId)) {
+        // 이미 본 카드는 접근 불가
+        return;
+      }
+      // 새로운 카드 열람 시 viewedCards에 추가
+      const newViewedCards = new Set(viewedCards);
+      newViewedCards.add(cardId);
+      setViewedCards(newViewedCards);
+      localStorage.setItem('viewedCards', JSON.stringify(Array.from(newViewedCards)));
+    }
+    
+    setSelectedCard(card);
+  };
 
   // 무료 사용자 갤러리 접근 제한
   if (!hasPackageAccess()) {
@@ -89,15 +112,15 @@ export function CardGallery() {
               <div className="grid md:grid-cols-3 gap-4 mb-6 text-sm">
                 <div className="bg-amber-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-amber-800 mb-2">1회 패키지 ₩900</h3>
-                  <p className="text-amber-700">전체 79장 카드 갤러리</p>
+                  <p className="text-amber-700">컵 슈트 갤러리</p>
                 </div>
                 <div className="bg-purple-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-purple-800 mb-2">7회 패키지 ₩5,000</h3>
-                  <p className="text-purple-700">전체 갤러리 + 7회 리딩</p>
+                  <p className="text-purple-700">마이너 전체 갤러리</p>
                 </div>
                 <div className="bg-emerald-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-emerald-800 mb-2">15회 패키지 ₩9,900</h3>
-                  <p className="text-emerald-700">전체 갤러리 + 15회 리딩</p>
+                  <p className="text-emerald-700">전체 갤러리 무제한</p>
                 </div>
               </div>
               
@@ -112,7 +135,7 @@ export function CardGallery() {
                 </motion.button>
                 
                 <div className="text-sm text-amber-600">
-                  ₩900부터 시작 • 모든 카드 갤러리 이용 가능
+                  ₩900부터 시작 • 패키지별 차등 갤러리 이용
                 </div>
               </div>
             </div>
@@ -137,13 +160,18 @@ export function CardGallery() {
     );
   }
 
-  // 패키지 구매 시 모든 갤러리 접근 가능
-  const allowedSections = gallerySections;
+  // 패키지별 갤러리 접근 권한 확인
+  const galleryAccess = getGalleryAccess();
+  const allowedSections = gallerySections.filter(section => {
+    const sectionType = section.cards[0]?.type === 'major' ? 'major' : 
+                       section.cards[0]?.suit || 'unknown';
+    return galleryAccess.sections.includes(sectionType);
+  });
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
       <div className="max-w-7xl mx-auto px-4">
-        {/* 구독 등급 표시 */}
+        {/* 패키지 등급 표시 */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -151,11 +179,12 @@ export function CardGallery() {
         >
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full">
             <span className="text-purple-600 font-bold text-sm">
-              {subscription.tier === 'basic' ? '🥉 기본형' : 
-               subscription.tier === 'premium' ? '🥈 프리미엄' : '🥇 VIP'} 구독 중
+              {galleryAccess.sections.includes('major') ? '💎 프리미엄 패키지' : '🔹 베이직 패키지'} • 
+              {galleryAccess.sections.length}개 섹션 이용 가능
             </span>
           </div>
         </motion.div>
+        
         {/* 헤더 */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -171,7 +200,7 @@ export function CardGallery() {
           <div className="inline-flex items-center gap-2 bg-amber-100 px-6 py-3 rounded-full">
             <span className="text-2xl">🎴</span>
             <span className="ghibli-text text-amber-800 font-semibold">
-              총 {totalCards}장의 신비로운 카드 컬렉션
+              {allowedSections.reduce((sum, section) => sum + section.cards.length, 0)}장 / {totalCards}장 이용 가능
             </span>
           </div>
         </motion.div>
@@ -185,7 +214,7 @@ export function CardGallery() {
         >
           <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-lg p-8">
             <h3 className="ghibli-title text-2xl text-amber-800 text-center mb-6">
-              📊 카드 컬렉션 현황
+              📊 이용 가능한 카드 컬렉션
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
               {allowedSections.map((section, index) => (
@@ -211,7 +240,7 @@ export function CardGallery() {
           </div>
         </motion.div>
 
-        {/* 갤러리 섹션들 */}
+        {/* 카드 섹션들 */}
         {allowedSections.map((section, sectionIndex) => (
           <motion.section
             key={section.title}
@@ -221,8 +250,8 @@ export function CardGallery() {
             className="mb-20"
           >
             {/* 섹션 헤더 */}
-            <div className={`bg-gradient-to-r ${section.color} p-8 rounded-2xl mb-8 text-white shadow-xl`}>
-              <div className="flex items-center gap-4 mb-3">
+            <div className={`bg-gradient-to-r ${section.color} text-white rounded-3xl p-8 mb-12 shadow-2xl`}>
+              <div className="flex items-center gap-4 mb-4">
                 <span className="text-4xl">{section.icon}</span>
                 <h2 className="ghibli-title text-3xl md:text-4xl">{section.title}</h2>
               </div>
@@ -241,60 +270,91 @@ export function CardGallery() {
             {/* 카드 그리드 */}
             {section.cards.length > 0 ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
-                {section.cards.map((card, cardIndex) => (
-                  <motion.div
-                    key={`${section.title}-${card.id}-${cardIndex}`}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.7 + sectionIndex * 0.2 + cardIndex * 0.05 }}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    className="group cursor-pointer"
-                    onClick={() => setSelectedCard(card)}
-                  >
-                    <div className="ghibli-card bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden">
-                      {/* 카드 이미지 */}
-                      <div className="aspect-[2/3] overflow-hidden relative">
-                        <img
-                          src={card.imageUrl}
-                          alt={card.nameKo}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                        {/* 호버 오버레이 */}
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                          <div className="text-white text-3xl">🔍</div>
+                {section.cards.map((card, cardIndex) => {
+                  const galleryAccess = getGalleryAccess();
+                  const cardId = `${card.name}_${card.suit || 'major'}`;
+                  const isViewed = viewedCards.has(cardId);
+                  const isLimited = galleryAccess.viewLimit === 1;
+                  const isBlocked = isLimited && isViewed;
+                  
+                  return (
+                    <motion.div
+                      key={`${section.title}-${card.id}-${cardIndex}`}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.7 + sectionIndex * 0.2 + cardIndex * 0.05 }}
+                      whileHover={{ scale: isBlocked ? 1 : 1.05, y: isBlocked ? 0 : -5 }}
+                      className={`group ${isBlocked ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                      onClick={() => handleCardClick(card)}
+                    >
+                      <div className={`ghibli-card bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden ${isBlocked ? 'opacity-50' : ''}`}>
+                        {/* 카드 이미지 */}
+                        <div className="aspect-[2/3] overflow-hidden relative">
+                          <img
+                            src={card.imageUrl}
+                            alt={card.nameKo}
+                            className={`w-full h-full object-cover transition-transform duration-300 ${isBlocked ? 'grayscale' : 'group-hover:scale-110'}`}
+                          />
+                          {/* 10회 패키지 제한 오버레이 */}
+                          {isBlocked && (
+                            <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                              <div className="text-white text-center">
+                                <div className="text-2xl mb-2">🔒</div>
+                                <div className="text-sm font-bold">이미 열람함</div>
+                              </div>
+                            </div>
+                          )}
+                          {/* 일반 호버 오버레이 */}
+                          {!isBlocked && (
+                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                              <div className="text-white text-3xl">🔍</div>
+                            </div>
+                          )}
+                          {/* 클릭 힌트 */}
+                          {!isBlocked && (
+                            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                              <div className="bg-white/90 rounded-full p-1.5">
+                                <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                                </svg>
+                              </div>
+                            </div>
+                          )}
+                          {/* 열람 완료 표시 */}
+                          {isViewed && isLimited && (
+                            <div className="absolute top-2 left-2">
+                              <div className="bg-green-500 text-white rounded-full p-1">
+                                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                </svg>
+                              </div>
+                            </div>
+                          )}
                         </div>
-                        {/* 클릭 힌트 */}
-                        <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <div className="bg-white/90 rounded-full p-1.5">
-                            <svg className="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-                            </svg>
+                        
+                        {/* 카드 정보 */}
+                        <div className="p-4">
+                          <h3 className="ghibli-serif font-bold text-lg mb-2 text-amber-900 text-center">
+                            {card.nameKo}
+                          </h3>
+                          <p className="ghibli-text text-sm text-amber-600 mb-3 text-center">
+                            {card.name}
+                          </p>
+                          <div className="flex flex-wrap gap-1 justify-center">
+                            {card.keywords.slice(0, 2).map((keyword, idx) => (
+                              <span
+                                key={idx}
+                                className="text-xs px-2 py-1 bg-amber-100 text-amber-800 rounded-full"
+                              >
+                                {keyword}
+                              </span>
+                            ))}
                           </div>
                         </div>
                       </div>
-                      
-                      {/* 카드 정보 */}
-                      <div className="p-4">
-                        <h3 className="ghibli-serif font-bold text-lg mb-2 text-amber-900 text-center">
-                          {card.nameKo}
-                        </h3>
-                        <p className="ghibli-text text-sm text-amber-600 mb-3 text-center">
-                          {card.name}
-                        </p>
-                        <div className="flex flex-wrap gap-1 justify-center">
-                          {card.keywords.slice(0, 2).map((keyword, idx) => (
-                            <span
-                              key={idx}
-                              className="text-xs px-2 py-1 bg-amber-100 text-amber-800 rounded-full"
-                            >
-                              {keyword}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
+                    </motion.div>
+                  );
+                })}
               </div>
             ) : (
               <motion.div
@@ -348,7 +408,7 @@ export function CardGallery() {
           onClose={() => setSelectedCard(null)}
           imageUrl={selectedCard.imageUrl}
           cardName={selectedCard.nameKo}
-          cardMeaning={selectedCard.uprightInterpretation}
+          cardMeaning={selectedCard.uprightMeaning}
         />
       )}
     </div>

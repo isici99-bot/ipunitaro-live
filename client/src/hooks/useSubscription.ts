@@ -71,14 +71,42 @@ export const useSubscription = () => {
     return true;
   };
 
-  const addPackageUsage = (count: number) => {
+  const addPackageUsage = (count: number, packageType: string) => {
     const currentUsage = parseInt(localStorage.getItem('packageUsage') || '0');
     localStorage.setItem('packageUsage', (currentUsage + count).toString());
+    // 패키지 타입 저장 (갤러리 접근 권한 확인용)
+    localStorage.setItem('packageType', packageType);
   };
 
   const hasPackageAccess = () => {
     const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
     return packageUsage > 0;
+  };
+
+  const getGalleryAccess = () => {
+    const packageType = localStorage.getItem('packageType') || '';
+    const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
+    
+    // 패키지 사용권이 없으면 접근 불가
+    if (packageUsage === 0) return { hasAccess: false, sections: [] };
+    
+    // 패키지별 갤러리 접근 권한
+    switch (packageType) {
+      case '1': // 1회 - 마이너 카드 중 1개 슈트
+        return { hasAccess: true, sections: ['cups'] };
+      case '3': // 3회 - 마이너 카드 중 2개 슈트
+        return { hasAccess: true, sections: ['cups', 'pentacles'] };
+      case '5': // 5회 - 마이너 카드 중 3개 슈트
+        return { hasAccess: true, sections: ['cups', 'pentacles', 'swords'] };
+      case '7': // 7회 - 마이너 카드 모두
+        return { hasAccess: true, sections: ['cups', 'pentacles', 'swords', 'wands'] };
+      case '10': // 10회 - 메이저 + 마이너 모두 (1회 제한)
+        return { hasAccess: true, sections: ['major', 'cups', 'pentacles', 'swords', 'wands'], viewLimit: 1 };
+      case '15': // 15회 - 메이저 + 마이너 무제한
+        return { hasAccess: true, sections: ['major', 'cups', 'pentacles', 'swords', 'wands'], viewLimit: 'unlimited' };
+      default:
+        return { hasAccess: false, sections: [] };
+    }
   };
 
   const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
@@ -90,6 +118,7 @@ export const useSubscription = () => {
     useReading,
     addPackageUsage,
     hasPackageAccess,
+    getGalleryAccess,
     remainingReadings,
     packageUsage,
     showUpgradeModal,
