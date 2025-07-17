@@ -20,56 +20,76 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
   const pricingTiers: PricingTier[] = [
     {
-      id: 'onetime',
+      id: 'package1',
       name: '1회 체험',
       price: 900,
       color: 'from-green-100 to-emerald-100',
       features: [
-        '3장 카드 리딩 1회',
+        '타로 리딩 1회',
         '기본 해석 제공',
         '즉시 이용 가능',
-        '부담없는 체험',
-        '추가 결제 없음'
+        '부담없는 체험'
       ]
     },
     {
-      id: 'basic',
-      name: '기본형',
-      price: 9900,
-      color: 'from-amber-100 to-orange-100',
+      id: 'package3',
+      name: '3회 패키지',
+      price: 2500,
+      color: 'from-blue-100 to-cyan-100',
       features: [
-        '3장 카드 스프레드 해석',
-        '메이저 아르카나 갤러리만',
-        '일일 50회 리딩',
+        '타로 리딩 3회',
+        '회당 ₩833',
         '기본 해석 제공',
-        '광고 제거'
+        '7일 이용 가능'
       ]
     },
     {
-      id: 'premium',
-      name: '프리미엄',
-      price: 19900,
+      id: 'package5',
+      name: '5회 패키지',
+      price: 3900,
+      color: 'from-indigo-100 to-blue-100',
+      features: [
+        '타로 리딩 5회',
+        '회당 ₩780',
+        '기본 해석 제공',
+        '14일 이용 가능'
+      ]
+    },
+    {
+      id: 'package7',
+      name: '7회 패키지',
+      price: 5000,
       popular: true,
       color: 'from-purple-100 to-pink-100',
       features: [
-        '5장 카드 전문 해석',
-        '메이저 + 마이너 1개 슈트 갤러리',
-        '✨ AI 심화 분석',
-        '무제한 리딩',
-        '상세한 심리 해석'
+        '타로 리딩 7회',
+        '회당 ₩714',
+        '✨ AI 심화 해석',
+        '21일 이용 가능'
       ]
     },
     {
-      id: 'vip',
-      name: 'VIP',
-      price: 39900,
-      color: 'from-emerald-100 to-teal-100',
+      id: 'package10',
+      name: '10회 패키지',
+      price: 7000,
+      color: 'from-pink-100 to-rose-100',
       features: [
-        '🌟 7장 마스터 리딩',
-        '전체 79장 카드 갤러리',
-        '프리미엄 AI 해석',
-        '맞춤형 운세 분석',
-        '우선 지원 서비스'
+        '타로 리딩 10회',
+        '회당 ₩700',
+        '✨ AI 심화 해석',
+        '30일 이용 가능'
+      ]
+    },
+    {
+      id: 'package15',
+      name: '15회 패키지',
+      price: 9900,
+      color: 'from-amber-100 to-orange-100',
+      features: [
+        '타로 리딩 15회',
+        '회당 ₩660',
+        '🌟 프리미엄 AI 해석',
+        '45일 이용 가능'
       ]
     }
   ];
@@ -77,9 +97,14 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
   const handleSubscribe = (tierId: string) => {
     const tier = pricingTiers.find(t => t.id === tierId);
     if (tier) {
-      // 1회성 결제와 구독 결제 구분
-      const isOneTime = tierId === 'onetime';
-      window.location.href = `/checkout?tier=${tierId}&amount=${tier.price}&type=${isOneTime ? 'onetime' : 'subscription'}`;
+      // 패키지 결제 정보 전달
+      const packageInfo = {
+        id: tierId,
+        name: tier.name,
+        price: tier.price,
+        count: parseInt(tierId.replace('package', '')) || 1
+      };
+      window.location.href = `/checkout?package=${encodeURIComponent(JSON.stringify(packageInfo))}`;
     }
   };
 
@@ -121,7 +146,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
             {/* Pricing Tiers */}
             <div className="p-6">
-              <div className="grid md:grid-cols-4 gap-4">
+              <div className="grid md:grid-cols-3 gap-4">
                 {pricingTiers.map((tier) => (
                   <motion.div
                     key={tier.id}
