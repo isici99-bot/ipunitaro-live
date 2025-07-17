@@ -65,11 +65,11 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       price: 39900,
       color: 'from-emerald-100 to-teal-100',
       features: [
-        '🌟 7-9장 마스터 리딩',
+        '🌟 7장 마스터 리딩',
         '전체 79장 카드 갤러리',
-        '실시간 전문가 상담',
+        '프리미엄 AI 해석',
         '맞춤형 운세 분석',
-        '월 2회 1:1 상담'
+        '우선 지원 서비스'
       ]
     }
   ];
@@ -182,7 +182,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                 </h3>
                 <div className="grid md:grid-cols-2 gap-4 text-sm">
                   <div className="ghibli-text text-purple-600">
-                    ✨ 10년 경력 타로 마스터의 전문 해석
+                    ✨ 전문 타로 마스터 해석 방식
                   </div>
                   <div className="ghibli-text text-purple-600">
                     🎯 개인 맞춤형 상세 분석

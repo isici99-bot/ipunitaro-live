@@ -534,3 +534,4 @@ This is a full-stack web application for tarot card readings, featuring an inter
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Service limitations: Cannot provide real-time customer support or live consultation services.
