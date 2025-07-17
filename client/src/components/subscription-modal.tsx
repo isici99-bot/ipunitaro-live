@@ -27,7 +27,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '타로 리딩 1회',
         '기본 해석 제공',
-        '컵 슈트 갤러리 접근',
+        '컵 갤러리 접근',
         '즉시 이용 가능'
       ]
     },

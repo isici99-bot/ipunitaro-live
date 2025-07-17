@@ -112,7 +112,7 @@ export function CardGallery() {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6 text-sm">
                 <div className="bg-amber-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-amber-800 mb-2">1회 패키지 ₩900</h3>
-                  <p className="text-amber-700">컵 슈트 갤러리</p>
+                  <p className="text-amber-700">컵 갤러리</p>
                 </div>
                 <div className="bg-blue-50 p-4 rounded-xl border">
                   <h3 className="font-bold text-blue-800 mb-2">3회 패키지 ₩2,500</h3>
