@@ -164,7 +164,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 50 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -187,13 +187,13 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
             {/* Pricing Tiers */}
             <div className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {pricingTiers.map((tier) => (
                   <motion.div
                     key={tier.id}
                     className={`relative ghibli-card bg-gradient-to-br ${tier.color} border-2 ${
                       tier.popular ? 'border-purple-300 scale-105' : tier.bestValue ? 'border-pink-300 scale-105' : 'border-amber-200'
-                    } rounded-xl p-6 text-center`}
+                    } rounded-xl p-4 text-center`}
                     whileHover={{ scale: tier.popular || tier.bestValue ? 1.08 : 1.05, y: -5 }}
                     transition={{ duration: 0.2 }}
                   >
@@ -212,17 +212,17 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                       </div>
                     )}
 
-                    <h3 className="ghibli-title text-xl font-bold text-amber-700 mb-2">
+                    <h3 className="ghibli-title text-lg font-bold text-amber-700 mb-2">
                       {tier.name}
                     </h3>
                     
-                    <div className="mb-4">
-                      <span className="text-3xl font-bold text-amber-800">
+                    <div className="mb-3">
+                      <span className="text-2xl font-bold text-amber-800">
                         ₩{tier.price.toLocaleString()}
                       </span>
                     </div>
 
-                    <ul className="space-y-2 mb-6 text-sm">
+                    <ul className="space-y-1 mb-4 text-sm">
                       {tier.features.map((feature, index) => (
                         <li key={index} className="ghibli-text text-amber-700 flex items-center">
                           <span className="mr-2">✓</span>
@@ -233,7 +233,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
 
                     <button
                       onClick={() => handleSubscribe(tier.id)}
-                      className={`w-full ghibli-button py-3 rounded-full font-bold text-white transition-all duration-300 ${
+                      className={`w-full ghibli-button py-2 rounded-full font-bold text-white transition-all duration-300 text-sm ${
                         tier.popular
                           ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-lg'
                           : tier.bestValue

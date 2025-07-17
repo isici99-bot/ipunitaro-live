@@ -548,6 +548,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Class Update**: Changed card name styling from `ghibli-text` to `ghibli-title` for uniform appearance
   - **UI Consistency**: All card names now display with same font weight and styling as other UI elements
   - **User Experience**: Eliminated font inconsistency that was causing visual disruption in reading results
+- July 17, 2025. **SUBSCRIPTION MODAL REDESIGN: 3x3 grid layout for package selection**
+  - **Grid Layout**: Changed from responsive 1-3 column layout to proper 3x3 grid display
+  - **Modal Width**: Increased from max-w-4xl to max-w-6xl for better package visibility
+  - **Card Optimization**: Reduced padding and font sizes for compact yet readable package cards
+  - **Responsive Design**: 1 column (mobile) → 2 columns (small) → 3 columns (medium+) for optimal viewing
+  - **User Experience**: All 9 packages now visible in organized grid format for easier comparison
 - July 17, 2025. **ADDED ONE-TIME PAYMENT OPTION AND FINAL TESTING**
   - **One-time Payment**: Added ₩900 one-time payment option for single tarot reading access
   - **4-tier Pricing**: Free trial (3 daily) → ₩900 (1 reading) → ₩9,900/₩19,900/₩39,900 monthly subscriptions
