@@ -29,7 +29,7 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { subscription, canUseService, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const { subscription, canUseService, useReading, showUpgradeModal, setShowUpgradeModal } = useSubscription();
 
   // 구독 등급별 카드 수 결정
   const getCardCount = () => {
@@ -124,6 +124,11 @@ export default function TarotReading() {
 
 
   const revealCards = async () => {
+    // 사용량 차감 처리
+    if (!useReading()) {
+      return;
+    }
+    
     // If no situation selected (question-based reading), use general
     const situation = selectedSituation || 'general';
     

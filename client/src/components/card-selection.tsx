@@ -41,10 +41,8 @@ export default function CardSelection({
     // 카드 뒤집기 애니메이션 시작
     setFlippedCards(prev => new Set(prev).add(index));
     
-    // 0.6초 후 카드 선택 처리 (애니메이션 완료 후)
-    setTimeout(() => {
-      onSelectCard(card, index);
-    }, 600);
+    // 즉시 카드 선택 처리 (애니메이션과 함께)
+    onSelectCard(card, index);
   };
 
 
