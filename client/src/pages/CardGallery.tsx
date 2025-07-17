@@ -412,6 +412,50 @@ export function CardGallery() {
             </div>
           </div>
         </motion.div>
+
+        {/* 새로운 모험 떠나기 배너 */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.5 }}
+          className="pb-16"
+        >
+          <div className="ghibli-card bg-gradient-to-r from-amber-100 via-rose-100 to-purple-100 rounded-3xl border-2 border-amber-200 shadow-xl p-10 mx-auto max-w-4xl relative overflow-hidden">
+            {/* 배경 장식 */}
+            <div className="absolute inset-0 bg-gradient-to-br from-amber-200/30 via-rose-200/30 to-purple-200/30"></div>
+            <div className="absolute top-6 left-6 text-amber-400 text-4xl gentle-bounce">🌟</div>
+            <div className="absolute top-6 right-6 text-purple-400 text-4xl gentle-bounce" style={{ animationDelay: '0.5s' }}>✨</div>
+            <div className="absolute bottom-6 left-6 text-rose-400 text-4xl gentle-bounce" style={{ animationDelay: '1s' }}>🌸</div>
+            <div className="absolute bottom-6 right-6 text-amber-400 text-4xl gentle-bounce" style={{ animationDelay: '1.5s' }}>🍃</div>
+            
+            <div className="relative z-10 text-center">
+              <h3 className="ghibli-title text-4xl font-bold text-amber-700 mb-6 glow-pulse">
+                🌙 새로운 모험을 떠나보세요 🌙
+              </h3>
+              <p className="ghibli-text text-amber-600 text-xl mb-8 leading-relaxed">
+                마법 같은 이야기가 또 다른 여행을 기다리고 있어요.<br />
+                카드들이 전하는 새로운 메시지를 만나보세요.
+              </p>
+              
+              <motion.div
+                whileHover={{ scale: 1.05, y: -5 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <button
+                  onClick={() => window.location.href = '/'}
+                  className="ghibli-button ghibli-text text-white font-bold py-6 px-16 rounded-full shadow-2xl border-0 text-2xl relative overflow-hidden group bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 transition-all duration-300"
+                >
+                  <span className="relative z-10 flex items-center gap-4">
+                    🎋 새로운 모험 떠나기 🎋
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-rose-400 to-purple-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+                </button>
+              </motion.div>
+            </div>
+            
+            <div className="absolute inset-0 shimmer opacity-5"></div>
+          </div>
+        </motion.div>
       </div>
 
       {/* 이미지 모달 */}
