@@ -88,6 +88,7 @@ export default function TarotReading() {
   const revealCards = async () => {
     // 사용량 차감 처리
     if (!useReading()) {
+      // 사용권이 부족할 때 모달 표시
       return;
     }
     

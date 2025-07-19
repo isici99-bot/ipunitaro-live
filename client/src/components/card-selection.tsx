@@ -189,7 +189,9 @@ export default function CardSelection({
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <Button 
-            onClick={onRevealCards}
+            onClick={() => {
+              onRevealCards();
+            }}
             className="ghibli-button ghibli-text text-white font-bold py-4 md:py-6 px-6 md:px-12 rounded-full text-lg md:text-xl shadow-xl border-0 relative overflow-hidden group"
           >
             <span className="relative z-10 flex items-center gap-2">
