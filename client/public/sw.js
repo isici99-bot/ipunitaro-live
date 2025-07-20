@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ipuni-tarot-v4';
+const CACHE_NAME = 'ipuni-tarot-world-v1';
 const urlsToCache = [
   '/',
   '/manifest.json',
@@ -13,6 +13,10 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => {
         return cache.addAll(urlsToCache);
+      })
+      .then(() => {
+        // 즉시 활성화
+        return self.skipWaiting();
       })
   );
 });
@@ -32,17 +36,22 @@ self.addEventListener('fetch', (event) => {
 // Activate event
 self.addEventListener('activate', (event) => {
   event.waitUntil(
+    // 모든 이전 캐시 삭제
     caches.keys().then((cacheNames) => {
       return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
+        cacheNames.filter(cacheName => cacheName !== CACHE_NAME)
+          .map(cacheName => caches.delete(cacheName))
       );
     }).then(() => {
       // 즉시 새 서비스 워커 활성화
       return self.clients.claim();
+    }).then(() => {
+      // 모든 클라이언트에게 새로고침 신호
+      return self.clients.matchAll().then(clients => {
+        clients.forEach(client => {
+          client.postMessage({action: 'refresh'});
+        });
+      });
     })
   );
 });
