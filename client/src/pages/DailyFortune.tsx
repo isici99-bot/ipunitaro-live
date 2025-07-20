@@ -171,12 +171,12 @@ export function DailyFortune() {
                   🌸 오늘의 메시지 🌸
                 </h3>
                 <div className="ghibli-text text-amber-700 text-lg leading-relaxed space-y-4">
-                  <p className="text-center text-xl font-semibold mb-4">
+                  <p className="ghibli-title text-center text-xl font-semibold mb-4">
                     {cardPosition === 'upright' ? selectedCard.uprightMeaning : selectedCard.reversedMeaning}
                   </p>
                   <div className="space-y-3">
                     {generateDailyFortuneMessage(selectedCard, cardPosition).split('\n').map((line, index) => (
-                      <p key={index} className="text-center leading-relaxed">
+                      <p key={index} className="ghibli-text text-center leading-relaxed">
                         {line}
                       </p>
                     ))}

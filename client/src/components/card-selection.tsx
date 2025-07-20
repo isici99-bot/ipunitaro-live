@@ -40,7 +40,7 @@ export default function CardSelection({
         >
           <div className="h-screen flex items-center justify-center">
             <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" aria-label="Loading"/>
-            <p className="ml-4 text-gray-600">카드를 준비하는 중...</p>
+            <p className="ml-4 text-gray-600 ghibli-text">카드를 준비하는 중...</p>
           </div>
         </motion.div>
       </div>
@@ -72,7 +72,7 @@ export default function CardSelection({
       >
         <div className="mb-4">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full">
-            <span className="text-purple-600 font-bold text-sm">
+            <span className="ghibli-text text-purple-600 font-bold text-sm">
               {packageUsage > 0 ? `💎 패키지 (${packageUsage}회 남음)` : '🆓 무료 체험'} 
               • {getMaxCards()}장 카드 선택
             </span>

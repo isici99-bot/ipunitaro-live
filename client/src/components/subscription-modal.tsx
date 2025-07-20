@@ -336,7 +336,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                     )}
                     {tier.bestValue && (
                       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                        <span className="bg-pink-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                        <span className="ghibli-text bg-pink-500 text-white px-4 py-1 rounded-full text-sm font-bold">
                           최고가성비 💎
                         </span>
                       </div>
@@ -347,7 +347,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                     </h3>
                     
                     <div className="mb-3">
-                      <span className="text-2xl font-bold text-amber-800">
+                      <span className="ghibli-title text-2xl font-bold text-amber-800">
                         ₩{tier.price.toLocaleString()}
                       </span>
                     </div>
