@@ -1,11 +1,10 @@
-const CACHE_NAME = 'ipunitaro-magic-final-v1';
+const CACHE_NAME = 'ipuni-magical-journey-v1753011869';
 const urlsToCache = [
   '/',
-  '/?version=final2025',
-  '/manifest.json?t=1753001324',
-  '/ipunitaro-192.png?t=1753001324',
-  '/ipunitaro-512.png?t=1753001324',
-  '/ipunitaro-touch.png?t=1753001324'
+  '/?t=1753011869',
+  '/manifest.json?t=1753011869',
+  '/ipuni-final-192.png?t=1753011869',
+  '/ipuni-final-512.png?t=1753011869'
 ];
 
 // Install event
