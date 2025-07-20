@@ -200,7 +200,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             {packageUsage === 0 ? (
               <>
                 <p className="ghibli-text text-amber-700 text-sm">
-                  💫 무료 체험: 오늘 {remainingReadings}회 남음 • 갤러리 접근 불가
+                  💫 무료 체험: 오늘 {remainingReadings}회 남음
                 </p>
                 <button
                   onClick={() => setShowUpgradeModal(true)}
