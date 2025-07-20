@@ -546,6 +546,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Mobile Installation**: Complete Android/iOS home screen installation with native app experience
   - **Cache Busting**: Implemented multiple strategies to overcome stubborn PWA icon caching
   - **File Structure**: Organized icon assets with ipuni-icon- prefix for unique identification
+- July 20, 2025. **FINAL PWA SOLUTION: Complete app identity change for Android cache bypass**
+  - **New App Identity**: Changed to "Ipunitaro - 이푸니타로" with completely new manifest settings
+  - **Unique App ID**: "ipunitaro-magical-journey-2025" to force Android recognition as new app
+  - **Real Ipuni Icon**: Applied user-provided authentic tarot card image (ipuni taro_1753000808807.png)
+  - **New Start URL**: "/tarot/?new=2025" with automatic cache clearing trigger
+  - **Complete Cache System**: Implemented comprehensive cache invalidation including service worker unregistration
+  - **Theme Colors**: Changed to #ff6b35 (orange) and #fff8dc (cornsilk) for visual differentiation
+  - **Icon Strategy**: Multiple icon paths (/app-icons/, /ipunitaro-*) for maximum compatibility
+  - **Auto-Clear Function**: URL parameter "new=2025" triggers complete cache clearing and page refresh
 - July 17, 2025. **ENHANCED SITUATION CATEGORIES: Added 8th category for complete user coverage**
   - **New Category Addition**: Added "꿈/영감" (Dreams/Inspiration) category with 🌟 icon
   - **Expanded User Options**: Now supports 8 comprehensive life categories for tarot readings

@@ -1,11 +1,11 @@
-const CACHE_NAME = 'ipuni-tarot-final-v1';
+const CACHE_NAME = 'ipunitaro-2025-v1';
 const urlsToCache = [
   '/',
-  '/?app=new&v=4',
+  '/tarot/?new=2025',
   '/manifest.json',
-  '/ipuni-icon-192.png',
-  '/ipuni-icon-512.png',
-  '/ipuni-touch.png'
+  '/ipunitaro-192.png',
+  '/ipunitaro-512.png',
+  '/ipunitaro-touch.png'
 ];
 
 // Install event
