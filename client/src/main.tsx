@@ -2,6 +2,22 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
+// 로컬 스토리지 및 캐시 클리어 (PWA 아이콘 갱신용)
+if (window.location.search.includes('clear-cache')) {
+  if ('caches' in window) {
+    caches.keys().then(names => {
+      names.forEach(name => caches.delete(name));
+    });
+  }
+  localStorage.clear();
+  sessionStorage.clear();
+  if ('indexedDB' in window) {
+    indexedDB.databases?.().then(dbs => {
+      dbs.forEach(db => db.name && indexedDB.deleteDatabase(db.name));
+    });
+  }
+}
+
 // PWA 서비스 워커 등록
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
