@@ -538,6 +538,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Production Ready**: Clean, optimized codebase ready for deployment
   - **File Structure**: Organized project structure with proper documentation and clean code
   - **Performance**: Optimized for production with minimal logging and efficient error handling
+- July 20, 2025. **PWA ICON SYSTEM: Complete mobile app installation with Ipuni branding**
+  - **Custom Ipuni Icons**: Implemented beautiful cat+sunflower themed icons (192x192, 512x512, 180x180)
+  - **PWA Cache Strategy**: Advanced cache invalidation with CACHE_NAME versioning and file name changes
+  - **Manifest Optimization**: Updated to "이푸니의 타로 월드" branding with proper Korean localization
+  - **Service Worker Enhancement**: Aggressive cache clearing, skipWaiting(), and clients.claim() for immediate updates
+  - **Mobile Installation**: Complete Android/iOS home screen installation with native app experience
+  - **Cache Busting**: Implemented multiple strategies to overcome stubborn PWA icon caching
+  - **File Structure**: Organized icon assets with ipuni-icon- prefix for unique identification
 - July 17, 2025. **ENHANCED SITUATION CATEGORIES: Added 8th category for complete user coverage**
   - **New Category Addition**: Added "꿈/영감" (Dreams/Inspiration) category with 🌟 icon
   - **Expanded User Options**: Now supports 8 comprehensive life categories for tarot readings
