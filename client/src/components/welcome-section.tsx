@@ -123,7 +123,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          마법같은 고양이 타로의 세계에 오신것을 환영합니다
+          신비로운 고양이들과 함께하는 타로 여행
         </motion.h2>
         
         {/* Random Tarot Card Display */}
@@ -153,7 +153,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.9 }}
         >
-          따뜻한 바람이 불어오는 곳에서, 신비로운 타로카드들이 당신을 기다리고 있습니다. 4장의 카드로 현재 상황부터 미래 결과까지 완벽한 인사이트를 얻어보세요.
+          4장의 카드가 전하는 지혜로운 메시지를 만나보세요 🌸
         </motion.p>
 
         <motion.div
