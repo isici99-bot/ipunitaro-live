@@ -1,9 +1,10 @@
-const CACHE_NAME = 'sw-tarot-v1';
+const CACHE_NAME = 'ipuni-tarot-v1';
 const urlsToCache = [
   '/',
-  '/static/js/bundle.js',
-  '/static/css/main.css',
-  '/manifest.json'
+  '/manifest.json',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/apple-touch-icon.png'
 ];
 
 // Install event

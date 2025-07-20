@@ -1,7 +1,7 @@
 {
-  "name": "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉 - 타로카드 리딩",
-  "short_name": "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉",
-  "description": "𝒸𝒿𝓉 𝓉𝒶𝓇𝑜𝓉와 함께하는 신비로운 타로카드 리딩 체험",
+  "name": "Ipuni Tarot - 이푸니 타로",
+  "short_name": "Ipuni Tarot",
+  "description": "Ipuni와 함께하는 신비로운 타로카드 리딩 체험",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fef7ed",
