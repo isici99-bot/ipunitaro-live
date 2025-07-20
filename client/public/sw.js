@@ -1,10 +1,11 @@
-const CACHE_NAME = 'ipuni-tarot-world-v1';
+const CACHE_NAME = 'tarot-world-fresh-v1';
 const urlsToCache = [
   '/',
+  '/?pwa=ipuni',
   '/manifest.json',
-  '/ipuni-icon-192.png',
-  '/ipuni-icon-512.png',
-  '/ipuni-touch-icon.png'
+  '/tarot-world-192.png',
+  '/tarot-world-512.png',
+  '/tarot-world-touch.png'
 ];
 
 // Install event
