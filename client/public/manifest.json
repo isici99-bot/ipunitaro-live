@@ -1,16 +1,41 @@
 {
-  "name": "이푸니의 타로 월드",
-  "short_name": "Ipuni Tarot",
-  "start_url": "/?pwa=ipuni",
+  "name": "Ipunitaro Magic Cards",
+  "short_name": "Ipunitaro",
+  "description": "이푸니와 함께하는 마법의 타로카드 여행",
+  "start_url": "/?version=final2025",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#f5f5f5",
+  "background_color": "#fff8dc",
+  "theme_color": "#ff6b35",
+  "orientation": "portrait",
+  "scope": "/",
+  "id": "ipunitaro-magic-cards-final",
+  "lang": "ko",
   "icons": [
     {
-      "src": "/icons/ipuni-tarot-icon.png?v=3",
+      "src": "/ipunitaro-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ipunitaro-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/ipunitaro-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/ipunitaro-512.png",
+      "sizes": "512x512", 
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "categories": ["lifestyle", "entertainment"],
+  "screenshots": []
 }
