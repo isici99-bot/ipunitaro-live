@@ -1,42 +1,28 @@
 {
-  "name": "Ipuni Magical Journey 2025",
-  "short_name": "IpuniMagic",
-  "description": "이푸니와 함께하는 신비로운 타로 여행",
-  "start_url": "/?t=1753011869",
+  "name": "이푸니 타로",
+  "short_name": "이푸니",
+  "description": "이푸니와 함께하는 타로카드 여행",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#fef3c7",
   "theme_color": "#f59e0b",
   "orientation": "portrait",
   "scope": "/",
-  "id": "ipuni-magical-journey-2025",
+  "id": "ipuni-tarot-simple",
   "lang": "ko",
   "icons": [
     {
-      "src": "/ipuni-final-192.png?t=1753011869",
+      "src": "/ipuni-final-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "/ipuni-final-512.png?t=1753011869",
+      "src": "/ipuni-final-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/ipuni-final-192.png?t=1753011869",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/ipuni-final-512.png?t=1753011869",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ],
-  "categories": ["lifestyle", "entertainment", "spirituality"],
-  "shortcuts": [],
-  "screenshots": []
+  "categories": ["lifestyle", "entertainment"]
 }
