@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ipuni-tarot-v1';
+const CACHE_NAME = 'ipuni-tarot-v2';
 const urlsToCache = [
   '/',
   '/manifest.json',
