@@ -1,11 +1,11 @@
-const CACHE_NAME = 'tarot-world-fresh-v2';
+const CACHE_NAME = 'mystical-tarot-2025-v1';
 const urlsToCache = [
   '/',
-  '/?pwa=ipuni',
-  '/manifest.json?v=2',
-  '/tarot-world-192.png?v=2',
-  '/tarot-world-512.png?v=2',
-  '/tarot-world-touch.png?v=2'
+  '/?app=new&v=3',
+  '/manifest.json',
+  '/mystical-icon-192.png',
+  '/mystical-icon-512.png',
+  '/mystical-touch.png'
 ];
 
 // Install event
