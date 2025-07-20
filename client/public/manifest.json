@@ -1,6 +1,6 @@
 {
-  "name": "이푸니 타로",
-  "short_name": "이푸니",
+  "name": "이푸니타로",
+  "short_name": "이푸니타로",
   "description": "이푸니와 함께하는 타로카드 여행",
   "start_url": "/",
   "display": "standalone",
