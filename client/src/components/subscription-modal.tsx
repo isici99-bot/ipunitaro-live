@@ -46,7 +46,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
         '일 15회 타로 리딩',
         '월 450회 제공',
         '메이저+마이너 무제한',
-        '우선 고객 지원',
+        '고급 타로 해석',
         '첫 7일 무료'
       ],
       popular: true
@@ -60,8 +60,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '무제한 타로 리딩',
         '메이저+마이너 무제한',
-        '전용 카드 해석',
-        '프리미엄 지원',
+        '최고급 카드 해석',
+        '프리미엄 기능',
         '첫 14일 무료'
       ],
       popular: false
@@ -220,7 +220,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
             <div className="p-6 border-b border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50">
               <div className="flex justify-between items-center">
                 <h2 className="ghibli-title text-2xl font-bold text-amber-700">
-                  ✨ 월 300만원 수익 모델 ✨
+                  ✨ 프리미엄 타로 서비스 ✨
                 </h2>
                 <div className="flex gap-2">
                   <button
@@ -253,7 +253,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
             {/* 구독 모델 섹션 */}
             <div className="p-6 border-b border-amber-200">
               <h3 className="ghibli-title text-2xl text-center text-amber-800 mb-6">
-                🌟 월정액 구독 (월 300만원 목표) 🌟
+                🌟 월정액 구독 🌟
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
                 {subscriptionTiers.map((tier, index) => (
@@ -270,7 +270,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                     {tier.popular && (
                       <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                         <span className="bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-bold">
-                          목표 달성 🎯
+                          인기 1위 🔥
                         </span>
                       </div>
                     )}
@@ -306,11 +306,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                       구독하기
                     </button>
                     
-                    {tier.popular && (
-                      <p className="text-xs text-purple-600 mt-2 font-bold">
-                        75명 구독시 월 300만원 달성
-                      </p>
-                    )}
+
                   </motion.div>
                 ))}
               </div>
