@@ -173,12 +173,28 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                 <h2 className="ghibli-title text-2xl font-bold text-amber-700">
                   ✨ 프리미엄 타로 서비스 ✨
                 </h2>
-                <button
-                  onClick={onClose}
-                  className="text-amber-600 hover:text-amber-800 text-2xl"
-                >
-                  ×
-                </button>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => {
+                      // 개발/테스트용: localStorage 초기화
+                      localStorage.removeItem('subscription');
+                      localStorage.removeItem('packageUsage');
+                      localStorage.removeItem('packageType');
+                      localStorage.removeItem('lastReadingReset');
+                      window.location.reload();
+                    }}
+                    className="px-3 py-1 text-xs bg-gray-100 hover:bg-gray-200 rounded text-gray-600"
+                    title="테스트용 초기화"
+                  >
+                    🔄 초기화
+                  </button>
+                  <button
+                    onClick={onClose}
+                    className="text-amber-600 hover:text-amber-800 text-2xl"
+                  >
+                    ×
+                  </button>
+                </div>
               </div>
               <p className="ghibli-text text-amber-600 mt-2">
                 더 깊고 정확한 타로 해석으로 인생의 답을 찾아보세요

@@ -8,7 +8,7 @@ interface SubscriptionStatus {
 export const useSubscription = () => {
   const [subscription, setSubscription] = useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
-    maxDailyReadings: 1 // 무료 사용자는 하루 1회
+    maxDailyReadings: 3 // 테스트용으로 하루 3회
   });
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -21,7 +21,7 @@ export const useSubscription = () => {
       // 새로운 날이므로 무료 사용자 초기화
       const defaultSubscription = {
         dailyReadingsUsed: 0,
-        maxDailyReadings: 1
+        maxDailyReadings: 3  // 테스트용으로 3회로 증가
       };
       setSubscription(defaultSubscription);
       localStorage.setItem('subscription', JSON.stringify(defaultSubscription));
@@ -31,9 +31,9 @@ export const useSubscription = () => {
       const savedSubscription = localStorage.getItem('subscription');
       if (savedSubscription) {
         const parsed = JSON.parse(savedSubscription);
-        // 최대 읽기 횟수가 1이 아닌 경우 수정
-        if (parsed.maxDailyReadings !== 1) {
-          parsed.maxDailyReadings = 1;
+        // 최대 읽기 횟수가 3이 아닌 경우 수정
+        if (parsed.maxDailyReadings !== 3) {
+          parsed.maxDailyReadings = 3;
           localStorage.setItem('subscription', JSON.stringify(parsed));
         }
         setSubscription(parsed);
