@@ -1,10 +1,10 @@
-const CACHE_NAME = 'ipuni-tarot-v3';
+const CACHE_NAME = 'ipuni-tarot-v4';
 const urlsToCache = [
   '/',
   '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/apple-touch-icon.png'
+  '/ipuni-icon-192.png',
+  '/ipuni-icon-512.png',
+  '/ipuni-touch-icon.png'
 ];
 
 // Install event
