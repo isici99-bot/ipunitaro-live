@@ -1,11 +1,11 @@
-const CACHE_NAME = 'mystical-tarot-2025-v1';
+const CACHE_NAME = 'ipuni-tarot-final-v1';
 const urlsToCache = [
   '/',
-  '/?app=new&v=3',
+  '/?app=new&v=4',
   '/manifest.json',
-  '/mystical-icon-192.png',
-  '/mystical-icon-512.png',
-  '/mystical-touch.png'
+  '/ipuni-icon-192.png',
+  '/ipuni-icon-512.png',
+  '/ipuni-touch.png'
 ];
 
 // Install event
