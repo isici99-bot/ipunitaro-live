@@ -3,12 +3,17 @@ import { useState, useEffect } from 'react';
 interface SubscriptionStatus {
   dailyReadingsUsed: number;
   maxDailyReadings: number;
+  isSubscribed: boolean;
+  subscriptionType: 'free' | 'basic' | 'premium' | 'vip';
+  subscriptionExpiryDate?: string;
 }
 
 export const useSubscription = () => {
   const [subscription, setSubscription] = useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
-    maxDailyReadings: 3 // 테스트용으로 하루 3회
+    maxDailyReadings: 3, // 무료 사용자 하루 3회
+    isSubscribed: false,
+    subscriptionType: 'free'
   });
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -18,10 +23,30 @@ export const useSubscription = () => {
     const lastReset = localStorage.getItem('lastReadingReset');
     const today = new Date().toDateString();
     if (lastReset !== today) {
-      // 새로운 날이므로 무료 사용자 초기화
-      const defaultSubscription = {
+      // 새로운 날이므로 구독 상태 확인 후 초기화
+      const savedSubscription = localStorage.getItem('subscription');
+      let parsedSubscription = savedSubscription ? JSON.parse(savedSubscription) : null;
+      
+      // 구독 만료 확인
+      if (parsedSubscription?.subscriptionExpiryDate) {
+        const expiryDate = new Date(parsedSubscription.subscriptionExpiryDate);
+        const today = new Date();
+        if (today > expiryDate) {
+          // 구독 만료 - 무료 사용자로 되돌림
+          parsedSubscription = {
+            dailyReadingsUsed: 0,
+            maxDailyReadings: 3,
+            isSubscribed: false,
+            subscriptionType: 'free'
+          };
+        }
+      }
+      
+      const defaultSubscription = parsedSubscription || {
         dailyReadingsUsed: 0,
-        maxDailyReadings: 3  // 테스트용으로 3회로 증가
+        maxDailyReadings: 3,
+        isSubscribed: false,
+        subscriptionType: 'free'
       };
       setSubscription(defaultSubscription);
       localStorage.setItem('subscription', JSON.stringify(defaultSubscription));
@@ -42,6 +67,21 @@ export const useSubscription = () => {
   }, []);
 
   const canUseService = () => {
+    // 구독 사용자 확인
+    if (subscription.isSubscribed && subscription.subscriptionType !== 'free') {
+      // 구독별 일일 한도 확인
+      const dailyLimits = {
+        basic: 5,
+        premium: 15,
+        vip: 999 // 무제한
+      };
+      const dailyLimit = dailyLimits[subscription.subscriptionType] || 5;
+      
+      if (subscription.subscriptionType === 'vip' || subscription.dailyReadingsUsed < dailyLimit) {
+        return true;
+      }
+    }
+    
     // 패키지 사용권 확인
     const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
     if (packageUsage > 0) return true;
@@ -76,6 +116,28 @@ export const useSubscription = () => {
     localStorage.setItem('packageUsage', (currentUsage + count).toString());
     // 패키지 타입 저장 (갤러리 접근 권한 확인용)
     localStorage.setItem('packageType', packageType);
+  };
+
+  const activateSubscription = (subscriptionType: 'basic' | 'premium' | 'vip', months: number = 1) => {
+    const expiryDate = new Date();
+    expiryDate.setMonth(expiryDate.getMonth() + months);
+    
+    const dailyLimits = {
+      basic: 5,
+      premium: 15,
+      vip: 999
+    };
+    
+    const newSubscription = {
+      dailyReadingsUsed: 0,
+      maxDailyReadings: dailyLimits[subscriptionType],
+      isSubscribed: true,
+      subscriptionType,
+      subscriptionExpiryDate: expiryDate.toISOString()
+    };
+    
+    setSubscription(newSubscription);
+    localStorage.setItem('subscription', JSON.stringify(newSubscription));
   };
 
   const updateSubscription = (packageType: string, count: number) => {
@@ -138,7 +200,8 @@ export const useSubscription = () => {
     remainingReadings,
     packageUsage,
     showUpgradeModal,
-    setShowUpgradeModal
+    setShowUpgradeModal,
+    activateSubscription
   };
 };
 

@@ -19,6 +19,55 @@ interface PricingTier {
 const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }) => {
   const [selectedTier, setSelectedTier] = useState<string>('');
 
+  // 구독 모델 추가
+  const subscriptionTiers = [
+    {
+      id: 'subscription-basic',
+      name: '베이직 구독',
+      price: 19900,
+      type: 'monthly',
+      color: 'from-blue-100 to-cyan-100',
+      features: [
+        '일 5회 타로 리딩',
+        '월 150회 제공',
+        '메이저+마이너 무제한',
+        '매월 자동 충전',
+        '첫 7일 무료'
+      ],
+      popular: false
+    },
+    {
+      id: 'subscription-premium',
+      name: '프리미엄 구독',
+      price: 39900,
+      type: 'monthly',
+      color: 'from-purple-100 to-pink-100',
+      features: [
+        '일 15회 타로 리딩',
+        '월 450회 제공',
+        '메이저+마이너 무제한',
+        '우선 고객 지원',
+        '첫 7일 무료'
+      ],
+      popular: true
+    },
+    {
+      id: 'subscription-vip',
+      name: 'VIP 구독',
+      price: 79900,
+      type: 'monthly',
+      color: 'from-amber-100 to-orange-100',
+      features: [
+        '무제한 타로 리딩',
+        '메이저+마이너 무제한',
+        '전용 카드 해석',
+        '프리미엄 지원',
+        '첫 14일 무료'
+      ],
+      popular: false
+    }
+  ];
+
   const pricingTiers: PricingTier[] = [
     {
       id: 'package1',
@@ -171,7 +220,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
             <div className="p-6 border-b border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50">
               <div className="flex justify-between items-center">
                 <h2 className="ghibli-title text-2xl font-bold text-amber-700">
-                  ✨ 프리미엄 타로 서비스 ✨
+                  ✨ 월 300만원 수익 모델 ✨
                 </h2>
                 <div className="flex gap-2">
                   <button
@@ -201,8 +250,77 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
               </p>
             </div>
 
-            {/* Pricing Tiers */}
+            {/* 구독 모델 섹션 */}
+            <div className="p-6 border-b border-amber-200">
+              <h3 className="ghibli-title text-2xl text-center text-amber-800 mb-6">
+                🌟 월정액 구독 (월 300만원 목표) 🌟
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                {subscriptionTiers.map((tier, index) => (
+                  <motion.div
+                    key={tier.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className={`relative ghibli-card bg-gradient-to-br ${tier.color} border-2 ${
+                      tier.popular ? 'border-purple-300 scale-105' : 'border-amber-200'
+                    } rounded-xl p-4 text-center cursor-pointer`}
+                    whileHover={{ scale: tier.popular ? 1.08 : 1.05, y: -5 }}
+                  >
+                    {tier.popular && (
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span className="bg-purple-500 text-white px-4 py-1 rounded-full text-sm font-bold">
+                          목표 달성 🎯
+                        </span>
+                      </div>
+                    )}
+                    
+                    <h4 className="ghibli-title text-lg font-bold text-amber-700 mb-2">
+                      {tier.name}
+                    </h4>
+                    <div className="mb-3">
+                      <span className="text-2xl font-bold text-amber-800">₩{tier.price.toLocaleString()}</span>
+                      <span className="text-amber-600 text-sm">/월</span>
+                    </div>
+                    
+                    <ul className="space-y-1 mb-4 text-sm">
+                      {tier.features.map((feature, featureIndex) => (
+                        <li key={featureIndex} className="ghibli-text text-amber-700 flex items-center">
+                          <span className="text-green-600 mr-2">✓</span>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    
+                    <button
+                      onClick={() => {
+                        // 구독 처리 로직 (나중에 Stripe로 연결)
+                        alert(`${tier.name} 구독이 곧 출시됩니다!`);
+                      }}
+                      className={`w-full ghibli-button py-2 rounded-full font-bold text-white transition-all duration-300 text-sm ${
+                        tier.popular
+                          ? 'bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-lg'
+                          : 'bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600'
+                      }`}
+                    >
+                      구독하기
+                    </button>
+                    
+                    {tier.popular && (
+                      <p className="text-xs text-purple-600 mt-2 font-bold">
+                        75명 구독시 월 300만원 달성
+                      </p>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* 기존 일회성 패키지 */}
             <div className="p-6">
+              <h3 className="ghibli-title text-xl text-center text-amber-700 mb-4">
+                💰 일회성 패키지 💰
+              </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {pricingTiers.map((tier) => (
                   <motion.div
