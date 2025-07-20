@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ipuni-tarot-v2';
+const CACHE_NAME = 'ipuni-tarot-v3';
 const urlsToCache = [
   '/',
   '/manifest.json',
@@ -40,6 +40,16 @@ self.addEventListener('activate', (event) => {
           }
         })
       );
+    }).then(() => {
+      // 즉시 새 서비스 워커 활성화
+      return self.clients.claim();
     })
   );
+});
+
+// 강제 캐시 업데이트
+self.addEventListener('message', (event) => {
+  if (event.data.action === 'skipWaiting') {
+    self.skipWaiting();
+  }
 });
