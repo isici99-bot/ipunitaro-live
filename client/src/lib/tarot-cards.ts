@@ -1132,27 +1132,46 @@ export function shuffleCards(cards: TarotCard[]): TarotCard[] {
   return shuffled;
 }
 
-export function generateOverallReading(cards: any[], isPremium: boolean = false): string {
-  if (isPremium) {
-    return getCjtTarotMasterStyleInterpretation(cards);
-  } else {
-    return getSimpleInterpretation(cards);
+export function generateOverallReading(cards: any[], tier: 'free' | 'basic' | 'premium' | 'vip' = 'free'): string {
+  switch (tier) {
+    case 'free':
+      return getFreeInterpretation(cards);
+    case 'basic':
+      return getBasicInterpretation(cards);
+    case 'premium':
+      return getPremiumInterpretation(cards);
+    case 'vip':
+      return getVipInterpretation(cards);
+    default:
+      return getFreeInterpretation(cards);
   }
 }
 
-function getSimpleInterpretation(cards: any[]): string {
+// 무료 사용자: 매우 간단한 해석
+function getFreeInterpretation(cards: any[]): string {
   const cardNames = cards.map(card => card.nameKo).join(', ');
-  return `선택하신 카드들(${cardNames})은 현재 상황에서 중요한 메시지를 전달하고 있습니다. 각 카드의 의미를 종합해보면 전반적으로 긍정적인 흐름을 보이고 있습니다.`;
+  return `${cardNames} 카드들이 나타났습니다. 기본적인 메시지를 전달하고 있으니 참고하세요.`;
 }
 
-function getCjtTarotMasterStyleInterpretation(cards: any[]): string {
+// 베이직 사용자: 기본 해석
+function getBasicInterpretation(cards: any[]): string {
+  const currentCard = cards[0];
+  const adviceCard = cards[2];
+  
+  return `현재 상황: ${currentCard.nameKo} - ${currentCard.uprightMeaning}
+조언: ${adviceCard.nameKo} - ${adviceCard.uprightMeaning}
+
+전반적으로 카드들이 긍정적인 방향을 제시하고 있습니다.`;
+}
+
+// 프리미엄 사용자: 상세한 해석
+function getPremiumInterpretation(cards: any[]): string {
   const currentCard = cards[0];
   const obstacleCard = cards[1];
   const adviceCard = cards[2];
   const futureCard = cards[3];
 
-  return `
-## 🌟 종합 해석
+  return `## 🌟 종합 해석
 
 **현재 상황 (${currentCard.nameKo})**
 ${currentCard.uprightInterpretation}
@@ -1167,8 +1186,44 @@ ${adviceCard.uprightInterpretation}
 ${futureCard.uprightInterpretation}
 
 ### 💫 카드 조합 분석
-이 네 장의 카드가 함께 나타내는 메시지는 현재의 상황을 받아들이고, 장애물을 지혜롭게 극복하여 긍정적인 미래를 만들어가라는 것입니다. 각 카드의 에너지가 조화를 이루어 전체적으로 성장과 발전의 가능성을 시사합니다.
-  `.trim();
+이 네 장의 카드가 함께 나타내는 메시지는 현재의 상황을 받아들이고, 장애물을 지혜롭게 극복하여 긍정적인 미래를 만들어가라는 것입니다.`;
+}
+
+// VIP 사용자: 마스터급 해석
+function getVipInterpretation(cards: any[]): string {
+  const currentCard = cards[0];
+  const obstacleCard = cards[1];
+  const adviceCard = cards[2];
+  const futureCard = cards[3];
+
+  return `## ✨ VIP 마스터 해석 ✨
+
+**🎯 현재 상황 (${currentCard.nameKo})**
+${currentCard.uprightInterpretation}
+*에너지 분석: ${currentCard.keywords.join(', ')}의 힘이 작용하고 있습니다.*
+
+**⚡ 핵심 장애물 (${obstacleCard.nameKo})**
+${obstacleCard.uprightInterpretation}
+*극복 포인트: 이 장애물은 성장의 기회로 전환 가능합니다.*
+
+**🌙 영적 조언 (${adviceCard.nameKo})**
+${adviceCard.uprightInterpretation}
+*실행 지침: 구체적으로 ${adviceCard.keywords[0]} 에너지를 활용하세요.*
+
+**🔮 미래 전망 (${futureCard.nameKo})**
+${futureCard.uprightInterpretation}
+*시기 예측: 앞으로 2-3개월 내에 변화가 나타날 것입니다.*
+
+### 🌟 마스터 통찰
+카드들 간의 에너지 흐름을 보면, ${currentCard.nameKo}에서 시작된 에너지가 ${obstacleCard.nameKo}의 도전을 통해 정화되고, ${adviceCard.nameKo}의 지혜로 승화되어 최종적으로 ${futureCard.nameKo}의 완성에 이릅니다. 
+
+### 🎭 심리학적 관점
+이 조합은 당신의 내면에서 일어나는 변화 과정을 나타냅니다. 현재의 혼란이나 어려움은 더 높은 차원의 성장을 위한 필수 과정입니다.
+
+### 📋 구체적 행동 지침
+1. 이번 주: ${currentCard.keywords[0]}에 집중하세요
+2. 다음 주: ${adviceCard.keywords[0]}를 실천하세요
+3. 한 달 후: ${futureCard.keywords[0]}의 결과를 확인하세요`;
 }
 
 export function generatePersonalizedReading(userQuestion: string, cardNames: string[]): string {

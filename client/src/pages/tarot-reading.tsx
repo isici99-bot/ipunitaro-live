@@ -25,7 +25,7 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
 
   const startReading = () => {
     if (!canUseService()) {
@@ -71,12 +71,18 @@ export default function TarotReading() {
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async ({ cards }: { cards: SelectedCard[] }) => {
+      const currentTier = getCurrentTier();
       const response = await fetch("/api/tarot/ai-interpretation", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ cards, situation: 'general' }),
+        body: JSON.stringify({ 
+          cards, 
+          situation: situation || 'general',
+          userQuestion: question,
+          subscriptionTier: currentTier
+        }),
       });
       if (!response.ok) {
         throw new Error("Failed to generate AI interpretation");
@@ -123,8 +129,9 @@ export default function TarotReading() {
         variant: "destructive",
       });
       
-      // Fallback to original interpretation
-      const interpretation = generateOverallReading(selectedCards);
+      // Fallback to tier-based interpretation
+      const currentTier = getCurrentTier();
+      const interpretation = generateOverallReading(selectedCards, currentTier);
       setAiInterpretation(interpretation);
     }
   };

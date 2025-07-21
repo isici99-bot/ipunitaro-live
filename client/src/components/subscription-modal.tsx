@@ -30,8 +30,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '일 5회 타로 리딩',
         '월 150회 제공',
+        '베이직 해석 (기본형)',
         '메이저+마이너 무제한',
-        '매월 자동 충전',
         '첫 7일 무료'
       ],
       popular: false
@@ -45,8 +45,8 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '일 15회 타로 리딩',
         '월 450회 제공',
-        '메이저+마이너 무제한',
-        '고급 타로 해석',
+        '프리미엄 해석 (감성형)',
+        '상세한 카드 분석',
         '첫 7일 무료'
       ],
       popular: true
@@ -59,9 +59,9 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-amber-100 to-orange-100',
       features: [
         '무제한 타로 리딩',
-        '메이저+마이너 무제한',
-        '최고급 카드 해석',
-        '프리미엄 기능',
+        'VIP 마스터 해석 (전문가급)',
+        '에너지 분석 + 구체적 지침',
+        '심리학적 통찰 포함',
         '첫 14일 무료'
       ],
       popular: false
@@ -76,7 +76,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-green-100 to-emerald-100',
       features: [
         '타로 리딩 1회',
-        '기본 해석 제공',
+        '베이직 해석 (기본형)',
         '컵갤러리 1회열람',
         '즉시 이용 가능'
       ]
@@ -88,7 +88,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-blue-100 to-cyan-100',
       features: [
         '타로 리딩 3회',
-        '회당 ₩833',
+        '베이직 해석 (기본형)',
         '컵+펜타클 갤러리 1회열람',
         '7일 이용 가능'
       ]
@@ -100,7 +100,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-indigo-100 to-blue-100',
       features: [
         '타로 리딩 5회',
-        '회당 ₩780',
+        '베이직 해석 (기본형)',
         '컵+펜타클+소드 1회열람',
         '14일 이용 가능'
       ]
@@ -113,7 +113,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-purple-100 to-pink-100',
       features: [
         '타로 리딩 7회',
-        '회당 ₩714',
+        '프리미엄 해석 (감성형)',
         '마이너 갤러리 1회열람',
         '21일 이용 가능'
       ]
@@ -125,7 +125,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-pink-100 to-rose-100',
       features: [
         '타로 리딩 10회',
-        '회당 ₩700',
+        '프리미엄 해석 (감성형)',
         '메이저+마이너 갤러리 1회',
         '30일 이용 가능'
       ]
@@ -137,7 +137,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-amber-100 to-orange-100',
       features: [
         '타로 리딩 15회',
-        '회당 ₩660',
+        '프리미엄 해석 (감성형)',
         '메이저+마이너 무제한',
         '45일 이용 가능'
       ]
@@ -149,7 +149,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-emerald-100 to-teal-100',
       features: [
         '타로 리딩 30회',
-        '회당 ₩500',
+        'VIP 마스터 해석 (전문가급)',
         '메이저+마이너 무제한',
         '60일 이용 가능'
       ]
@@ -161,7 +161,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-purple-200 to-pink-200',
       features: [
         '타로 리딩 100회',
-        '회당 ₩300',
+        'VIP 마스터 해석 (전문가급)',
         '메이저+마이너 무제한',
         '120일 이용 가능'
       ]
@@ -174,7 +174,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       bestValue: true,
       features: [
         '타로 리딩 500회',
-        '회당 ₩100',
+        'VIP 마스터 해석 (전문가급)',
         '메이저+마이너 무제한',
         '365일 이용 가능'
       ]

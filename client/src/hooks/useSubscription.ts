@@ -186,6 +186,34 @@ export const useSubscription = () => {
     }
   };
 
+  const getCurrentTier = (): 'free' | 'basic' | 'premium' | 'vip' => {
+    // 구독 사용자인 경우
+    if (subscription.isSubscribed && subscription.subscriptionType !== 'free') {
+      return subscription.subscriptionType;
+    }
+    
+    // 패키지 사용자인 경우 패키지별 티어 분류
+    const packageType = localStorage.getItem('packageType') || '';
+    const packageNumber = packageType.replace('package', '');
+    
+    switch (packageNumber) {
+      case '1':
+      case '3':
+      case '5':
+        return 'basic';  // 1-5회 패키지: 베이직 해석
+      case '7':
+      case '10':
+      case '15':
+        return 'premium';  // 7-15회 패키지: 프리미엄 해석
+      case '30':
+      case '100':
+      case '500':
+        return 'vip';  // 30-500회 패키지: VIP 해석
+      default:
+        return 'free';  // 무료 사용자
+    }
+  };
+
   const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
   const packageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
 
@@ -197,6 +225,7 @@ export const useSubscription = () => {
     updateSubscription,
     hasPackageAccess,
     getGalleryAccess,
+    getCurrentTier,
     remainingReadings,
     packageUsage,
     showUpgradeModal,
