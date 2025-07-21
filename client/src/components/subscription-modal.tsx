@@ -294,8 +294,17 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                     
                     <button
                       onClick={() => {
-                        // 구독 처리 로직 (나중에 Stripe로 연결)
-                        alert(`${tier.name} 구독이 곧 출시됩니다!`);
+                        const subscriptionInfo = {
+                          id: tier.id,
+                          name: tier.name,
+                          price: tier.price,
+                          type: 'subscription',
+                          features: tier.features
+                        };
+                        onClose();
+                        setTimeout(() => {
+                          window.location.href = `/checkout?package=${encodeURIComponent(JSON.stringify(subscriptionInfo))}`;
+                        }, 100);
                       }}
                       className={`w-full ghibli-button py-2 rounded-full font-bold text-white transition-all duration-300 text-sm ${
                         tier.popular

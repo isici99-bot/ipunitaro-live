@@ -1,0 +1,253 @@
+import { useEffect, useState } from 'react';
+import { loadStripe } from '@stripe/stripe-js';
+import {
+  Elements,
+  CardElement,
+  useStripe,
+  useElements
+} from '@stripe/react-stripe-js';
+import { useLocation } from 'wouter';
+import { motion } from 'framer-motion';
+import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
+
+// Stripe 공개 키 확인
+if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
+  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
+}
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+
+interface CheckoutFormProps {
+  packageInfo: any;
+  onSuccess: () => void;
+}
+
+const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) => {
+  const stripe = useStripe();
+  const elements = useElements();
+  const { toast } = useToast();
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [clientSecret, setClientSecret] = useState<string>('');
+
+  useEffect(() => {
+    // 결제 인텐트 생성
+    const createPaymentIntent = async () => {
+      try {
+        const response = await apiRequest('POST', '/api/create-payment-intent', {
+          amount: packageInfo.price,
+          tier: packageInfo.id,
+          type: packageInfo.type || 'subscription'
+        });
+        const data = await response.json();
+        setClientSecret(data.clientSecret);
+      } catch (error) {
+        toast({
+          title: "결제 준비 실패",
+          description: "결제 시스템을 준비하는 중 오류가 발생했습니다.",
+          variant: "destructive",
+        });
+      }
+    };
+
+    createPaymentIntent();
+  }, [packageInfo, toast]);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+
+    if (!stripe || !elements || !clientSecret) {
+      return;
+    }
+
+    setIsProcessing(true);
+
+    const cardElement = elements.getElement(CardElement);
+    if (!cardElement) {
+      setIsProcessing(false);
+      return;
+    }
+
+    try {
+      const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+        payment_method: {
+          card: cardElement,
+          billing_details: {
+            name: '이푸니타로 사용자',
+          },
+        }
+      });
+
+      if (error) {
+        toast({
+          title: "결제 실패",
+          description: error.message || "결제 처리 중 오류가 발생했습니다.",
+          variant: "destructive",
+        });
+      } else if (paymentIntent.status === 'succeeded') {
+        // 결제 성공 - 로컬 스토리지에 구독 정보 저장
+        const subscriptionData = {
+          tier: packageInfo.id,
+          startDate: new Date().toISOString(),
+          active: true,
+          paymentIntentId: paymentIntent.id
+        };
+
+        if (packageInfo.type === 'subscription') {
+          localStorage.setItem('subscription', JSON.stringify(subscriptionData));
+        } else {
+          // 일회성 패키지인 경우
+          const packageData = {
+            type: packageInfo.id,
+            remainingCount: packageInfo.count,
+            purchaseDate: new Date().toISOString(),
+            paymentIntentId: paymentIntent.id
+          };
+          localStorage.setItem('packageUsage', JSON.stringify(packageData));
+        }
+
+        toast({
+          title: "결제 완료!",
+          description: `${packageInfo.name} 구매가 완료되었습니다.`,
+        });
+
+        onSuccess();
+      }
+    } catch (error) {
+      toast({
+        title: "결제 오류",
+        description: "결제 처리 중 예기치 못한 오류가 발생했습니다.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  if (!clientSecret) {
+    return (
+      <div className="flex items-center justify-center p-8">
+        <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full"></div>
+        <span className="ml-3 ghibli-text">결제 준비 중...</span>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="p-4 border rounded-lg bg-gradient-to-r from-amber-50 to-orange-50">
+        <h3 className="ghibli-title font-bold text-amber-800">{packageInfo.name}</h3>
+        <p className="ghibli-text text-amber-700">₩{packageInfo.price.toLocaleString()}</p>
+        {packageInfo.features && (
+          <ul className="mt-2 text-sm text-amber-600">
+            {packageInfo.features.map((feature: string, index: number) => (
+              <li key={index} className="flex items-center">
+                <span className="w-2 h-2 bg-amber-400 rounded-full mr-2"></span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="p-4 border rounded-lg">
+        <label className="block ghibli-text font-semibold mb-2 text-gray-700">
+          카드 정보
+        </label>
+        <CardElement
+          options={{
+            style: {
+              base: {
+                fontSize: '16px',
+                color: '#424770',
+                '::placeholder': {
+                  color: '#aab7c4',
+                },
+              },
+            },
+          }}
+        />
+      </div>
+
+      <motion.button
+        type="submit"
+        disabled={!stripe || isProcessing}
+        className="w-full py-3 px-6 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+      >
+        {isProcessing ? '결제 진행 중...' : `₩${packageInfo.price.toLocaleString()} 결제하기`}
+      </motion.button>
+    </form>
+  );
+};
+
+export default function Checkout() {
+  const [, setLocation] = useLocation();
+  const [packageInfo, setPackageInfo] = useState<any>(null);
+
+  useEffect(() => {
+    // URL에서 패키지 정보 파싱
+    const urlParams = new URLSearchParams(window.location.search);
+    const packageParam = urlParams.get('package');
+    
+    if (packageParam) {
+      try {
+        const parsed = JSON.parse(decodeURIComponent(packageParam));
+        setPackageInfo(parsed);
+      } catch (error) {
+        console.error('패키지 정보 파싱 오류:', error);
+        setLocation('/');
+      }
+    } else {
+      setLocation('/');
+    }
+  }, [setLocation]);
+
+  const handleSuccess = () => {
+    setTimeout(() => {
+      setLocation('/');
+    }, 2000);
+  };
+
+  if (!packageInfo) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-yellow-50 p-4">
+      <div className="max-w-md mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-2xl shadow-xl p-6"
+        >
+          <div className="text-center mb-6">
+            <h1 className="ghibli-title text-2xl font-bold text-amber-800 mb-2">
+              ✨ 결제하기 ✨
+            </h1>
+            <p className="ghibli-text text-amber-600">
+              안전한 결제 시스템으로 보호됩니다
+            </p>
+          </div>
+
+          <Elements stripe={stripePromise}>
+            <CheckoutForm packageInfo={packageInfo} onSuccess={handleSuccess} />
+          </Elements>
+
+          <div className="mt-6 text-center">
+            <button
+              onClick={() => setLocation('/')}
+              className="ghibli-text text-amber-600 hover:text-amber-800 underline"
+            >
+              돌아가기
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
