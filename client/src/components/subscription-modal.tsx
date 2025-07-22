@@ -28,7 +28,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-green-100 to-emerald-100',
       features: [
         '무제한 타로 리딩',
-        '전체 카드 갤러리 접근',
+        '갤러리 이용가능',
         '24시간 이용 가능'
       ]
     },
@@ -40,7 +40,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-blue-100 to-cyan-100',
       features: [
         '무제한 타로 리딩',
-        '전체 카드 갤러리 접근',
+        '갤러리 이용가능',
         '7일간 이용 가능'
       ]
     },
@@ -52,7 +52,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-purple-100 to-pink-100',
       features: [
         '무제한 타로 리딩',
-        '전체 카드 갤러리 접근',
+        '갤러리 이용가능',
         '30일간 이용 가능'
       ],
       popular: true
@@ -65,7 +65,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-indigo-100 to-purple-100',
       features: [
         '무제한 타로 리딩',
-        '전체 카드 갤러리 접근',
+        '갤러리 이용가능',
         '90일간 이용 가능'
       ]
     },
@@ -77,7 +77,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-pink-100 to-rose-100',
       features: [
         '무제한 타로 리딩',
-        '전체 카드 갤러리 접근',
+        '갤러리 이용가능',
         '180일간 이용 가능'
       ]
     },
@@ -89,7 +89,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       color: 'from-amber-100 to-orange-100',
       features: [
         '무제한 타로 리딩',
-        '전체 카드 갤러리 접근',
+        '갤러리 이용가능',
         '365일간 이용 가능'
       ],
       bestValue: true
