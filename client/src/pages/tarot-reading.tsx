@@ -71,7 +71,9 @@ export default function TarotReading() {
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async ({ cards }: { cards: SelectedCard[] }) => {
-      const isSubscribed = subscription.isSubscribed && subscription.subscriptionType === 'subscribed';
+      const currentTier = getCurrentTier();
+      const subscriptionStatus = currentTier === 'subscribed';
+      
       const response = await fetch("/api/tarot/ai-interpretation", {
         method: "POST",
         headers: {
@@ -81,7 +83,7 @@ export default function TarotReading() {
           cards, 
           situation: situation || 'general',
           userQuestion: question,
-          isSubscribed
+          isSubscribed: subscriptionStatus
         }),
       });
       if (!response.ok) {

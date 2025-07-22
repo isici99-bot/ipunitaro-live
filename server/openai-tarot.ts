@@ -1,5 +1,5 @@
 import OpenAI from 'openai';
-import type { SelectedCard } from '../shared/types';
+import type { SelectedCard } from '../shared/schema';
 import { 
   LOVE_COMPATIBILITY_METHODS, 
   PROFESSIONAL_TIPS, 
@@ -118,7 +118,7 @@ ${cardInfo}
 
 위 4장의 타로 카드를 바탕으로 자연스럽고 의미있는 타로 리딩을 작성해주세요.`;
 
-    const systemPrompt = getSystemPrompt(isSubscribed ? 'vip' : 'free');
+    const systemPrompt = getSystemPrompt(isSubscribed);
     
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
@@ -137,17 +137,17 @@ ${cardInfo}
   }
 }
 
-// 감성적이고 몰입감 있는 타로 해석 시스템 (전문 서적 기준)
+// 모든 사용자를 위한 풍부한 타로 해석 시스템 (전문 서적 기준)
 function generateFallbackReading(cards: SelectedCard[]): string {
-  const positions = ['현재 상황', '내안상', '원하는', '결말'];
+  const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
   
   // 감성적 서론 - 랜덤 선택으로 다양성 제공
   const openings = [
-    "밤하늘의 별들이 당신의 운명에 속삭이는 메시지가 도착했습니다.",
-    "혼란스러운 마음을 다잡고 싶다면, 이 타로가 당신의 길을 밝혀줄 것입니다.",
-    "지금 이 순간 당신에게 필요한 특별한 메시지입니다.",
-    "운명의 실타래가 복잡하게 얽혀있다고 느끼시나요? 타로가 그 실마리를 풀어드릴게요.",
-    "마음 깊은 곳에서 답을 찾고 계신 당신, 우주가 보내는 신호를 받아보세요."
+    "신비로운 카드들이 당신의 현재와 미래를 보여주고 있습니다.",
+    "타로의 지혜가 마치 나침반처럼 당신의 길을 안내하고 있어요.", 
+    "카드 속에서 당신만의 특별한 이야기가 펼쳐지고 있습니다.",
+    "운명의 실이 어떻게 엮여있는지 함께 살펴보겠습니다.",
+    "마법 같은 순간, 카드들이 속삭이는 메시지를 들어보세요."
   ];
   
   let interpretation = openings[Math.floor(Math.random() * openings.length)] + "\n\n";
@@ -164,21 +164,21 @@ function generateFallbackReading(cards: SelectedCard[]): string {
       case 0: // 현재 상황
         interpretation += getPoeticalDescription(card, '현재 상황') + "\n\n";
         break;
-      case 1: // 내안상 (장애물)
-        interpretation += getPoeticalDescription(card, '내안상') + "\n\n";
+      case 1: // 장애물
+        interpretation += getPoeticalDescription(card, '장애물') + "\n\n";
         break;
-      case 2: // 원하는 (조언)
-        interpretation += getPoeticalDescription(card, '원하는') + "\n\n";
+      case 2: // 조언
+        interpretation += getPoeticalDescription(card, '조언') + "\n\n";
         break;
-      case 3: // 결말 (미래 결과)
-        interpretation += getPoeticalDescription(card, '결말') + "\n\n";
+      case 3: // 미래 결과
+        interpretation += getPoeticalDescription(card, '미래 결과') + "\n\n";
         break;
     }
   }
   
-  interpretation += "타로가 전하는 깊은 메시지\n\n";
+  interpretation += "종합 해석\n\n";
   
-  // 스토리텔링 방식의 종합 해석
+  // 전문적이고 깊이 있는 종합 해석
   interpretation += generateStorytellingInterpretation(cards);
   
   // 희망적이고 행동 유도적 결론
