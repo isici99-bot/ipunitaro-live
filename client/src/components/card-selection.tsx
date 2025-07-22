@@ -18,7 +18,7 @@ export default function CardSelection({
   onRevealCards 
 }: CardSelectionProps) {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
-  const { packageUsage } = useSubscription();
+  const { getCurrentTier } = useSubscription();
 
   // 모든 사용자에게 4장 고정
   const getMaxCards = () => {
@@ -73,8 +73,7 @@ export default function CardSelection({
         <div className="mb-4">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full">
             <span className="ghibli-text text-purple-600 font-bold text-sm">
-              {packageUsage > 0 ? `💎 패키지 (${packageUsage}회 남음)` : '🆓 무료 체험'} 
-              • {getMaxCards()}장 카드 선택
+              🆓 무료 체험 • {getMaxCards()}장 카드 선택
             </span>
           </div>
         </div>

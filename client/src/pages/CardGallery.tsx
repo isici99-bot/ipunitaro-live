@@ -277,7 +277,9 @@ export function CardGallery() {
       <ImageModal
         isOpen={selectedCard !== null}
         onClose={() => setSelectedCard(null)}
-        card={selectedCard}
+        imageUrl={selectedCard?.imageUrl || ''}
+        cardName={selectedCard?.nameKo || ''}
+        cardMeaning={selectedCard?.uprightMeaning || ''}
       />
       
       <SubscriptionModal
