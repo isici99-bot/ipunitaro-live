@@ -19,44 +19,80 @@ interface SubscriptionTier {
 const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }) => {
   const [selectedTier, setSelectedTier] = useState<string | null>(null);
   
-  // 3개 구독 티어 모델 (단순화된 시스템)
+  // 6개 구독 티어 모델 (원래 시스템)
   const subscriptionTiers: SubscriptionTier[] = [
     {
-      id: 'basic',
-      name: '베이직',
-      price: 9900,
-      period: '월',
+      id: 'daily',
+      name: '하루구독',
+      price: 990,
+      period: '1일',
+      color: 'from-green-100 to-emerald-100',
+      features: [
+        '무제한 타로 리딩',
+        '갤러리 이용가능',
+        '24시간 이용 가능'
+      ]
+    },
+    {
+      id: 'weekly',
+      name: '1주구독',
+      price: 5900,
+      period: '7일',
       color: 'from-blue-100 to-cyan-100',
       features: [
         '무제한 타로 리딩',
         '갤러리 이용가능',
-        '매월 자동 갱신'
+        '7일간 이용 가능'
       ]
     },
     {
-      id: 'premium',
-      name: '프리미엄',
+      id: 'monthly',
+      name: '한달구독',
       price: 19900,
-      period: '월',
+      period: '30일',
       color: 'from-purple-100 to-pink-100',
       features: [
         '무제한 타로 리딩',
         '갤러리 이용가능',
-        '매월 자동 갱신'
-      ],
-      bestValue: true
+        '30일간 이용 가능'
+      ]
     },
     {
-      id: 'vip',
-      name: 'VIP',
+      id: 'quarterly',
+      name: '3개월구독',
       price: 39900,
-      period: '월',
+      period: '90일',
+      color: 'from-indigo-100 to-purple-100',
+      features: [
+        '무제한 타로 리딩',
+        '갤러리 이용가능',
+        '90일간 이용 가능'
+      ]
+    },
+    {
+      id: 'biannual',
+      name: '6개월구독',
+      price: 59900,
+      period: '180일',
+      color: 'from-pink-100 to-rose-100',
+      features: [
+        '무제한 타로 리딩',
+        '갤러리 이용가능',
+        '180일간 이용 가능'
+      ]
+    },
+    {
+      id: 'yearly',
+      name: '1년구독',
+      price: 99900,
+      period: '365일',
       color: 'from-amber-100 to-orange-100',
       features: [
         '무제한 타로 리딩',
         '갤러리 이용가능',
-        '매월 자동 갱신'
-      ]
+        '365일간 이용 가능'
+      ],
+      bestValue: true
     }
   ];
 
@@ -89,7 +125,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 50 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -110,9 +146,9 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
               </h2>
             </div>
 
-            {/* Subscription Cards - 3개 티어 그리드 */}
+            {/* Subscription Cards - 6개 티어 그리드 */}
             <div className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
                 {subscriptionTiers.map((tier) => (
                   <motion.div
                     key={tier.id}
@@ -137,7 +173,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                         ₩{tier.price.toLocaleString()}
                       </div>
                       <p className="ghibli-text text-sm text-gray-600 mb-4">
-                        매{tier.period} 무제한 이용
+                        {tier.period} 무제한 갤러리
                       </p>
                       <ul className="text-xs text-gray-600 space-y-1">
                         {tier.features.map((feature, idx) => (
@@ -156,16 +192,16 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => {
-                    // 기본적으로 프리미엄 구독으로 안내
-                    const premiumTier = subscriptionTiers.find(t => t.id === 'premium');
-                    if (premiumTier) handlePayment(premiumTier);
+                    // 기본적으로 월간 구독으로 안내
+                    const monthlyTier = subscriptionTiers.find(t => t.id === 'monthly');
+                    if (monthlyTier) handlePayment(monthlyTier);
                   }}
                 >
                   ✨ 구독하고 갤러리 보기 ✨
                 </motion.button>
                 
                 <div className="text-sm text-gray-600 mt-4">
-                  ₩9,900부터 시작 • 무제한 갤러리 이용
+                  ₩990부터 시작 • 무제한 갤러리 이용
                 </div>
               </div>
             </div>
