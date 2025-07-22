@@ -518,6 +518,9 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Backup Strategy**: Implemented automatic backup system every 5 iterations to prevent data loss
   - **Stable Codebase**: App now fully functional with subscription differentiation, payment integration, and complete tarot deck
   - **Revenue Ready**: 3-tier system (₩9,900/₩19,900/₩39,900) targeting ₩3M monthly with PWA distribution
+- July 22, 2025. **WELCOME MESSAGE UPDATE: Enhanced branding consistency**
+  - Updated welcome message to "신비로운 고양이 이푸니타로의 세계에 오신 것을 환영합니다" for better brand identity
+  - Improved user engagement with more personalized greeting message
 - July 22, 2025. **UI CLEANUP: Removed AI service mentions from subscription modal**
   - Removed "고급 AI 해석" feature from all subscription tiers to avoid confusion
   - Simplified subscription features to focus on core benefits: unlimited readings and gallery access
