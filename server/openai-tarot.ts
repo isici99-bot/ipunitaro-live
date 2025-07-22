@@ -181,15 +181,7 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   // 전문 타로 서적 기준의 구체적이고 상황별 종합 해석
   interpretation += generateComprehensiveInterpretation(cards, userQuestion, situation);
   
-  // 희망적이고 행동 유도적 결론
-  const endings = [
-    "이 모든 변화의 순간은 당신을 더 단단하고 지혜롭게 만들 것입니다. 용기를 내어 한 걸음 내딛으세요.",
-    "지금 당신의 손에 쥐어진 기회를 놓치지 마세요. 빛나는 미래가 당신을 기다립니다.",
-    "어둠 속에서도 빛나는 희망의 시기가 다가오고 있습니다. 타로가 전해주는 이 따뜻한 메시지를 마음에 새기고, 당신만의 특별한 여정을 용기 있게 걸어가세요.",
-    "당신의 마음속 용기의 불씨를 다시 키워보세요. 그 작은 불빛이 곧 찬란한 태양이 되어 당신의 길을 환하게 비출 것입니다."
-  ];
-  
-  interpretation += " " + endings[Math.floor(Math.random() * endings.length)];
+
   
   return interpretation;
 }
@@ -275,27 +267,27 @@ function getSituationSpecificAnalysis(situation: string | undefined, cards: Sele
   const conclusionCard = cards[3];
   
   if (situation?.includes('연애')) {
-    return `연애 상황에서 ${pastCard.nameKo}가 과거 자리에 나온 것은 이전 관계나 감정적 경험이 현재 상황에 영향을 주고 있음을 의미합니다. ${presentCard.nameKo}는 현재 당신의 마음 상태를 보여주며, 상대방과의 관계에서 ${presentCard.uprightMeaning}의 에너지가 작용하고 있어요. 미래에는 ${futureCard.nameKo}의 영향으로 ${futureCard.uprightMeaning}한 변화가 예상되며, 최종적으로 ${conclusionCard.nameKo}가 보여주는 ${conclusionCard.uprightMeaning}의 결과에 도달하게 될 것입니다.`;
+    return `연애 상황에서 과거 자리의 카드는 이전 관계나 감정적 경험이 현재 상황에 영향을 주고 있음을 의미합니다. 현재 카드는 당신의 마음 상태를 보여주며, 상대방과의 관계에서 ${presentCard.uprightMeaning}의 에너지가 작용하고 있어요. 미래에는 ${futureCard.uprightMeaning}한 변화가 예상되며, 최종적으로 ${conclusionCard.uprightMeaning}의 결과에 도달하게 될 것입니다.`;
   }
   
   if (situation?.includes('직장') || situation?.includes('진로')) {
-    return `직장과 진로 측면에서 보면, 과거 ${pastCard.nameKo}의 경험이 현재 업무 환경에서 ${pastCard.uprightMeaning}의 형태로 영향을 미치고 있습니다. 현재 ${presentCard.nameKo}가 나타내는 ${presentCard.uprightMeaning}의 상황 속에서 새로운 기회나 도전을 맞고 있어요. 앞으로 ${futureCard.nameKo}의 에너지가 작용하여 ${futureCard.uprightMeaning}한 발전이 이루어질 것이며, 결론적으로 ${conclusionCard.nameKo}가 상징하는 ${conclusionCard.uprightMeaning}의 성과를 거두게 될 것입니다.`;
+    return `직장과 진로 측면에서 보면, 과거의 경험이 현재 업무 환경에서 ${pastCard.uprightMeaning}의 형태로 영향을 미치고 있습니다. 현재 ${presentCard.uprightMeaning}의 상황 속에서 새로운 기회나 도전을 맞고 있어요. 앞으로 ${futureCard.uprightMeaning}한 발전이 이루어질 것이며, 결론적으로 ${conclusionCard.uprightMeaning}의 성과를 거두게 될 것입니다.`;
   }
   
   if (situation?.includes('금전') || situation?.includes('재물')) {
-    return `금전 운세에서 ${pastCard.nameKo}가 과거 자리에 위치한 것은 이전의 재정 관리나 투자 경험이 현재 상황의 토대가 되었음을 보여줍니다. ${presentCard.nameKo}는 현재 당신의 경제적 상태가 ${presentCard.uprightMeaning}의 특성을 보이고 있음을 의미하며, 미래에는 ${futureCard.nameKo}의 영향으로 ${futureCard.uprightMeaning}한 변화가 나타날 것입니다. 최종 결과는 ${conclusionCard.nameKo}가 나타내는 ${conclusionCard.uprightMeaning}의 재정 상황으로 귀결될 것입니다.`;
+    return `금전 운세에서 과거 자리는 이전의 재정 관리나 투자 경험이 현재 상황의 토대가 되었음을 보여줍니다. 현재 당신의 경제적 상태가 ${presentCard.uprightMeaning}의 특성을 보이고 있으며, 미래에는 ${futureCard.uprightMeaning}한 변화가 나타날 것입니다. 최종 결과는 ${conclusionCard.uprightMeaning}의 재정 상황으로 귀결될 것입니다.`;
   }
   
   // 기본 종합 분석
-  return `전체적인 상황을 보면 ${pastCard.nameKo}가 보여주는 과거의 ${pastCard.uprightMeaning} 경험이 현재 ${presentCard.nameKo}의 ${presentCard.uprightMeaning} 상황을 만들어냈습니다. 앞으로는 ${futureCard.nameKo}의 ${futureCard.uprightMeaning} 에너지가 작용하여 긍정적인 변화를 가져올 것이며, 최종적으로 ${conclusionCard.nameKo}가 상징하는 ${conclusionCard.uprightMeaning}의 완성에 도달하게 될 것입니다.`;
+  return `전체적인 상황을 보면 과거의 ${pastCard.uprightMeaning} 경험이 현재 ${presentCard.uprightMeaning} 상황을 만들어냈습니다. 앞으로는 ${futureCard.uprightMeaning} 에너지가 작용하여 긍정적인 변화를 가져올 것이며, 최종적으로 ${conclusionCard.uprightMeaning}의 완성에 도달하게 될 것입니다.`;
 }
 
 // 카드 간 상호작용 분석 (전문 서적의 "내은내로 Tip" 적용)
 function getCardInteractionAnalysis(cards: SelectedCard[]): string {
   const analyses = [
-    `4장의 카드 중 메이저 아르카나와 마이너 아르카나의 조합을 보면, 큰 변화의 흐름 속에서도 일상적인 실천이 중요함을 알 수 있습니다. 특히 ${cards[1].nameKo}과 ${cards[2].nameKo}의 연결은 현재에서 미래로 이어지는 에너지의 자연스러운 흐름을 보여줍니다.`,
+    `4장의 카드 중 메이저 아르카나와 마이너 아르카나의 조합을 보면, 큰 변화의 흐름 속에서도 일상적인 실천이 중요함을 알 수 있습니다. 특히 현재와 미래 카드의 연결은 자연스러운 에너지 흐름을 보여줍니다.`,
     
-    `과거와 현재 카드의 원소적 조합을 살펴보면, 감정과 이성, 혹은 물질과 정신의 균형이 이 상황의 핵심 열쇠임을 알 수 있어요. ${cards[0].nameKo}에서 ${cards[3].nameKo}로 이어지는 전체적인 아크는 성장과 완성의 여정을 그려냅니다.`,
+    `과거와 현재 카드의 원소적 조합을 살펴보면, 감정과 이성, 혹은 물질과 정신의 균형이 이 상황의 핵심 열쇠임을 알 수 있어요. 전체적인 카드 배열은 성장과 완성의 여정을 그려냅니다.`,
     
     `카드들 간의 수비학적 연관성을 보면, 이 네 장이 만들어내는 에너지 패턴이 상승과 확장의 흐름을 나타냅니다. 특히 미래와 결론 자리의 카드 조합은 예상보다 빠른 시일 내에 긍정적 결과가 나타날 것을 시사합니다.`
   ];
