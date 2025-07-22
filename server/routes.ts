@@ -60,13 +60,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { amount, tier, type = 'subscription' } = req.body;
       
       const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount * 100), // 센트 단위로 변환
+        amount: Math.round(amount), // 이미 원화 단위로 전달됨
         currency: "krw",
-        payment_method_types: ['card'],
+        automatic_payment_methods: {
+          enabled: true,
+        },
         metadata: {
-          tier: tier,
-          service: type === 'onetime' ? 'tarot_onetime' : 'tarot_subscription',
-          payment_type: type
+          tier: tier || 'unknown',
+          type: type || 'subscription',
         }
       });
       

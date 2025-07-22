@@ -84,26 +84,28 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) =
           variant: "destructive",
         });
       } else if (paymentIntent.status === 'succeeded') {
-        // 결제 성공 - 로컬 스토리지에 구독 정보 저장
-        const subscriptionData = {
-          tier: packageInfo.id,
-          startDate: new Date().toISOString(),
-          active: true,
-          paymentIntentId: paymentIntent.id
-        };
-
-        if (packageInfo.type === 'subscription') {
-          localStorage.setItem('subscription', JSON.stringify(subscriptionData));
-        } else {
-          // 일회성 패키지인 경우
-          const packageData = {
-            type: packageInfo.id,
-            remainingCount: packageInfo.count,
-            purchaseDate: new Date().toISOString(),
-            paymentIntentId: paymentIntent.id
-          };
-          localStorage.setItem('packageUsage', JSON.stringify(packageData));
+        // 결제 성공 - 구독 정보 로컬스토리지에 저장
+        const expiryDate = new Date();
+        
+        // 패키지별 구독 기간 설정
+        switch (packageInfo.id) {
+          case 'daily': expiryDate.setDate(expiryDate.getDate() + 1); break;
+          case 'weekly': expiryDate.setDate(expiryDate.getDate() + 7); break;
+          case 'monthly': expiryDate.setMonth(expiryDate.getMonth() + 1); break;
+          case 'quarterly': expiryDate.setMonth(expiryDate.getMonth() + 3); break;
+          case 'biannual': expiryDate.setMonth(expiryDate.getMonth() + 6); break;
+          case 'yearly': expiryDate.setFullYear(expiryDate.getFullYear() + 1); break;
         }
+        
+        const subscriptionData = {
+          dailyReadingsUsed: 0,
+          maxDailyReadings: 999,
+          isSubscribed: true,
+          subscriptionType: 'subscribed',
+          subscriptionExpiryDate: expiryDate.toISOString()
+        };
+        
+        localStorage.setItem('subscription', JSON.stringify(subscriptionData));
 
         toast({
           title: "결제 완료!",

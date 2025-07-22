@@ -35,16 +35,9 @@ export default function ReadingResults({
 
   const { getCurrentTier } = useSubscription();
 
-  // 구독 등급별 카드 포지션 이름
+  // 모든 사용자 동일한 4장 카드 포지션
   const getPositionNames = () => {
-    const currentTier = getCurrentTier();
-    if (currentTier === 'vip') {
-      return ['현재 상황', '장애물', '조언', '미래 결과', '숨겨진 영향', '행동 지침', '최종 결과'];
-    } else if (currentTier === 'premium') {
-      return ['현재 상황', '장애물', '조언', '미래 결과', '추가 통찰'];
-    } else {
-      return ['현재 상황', '장애물', '조언'];
-    }
+    return ['현재 상황', '장애물', '조언', '미래 결과'];
   };
 
   const handleImageClick = (card: SelectedCard) => {
@@ -191,25 +184,14 @@ export default function ReadingResults({
 
       {/* Variable Card Spread Layout */}
       <motion.div 
-        className={`grid gap-6 mb-16 max-w-7xl mx-auto ${
-          selectedCards.length === 3 ? 'grid-cols-1 md:grid-cols-3' :
-          selectedCards.length === 5 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-5' :
-          selectedCards.length === 7 ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7' :
-          'grid-cols-1 md:grid-cols-2 lg:grid-cols-4'
-        }`}
+        className="grid gap-6 mb-16 max-w-7xl mx-auto grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
       >
         {selectedCards.map((card, index) => {
           const isRevealed = revealedCards.includes(index);
-          const getPositions = (cardCount: number) => {
-            if (cardCount === 3) return ['현재 상황', '장애물', '조언'];
-            if (cardCount === 5) return ['현재 상황', '장애물', '조언', '미래 결과', '추가 통찰'];
-            if (cardCount === 7) return ['현재 상황', '장애물', '조언', '미래 결과', '숨겨진 영향', '행동 지침', '최종 결과'];
-            return ['현재 상황', '장애물', '조언', '미래 결과'];
-          };
-          const positions = getPositions(selectedCards.length);
+          const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
           
           return (
             <motion.div
