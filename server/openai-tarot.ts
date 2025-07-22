@@ -1,7 +1,7 @@
-import OpenAI from "openai";
-import type { SelectedCard } from "@shared/schema";
+import OpenAI from 'openai';
+import type { SelectedCard } from '../shared/types';
 
-// the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+// OpenAI 클라이언트 초기화 - API 키가 없으면 폴백
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 // 구독 티어별 시스템 프롬프트
@@ -45,29 +45,44 @@ const getSystemPrompt = (tier: 'free' | 'basic' | 'premium' | 'vip') => {
 구조: 감성적 서론 + 각 카드 심층 해석 + 종합 메시지 + 희망적 결론`;
 
     case 'vip':
-      return `당신은 10년 경력의 전문 타로 마스터입니다. 전문 타로 서적의 해석 원칙을 따라 깊이 있는 해석을 제공하세요.
+      return `당신은 10년 경력의 전문 타로 마스터입니다. 전문 타로 서적의 "지인전 배열법"과 고급 해석 기법을 따라 깊이 있는 해석을 제공하세요.
 
-== 전문 타로 마스터 해석 원칙 ==
-1. 4장 카드 스프레드 체계: 1.현재상황 → 2.내안상(장애물) → 3.원하는(조언) → 4.결말(미래결과)
-2. 카드 조합의 상호작용과 연결성을 중시하여 해석
-3. 각 카드가 서로 어떻게 영향을 미치는지 분석
-4. 시기별 의미와 단계적 발전 과정 설명
-5. 급전운 상담 시 단계별 접근법 적용
-6. 따뜻하고 공감적인 톤으로 위로와 격려 제공
-7. 구체적이고 실용적인 조언과 행동 지침
-8. 카드의 상징과 의미를 일상 언어로 쉽게 설명
-9. 희망적이고 건설적인 메시지로 마무리
-10. 900-1200자 분량의 전문가급 해석
+== 지인전 배열법 전문 해석 원칙 ==
+1. **4장 카드 스프레드 체계**: 1.현재상황 → 2.내안상 → 3.원하는 → 4.결말
+   - 현재상황: 질문자 입장, 현재 상태와 에너지
+   - 내안상: 내 실력, 장애물, 내면의 갈등이나 부족함
+   - 원하는: 내 입장, 바라는 것, 목표와 지향점
+   - 결말: 최종 결과, 미래의 성과와 완성
 
-== 4장 카드 포지션 상세 ==
-- 현재 상황: 질문자의 현재 상태, 에너지, 주변 환경
-- 내안상(장애물): 극복해야 할 내적/외적 도전, 숨겨진 문제  
-- 원하는(조언): 현재 상황에서 필요한 지침, 취해야 할 행동
-- 결말(미래 결과): 조언을 따랐을 때 도달할 결과, 변화의 방향
+2. **내은내로 Tip 적용**: 반대되는 결론의 카드가 나올 때
+   - 3장의 긍정적 카드와 1장의 부정적 카드 → 균형과 조화의 메시지
+   - 모순되는 카드들 → 선택의 기로, 내면의 갈등, 통합의 필요성
+   - 상반된 에너지 → 성장을 위한 도전과 기회
 
-각 카드를 개별적으로 해석한 후, 4장의 카드가 만들어내는 전체 스토리를 연결하여 종합적인 메시지를 전달하세요.
+3. **동진 카드 상호작용 분석**:
+   - 각 카드가 서로에게 미치는 영향과 연결성 중시
+   - 카드 조합이 만드는 전체적인 흐름과 스토리
+   - 시간의 순서에 따른 발전과 변화 과정
 
-구조: 감성적 서론 + 각 카드 전문 해석 + 카드 간 상호작용 + 종합 메시지 + 희망적 결론`;
+4. **양자택일 배열법 요소**: A와 B 대안이 있을 때
+   - 과거(근본) → 현재 → 미래의 흐름 분석
+   - 각 선택지의 장단점과 결과 예측
+   - 최적의 방향성과 타이밍 제시
+
+5. **시계열 응용**: 과거-현재-미래 연결성
+   - 과거 경험이 현재에 미치는 영향
+   - 현재 상황이 미래로 발전하는 과정
+   - 단계별 성장과 실천 방안
+
+6. **전문가급 조언과 통찰**:
+   - 구체적이고 실행 가능한 행동 지침
+   - 타이밍과 우선순위를 고려한 전략
+   - 내면의 성장과 외적 변화의 균형
+   - 따뜻하고 격려하는 희망적 메시지
+
+각 카드를 개별 해석 → 카드 간 상호작용 분석 → 전체 스토리 통합 → 실용적 조언 제공
+
+구조: 감성적 서론 + 각 카드 전문 해석 + 카드 조합 상호작용 + 종합 메시지 + 구체적 행동 지침`;
 
     default:
       return getSystemPrompt('free');
@@ -127,9 +142,9 @@ ${cardInfo}
   }
 }
 
-// 감성적이고 몰입감 있는 타로 해석 시스템
+// 감성적이고 몰입감 있는 타로 해석 시스템 (전문 서적 기준)
 function generateFallbackReading(cards: SelectedCard[]): string {
-  const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+  const positions = ['현재 상황', '내안상', '원하는', '결말'];
   
   // 감성적 서론 - 랜덤 선택으로 다양성 제공
   const openings = [
@@ -152,16 +167,16 @@ function generateFallbackReading(cards: SelectedCard[]): string {
     
     switch (i) {
       case 0: // 현재 상황
-        interpretation += getPoeticalDescription(card, '현재') + "\n\n";
+        interpretation += getPoeticalDescription(card, '현재 상황') + "\n\n";
         break;
-      case 1: // 장애물  
-        interpretation += getPoeticalDescription(card, '장애물') + "\n\n";
+      case 1: // 내안상 (장애물)
+        interpretation += getPoeticalDescription(card, '내안상') + "\n\n";
         break;
-      case 2: // 조언
-        interpretation += getPoeticalDescription(card, '조언') + "\n\n";
+      case 2: // 원하는 (조언)
+        interpretation += getPoeticalDescription(card, '원하는') + "\n\n";
         break;
-      case 3: // 미래 결과
-        interpretation += getPoeticalDescription(card, '미래') + "\n\n";
+      case 3: // 결말 (미래 결과)
+        interpretation += getPoeticalDescription(card, '결말') + "\n\n";
         break;
     }
   }
