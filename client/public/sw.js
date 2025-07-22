@@ -1,5 +1,5 @@
 // 간단한 서비스 워커
-const CACHE_NAME = 'ipuni-tarot-simple';
+const CACHE_NAME = 'ipuni-tarot-v2-2025-icons';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
