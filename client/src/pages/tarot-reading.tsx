@@ -7,7 +7,7 @@ import WelcomeSection from "@/components/welcome-section";
 import QuestionInput from "@/components/question-input";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
-import SubscriptionModal from "@/components/subscription-modal";
+import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
@@ -260,7 +260,7 @@ export default function TarotReading() {
         </AnimatePresence>
       </main>
 
-      <SubscriptionModal
+      <HybridSubscriptionModal
         isOpen={showUpgradeModal}
         onClose={() => setShowUpgradeModal(false)}
       />

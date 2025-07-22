@@ -560,15 +560,16 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Removed "고급 AI 해석" feature from all subscription tiers to avoid confusion
   - Simplified subscription features to focus on core benefits: unlimited readings and gallery access
   - Cleaned up subscription modal UI for clearer value proposition
-- July 22, 2025. **SIMPLIFIED SUBSCRIPTION SYSTEM: Complete conversion to 6-tier pricing model**
-  - Converted from complex package system to simplified 6-tier subscription pricing (₩990-₩99,900)
-  - Updated useSubscription hook to binary 'free'/'subscribed' system removing package complexity
-  - Modified CardGallery, ReadingResults, TarotReading, and checkout components for new subscription model
-  - Fixed "오늘의 운세" (Today's Fortune) button to properly navigate to /daily-fortune page
-  - Added subscription usage limits and upgrade prompts to DailyFortune page
-  - Updated server payment API endpoints to support new subscription structure
-  - All subscription tiers now provide equal unlimited benefits with no VIP/Premium distinctions
-  - Free trial limited to 1 reading per day with restricted gallery access as per requirements
+- July 22, 2025. **HYBRID SUBSCRIPTION MODEL: 3-track pricing system implementation**
+  - Implemented comprehensive hybrid subscription model with 3 purchase methods
+  - **Credit System**: Individual purchases (₩1,200-₩7,900) for occasional users
+  - **Subscription Tiers**: Weekly/Monthly/Yearly unlimited access (₩4,900-₩99,000)
+  - **Premium Content**: Special spreads and fortune packages (₩2,900-₩19,900)
+  - Created HybridSubscriptionModal with tabbed interface for user choice
+  - Updated useSubscription hook with credit tracking and purchase history
+  - Enhanced user experience with flexible pricing options for different usage patterns
+  - Removed master consultation service as requested by user
+  - All components now use hybrid pricing model instead of simple subscription tiers
 - July 23, 2025. **PAST/PRESENT/FUTURE/CONCLUSION SPREAD: Complete tarot methodology upgrade**
   - Changed from 지인전 배열법 (현재상황→내안상→원하는→결말) to professional Past/Present/Future/Conclusion format
   - Updated card position names throughout the app: 과거→현재→미래→결론

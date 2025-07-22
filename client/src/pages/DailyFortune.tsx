@@ -6,7 +6,7 @@ import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
-import SubscriptionModal from "@/components/subscription-modal";
+import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
 import ImageModal from "@/components/image-modal";
 
 // 감성적이고 몰입감 있는 오늘의 운세 메시지 생성
@@ -224,7 +224,7 @@ export function DailyFortune() {
           />
         )}
         
-        <SubscriptionModal
+        <HybridSubscriptionModal
           isOpen={showUpgradeModal}
           onClose={() => setShowUpgradeModal(false)}
         />

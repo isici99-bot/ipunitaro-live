@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
-import SubscriptionModal from './subscription-modal';
+import HybridSubscriptionModal from './hybrid-subscription-modal';
 import { useSubscription } from '../hooks/useSubscription';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 
@@ -218,7 +218,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
         cardMeaning={modalImage.cardMeaning}
       />
 
-      <SubscriptionModal
+      <HybridSubscriptionModal
         isOpen={showUpgradeModal}
         onClose={() => setShowUpgradeModal(false)}
       />

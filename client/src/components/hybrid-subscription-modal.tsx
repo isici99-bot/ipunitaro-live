@@ -101,16 +101,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         price: 2900,
         value: '1회',
         features: ['연인 궁합 스프레드', '7카드 스프레드', '심층 AI 분석', '특별 해석'],
-        color: 'from-rose-100 to-pink-100'
-      },
-      {
-        id: 'master-consultation',
-        type: 'premium',
-        name: '마스터 상담',
-        price: 9900,
-        value: '1회',
-        features: ['개인 맞춤 질문', '전문가급 해석', '행동 가이드', '후속 조언'],
-        color: 'from-purple-100 to-indigo-100',
+        color: 'from-rose-100 to-pink-100',
         popular: true
       },
       {
@@ -209,7 +200,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
+                className={`grid gap-4 mb-8 ${selectedTab === 'premium' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}
               >
                 {pricingOptions[selectedTab].map((option) => (
                   <motion.div
