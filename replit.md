@@ -563,6 +563,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Removed "고급 AI 해석" feature from all subscription tiers to avoid confusion
   - Simplified subscription features to focus on core benefits: unlimited readings and gallery access
   - Cleaned up subscription modal UI for clearer value proposition
+- July 22, 2025. **PWA ICON CACHE FIX: Updated manifest and service worker for proper cat icon display**
+  - Updated manifest.json with cache-busting parameters for icon files
+  - Changed app ID to force PWA cache refresh: "ipuni-tarot-cat-icon-20250722"
+  - Updated service worker cache name to clear old cached icons
+  - Added query parameters to icon URLs to bypass browser caching
+  - Confirmed cat-themed Ghibli icons (ipuni-square-192.png/512.png) are properly deployed
+  - Users may need to clear browser cache and reinstall PWA to see updated cat icons
 - July 22, 2025. **SIMPLIFIED SUBSCRIPTION SYSTEM: Complete conversion to 6-tier pricing model**
   - Converted from complex package system to simplified 6-tier subscription pricing (₩990-₩99,900)
   - Updated useSubscription hook to binary 'free'/'subscribed' system removing package complexity
