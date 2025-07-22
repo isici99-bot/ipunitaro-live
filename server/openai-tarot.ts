@@ -188,22 +188,6 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
 
 // 각 카드와 위치에 따른 감성적이고 비유적인 설명 생성
 function getPoeticalDescription(card: SelectedCard, position: string): string {
-  // 부정적인 카드 의미 감지
-  const isNegativeCard = card.uprightMeaning && (
-    card.uprightMeaning.includes('갈등') || 
-    card.uprightMeaning.includes('경쟁') || 
-    card.uprightMeaning.includes('도전') || 
-    card.uprightMeaning.includes('다툼') ||
-    card.uprightMeaning.includes('배신') ||
-    card.uprightMeaning.includes('파멸') ||
-    card.uprightMeaning.includes('고통')
-  );
-
-  // 부정적 카드의 미래 자리 특별 처리
-  if (position === '미래' && isNegativeCard) {
-    return `앞으로 ${card.uprightMeaning}과 관련된 상황에 직면하게 될 것입니다. 하지만 이는 성장을 위한 과정이기도 합니다.`;
-  }
-
   const metaphors: Record<string, string[]> = {
     '과거': [
       `당신의 뿌리 깊은 경험들이 지금의 ${card.uprightMeaning} 에너지를 만들어냈어요.`,
@@ -216,9 +200,9 @@ function getPoeticalDescription(card: SelectedCard, position: string): string {
       `현재 당신의 마음과 상황이 ${card.uprightMeaning}의 에너지로 채워져 있어요.`
     ],
     '미래': [
-      `앞으로 ${card.uprightMeaning}과 관련된 에너지가 당신의 삶에 영향을 미칠 것입니다.`,
-      `미래에는 ${card.uprightMeaning}이 중요한 주제가 될 것으로 보입니다.`,
-      `머지않아 ${card.uprightMeaning}과 연관된 상황을 경험하게 될 것입니다.`
+      `앞으로 ${card.uprightMeaning}이 가져다줄 변화의 바람이 불어올 거예요.`,
+      `미래에는 ${card.uprightMeaning}라는 아름다운 선물이 당신을 기다리고 있습니다.`,
+      `머지않아 ${card.uprightMeaning}의 빛이 당신의 길을 환하게 비출 것입니다.`
     ],
     '결론': [
       `최종적으로 ${card.uprightMeaning}이라는 완성된 형태로 모든 것이 결실을 맺게 될 거예요.`,

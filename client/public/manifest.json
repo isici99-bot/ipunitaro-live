@@ -2,23 +2,23 @@
   "name": "Ipuni Tarot - 이푸니타로",
   "short_name": "Ipuni Tarot",
   "description": "이푸니와 함께하는 타로카드 여행",
-  "start_url": "/?pwa-update=20250722-ipuni-cat",
+  "start_url": "/?v=2025-ipuni-icon",
   "display": "standalone",
   "background_color": "#fef3c7",
   "theme_color": "#f59e0b",
   "orientation": "portrait",
   "scope": "/",
-  "id": "ipuni-tarot-cat-icon-20250722",
+  "id": "ipuni-tarot-fresh-install-2025",
   "lang": "ko",
   "icons": [
     {
-      "src": "/ipuni-square-192.png?v=cat20250722",
+      "src": "/ipuni-square-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/ipuni-square-512.png?v=cat20250722", 
+      "src": "/ipuni-square-512.png", 
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
