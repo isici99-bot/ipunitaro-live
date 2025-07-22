@@ -9,32 +9,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // PWA 아이콘 파일들에 대한 캐시 무효화 헤더 설정
-  app.get('*.png', (req, res, next) => {
-    if (req.path.includes('ipuni') || req.path.includes('icon') || req.path.includes('manifest')) {
-      res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-      res.set('Pragma', 'no-cache');
-      res.set('Expires', '0');
-      res.set('ETag', '');
-    }
-    next();
-  });
-  
-  app.get('/manifest.json', (req, res, next) => {
-    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.set('Pragma', 'no-cache');
-    res.set('Expires', '0');
-    res.set('ETag', '');
-    next();
-  });
 
-  app.get('/sw.js', (req, res, next) => {
-    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-    res.set('Pragma', 'no-cache');
-    res.set('Expires', '0');
-    res.set('ETag', '');
-    next();
-  });
   // Generate enhanced AI tarot interpretation
   app.post("/api/tarot/ai-interpretation", async (req, res) => {
     try {
