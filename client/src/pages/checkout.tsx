@@ -195,6 +195,7 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) =
         </label>
         <CardElement
           options={{
+            hidePostalCode: true,
             style: {
               base: {
                 fontSize: '16px',

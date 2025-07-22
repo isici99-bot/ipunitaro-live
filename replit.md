@@ -520,10 +520,10 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Revenue Ready**: 3-tier system (₩9,900/₩19,900/₩39,900) targeting ₩3M monthly with PWA distribution
 - July 22, 2025. **PAYMENT SYSTEM ENHANCEMENT: Korean payment methods integration**
   - Added Korean payment options (KakaoPay, NaverPay, TossPay, SamsungPay) to checkout page
-  - Redesigned subscription modal with 2x2 grid layout matching user's requirements
+  - Redesigned subscription modal with 6-tier pricing system (Daily/Weekly/Monthly/3-month/6-month/Yearly)
   - Removed gallery access restrictions - now freely accessible to all users
   - Enhanced checkout page with visual payment method selection
-  - Simplified subscription tiers to 4 main options (Daily/Weekly/Monthly/Yearly)
+  - Disabled postal code requirement in payment form (hidePostalCode: true) for Korean users
 - July 22, 2025. **INTERPRETATION ENHANCEMENT: Natural language improvements**
   - Enhanced tarot interpretation to use more natural Korean expressions without repetitive card name mentions
   - Improved fallback interpretation system to sound more intuitive and conversational
