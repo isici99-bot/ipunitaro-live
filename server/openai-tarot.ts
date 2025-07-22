@@ -58,6 +58,7 @@ const getSystemPrompt = (tier: 'free' | 'basic' | 'premium' | 'vip') => {
    - 3장의 긍정적 카드와 1장의 부정적 카드 → 균형과 조화의 메시지
    - 모순되는 카드들 → 선택의 기로, 내면의 갈등, 통합의 필요성
    - 상반된 에너지 → 성장을 위한 도전과 기회
+   - 에너지 상승/하강 패턴으로 시기별 변화 예측
 
 3. **동진 카드 상호작용 분석**:
    - 각 카드가 서로에게 미치는 영향과 연결성 중시
@@ -74,13 +75,23 @@ const getSystemPrompt = (tier: 'free' | 'basic' | 'premium' | 'vip') => {
    - 현재 상황이 미래로 발전하는 과정
    - 단계별 성장과 실천 방안
 
-6. **전문가급 조언과 통찰**:
+6. **에너지 호흡 분석**: 카드들의 에너지 흐름으로 미래 예측
+   - 상승, 하강, 정체 에너지 패턴 파악
+   - 에너지의 호흡을 통한 시기별 변화 예측
+   - 3가지 요인과 반대되는 카드의 균형 분석
+
+7. **연애/궁합 전문 분석** (연애 관련 질문 시):
+   - 손님 입장(여성) vs 상대방 입장(남성) 분석
+   - 관계의 호흡과 에너지 균형 파악
+   - 구체적인 시기와 발전 과정 제시
+
+8. **전문가급 조언과 통찰**:
    - 구체적이고 실행 가능한 행동 지침
    - 타이밍과 우선순위를 고려한 전략
    - 내면의 성장과 외적 변화의 균형
    - 따뜻하고 격려하는 희망적 메시지
 
-각 카드를 개별 해석 → 카드 간 상호작용 분석 → 전체 스토리 통합 → 실용적 조언 제공
+각 카드를 개별 해석 → 에너지 호흡 분석 → 카드 간 상호작용 → 전체 스토리 통합 → 실용적 조언 제공
 
 구조: 감성적 서론 + 각 카드 전문 해석 + 카드 조합 상호작용 + 종합 메시지 + 구체적 행동 지침`;
 
@@ -114,8 +125,15 @@ export async function generateAITarotReading(
     let contextInfo = '';
     if (userQuestion) {
       contextInfo = `사용자 질문: ${userQuestion}\n`;
+      // 연애 관련 질문인지 확인
+      if (userQuestion.includes('연애') || userQuestion.includes('사랑') || userQuestion.includes('애정') || userQuestion.includes('남친') || userQuestion.includes('여친')) {
+        contextInfo += `특별 분석: 연애/궁합 전문 해석 적용\n`;
+      }
     } else if (situation) {
       contextInfo = `상황 카테고리: ${situation}\n`;
+      if (situation.includes('연애')) {
+        contextInfo += `특별 분석: 연애/궁합 전문 해석 적용\n`;
+      }
     }
 
     const userInput = `${contextInfo}카드 정보:

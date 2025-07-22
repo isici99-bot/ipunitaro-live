@@ -545,6 +545,9 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Updated VIP tier system prompt with comprehensive professional techniques
   - Applied advanced tarot master methodology for card interaction analysis
   - Integrated step-by-step approach for complex readings with timing and priority considerations
+  - Added "에너지 호흡 분석" for predicting future through energy flow patterns
+  - Enhanced with specialized relationship/compatibility analysis for love-related questions
+  - Integrated energy pattern analysis (상승/하강/정체) for timing predictions
 - July 22, 2025. **INTERPRETATION ENHANCEMENT: Natural language improvements**
   - Enhanced tarot interpretation to use more natural Korean expressions without repetitive card name mentions
   - Improved fallback interpretation system to sound more intuitive and conversational
