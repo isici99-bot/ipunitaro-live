@@ -184,22 +184,29 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) =
 export default function Checkout() {
   const [, setLocation] = useLocation();
   const [packageInfo, setPackageInfo] = useState<any>(null);
+  const [error, setError] = useState<string>('');
 
   useEffect(() => {
     // URL에서 패키지 정보 파싱
     const urlParams = new URLSearchParams(window.location.search);
     const packageParam = urlParams.get('package');
     
+    console.log('URL 패키지 파라미터:', packageParam); // 디버깅용
+    
     if (packageParam) {
       try {
         const parsed = JSON.parse(decodeURIComponent(packageParam));
+        console.log('파싱된 패키지 정보:', parsed); // 디버깅용
         setPackageInfo(parsed);
       } catch (error) {
         console.error('패키지 정보 파싱 오류:', error);
-        setLocation('/');
+        setError('패키지 정보를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.');
+        setTimeout(() => setLocation('/'), 3000);
       }
     } else {
-      setLocation('/');
+      console.log('패키지 정보가 없어서 홈으로 이동'); 
+      setError('패키지 정보가 없습니다. 메인 화면에서 다시 선택해주세요.');
+      setTimeout(() => setLocation('/'), 3000);
     }
   }, [setLocation]);
 
@@ -209,10 +216,32 @@ export default function Checkout() {
     }, 2000);
   };
 
+  // 오류 상태 표시
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-yellow-50 p-4 flex items-center justify-center">
+        <div className="max-w-md mx-auto text-center">
+          <div className="bg-white rounded-2xl shadow-xl p-8">
+            <div className="text-6xl mb-4">😿</div>
+            <h2 className="ghibli-title text-xl font-bold text-amber-800 mb-4">결제 준비 중 문제가 발생했습니다</h2>
+            <p className="ghibli-text text-amber-600 mb-6">{error}</p>
+            <div className="animate-spin w-6 h-6 border-4 border-amber-500 border-t-transparent rounded-full mx-auto mb-2"></div>
+            <p className="ghibli-text text-sm text-amber-500">곧 메인 화면으로 돌아갑니다...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!packageInfo) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full"></div>
+      <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-yellow-50 p-4 flex items-center justify-center">
+        <div className="max-w-md mx-auto text-center">
+          <div className="bg-white rounded-2xl shadow-xl p-8">
+            <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+            <p className="ghibli-text text-amber-600">결제 정보를 불러오고 있습니다...</p>
+          </div>
+        </div>
       </div>
     );
   }

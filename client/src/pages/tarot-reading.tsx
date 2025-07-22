@@ -250,8 +250,7 @@ export default function TarotReading() {
                 selectedCards={selectedCards}
                 overallReading={aiInterpretation || overallReading}
                 onNewReading={resetReading}
-                userQuestion=""
-                questionCategory=""
+                isLoadingAI={aiInterpretationMutation.isPending}
               />
             </motion.div>
           )}

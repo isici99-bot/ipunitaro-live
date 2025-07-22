@@ -33,13 +33,14 @@ export default function ReadingResults({
     cardMeaning: ''
   });
 
-  const { subscription } = useSubscription();
+  const { getCurrentTier } = useSubscription();
 
   // 구독 등급별 카드 포지션 이름
   const getPositionNames = () => {
-    if (subscription.tier === 'vip') {
+    const currentTier = getCurrentTier();
+    if (currentTier === 'vip') {
       return ['현재 상황', '장애물', '조언', '미래 결과', '숨겨진 영향', '행동 지침', '최종 결과'];
-    } else if (subscription.tier === 'premium') {
+    } else if (currentTier === 'premium') {
       return ['현재 상황', '장애물', '조언', '미래 결과', '추가 통찰'];
     } else {
       return ['현재 상황', '장애물', '조언'];
