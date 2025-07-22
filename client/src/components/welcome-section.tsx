@@ -21,7 +21,7 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const { packageUsage, remainingReadings, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const { remainingReadings, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -43,13 +43,13 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
       setRandomCard(getRandomWelcomeCard());
     }, 9000);
 
-    // 결제 성공 시 패키지 정보 처리
+    // 결제 성공 시 구독 정보 처리
     const urlParams = new URLSearchParams(window.location.search);
     const paymentIntentId = urlParams.get('payment_intent');
     const paymentIntentClientSecret = urlParams.get('payment_intent_client_secret');
     
     if (paymentIntentId && paymentIntentClientSecret) {
-      // 결제 정보 확인 및 패키지 저장
+      // 결제 정보 확인 및 구독 활성화
       const verifyPayment = async () => {
         try {
           const response = await fetch('/api/verify-payment', {
@@ -63,21 +63,11 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           const result = await response.json();
           
           if (result.success) {
-            // 패키지 정보 저장
-            const packageCount = result.tier ? parseInt(result.tier.replace('package', '')) : 1;
-            const currentPackageUsage = parseInt(localStorage.getItem('packageUsage') || '0');
-            const newPackageUsage = currentPackageUsage + packageCount;
-            
-            localStorage.setItem('packageUsage', newPackageUsage.toString());
-            localStorage.setItem('packageType', packageCount.toString());
-            localStorage.setItem('packagePurchaseDate', new Date().toISOString());
-            
-            alert(`결제가 성공적으로 완료되었습니다! ${packageCount}회 타로 패키지를 이용해보세요.`);
+            alert(`결제가 성공적으로 완료되었습니다! 구독 서비스를 이용해보세요.`);
           } else {
             alert('결제 확인 중 오류가 발생했습니다.');
           }
         } catch (error) {
-          console.error('결제 확인 오류:', error);
           alert('결제 확인 중 오류가 발생했습니다.');
         }
         
@@ -181,7 +171,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           >
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button
-                onClick={onStartReading}
+                onClick={() => setLocation('/daily-fortune')}
                 variant="outline"
                 className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
               >
@@ -190,14 +180,14 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             </motion.div>
           </motion.div>
 
-          {/* Package Status Display */}
+          {/* Subscription Status Display */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.5 }}
             className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
           >
-            {packageUsage === 0 ? (
+            {!hasGalleryAccess() ? (
               <>
                 <p className="ghibli-text text-amber-700 text-sm">
                   💫 무료 체험: 오늘 {remainingReadings}회 남음
@@ -206,13 +196,13 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                   onClick={() => setShowUpgradeModal(true)}
                   className="mt-2 px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
                 >
-                  패키지 구매하고 모든 기능 이용하기 ✨
+                  구독하고 모든 기능 이용하기 ✨
                 </button>
               </>
             ) : (
               <>
                 <p className="ghibli-text text-amber-700 text-sm">
-                  💎 패키지 이용중: {packageUsage}회 남음 • 갤러리 접근 가능
+                  💎 구독 이용중 • 무제한 리딩 • 갤러리 접근 가능
                 </p>
                 <button
                   onClick={() => setLocation('/gallery')}

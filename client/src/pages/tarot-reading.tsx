@@ -129,9 +129,8 @@ export default function TarotReading() {
         variant: "destructive",
       });
       
-      // Fallback to tier-based interpretation
-      const currentTier = getCurrentTier();
-      const interpretation = generateOverallReading(selectedCards, currentTier);
+      // Fallback to basic interpretation
+      const interpretation = generateOverallReading(selectedCards);
       setAiInterpretation(interpretation);
     }
   };

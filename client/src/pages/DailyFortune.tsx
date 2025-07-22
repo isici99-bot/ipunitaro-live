@@ -4,6 +4,9 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
+import { useSubscription } from "@/hooks/useSubscription";
+import { useToast } from "@/hooks/use-toast";
+import SubscriptionModal from "@/components/subscription-modal";
 import ImageModal from "@/components/image-modal";
 
 // 감성적이고 몰입감 있는 오늘의 운세 메시지 생성
@@ -52,8 +55,16 @@ export function DailyFortune() {
   const [isRevealed, setIsRevealed] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
   const [, setLocation] = useLocation();
+  const { useReading, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const { toast } = useToast();
 
   const drawCard = () => {
+    // 사용량 체크
+    if (!useReading()) {
+      // 사용권이 부족할 때 모달 표시
+      return;
+    }
+
     const randomIndex = Math.floor(Math.random() * TAROT_CARDS.length);
     const card = TAROT_CARDS[randomIndex];
     const position = generateRandomPosition();
@@ -212,6 +223,11 @@ export function DailyFortune() {
             cardMeaning={cardPosition === 'upright' ? selectedCard.uprightMeaning : selectedCard.reversedMeaning}
           />
         )}
+        
+        <SubscriptionModal
+          isOpen={showUpgradeModal}
+          onClose={() => setShowUpgradeModal(false)}
+        />
       </div>
     </div>
   );

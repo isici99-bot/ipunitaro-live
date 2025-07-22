@@ -518,6 +518,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Backup Strategy**: Implemented automatic backup system every 5 iterations to prevent data loss
   - **Stable Codebase**: App now fully functional with subscription differentiation, payment integration, and complete tarot deck
   - **Revenue Ready**: 3-tier system (₩9,900/₩19,900/₩39,900) targeting ₩3M monthly with PWA distribution
+- July 22, 2025. **SIMPLIFIED SUBSCRIPTION SYSTEM: Complete conversion to 6-tier pricing model**
+  - Converted from complex package system to simplified 6-tier subscription pricing (₩990-₩99,900)
+  - Updated useSubscription hook to binary 'free'/'subscribed' system removing package complexity
+  - Modified CardGallery, ReadingResults, TarotReading, and checkout components for new subscription model
+  - Fixed "오늘의 운세" (Today's Fortune) button to properly navigate to /daily-fortune page
+  - Added subscription usage limits and upgrade prompts to DailyFortune page
+  - Updated server payment API endpoints to support new subscription structure
+  - All subscription tiers now provide equal unlimited benefits with no VIP/Premium distinctions
+  - Free trial limited to 1 reading per day with restricted gallery access as per requirements
 - July 17, 2025. **FINAL CODEBASE CLEANUP AND POLISH**
   - **Console Cleanup**: Replaced all development console logs with Korean comments for production readiness
   - **Error Handling**: Maintained essential error boundaries while removing debug logs
