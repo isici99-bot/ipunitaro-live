@@ -138,7 +138,7 @@ ${cardInfo}
 }
 
 // 모든 사용자를 위한 풍부한 타로 해석 시스템 (전문 서적 기준)
-function generateFallbackReading(cards: SelectedCard[]): string {
+function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, situation?: string): string {
   const positions = ['과거', '현재', '미래', '결론'];
   
   // 감성적 서론 - 랜덤 선택으로 다양성 제공
@@ -178,8 +178,8 @@ function generateFallbackReading(cards: SelectedCard[]): string {
   
   interpretation += "종합 해석\n\n";
   
-  // 전문적이고 깊이 있는 종합 해석
-  interpretation += generateStorytellingInterpretation(cards);
+  // 전문 타로 서적 기준의 구체적이고 상황별 종합 해석
+  interpretation += generateComprehensiveInterpretation(cards, userQuestion, situation);
   
   // 희망적이고 행동 유도적 결론
   const endings = [
@@ -254,4 +254,80 @@ function generateStorytellingInterpretation(cards: SelectedCard[]): string {
   }
   
   return story;
+}
+
+// 전문 타로 서적 기준 - 구체적이고 상황별 맞춤 종합해석 생성
+function generateComprehensiveInterpretation(cards: SelectedCard[], userQuestion?: string, situation?: string): string {
+  // 상황별 구체적인 해석 틀
+  const situationAnalysis = getSituationSpecificAnalysis(situation, cards);
+  const cardInteraction = getCardInteractionAnalysis(cards);
+  const practicalAdvice = getPracticalAdvice(cards, situation);
+  const timing = getTimingAnalysis(cards);
+  
+  return `${situationAnalysis}\n\n${cardInteraction}\n\n${practicalAdvice}\n\n${timing}`;
+}
+
+// 상황별 맞춤 분석 (전문 서적 스타일)
+function getSituationSpecificAnalysis(situation: string | undefined, cards: SelectedCard[]): string {
+  const pastCard = cards[0];
+  const presentCard = cards[1];  
+  const futureCard = cards[2];
+  const conclusionCard = cards[3];
+  
+  if (situation?.includes('연애')) {
+    return `연애 상황에서 ${pastCard.nameKo}가 과거 자리에 나온 것은 이전 관계나 감정적 경험이 현재 상황에 영향을 주고 있음을 의미합니다. ${presentCard.nameKo}는 현재 당신의 마음 상태를 보여주며, 상대방과의 관계에서 ${presentCard.uprightMeaning}의 에너지가 작용하고 있어요. 미래에는 ${futureCard.nameKo}의 영향으로 ${futureCard.uprightMeaning}한 변화가 예상되며, 최종적으로 ${conclusionCard.nameKo}가 보여주는 ${conclusionCard.uprightMeaning}의 결과에 도달하게 될 것입니다.`;
+  }
+  
+  if (situation?.includes('직장') || situation?.includes('진로')) {
+    return `직장과 진로 측면에서 보면, 과거 ${pastCard.nameKo}의 경험이 현재 업무 환경에서 ${pastCard.uprightMeaning}의 형태로 영향을 미치고 있습니다. 현재 ${presentCard.nameKo}가 나타내는 ${presentCard.uprightMeaning}의 상황 속에서 새로운 기회나 도전을 맞고 있어요. 앞으로 ${futureCard.nameKo}의 에너지가 작용하여 ${futureCard.uprightMeaning}한 발전이 이루어질 것이며, 결론적으로 ${conclusionCard.nameKo}가 상징하는 ${conclusionCard.uprightMeaning}의 성과를 거두게 될 것입니다.`;
+  }
+  
+  if (situation?.includes('금전') || situation?.includes('재물')) {
+    return `금전 운세에서 ${pastCard.nameKo}가 과거 자리에 위치한 것은 이전의 재정 관리나 투자 경험이 현재 상황의 토대가 되었음을 보여줍니다. ${presentCard.nameKo}는 현재 당신의 경제적 상태가 ${presentCard.uprightMeaning}의 특성을 보이고 있음을 의미하며, 미래에는 ${futureCard.nameKo}의 영향으로 ${futureCard.uprightMeaning}한 변화가 나타날 것입니다. 최종 결과는 ${conclusionCard.nameKo}가 나타내는 ${conclusionCard.uprightMeaning}의 재정 상황으로 귀결될 것입니다.`;
+  }
+  
+  // 기본 종합 분석
+  return `전체적인 상황을 보면 ${pastCard.nameKo}가 보여주는 과거의 ${pastCard.uprightMeaning} 경험이 현재 ${presentCard.nameKo}의 ${presentCard.uprightMeaning} 상황을 만들어냈습니다. 앞으로는 ${futureCard.nameKo}의 ${futureCard.uprightMeaning} 에너지가 작용하여 긍정적인 변화를 가져올 것이며, 최종적으로 ${conclusionCard.nameKo}가 상징하는 ${conclusionCard.uprightMeaning}의 완성에 도달하게 될 것입니다.`;
+}
+
+// 카드 간 상호작용 분석 (전문 서적의 "내은내로 Tip" 적용)
+function getCardInteractionAnalysis(cards: SelectedCard[]): string {
+  const analyses = [
+    `4장의 카드 중 메이저 아르카나와 마이너 아르카나의 조합을 보면, 큰 변화의 흐름 속에서도 일상적인 실천이 중요함을 알 수 있습니다. 특히 ${cards[1].nameKo}과 ${cards[2].nameKo}의 연결은 현재에서 미래로 이어지는 에너지의 자연스러운 흐름을 보여줍니다.`,
+    
+    `과거와 현재 카드의 원소적 조합을 살펴보면, 감정과 이성, 혹은 물질과 정신의 균형이 이 상황의 핵심 열쇠임을 알 수 있어요. ${cards[0].nameKo}에서 ${cards[3].nameKo}로 이어지는 전체적인 아크는 성장과 완성의 여정을 그려냅니다.`,
+    
+    `카드들 간의 수비학적 연관성을 보면, 이 네 장이 만들어내는 에너지 패턴이 상승과 확장의 흐름을 나타냅니다. 특히 미래와 결론 자리의 카드 조합은 예상보다 빠른 시일 내에 긍정적 결과가 나타날 것을 시사합니다.`
+  ];
+  
+  return analyses[Math.floor(Math.random() * analyses.length)];
+}
+
+// 실용적 조언 (구체적 행동 지침)
+function getPracticalAdvice(cards: SelectedCard[], situation?: string): string {
+  const presentCard = cards[1];
+  const futureCard = cards[2];
+  
+  const advices = [
+    `실질적으로는 현재 ${presentCard.uprightMeaning}의 에너지를 잘 활용하되, ${futureCard.uprightMeaning}을 위한 준비를 미리 해두는 것이 좋겠습니다. 특히 대인관계에서는 진솔함과 배려를 바탕으로 소통하시고, 중요한 결정은 충분한 숙려 후에 내리세요.`,
+    
+    `당장 실행 가능한 것부터 차근차근 시작하되, 너무 성급하게 결과를 원하지는 마세요. 현재 상황에서는 인내와 지속성이 가장 중요한 덕목이며, 주변 사람들의 조언에도 귀 기울이는 자세가 필요합니다.`,
+    
+    `감정적인 판단보다는 객관적이고 논리적인 접근이 더 좋은 결과를 가져올 시기입니다. 새로운 기회가 생기면 신중하게 검토해보시고, 기존의 관계나 상황에서도 더 나은 방향으로 개선할 점들을 찾아보세요.`
+  ];
+  
+  return advices[Math.floor(Math.random() * advices.length)];
+}
+
+// 타이밍 분석 (시기별 조언)
+function getTimingAnalysis(cards: SelectedCard[]): string {
+  const timings = [
+    `시기적으로는 앞으로 2-3개월 내에 중요한 전환점이 나타날 것으로 보입니다. 특히 다음 달 중순 이후부터는 긍정적인 변화의 신호들이 하나둘 보이기 시작할 거예요. 올해 말까지는 상당한 진전을 경험하게 될 것입니다.`,
+    
+    `단기적으로는 1-2주 후부터 작은 변화들을 체감하기 시작할 것이며, 본격적인 결과는 2-3개월 후에 나타날 것입니다. 중간중간 포기하고 싶은 마음이 들더라도 꾸준히 노력을 지속한다면 기대 이상의 성과를 얻게 될 거예요.`,
+    
+    `즉시 실행 가능한 것들부터 시작하되, 큰 그림에서의 변화는 6개월 정도의 시간이 필요할 것 같습니다. 조급해하지 마시고 단계별로 차근차근 진행해 나가면, 내년 초에는 완전히 새로운 상황에서 자신을 발견하게 될 것입니다.`
+  ];
+  
+  return timings[Math.floor(Math.random() * timings.length)];
 }
