@@ -518,6 +518,10 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Backup Strategy**: Implemented automatic backup system every 5 iterations to prevent data loss
   - **Stable Codebase**: App now fully functional with subscription differentiation, payment integration, and complete tarot deck
   - **Revenue Ready**: 3-tier system (₩9,900/₩19,900/₩39,900) targeting ₩3M monthly with PWA distribution
+- July 22, 2025. **UI CLEANUP: Removed AI service mentions from subscription modal**
+  - Removed "고급 AI 해석" feature from all subscription tiers to avoid confusion
+  - Simplified subscription features to focus on core benefits: unlimited readings and gallery access
+  - Cleaned up subscription modal UI for clearer value proposition
 - July 22, 2025. **SIMPLIFIED SUBSCRIPTION SYSTEM: Complete conversion to 6-tier pricing model**
   - Converted from complex package system to simplified 6-tier subscription pricing (₩990-₩99,900)
   - Updated useSubscription hook to binary 'free'/'subscribed' system removing package complexity

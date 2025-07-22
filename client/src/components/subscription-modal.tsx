@@ -29,7 +29,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '무제한 타로 리딩',
         '전체 카드 갤러리 접근',
-        '고급 AI 해석',
         '24시간 이용 가능'
       ]
     },
@@ -42,7 +41,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '무제한 타로 리딩',
         '전체 카드 갤러리 접근',
-        '고급 AI 해석',
         '7일간 이용 가능'
       ]
     },
@@ -55,7 +53,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '무제한 타로 리딩',
         '전체 카드 갤러리 접근',
-        '고급 AI 해석',
         '30일간 이용 가능'
       ],
       popular: true
@@ -69,7 +66,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '무제한 타로 리딩',
         '전체 카드 갤러리 접근',
-        '고급 AI 해석',
         '90일간 이용 가능'
       ]
     },
@@ -82,7 +78,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '무제한 타로 리딩',
         '전체 카드 갤러리 접근',
-        '고급 AI 해석',
         '180일간 이용 가능'
       ]
     },
@@ -95,7 +90,6 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
       features: [
         '무제한 타로 리딩',
         '전체 카드 갤러리 접근',
-        '고급 AI 해석',
         '365일간 이용 가능'
       ],
       bestValue: true
