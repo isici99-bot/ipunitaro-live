@@ -6,6 +6,17 @@ interface SubscriptionStatus {
   isSubscribed: boolean;
   subscriptionType: 'free' | 'subscribed';
   subscriptionExpiryDate?: string;
+  credits: number;
+  purchaseHistory: PurchaseRecord[];
+}
+
+interface PurchaseRecord {
+  id: string;
+  type: 'credit' | 'subscription' | 'premium';
+  name: string;
+  price: number;
+  purchaseDate: string;
+  expiryDate?: string;
 }
 
 export const useSubscription = () => {
@@ -13,7 +24,9 @@ export const useSubscription = () => {
     dailyReadingsUsed: 0,
     maxDailyReadings: 1, // 무료 사용자 하루 1회
     isSubscribed: false,
-    subscriptionType: 'free'
+    subscriptionType: 'free',
+    credits: 0,
+    purchaseHistory: []
   });
 
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -37,7 +50,9 @@ export const useSubscription = () => {
             dailyReadingsUsed: 0,
             maxDailyReadings: 1,
             isSubscribed: false,
-            subscriptionType: 'free'
+            subscriptionType: 'free',
+            credits: parsedSubscription?.credits || 0,
+            purchaseHistory: parsedSubscription?.purchaseHistory || []
           };
         }
       }
@@ -46,7 +61,9 @@ export const useSubscription = () => {
         dailyReadingsUsed: 0,
         maxDailyReadings: 1,
         isSubscribed: false,
-        subscriptionType: 'free'
+        subscriptionType: 'free',
+        credits: 0,
+        purchaseHistory: []
       };
       setSubscription(defaultSubscription);
       localStorage.setItem('subscription', JSON.stringify(defaultSubscription));
@@ -72,6 +89,11 @@ export const useSubscription = () => {
       return true;
     }
     
+    // 크레딧이 있는 경우
+    if (subscription.credits > 0) {
+      return true;
+    }
+    
     // 무료 사용자는 하루 1회 제한
     return subscription.dailyReadingsUsed < subscription.maxDailyReadings;
   };
@@ -84,6 +106,14 @@ export const useSubscription = () => {
 
     // 구독 사용자는 사용량 추적하지 않음
     if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') {
+      return true;
+    }
+
+    // 크레딧이 있는 경우 크레딧 차감
+    if (subscription.credits > 0) {
+      const updated = { ...subscription, credits: subscription.credits - 1 };
+      setSubscription(updated);
+      localStorage.setItem('subscription', JSON.stringify(updated));
       return true;
     }
 
@@ -107,7 +137,9 @@ export const useSubscription = () => {
       maxDailyReadings: 999, // 구독자는 무제한
       isSubscribed: true,
       subscriptionType: 'subscribed' as const,
-      subscriptionExpiryDate: expiryDate.toISOString()
+      subscriptionExpiryDate: expiryDate.toISOString(),
+      credits: subscription.credits, // 기존 크레딧 유지
+      purchaseHistory: subscription.purchaseHistory // 기존 구매 기록 유지
     };
     
     setSubscription(newSubscription);
@@ -119,8 +151,30 @@ export const useSubscription = () => {
     return subscription.isSubscribed && subscription.subscriptionType === 'subscribed';
   };
 
-  const getCurrentTier = (): 'free' | 'subscribed' => {
-    return subscription.isSubscribed && subscription.subscriptionType === 'subscribed' ? 'subscribed' : 'free';
+  const addCredits = (amount: number, purchaseInfo: any) => {
+    const purchase: PurchaseRecord = {
+      id: Date.now().toString(),
+      type: purchaseInfo.type || 'credit',
+      name: purchaseInfo.name,
+      price: purchaseInfo.price,
+      purchaseDate: new Date().toISOString(),
+      expiryDate: purchaseInfo.expiryDate
+    };
+    
+    const updated = {
+      ...subscription,
+      credits: subscription.credits + amount,
+      purchaseHistory: [...subscription.purchaseHistory, purchase]
+    };
+    
+    setSubscription(updated);
+    localStorage.setItem('subscription', JSON.stringify(updated));
+  };
+
+  const getCurrentTier = (): 'free' | 'subscribed' | 'credit' => {
+    if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') return 'subscribed';
+    if (subscription.credits > 0) return 'credit';
+    return 'free';
   };
 
   const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
@@ -130,6 +184,7 @@ export const useSubscription = () => {
     canUseService,
     useReading,
     activateSubscription,
+    addCredits,
     hasGalleryAccess,
     showUpgradeModal,
     setShowUpgradeModal,

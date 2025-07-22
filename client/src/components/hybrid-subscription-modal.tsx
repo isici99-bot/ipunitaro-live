@@ -1,0 +1,292 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+interface HybridSubscriptionModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+interface PricingOption {
+  id: string;
+  type: 'credit' | 'subscription' | 'premium';
+  name: string;
+  price: number;
+  originalPrice?: number;
+  period?: string;
+  value: string;
+  features: string[];
+  color: string;
+  popular?: boolean;
+  bestValue?: boolean;
+}
+
+const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
+  const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription' | 'premium'>('credit');
+  
+  // 하이브리드 모델 - 3가지 구매 옵션
+  const pricingOptions: Record<string, PricingOption[]> = {
+    credit: [
+      {
+        id: 'credit-1',
+        type: 'credit',
+        name: '1회 리딩',
+        price: 1200,
+        value: '1크레딧',
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근'],
+        color: 'from-green-100 to-emerald-100'
+      },
+      {
+        id: 'credit-3',
+        type: 'credit',
+        name: '3회 패키지',
+        price: 2900,
+        originalPrice: 3600,
+        value: '3크레딧',
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '19% 할인'],
+        color: 'from-blue-100 to-cyan-100',
+        popular: true
+      },
+      {
+        id: 'credit-10',
+        type: 'credit',
+        name: '10회 패키지',
+        price: 7900,
+        originalPrice: 12000,
+        value: '10크레딧',
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '34% 할인'],
+        color: 'from-purple-100 to-pink-100',
+        bestValue: true
+      }
+    ],
+    subscription: [
+      {
+        id: 'weekly',
+        type: 'subscription',
+        name: '주간 무제한',
+        price: 4900,
+        period: '7일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석'],
+        color: 'from-blue-100 to-cyan-100'
+      },
+      {
+        id: 'monthly',
+        type: 'subscription',
+        name: '월간 무제한',
+        price: 14900,
+        period: '30일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', 'AI 향상 해석', '우선 지원'],
+        color: 'from-purple-100 to-pink-100',
+        popular: true
+      },
+      {
+        id: 'yearly',
+        type: 'subscription',
+        name: '연간 무제한',
+        price: 99000,
+        originalPrice: 178800,
+        period: '365일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', 'AI 향상 해석', '우선 지원', '45% 할인'],
+        color: 'from-amber-100 to-orange-100',
+        bestValue: true
+      }
+    ],
+    premium: [
+      {
+        id: 'special-reading',
+        type: 'premium',
+        name: '특별 스프레드',
+        price: 2900,
+        value: '1회',
+        features: ['연인 궁합 스프레드', '7카드 스프레드', '심층 AI 분석', '특별 해석'],
+        color: 'from-rose-100 to-pink-100'
+      },
+      {
+        id: 'master-consultation',
+        type: 'premium',
+        name: '마스터 상담',
+        price: 9900,
+        value: '1회',
+        features: ['개인 맞춤 질문', '전문가급 해석', '행동 가이드', '후속 조언'],
+        color: 'from-purple-100 to-indigo-100',
+        popular: true
+      },
+      {
+        id: 'fortune-package',
+        type: 'premium',
+        name: '운세 패키지',
+        price: 19900,
+        value: '월간',
+        features: ['매주 운세', '월간 테마 리딩', '특별 이벤트 알림', '개인 맞춤 조언'],
+        color: 'from-amber-100 to-yellow-100',
+        bestValue: true
+      }
+    ]
+  };
+
+  const tabNames = {
+    credit: '개별 구매',
+    subscription: '정기 구독',
+    premium: '프리미엄'
+  };
+
+  const handlePurchase = (option: PricingOption) => {
+    const purchaseInfo = {
+      id: option.id,
+      type: option.type,
+      name: option.name,
+      price: option.price,
+      period: option.period,
+      value: option.value,
+      features: option.features
+    };
+    onClose();
+    window.location.href = `/checkout?package=${encodeURIComponent(JSON.stringify(purchaseInfo))}`;
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: 50 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 50 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="p-6 text-center bg-gradient-to-r from-blue-50 to-purple-50 rounded-t-2xl border-b">
+              <div className="flex justify-between items-start mb-4">
+                <div></div>
+                <button
+                  onClick={onClose}
+                  className="text-gray-500 hover:text-gray-700 text-2xl"
+                >
+                  ×
+                </button>
+              </div>
+              
+              <div className="text-4xl mb-4">✨</div>
+              <h2 className="ghibli-title text-2xl font-bold text-blue-800 mb-2">
+                당신만의 타로 여정을 선택하세요
+              </h2>
+              <p className="ghibli-text text-gray-600">
+                필요에 맞는 최적의 방식으로 타로를 즐기세요
+              </p>
+            </div>
+
+            {/* Tab Navigation */}
+            <div className="flex justify-center bg-gray-50 px-6 py-4">
+              {Object.entries(tabNames).map(([key, name]) => (
+                <button
+                  key={key}
+                  onClick={() => setSelectedTab(key as any)}
+                  className={`px-6 py-3 mx-2 rounded-full font-medium transition-all ${
+                    selectedTab === key
+                      ? 'bg-purple-500 text-white shadow-lg'
+                      : 'bg-white text-gray-600 hover:bg-gray-100'
+                  }`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+
+            {/* Pricing Cards */}
+            <div className="p-6">
+              <motion.div
+                key={selectedTab}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8"
+              >
+                {pricingOptions[selectedTab].map((option) => (
+                  <motion.div
+                    key={option.id}
+                    className={`relative bg-gradient-to-br ${option.color} border-2 border-gray-200 rounded-xl p-6 cursor-pointer hover:shadow-lg transition-all`}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handlePurchase(option)}
+                  >
+                    {option.popular && (
+                      <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                        <div className="bg-purple-500 text-white text-xs px-3 py-1 rounded-full">
+                          인기
+                        </div>
+                      </div>
+                    )}
+                    {option.bestValue && (
+                      <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
+                        <div className="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">
+                          Best Value
+                        </div>
+                      </div>
+                    )}
+                    
+                    <div className="text-center">
+                      <h3 className="ghibli-text text-lg font-bold text-gray-800 mb-2">
+                        {option.name}
+                      </h3>
+                      <div className="mb-2">
+                        {option.originalPrice && (
+                          <span className="text-sm text-gray-500 line-through">
+                            ₩{option.originalPrice.toLocaleString()}
+                          </span>
+                        )}
+                        <div className="text-2xl font-bold text-blue-600">
+                          ₩{option.price.toLocaleString()}
+                        </div>
+                      </div>
+                      <div className="text-sm text-purple-600 font-medium mb-4">
+                        {option.value} {option.period && `• ${option.period}`}
+                      </div>
+                      <ul className="text-xs text-gray-600 space-y-1 text-left">
+                        {option.features.map((feature, idx) => (
+                          <li key={idx}>• {feature}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+
+              {/* Bottom CTA */}
+              <div className="text-center">
+                <div className="text-sm text-gray-600 mb-4">
+                  {selectedTab === 'credit' && '필요할 때마다 개별 구매'}
+                  {selectedTab === 'subscription' && '무제한으로 자유롭게 이용'}
+                  {selectedTab === 'premium' && '특별한 타로 경험'}
+                </div>
+                
+                <motion.button
+                  className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:shadow-xl transition-all"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    const popularOption = pricingOptions[selectedTab].find(o => o.popular) || pricingOptions[selectedTab][0];
+                    handlePurchase(popularOption);
+                  }}
+                >
+                  지금 시작하기
+                </motion.button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default HybridSubscriptionModal;
