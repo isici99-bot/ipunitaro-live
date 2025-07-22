@@ -518,6 +518,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Backup Strategy**: Implemented automatic backup system every 5 iterations to prevent data loss
   - **Stable Codebase**: App now fully functional with subscription differentiation, payment integration, and complete tarot deck
   - **Revenue Ready**: 3-tier system (₩9,900/₩19,900/₩39,900) targeting ₩3M monthly with PWA distribution
+- July 22, 2025. **PAYMENT SYSTEM ENHANCEMENT: Korean payment methods integration**
+  - Added Korean payment options (KakaoPay, NaverPay, TossPay, SamsungPay) to checkout page
+  - Redesigned subscription modal with 2x2 grid layout matching user's requirements
+  - Removed gallery access restrictions - now freely accessible to all users
+  - Enhanced checkout page with visual payment method selection
+  - Simplified subscription tiers to 4 main options (Daily/Weekly/Monthly/Yearly)
 - July 22, 2025. **INTERPRETATION ENHANCEMENT: Natural language improvements**
   - Enhanced tarot interpretation to use more natural Korean expressions without repetitive card name mentions
   - Improved fallback interpretation system to sound more intuitive and conversational

@@ -151,9 +151,47 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) =
         )}
       </div>
 
+      {/* Payment Method Selection */}
       <div className="p-4 border rounded-lg">
+        <label className="block ghibli-text font-semibold mb-4 text-gray-700">
+          결제 방법 선택
+        </label>
+        
+        {/* Korean Payment Methods */}
+        <div className="grid grid-cols-2 gap-3 mb-4">
+          <div className="p-3 border-2 border-yellow-300 rounded-lg bg-yellow-50 cursor-pointer hover:bg-yellow-100 transition-colors">
+            <div className="text-center">
+              <div className="text-lg mb-1">💳</div>
+              <div className="ghibli-text text-sm font-medium text-yellow-800">카카오페이</div>
+            </div>
+          </div>
+          
+          <div className="p-3 border-2 border-green-300 rounded-lg bg-green-50 cursor-pointer hover:bg-green-100 transition-colors">
+            <div className="text-center">
+              <div className="text-lg mb-1">💰</div>
+              <div className="ghibli-text text-sm font-medium text-green-800">네이버페이</div>
+            </div>
+          </div>
+          
+          <div className="p-3 border-2 border-blue-300 rounded-lg bg-blue-50 cursor-pointer hover:bg-blue-100 transition-colors">
+            <div className="text-center">
+              <div className="text-lg mb-1">🏦</div>
+              <div className="ghibli-text text-sm font-medium text-blue-800">토스페이</div>
+            </div>
+          </div>
+          
+          <div className="p-3 border-2 border-purple-300 rounded-lg bg-purple-50 cursor-pointer hover:bg-purple-100 transition-colors">
+            <div className="text-center">
+              <div className="text-lg mb-1">📱</div>
+              <div className="ghibli-text text-sm font-medium text-purple-800">삼성페이</div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="text-center text-sm text-gray-500 mb-4">또는</div>
+        
         <label className="block ghibli-text font-semibold mb-2 text-gray-700">
-          카드 정보
+          신용/체크카드
         </label>
         <CardElement
           options={{
