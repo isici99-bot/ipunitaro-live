@@ -518,6 +518,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Backup Strategy**: Implemented automatic backup system every 5 iterations to prevent data loss
   - **Stable Codebase**: App now fully functional with subscription differentiation, payment integration, and complete tarot deck
   - **Revenue Ready**: 3-tier system (₩9,900/₩19,900/₩39,900) targeting ₩3M monthly with PWA distribution
+- July 22, 2025. **INTERPRETATION ENHANCEMENT: Natural language improvements**
+  - Enhanced tarot interpretation to use more natural Korean expressions without repetitive card name mentions
+  - Improved fallback interpretation system to sound more intuitive and conversational
+  - Updated metaphorical descriptions to focus on meaning rather than card names
+  - Changed phrases like "교황이 상징하는" to more natural expressions like "지혜가 마치 나침반처럼"
 - July 22, 2025. **WELCOME MESSAGE CLEANUP: Removed redundant greeting text**
   - Removed "신비로운 고양이 이푸니타로의 세계에 오신 것을 환영합니다" subtitle for cleaner interface
   - Simplified welcome section to focus on main title and call-to-action

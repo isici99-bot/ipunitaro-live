@@ -177,24 +177,24 @@ function generateFallbackReading(cards: SelectedCard[]): string {
 function getPoeticalDescription(card: SelectedCard, position: string): string {
   const metaphors = {
     '현재': [
-      `마치 ${card.nameKo}의 에너지가 당신의 마음을 따뜻하게 감싸 안고 있는 것 같네요.`,
-      `지금 당신의 삶은 ${card.nameKo}가 상징하는 ${card.uprightMeaning}의 물결 속에 있어요.`,
-      `${card.nameKo}의 힘이 당신 주변을 맴돌며 새로운 가능성의 문을 열어주고 있습니다.`
+      `지금 당신의 삶은 ${card.uprightMeaning}의 물결 속에 있어요.`,
+      `당신 주변을 맴도는 에너지가 새로운 가능성의 문을 열어주고 있습니다.`,
+      `이 순간 당신의 마음을 따뜻하게 감싸는 ${card.uprightMeaning}의 기운이 느껴져요.`
     ],
     '장애물': [
-      `${card.nameKo}가 보여주는 ${card.uprightMeaning}은 마치 안개처럼 당신의 앞길을 가리고 있지만, 이는 더 큰 깨달음을 위한 과정입니다.`,
-      `어둠 속에서 빛을 찾는 여행자처럼, ${card.uprightMeaning}이라는 시련이 당신을 더욱 강하게 만들어줄 거예요.`,
-      `${card.nameKo}의 에너지가 도전적으로 다가오지만, 이는 당신의 숨겨진 힘을 깨우기 위한 우주의 계획입니다.`
+      `${card.uprightMeaning}과 관련된 상황이 마치 안개처럼 당신의 앞길을 가리고 있지만, 이는 더 큰 깨달음을 위한 과정입니다.`,
+      `어둠 속에서 빛을 찾는 여행자처럼, 지금의 시련이 당신을 더욱 강하게 만들어줄 거예요.`,
+      `경쟁과 갈등의 상황에서 올바른 방향을 찾기 위해 노력해야 합니다.`
     ],
     '조언': [
-      `${card.nameKo}의 지혜가 마치 나침반처럼 당신의 올바른 방향을 가리키고 있어요.`,
+      `지혜가 마치 나침반처럼 당신의 올바른 방향을 가리키고 있어요.`,
       `${card.uprightMeaning}의 에너지를 마음에 품고, 내면의 목소리에 귀 기울여보세요.`,
-      `${card.nameKo}가 전해주는 ${card.uprightMeaning}은 당신이 찾던 해답의 열쇠가 될 것입니다.`
+      `당신이 찾던 해답의 열쇠가 바로 여기에 있습니다.`
     ],
     '미래': [
-      `${card.nameKo}가 약속하는 ${card.uprightMeaning}의 시간이 당신을 향해 다가오고 있어요.`,
+      `승리, 성공, 인정, 자신감의 시간이 다가오고 있어요.`,
       `마치 새벽이 밤을 밀어내듯, ${card.uprightMeaning}이 가져다줄 변화가 당신의 삶을 환하게 비출 것입니다.`,
-      `${card.nameKo}의 축복이 당신의 미래에 ${card.uprightMeaning}라는 아름다운 선물을 준비하고 있습니다.`
+      `앞으로 펼쳐질 미래에 ${card.uprightMeaning}라는 아름다운 선물이 준비되어 있습니다.`
     ]
   };
   
