@@ -19,7 +19,7 @@ interface SubscriptionTier {
 const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }) => {
   const [selectedTier, setSelectedTier] = useState<string | null>(null);
   
-  // 첨부 이미지 기반으로 4개 티어로 정리
+  // 6개 구독 티어 모델 (이전 시스템 기반)
   const subscriptionTiers: SubscriptionTier[] = [
     {
       id: 'daily',
@@ -55,6 +55,30 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
         '무제한 타로 리딩',
         '갤러리 이용가능',
         '30일간 이용 가능'
+      ]
+    },
+    {
+      id: 'quarterly',
+      name: '3개월구독',
+      price: 39900,
+      period: '90일',
+      color: 'from-indigo-100 to-purple-100',
+      features: [
+        '무제한 타로 리딩',
+        '갤러리 이용가능',
+        '90일간 이용 가능'
+      ]
+    },
+    {
+      id: 'biannual',
+      name: '6개월구독',
+      price: 59900,
+      period: '180일',
+      color: 'from-pink-100 to-rose-100',
+      features: [
+        '무제한 타로 리딩',
+        '갤러리 이용가능',
+        '180일간 이용 가능'
       ]
     },
     {
@@ -101,7 +125,7 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 50 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white rounded-2xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -122,9 +146,9 @@ const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }
               </h2>
             </div>
 
-            {/* Subscription Cards - 2x2 Grid */}
+            {/* Subscription Cards - 3x2 Grid for 6 tiers */}
             <div className="p-6">
-              <div className="grid grid-cols-2 gap-4 mb-8">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
                 {subscriptionTiers.map((tier) => (
                   <motion.div
                     key={tier.id}
