@@ -93,7 +93,7 @@ export async function generateAITarotReading(
   cards: SelectedCard[], 
   userQuestion?: string,
   situation?: string,
-  subscriptionTier: 'free' | 'basic' | 'premium' | 'vip' = 'free'
+  isSubscribed: boolean = false
 ): Promise<string> {
   try {
     // 카드 수에 따른 포지션 설정 (전문 타로 서적 기준)
@@ -123,7 +123,7 @@ ${cardInfo}
 
 위 4장의 타로 카드를 바탕으로 자연스럽고 의미있는 타로 리딩을 작성해주세요.`;
 
-    const systemPrompt = getSystemPrompt(subscriptionTier);
+    const systemPrompt = getSystemPrompt(isSubscribed ? 'vip' : 'free');
     
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
