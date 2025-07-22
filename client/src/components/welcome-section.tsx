@@ -107,14 +107,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           ✨ 이푸니의 타로 월드 ✨
         </motion.h1>
         
-        <motion.h2 
-          className="ghibli-text text-lg md:text-xl lg:text-2xl text-amber-600 mb-6 font-medium"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          신비로운 고양이 이푸니타로의 세계에 오신 것을 환영합니다
-        </motion.h2>
+
         
         {/* Random Tarot Card Display */}
         <motion.div
