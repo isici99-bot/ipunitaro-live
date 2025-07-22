@@ -524,6 +524,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Removed gallery access restrictions - now freely accessible to all users
   - Enhanced checkout page with visual payment method selection
   - Disabled postal code requirement in payment form (hidePostalCode: true) for Korean users
+- July 22, 2025. **USER QUESTION/SITUATION DISPLAY: Enhanced reading results with context**
+  - Added question and situation display at the top of reading results page
+  - Users can now see their original question or selected situation prominently shown
+  - Enhanced ReadingResults component to accept and display question/situation parameters
+  - Improved user experience by providing context for their tarot reading interpretation
 - July 22, 2025. **INTERPRETATION ENHANCEMENT: Natural language improvements**
   - Enhanced tarot interpretation to use more natural Korean expressions without repetitive card name mentions
   - Improved fallback interpretation system to sound more intuitive and conversational

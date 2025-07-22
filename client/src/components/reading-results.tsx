@@ -11,13 +11,17 @@ interface ReadingResultsProps {
   overallReading: string;
   onNewReading: () => void;
   isLoadingAI?: boolean;
+  question?: string;
+  situation?: string;
 }
 
 export default function ReadingResults({ 
   selectedCards, 
   overallReading, 
   onNewReading,
-  isLoadingAI = false
+  isLoadingAI = false,
+  question = '',
+  situation = ''
 }: ReadingResultsProps) {
   const [revealedCards, setRevealedCards] = useState<number[]>([]);
   const [isRevealing, setIsRevealing] = useState(true);
@@ -166,10 +170,30 @@ export default function ReadingResults({
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 relative z-10">
+      {/* Question/Situation Display */}
+      {(question || situation) && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-8"
+        >
+          <div className="ghibli-card bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-6 border-2 border-blue-200 shadow-lg max-w-4xl mx-auto">
+            <div className="text-2xl mb-3">💫</div>
+            <h3 className="ghibli-title text-lg font-bold text-blue-800 mb-3">
+              {question ? '당신의 질문' : '선택하신 상황'}
+            </h3>
+            <p className="ghibli-text text-blue-700 text-xl font-medium leading-relaxed">
+              {question || situation}
+            </p>
+          </div>
+        </motion.div>
+      )}
+
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: 0.8, ease: "easeOut", delay: (question || situation) ? 0.3 : 0 }}
         className="text-center mb-12"
       >
         <h2 className="ghibli-title text-3xl md:text-4xl font-bold text-amber-700 mb-6 leading-relaxed glow-pulse">
