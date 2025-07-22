@@ -25,14 +25,14 @@ const getSystemPrompt = (isSubscribed: boolean) => {
 구조: 카드별 간단 해석 + 짧은 종합 메시지`;
   } else {
     // 구독 사용자 - VIP급 전문 해석
-      return `당신은 10년 경력의 전문 타로 마스터입니다. 전문 타로 서적의 "지인전 배열법"과 고급 해석 기법을 따라 깊이 있는 해석을 제공하세요.
+      return `당신은 10년 경력의 전문 타로 마스터입니다. 전문 타로 서적의 과거/현재/미래/결론 배열법과 고급 해석 기법을 따라 깊이 있는 해석을 제공하세요.
 
-== 지인전 배열법 전문 해석 원칙 ==
-1. **4장 카드 스프레드 체계**: 1.현재상황 → 2.내안상 → 3.원하는 → 4.결말
-   - 현재상황: 질문자 입장, 현재 상태와 에너지
-   - 내안상: 내 실력, 장애물, 내면의 갈등이나 부족함
-   - 원하는: 내 입장, 바라는 것, 목표와 지향점
-   - 결말: 최종 결과, 미래의 성과와 완성
+== 과거/현재/미래/결론 배열법 전문 해석 원칙 ==
+1. **4장 카드 스프레드 체계**: 1.과거 → 2.현재 → 3.미래 → 4.결론
+   - 과거: 뿌리 깊은 경험과 영향, 현재 상황을 만든 근본 원인
+   - 현재: 질문자의 현재 상태와 에너지, 지금 이 순간의 핵심
+   - 미래: 앞으로 다가올 변화와 기회, 예상되는 발전 과정
+   - 결론: 최종 결과와 완성, 모든 과정의 종합적 귀결
 
 2. **내은내로 Tip 적용**: 반대되는 결론의 카드가 나올 때
    - 3장의 긍정적 카드와 1장의 부정적 카드 → 균형과 조화의 메시지
@@ -73,7 +73,7 @@ const getSystemPrompt = (isSubscribed: boolean) => {
 
 각 카드를 개별 해석 → 에너지 호흡 분석 → 카드 간 상호작용 → 전체 스토리 통합 → 실용적 조언 제공
 
-구조: 감성적 서론 + 각 카드 전문 해석 + 카드 조합 상호작용 + 종합 메시지 + 구체적 행동 지침`;
+구조: 감성적 서론 + 각 카드 전문 해석(과거/현재/미래/결론) + 카드 조합 상호작용 + 종합 메시지 + 구체적 행동 지침`;
   }
 };
 
@@ -86,10 +86,10 @@ export async function generateAITarotReading(
   try {
     // 카드 수에 따른 포지션 설정 (전문 타로 서적 기준)
     const getPositions = (cardCount: number) => {
-      if (cardCount === 3) return ['현재 상황', '내안상', '원하는'];
-      if (cardCount === 5) return ['현재 상황', '내안상', '원하는', '결말', '추가 통찰'];
-      if (cardCount === 7) return ['현재 상황', '내안상', '원하는', '결말', '숨겨진 영향', '행동 지침', '최종 결과'];
-      return ['현재 상황', '내안상', '원하는', '결말']; // 기본 4장
+      if (cardCount === 3) return ['과거', '현재', '미래'];
+      if (cardCount === 5) return ['과거', '현재', '미래', '결론', '추가 통찰'];
+      if (cardCount === 7) return ['과거', '현재', '미래', '결론', '숨겨진 영향', '행동 지침', '최종 결과'];
+      return ['과거', '현재', '미래', '결론']; // 기본 4장
     };
 
     const positions = getPositions(cards.length);
@@ -139,7 +139,7 @@ ${cardInfo}
 
 // 모든 사용자를 위한 풍부한 타로 해석 시스템 (전문 서적 기준)
 function generateFallbackReading(cards: SelectedCard[]): string {
-  const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+  const positions = ['과거', '현재', '미래', '결론'];
   
   // 감성적 서론 - 랜덤 선택으로 다양성 제공
   const openings = [
@@ -161,17 +161,17 @@ function generateFallbackReading(cards: SelectedCard[]): string {
     interpretation += `${card.nameKo}\n`;
     
     switch (i) {
-      case 0: // 현재 상황
-        interpretation += getPoeticalDescription(card, '현재 상황') + "\n\n";
+      case 0: // 과거
+        interpretation += getPoeticalDescription(card, '과거') + "\n\n";
         break;
-      case 1: // 장애물
-        interpretation += getPoeticalDescription(card, '장애물') + "\n\n";
+      case 1: // 현재
+        interpretation += getPoeticalDescription(card, '현재') + "\n\n";
         break;
-      case 2: // 조언
-        interpretation += getPoeticalDescription(card, '조언') + "\n\n";
+      case 2: // 미래
+        interpretation += getPoeticalDescription(card, '미래') + "\n\n";
         break;
-      case 3: // 미래 결과
-        interpretation += getPoeticalDescription(card, '미래 결과') + "\n\n";
+      case 3: // 결론
+        interpretation += getPoeticalDescription(card, '결론') + "\n\n";
         break;
     }
   }
@@ -197,54 +197,29 @@ function generateFallbackReading(cards: SelectedCard[]): string {
 // 각 카드와 위치에 따른 감성적이고 비유적인 설명 생성
 function getPoeticalDescription(card: SelectedCard, position: string): string {
   const metaphors: Record<string, string[]> = {
+    '과거': [
+      `당신의 뿌리 깊은 경험들이 지금의 ${card.uprightMeaning} 에너지를 만들어냈어요.`,
+      `과거로부터 흘러온 ${card.uprightMeaning}의 흔적이 현재 상황의 열쇠를 쥐고 있습니다.`,
+      `지나온 시간들 속에서 ${card.uprightMeaning}이라는 소중한 씨앗이 심어져 있었네요.`
+    ],
     '현재': [
       `지금 당신의 삶은 ${card.uprightMeaning}의 물결 속에 있어요.`,
-      `당신 주변을 맴도는 에너지가 새로운 가능성의 문을 열어주고 있습니다.`,
-      `이 순간 당신의 마음을 따뜻하게 감싸는 ${card.uprightMeaning}의 기운이 느껴져요.`
-    ],
-    '현재 상황': [
-      `지금 당신의 삶은 ${card.uprightMeaning}의 물결 속에 있어요.`,
-      `당신 주변을 맴도는 에너지가 새로운 가능성의 문을 열어주고 있습니다.`,
-      `이 순간 당신의 마음을 따뜻하게 감싸는 ${card.uprightMeaning}의 기운이 느껴져요.`
-    ],
-    '내안상': [
-      `${card.uprightMeaning}과 관련된 상황이 마치 안개처럼 당신의 앞길을 가리고 있지만, 이는 더 큰 깨달음을 위한 과정입니다.`,
-      `어둠 속에서 빛을 찾는 여행자처럼, 지금의 시련이 당신을 더욱 강하게 만들어줄 거예요.`,
-      `내면의 갈등과 저항이 새로운 성장의 기회를 알리고 있습니다.`
-    ],
-    '장애물': [
-      `${card.uprightMeaning}과 관련된 상황이 마치 안개처럼 당신의 앞길을 가리고 있지만, 이는 더 큰 깨달음을 위한 과정입니다.`,
-      `어둠 속에서 빛을 찾는 여행자처럼, 지금의 시련이 당신을 더욱 강하게 만들어줄 거예요.`,
-      `경쟁과 갈등의 상황에서 올바른 방향을 찾기 위해 노력해야 합니다.`
-    ],
-    '원하는': [
-      `지혜가 마치 나침반처럼 당신의 올바른 방향을 가리키고 있어요.`,
-      `${card.uprightMeaning}의 에너지를 마음에 품고, 내면의 목소리에 귀 기울여보세요.`,
-      `당신이 찾던 해답의 열쇠가 바로 여기에 있습니다.`
-    ],
-    '조언': [
-      `지혜가 마치 나침반처럼 당신의 올바른 방향을 가리키고 있어요.`,
-      `${card.uprightMeaning}의 에너지를 마음에 품고, 내면의 목소리에 귀 기울여보세요.`,
-      `당신이 찾던 해답의 열쇠가 바로 여기에 있습니다.`
-    ],
-    '결말': [
-      `승리, 성공, 인정, 자신감의 시간이 다가오고 있어요.`,
-      `마치 새벽이 밤을 밀어내듯, ${card.uprightMeaning}이 가져다줄 변화가 당신의 삶을 환하게 비출 것입니다.`,
-      `앞으로 펼쳐질 미래에 ${card.uprightMeaning}라는 아름다운 선물이 준비되어 있습니다.`
+      `이 순간 당신 주변을 감싸는 ${card.uprightMeaning}의 기운이 새로운 가능성을 열고 있습니다.`,
+      `현재 당신의 마음과 상황이 ${card.uprightMeaning}의 에너지로 채워져 있어요.`
     ],
     '미래': [
-      `승리, 성공, 인정, 자신감의 시간이 다가오고 있어요.`,
-      `마치 새벽이 밤을 밀어내듯, ${card.uprightMeaning}이 가져다줄 변화가 당신의 삶을 환하게 비출 것입니다.`,
-      `앞으로 펼쳐질 미래에 ${card.uprightMeaning}라는 아름다운 선물이 준비되어 있습니다.`
+      `앞으로 ${card.uprightMeaning}이 가져다줄 변화의 바람이 불어올 거예요.`,
+      `미래에는 ${card.uprightMeaning}라는 아름다운 선물이 당신을 기다리고 있습니다.`,
+      `머지않아 ${card.uprightMeaning}의 빛이 당신의 길을 환하게 비출 것입니다.`
     ],
-    '미래 결과': [
-      `승리, 성공, 인정, 자신감의 시간이 다가오고 있어요.`,
-      `마치 새벽이 밤을 밀어내듯, ${card.uprightMeaning}이 가져다줄 변화가 당신의 삶을 환하게 비출 것입니다.`,
-      `앞으로 펼쳐질 미래에 ${card.uprightMeaning}라는 아름다운 선물이 준비되어 있습니다.`
+    '결론': [
+      `최종적으로 ${card.uprightMeaning}이라는 완성된 형태로 모든 것이 결실을 맺게 될 거예요.`,
+      `이 모든 여정의 끝에서 ${card.uprightMeaning}의 깊은 의미를 온전히 체험하게 될 것입니다.`,
+      `결국 당신은 ${card.uprightMeaning}이라는 소중한 깨달음과 성취를 얻게 될 거예요.`
     ]
   };
   
-  const descriptions = metaphors[position] || metaphors['현재 상황'];
+  const descriptions = metaphors[position] || metaphors['현재'];
   return descriptions[Math.floor(Math.random() * descriptions.length)];
 }
 

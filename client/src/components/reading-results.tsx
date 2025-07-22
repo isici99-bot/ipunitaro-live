@@ -41,7 +41,7 @@ export default function ReadingResults({
 
   // 모든 사용자 동일한 4장 카드 포지션
   const getPositionNames = () => {
-    return ['현재 상황', '장애물', '조언', '미래 결과'];
+    return ['과거', '현재', '미래', '결론'];
   };
 
   const handleImageClick = (card: SelectedCard) => {
@@ -97,7 +97,7 @@ export default function ReadingResults({
           </div>
         );
       }
-      // Check if this line matches any position title (현재 상황, 장애물, 조언, 미래 결과)
+      // Check if this line matches any position title (과거, 현재, 미래, 결론)
       else if (positions.includes(line.trim())) {
         result.push(
           <div key={i} className="text-center my-8">
@@ -215,7 +215,7 @@ export default function ReadingResults({
       >
         {selectedCards.map((card, index) => {
           const isRevealed = revealedCards.includes(index);
-          const positions = ['현재 상황', '장애물', '조언', '미래 결과'];
+          const positions = getPositionNames();
           
           return (
             <motion.div

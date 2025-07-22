@@ -569,6 +569,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Updated server payment API endpoints to support new subscription structure
   - All subscription tiers now provide equal unlimited benefits with no VIP/Premium distinctions
   - Free trial limited to 1 reading per day with restricted gallery access as per requirements
+- July 23, 2025. **PAST/PRESENT/FUTURE/CONCLUSION SPREAD: Complete tarot methodology upgrade**
+  - Changed from 지인전 배열법 (현재상황→내안상→원하는→결말) to professional Past/Present/Future/Conclusion format
+  - Updated card position names throughout the app: 과거→현재→미래→결론
+  - Enhanced AI interpretation system to use new card spread methodology
+  - Modified fallback interpretation system with Past/Present/Future/Conclusion structure
+  - Improved card position metaphors and descriptions for each time period
+  - Updated ReadingResults component to display new position names correctly
+  - Enhanced storytelling interpretation with time-based narrative flow
+  - Maintained professional tarot book methodology while improving user comprehension
 - July 17, 2025. **FINAL CODEBASE CLEANUP AND POLISH**
   - **Console Cleanup**: Replaced all development console logs with Korean comments for production readiness
   - **Error Handling**: Maintained essential error boundaries while removing debug logs
