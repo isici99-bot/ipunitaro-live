@@ -34,8 +34,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { amount, tier, type = 'subscription' } = req.body;
       
+      // 금액 유효성 검사 - 최소 50원 이상
+      const validAmount = Math.max(Math.round(amount), 50);
+      
       const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount), // 이미 원화 단위로 전달됨
+        amount: validAmount,
         currency: "krw",
         automatic_payment_methods: {
           enabled: true,

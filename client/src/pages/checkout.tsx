@@ -84,28 +84,52 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) =
           variant: "destructive",
         });
       } else if (paymentIntent.status === 'succeeded') {
-        // 결제 성공 - 구독 정보 로컬스토리지에 저장
-        const expiryDate = new Date();
-        
-        // 패키지별 구독 기간 설정
-        switch (packageInfo.id) {
-          case 'daily': expiryDate.setDate(expiryDate.getDate() + 1); break;
-          case 'weekly': expiryDate.setDate(expiryDate.getDate() + 7); break;
-          case 'monthly': expiryDate.setMonth(expiryDate.getMonth() + 1); break;
-          case 'quarterly': expiryDate.setMonth(expiryDate.getMonth() + 3); break;
-          case 'biannual': expiryDate.setMonth(expiryDate.getMonth() + 6); break;
-          case 'yearly': expiryDate.setFullYear(expiryDate.getFullYear() + 1); break;
+        // 결제 성공 - 패키지 타입에 따라 다르게 처리
+        if (packageInfo.type === 'credit') {
+          // 크레딧 패키지 처리
+          const existingData = JSON.parse(localStorage.getItem('subscription') || '{}');
+          const currentCredits = existingData.credits || 0;
+          
+          // 패키지별 크레딧 추가
+          let creditsToAdd = 0;
+          switch (packageInfo.id) {
+            case 'credit-1': creditsToAdd = 1; break;
+            case 'credit-3': creditsToAdd = 3; break;
+            case 'credit-9': creditsToAdd = 9; break;
+            default: creditsToAdd = 1;
+          }
+          
+          const subscriptionData = {
+            ...existingData,
+            credits: currentCredits + creditsToAdd,
+            hasGalleryAccess: true,
+            lastPurchaseDate: new Date().toISOString()
+          };
+          
+          localStorage.setItem('subscription', JSON.stringify(subscriptionData));
+        } else {
+          // 구독 패키지 처리
+          const expiryDate = new Date();
+          
+          switch (packageInfo.id) {
+            case 'weekly': expiryDate.setDate(expiryDate.getDate() + 7); break;
+            case 'monthly': expiryDate.setMonth(expiryDate.getMonth() + 1); break;
+            case 'quarterly': expiryDate.setMonth(expiryDate.getMonth() + 3); break;
+            case 'biannual': expiryDate.setMonth(expiryDate.getMonth() + 6); break;
+            case 'yearly': expiryDate.setFullYear(expiryDate.getFullYear() + 1); break;
+          }
+          
+          const subscriptionData = {
+            dailyReadingsUsed: 0,
+            maxDailyReadings: 999,
+            isSubscribed: true,
+            subscriptionType: 'subscribed',
+            subscriptionExpiryDate: expiryDate.toISOString(),
+            hasGalleryAccess: true
+          };
+          
+          localStorage.setItem('subscription', JSON.stringify(subscriptionData));
         }
-        
-        const subscriptionData = {
-          dailyReadingsUsed: 0,
-          maxDailyReadings: 999,
-          isSubscribed: true,
-          subscriptionType: 'subscribed',
-          subscriptionExpiryDate: expiryDate.toISOString()
-        };
-        
-        localStorage.setItem('subscription', JSON.stringify(subscriptionData));
 
         toast({
           title: "결제 완료!",
@@ -232,20 +256,16 @@ export default function Checkout() {
     const urlParams = new URLSearchParams(window.location.search);
     const packageParam = urlParams.get('package');
     
-    console.log('URL 패키지 파라미터:', packageParam); // 디버깅용
-    
     if (packageParam) {
       try {
         const parsed = JSON.parse(decodeURIComponent(packageParam));
-        console.log('파싱된 패키지 정보:', parsed); // 디버깅용
         setPackageInfo(parsed);
       } catch (error) {
-        console.error('패키지 정보 파싱 오류:', error);
         setError('패키지 정보를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.');
         setTimeout(() => setLocation('/'), 3000);
       }
     } else {
-      console.log('패키지 정보가 없어서 홈으로 이동'); 
+ 
       setError('패키지 정보가 없습니다. 메인 화면에서 다시 선택해주세요.');
       setTimeout(() => setLocation('/'), 3000);
     }
