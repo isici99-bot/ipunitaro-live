@@ -56,7 +56,13 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
       
     } else if (option.type === 'subscription') {
       // 구독 활성화 처리
-      const days = option.period === '7일' ? 7 : option.period === '1개월' ? 30 : 365;
+      let days = 7; // 기본값
+      if (option.period === '7일') days = 7;
+      else if (option.period === '30일') days = 30;
+      else if (option.period === '90일') days = 90;
+      else if (option.period === '180일') days = 180;
+      else if (option.period === '365일') days = 365;
+      
       activateSubscription(days);
       addCredits(0, {
         type: 'subscription',
@@ -82,7 +88,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         id: 'credit-1',
         type: 'credit',
         name: '1회 리딩',
-        price: 1200,
+        price: 500,
         value: '1크레딧',
         features: ['4카드 스프레드', '기본 해석', '갤러리 접근'],
         color: 'from-green-100 to-emerald-100'
@@ -91,21 +97,21 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         id: 'credit-3',
         type: 'credit',
         name: '3회 패키지',
-        price: 2900,
-        originalPrice: 3600,
+        price: 1300,
+        originalPrice: 1500,
         value: '3크레딧',
-        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '19% 할인'],
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '13% 할인'],
         color: 'from-blue-100 to-cyan-100',
         popular: true
       },
       {
-        id: 'credit-10',
+        id: 'credit-9',
         type: 'credit',
-        name: '10회 패키지',
-        price: 7900,
-        originalPrice: 12000,
-        value: '10크레딧',
-        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '34% 할인'],
+        name: '9회 패키지',
+        price: 3500,
+        originalPrice: 4500,
+        value: '9크레딧',
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '22% 할인'],
         color: 'from-purple-100 to-pink-100',
         bestValue: true
       }
@@ -115,34 +121,56 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         id: 'weekly',
         type: 'subscription',
         name: '주간 무제한',
-        price: 4900,
+        price: 5900,
         period: '7일',
         value: '무제한',
         features: ['무제한 리딩', '갤러리 접근', '기본 해석'],
-        color: 'from-blue-100 to-cyan-100'
+        color: 'from-green-100 to-emerald-100'
       },
       {
         id: 'monthly',
         type: 'subscription',
         name: '월간 무제한',
-        price: 14900,
+        price: 9900,
         period: '30일',
         value: '무제한',
-        features: ['무제한 리딩', '갤러리 접근', 'AI 향상 해석', '우선 지원'],
-        color: 'from-purple-100 to-pink-100',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석'],
+        color: 'from-blue-100 to-cyan-100',
         popular: true
+      },
+      {
+        id: 'quarterly',
+        type: 'subscription',
+        name: '3개월 무제한',
+        price: 19900,
+        originalPrice: 29700,
+        period: '90일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석', '33% 할인'],
+        color: 'from-purple-100 to-pink-100',
+        bestValue: true
+      },
+      {
+        id: 'halfyearly',
+        type: 'subscription',
+        name: '6개월 무제한',
+        price: 29900,
+        originalPrice: 59400,
+        period: '180일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석', '50% 할인'],
+        color: 'from-indigo-100 to-purple-100'
       },
       {
         id: 'yearly',
         type: 'subscription',
-        name: '연간 무제한',
-        price: 99000,
-        originalPrice: 178800,
+        name: '1년 무제한',
+        price: 39900,
+        originalPrice: 118800,
         period: '365일',
         value: '무제한',
-        features: ['무제한 리딩', '갤러리 접근', 'AI 향상 해석', '우선 지원', '45% 할인'],
-        color: 'from-amber-100 to-orange-100',
-        bestValue: true
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석', '66% 할인'],
+        color: 'from-amber-100 to-orange-100'
       }
     ]
   };
@@ -217,7 +245,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className="grid gap-4 mb-8 grid-cols-1 md:grid-cols-3"
+                className={`grid gap-4 mb-8 ${selectedTab === 'subscription' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' : 'grid-cols-1 md:grid-cols-3'}`}
               >
                 {pricingOptions[selectedTab].map((option) => (
                   <motion.div
