@@ -12,7 +12,7 @@ interface HybridSubscriptionModalProps {
 
 interface PricingOption {
   id: string;
-  type: 'credit' | 'subscription' | 'premium';
+  type: 'credit' | 'subscription';
   name: string;
   price: number;
   originalPrice?: number;
@@ -25,7 +25,7 @@ interface PricingOption {
 }
 
 const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
-  const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription' | 'premium'>('credit');
+  const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription'>('credit');
   const { addCredits, activateSubscription } = useSubscription();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
@@ -144,35 +144,12 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         color: 'from-amber-100 to-orange-100',
         bestValue: true
       }
-    ],
-    premium: [
-      {
-        id: 'special-reading',
-        type: 'premium',
-        name: '특별 스프레드',
-        price: 2900,
-        value: '1회',
-        features: ['연인 궁합 스프레드', '7카드 스프레드', '심층 AI 분석', '특별 해석'],
-        color: 'from-rose-100 to-pink-100',
-        popular: true
-      },
-      {
-        id: 'fortune-package',
-        type: 'premium',
-        name: '운세 패키지',
-        price: 19900,
-        value: '월간',
-        features: ['매주 운세', '월간 테마 리딩', '특별 이벤트 알림', '개인 맞춤 조언'],
-        color: 'from-amber-100 to-yellow-100',
-        bestValue: true
-      }
     ]
   };
 
   const tabNames = {
     credit: '개별 구매',
-    subscription: '정기 구독',
-    premium: '프리미엄'
+    subscription: '정기 구독'
   };
 
 
@@ -240,7 +217,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className={`grid gap-4 mb-8 ${selectedTab === 'premium' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3'}`}
+                className="grid gap-4 mb-8 grid-cols-1 md:grid-cols-3"
               >
                 {pricingOptions[selectedTab].map((option) => (
                   <motion.div
@@ -313,7 +290,6 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                 <div className="text-sm text-gray-600 mb-4">
                   {selectedTab === 'credit' && '필요할 때마다 개별 구매'}
                   {selectedTab === 'subscription' && '무제한으로 자유롭게 이용'}
-                  {selectedTab === 'premium' && '특별한 타로 경험'}
                 </div>
                 
                 <motion.button
