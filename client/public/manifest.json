@@ -1,14 +1,14 @@
 {
-  "name": "Ipuni Tarot - 이푸니타로",
-  "short_name": "Ipuni Tarot",
-  "description": "이푸니와 함께하는 타로카드 여행",
-  "start_url": "/?v=2025-pricing-update",
+  "name": "이푸니타로 새버전",
+  "short_name": "이푸니타로",
+  "description": "이푸니와 함께하는 타로카드 여행 - 새로운 가격",
+  "start_url": "/?force-update=2025-0724",
   "display": "standalone",
   "background_color": "#fef3c7",
   "theme_color": "#f59e0b",
   "orientation": "portrait",
   "scope": "/",
-  "id": "ipuni-tarot-pricing-update-2025",
+  "id": "ipuni-tarot-new-pricing-0724",
   "lang": "ko",
   "icons": [
     {

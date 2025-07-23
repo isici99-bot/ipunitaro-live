@@ -1,5 +1,5 @@
 // 간단한 서비스 워커
-const CACHE_NAME = 'ipuni-tarot-pricing-update-2025';
+const CACHE_NAME = 'ipuni-tarot-new-pricing-0724-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

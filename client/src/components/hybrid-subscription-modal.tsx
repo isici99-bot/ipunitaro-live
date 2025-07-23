@@ -82,6 +82,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   };
   
   // 하이브리드 모델 - 3가지 구매 옵션
+  // 업데이트된 가격 - 2025.07.24
   const pricingOptions: Record<string, PricingOption[]> = {
     credit: [
       {

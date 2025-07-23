@@ -18,6 +18,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="이푸니타로">
+    
+    <!-- 캐시 버스팅 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
   </head>
   <body>
     <div id="root"></div>
@@ -49,9 +54,17 @@
         }
       }
       
-      // URL 파라미터로 캐시 클리어 체크
+      // 항상 캐시 클리어 실행 (가격 업데이트를 위해)
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('v') === '2025-pricing-update' || window.location.search.includes('clear-cache')) {
+      const shouldForceUpdate = urlParams.get('force-update') === '2025-0724' || 
+                               urlParams.get('v') === '2025-pricing-update' || 
+                               window.location.search.includes('clear-cache') ||
+                               !localStorage.getItem('pricing-updated-0724');
+      
+      if (shouldForceUpdate) {
+        // localStorage도 클리어
+        localStorage.clear();
+        localStorage.setItem('pricing-updated-0724', 'true');
         forceCacheUpdate();
       } else {
         // 일반 서비스 워커 등록
