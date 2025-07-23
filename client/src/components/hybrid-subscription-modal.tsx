@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
+import { useSubscription } from "@/hooks/useSubscription";
+import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -23,6 +26,54 @@ interface PricingOption {
 
 const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
   const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription' | 'premium'>('credit');
+  const { addCredits, activateSubscription } = useSubscription();
+  const { toast } = useToast();
+  const [, setLocation] = useLocation();
+  
+  // 결제 처리 함수
+  const handlePurchase = (option: PricingOption) => {
+    // 실제 Stripe 결제 페이지로 이동
+    const packageData = encodeURIComponent(JSON.stringify(option));
+    window.location.href = `/checkout?package=${packageData}`;
+  };
+  
+  // 테스트용 즉시 구매 처리 (개발/테스트 환경)
+  const handleTestPurchase = (option: PricingOption) => {
+    if (option.type === 'credit') {
+      // 크레딧 구매 처리
+      const creditAmount = parseInt(option.value.replace('크레딧', ''));
+      addCredits(creditAmount, {
+        type: 'credit',
+        name: option.name,
+        price: option.price,
+        expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString() // 1년 만료
+      });
+      
+      toast({
+        title: "구매 완료!",
+        description: `${option.name}이 추가되었습니다. (테스트)`,
+      });
+      
+    } else if (option.type === 'subscription') {
+      // 구독 활성화 처리
+      const days = option.period === '7일' ? 7 : option.period === '1개월' ? 30 : 365;
+      activateSubscription(days);
+      addCredits(0, {
+        type: 'subscription',
+        name: option.name,
+        price: option.price,
+        expiryDate: new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString()
+      });
+      
+      toast({
+        title: "구독 활성화!",
+        description: `${option.name} 구독이 시작되었습니다. (테스트)`,
+      });
+    }
+    
+    onClose();
+    setTimeout(() => window.location.reload(), 1000);
+  };
   
   // 하이브리드 모델 - 3가지 구매 옵션
   const pricingOptions: Record<string, PricingOption[]> = {
@@ -124,19 +175,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
     premium: '프리미엄'
   };
 
-  const handlePurchase = (option: PricingOption) => {
-    const purchaseInfo = {
-      id: option.id,
-      type: option.type,
-      name: option.name,
-      price: option.price,
-      period: option.period,
-      value: option.value,
-      features: option.features
-    };
-    onClose();
-    window.location.href = `/checkout?package=${encodeURIComponent(JSON.stringify(purchaseInfo))}`;
-  };
+
 
   return (
     <AnimatePresence>
@@ -209,7 +248,6 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                     className={`relative bg-gradient-to-br ${option.color} border-2 border-gray-200 rounded-xl p-6 cursor-pointer hover:shadow-lg transition-all`}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => handlePurchase(option)}
                   >
                     {option.popular && (
                       <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
@@ -243,11 +281,28 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                       <div className="text-sm text-purple-600 font-medium mb-4">
                         {option.value} {option.period && `• ${option.period}`}
                       </div>
-                      <ul className="text-xs text-gray-600 space-y-1 text-left">
+                      <ul className="text-xs text-gray-600 space-y-1 text-left mb-4">
                         {option.features.map((feature, idx) => (
                           <li key={idx}>• {feature}</li>
                         ))}
                       </ul>
+                      
+                      {/* 구매 버튼들 */}
+                      <div className="space-y-2">
+                        <Button
+                          onClick={() => handlePurchase(option)}
+                          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
+                        >
+                          실제 결제하기
+                        </Button>
+                        <Button
+                          onClick={() => handleTestPurchase(option)}
+                          variant="outline"
+                          className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 font-medium py-2 px-4 rounded-lg"
+                        >
+                          테스트 구매
+                        </Button>
+                      </div>
                     </div>
                   </motion.div>
                 ))}
