@@ -12,7 +12,7 @@ interface SubscriptionStatus {
 
 interface PurchaseRecord {
   id: string;
-  type: 'credit' | 'subscription' | 'premium';
+  type: 'credit' | 'subscription' | 'premium' | 'refund';
   name: string;
   price: number;
   purchaseDate: string;
@@ -177,6 +177,63 @@ export const useSubscription = () => {
     return 'free';
   };
 
+  // 부분환불 계산 함수
+  const calculatePartialRefund = (): { refundAmount: number; remainingDays: number; originalPrice: number } => {
+    if (!subscription.subscriptionExpiryDate || !subscription.isSubscribed) {
+      return { refundAmount: 0, remainingDays: 0, originalPrice: 0 };
+    }
+
+    const today = new Date();
+    const expiryDate = new Date(subscription.subscriptionExpiryDate);
+    const remainingDays = Math.max(0, Math.ceil((expiryDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
+    
+    // 구독 타입별 원래 가격 (구매 기록에서 찾기)
+    const subscriptionPurchase = subscription.purchaseHistory
+      .filter(purchase => purchase.type === 'subscription')
+      .sort((a, b) => new Date(b.purchaseDate).getTime() - new Date(a.purchaseDate).getTime())[0];
+    
+    const originalPrice = subscriptionPurchase?.price || 0;
+    
+    // 구독 기간별 총 일수 계산
+    let totalDays = 30; // 기본 월간
+    if (originalPrice <= 4900) totalDays = 7; // 주간
+    else if (originalPrice >= 99000) totalDays = 365; // 연간
+    else if (originalPrice >= 49000) totalDays = 180; // 6개월
+    else if (originalPrice >= 39900) totalDays = 90; // 3개월
+    
+    // 비례 환불 계산 (70% 환불 정책)
+    const refundRate = 0.7;
+    const refundAmount = Math.floor((originalPrice * remainingDays / totalDays) * refundRate);
+    
+    return { refundAmount, remainingDays, originalPrice };
+  };
+
+  // 구독 취소 및 환불 요청
+  const cancelSubscriptionWithRefund = () => {
+    const refundInfo = calculatePartialRefund();
+    
+    const updatedSubscription = {
+      ...subscription,
+      isSubscribed: false,
+      subscriptionType: 'free' as const,
+      subscriptionExpiryDate: undefined,
+      maxDailyReadings: 1,
+      credits: subscription.credits,
+      purchaseHistory: [...subscription.purchaseHistory, {
+        id: Date.now().toString(),
+        type: 'refund' as const,
+        name: '구독 취소 환불',
+        price: -refundInfo.refundAmount,
+        purchaseDate: new Date().toISOString()
+      }]
+    };
+    
+    setSubscription(updatedSubscription);
+    localStorage.setItem('subscription', JSON.stringify(updatedSubscription));
+    
+    return refundInfo;
+  };
+
   const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
 
   return {
@@ -189,7 +246,9 @@ export const useSubscription = () => {
     showUpgradeModal,
     setShowUpgradeModal,
     remainingReadings,
-    getCurrentTier
+    getCurrentTier,
+    calculatePartialRefund,
+    cancelSubscriptionWithRefund
   };
 };
 

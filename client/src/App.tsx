@@ -7,6 +7,7 @@ import TarotReading from "@/pages/tarot-reading";
 import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
 import Checkout from "@/pages/checkout";
+import SubscriptionPage from "@/pages/subscription-page";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/gallery" component={CardGallery} />
       <Route path="/daily-fortune" component={DailyFortune} />
       <Route path="/checkout" component={Checkout} />
+      <Route path="/subscription" component={SubscriptionPage} />
 
       <Route component={NotFound} />
     </Switch>

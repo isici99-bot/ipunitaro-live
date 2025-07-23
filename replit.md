@@ -570,6 +570,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced user experience with flexible pricing options for different usage patterns
   - Removed master consultation service as requested by user
   - All components now use hybrid pricing model instead of simple subscription tiers
+- July 23, 2025. **SUBSCRIPTION MANAGEMENT: Partial refund system implementation**
+  - Added comprehensive subscription cancellation and partial refund system
+  - Implemented calculatePartialRefund function with 70% refund policy for unused period
+  - Created SubscriptionManagement component with subscription info and cancellation UI
+  - Added SubscriptionPage (/subscription route) for subscription management
+  - Integrated refund calculation based on remaining days and original subscription price
+  - Added purchase history tracking including refund records
+  - Enhanced user experience with subscription status display and cancellation confirmation
+  - Automatic refund processing simulation with 3-5 day processing notification
 - July 23, 2025. **PAST/PRESENT/FUTURE/CONCLUSION SPREAD: Complete tarot methodology upgrade**
   - Changed from 지인전 배열법 (현재상황→내안상→원하는→결말) to professional Past/Present/Future/Conclusion format
   - Updated card position names throughout the app: 과거→현재→미래→결론

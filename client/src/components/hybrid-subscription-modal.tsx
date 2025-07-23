@@ -271,6 +271,20 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                 >
                   지금 시작하기
                 </motion.button>
+                
+                {/* 구독 관리 링크 */}
+                <div className="mt-6 pt-4 border-t border-amber-200">
+                  <p className="ghibli-text text-sm text-amber-600 mb-3">
+                    이미 구독 중이신가요?
+                  </p>
+                  <Button
+                    onClick={() => window.location.href = '/subscription'}
+                    variant="outline"
+                    className="ghibli-button text-sm px-6 py-2 border-amber-300 text-amber-700 hover:bg-amber-50"
+                  >
+                    구독 관리 및 환불
+                  </Button>
+                </div>
               </div>
             </div>
           </motion.div>
