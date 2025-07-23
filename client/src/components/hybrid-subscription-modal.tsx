@@ -108,10 +108,10 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         id: 'credit-9',
         type: 'credit',
         name: '9회 패키지',
-        price: 3500,
+        price: 3000,
         originalPrice: 4500,
         value: '9크레딧',
-        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '22% 할인'],
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '33% 할인'],
         color: 'from-purple-100 to-pink-100',
         bestValue: true
       }
