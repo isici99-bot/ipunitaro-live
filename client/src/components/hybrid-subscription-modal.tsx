@@ -33,7 +33,9 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   // 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
     // 실제 Stripe 결제 페이지로 이동
+    console.log('Option being sent to checkout:', option);
     const packageData = encodeURIComponent(JSON.stringify(option));
+    console.log('Encoded package data:', packageData);
     window.location.href = `/checkout?package=${packageData}`;
   };
   
