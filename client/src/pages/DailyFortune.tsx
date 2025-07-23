@@ -7,14 +7,14 @@ import { TarotCard } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import ImageModal from "@/components/image-modal";
 
-// 감성적이고 몰입감 있는 오늘의 운세 메시지 생성
+// 감성적이고 몰입감 있는 한 장 카드 리딩 메시지 생성
 function generateDailyFortuneMessage(card: TarotCard, position: 'upright' | 'reversed'): string {
   const openings = [
-    "오늘 하루를 위한 특별한 메시지가 도착했어요.",
-    "새로운 하루의 시작, 우주가 당신에게 보내는 신호입니다.",
-    "오늘 당신의 마음에 필요한 따뜻한 이야기예요.",
-    "하루를 밝혀줄 소중한 메시지를 받아보세요.",
-    "오늘의 에너지가 당신에게 속삭이는 말씀입니다."
+    "지금 당신에게 필요한 특별한 메시지가 도착했어요.",
+    "우주가 당신에게 보내는 따뜻한 신호입니다.",
+    "당신의 마음에 필요한 소중한 이야기예요.",
+    "마음을 밝혀줄 지혜로운 메시지를 받아보세요.",
+    "타로의 에너지가 당신에게 속삭이는 말씀입니다."
   ];
 
   const metaphors = [
@@ -26,17 +26,17 @@ function generateDailyFortuneMessage(card: TarotCard, position: 'upright' | 'rev
 
   const advice = [
     "마음을 열고 새로운 기회들을 받아들여보세요.",
-    "내면의 목소리에 귀 기울이며 하루를 보내시길 바라요.",
-    "작은 순간들 속에서도 특별한 의미를 찾아보세요.",
-    "긍정적인 에너지로 하루를 시작해보시는 건 어떨까요?",
-    "오늘 만나는 모든 순간들이 당신에게 선물이 될 거예요."
+    "내면의 목소리에 귀 기울이며 지혜를 찾아보세요.",
+    "작은 순간들 속에서도 특별한 의미를 발견해보세요.",
+    "긍정적인 에너지로 이 순간을 채워보시는 건 어떨까요?",
+    "지금 만나는 모든 순간들이 당신에게 선물이 될 거예요."
   ];
 
   const closings = [
-    "오늘 하루도 당신답게, 아름답게 빛나세요. ✨",
-    "당신의 하루가 따뜻한 미소로 가득하길 바라요. 🌸",
-    "작은 행복들이 당신을 찾아갈 특별한 하루가 될 것 같아요. 🌟",
-    "오늘도 당신만의 빛깔로 세상을 물들여보세요. 🎋"
+    "당신답게, 아름답게 빛나는 시간이 되길 바라요. ✨",
+    "따뜻한 미소로 가득한 순간들이 함께하길 바라요. 🌸",
+    "작은 행복들이 당신을 찾아갈 특별한 시간이 될 것 같아요. 🌟",
+    "당신만의 빛깔로 이 순간을 물들여보세요. 🎋"
   ];
 
   const opening = openings[Math.floor(Math.random() * openings.length)];
@@ -84,10 +84,10 @@ export function DailyFortune() {
           className="text-center mb-12"
         >
           <h1 className="ghibli-title text-5xl md:text-6xl mb-4 text-amber-900">
-            🌟 오늘의 운세 🌟
+            🌟 한 장 카드 리딩 🌟
           </h1>
           <p className="ghibli-text text-xl text-amber-700 mb-6">
-            하루를 시작하는 특별한 메시지를 받아보세요
+            마음에 필요한 특별한 메시지를 받아보세요
           </p>
         </motion.div>
 
@@ -122,7 +122,7 @@ export function DailyFortune() {
                 onClick={drawCard}
                 className="ghibli-button text-xl px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                ✨ 오늘의 카드 뽑기 ✨
+                ✨ 한 장 카드 뽑기 ✨
               </Button>
             </motion.div>
           </motion.div>

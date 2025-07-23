@@ -625,6 +625,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Production Ready**: Clean, optimized codebase ready for deployment
   - **File Structure**: Organized project structure with proper documentation and clean code
   - **Performance**: Optimized for production with minimal logging and efficient error handling
+- July 24, 2025. **SINGLE CARD READING FEATURE: Free unlimited access**
+  - **Feature Rename**: Changed "오늘의 운세" to "한 장 카드 리딩" for better user understanding
+  - **Unlimited Access**: Removed daily limitations and subscription checks for single card readings
+  - **Free Service**: Single card reading now available as completely free feature
+  - **UI Updates**: Updated all button texts and page titles to reflect new naming
+  - **Message Enhancement**: Improved interpretation messages to be more general rather than daily-specific
+  - **User Experience**: More flexible and accessible single card reading experience
 - July 20, 2025. **CODEBASE OPTIMIZATION: Lightweight app cleanup**
   - **File Cleanup**: Removed backup files, screenshots, and temporary image files
   - **Asset Optimization**: Reduced attached_assets from 60MB to 34MB by removing unused screenshots and images

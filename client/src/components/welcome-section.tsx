@@ -168,7 +168,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                 variant="outline"
                 className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
               >
-                🌙 오늘의 운세
+                🔮 한 장 카드 리딩
               </Button>
             </motion.div>
           </motion.div>
