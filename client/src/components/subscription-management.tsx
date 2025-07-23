@@ -5,7 +5,7 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
 
 const SubscriptionManagement: React.FC = () => {
-  const { subscription, calculatePartialRefund, cancelSubscriptionWithRefund } = useSubscription();
+  const { subscription, calculatePartialRefund, cancelSubscriptionWithRefund, activateSubscription, addCredits } = useSubscription();
   const { toast } = useToast();
   const [showCancelDialog, setShowCancelDialog] = useState(false);
   const [isProcessingRefund, setIsProcessingRefund] = useState(false);
@@ -42,7 +42,29 @@ const SubscriptionManagement: React.FC = () => {
     return (
       <div className="ghibli-card p-6 bg-white/90 backdrop-blur-sm text-center">
         <h3 className="ghibli-title text-xl text-amber-800 mb-4">구독 관리</h3>
-        <p className="ghibli-text text-amber-700">현재 활성화된 구독이 없습니다.</p>
+        <p className="ghibli-text text-amber-700 mb-4">현재 활성화된 구독이 없습니다.</p>
+        
+        {/* 테스트용 구독 활성화 버튼 */}
+        <Button
+          onClick={() => {
+            // 30일 구독 활성화 (테스트용)
+            activateSubscription(30);
+            addCredits(0, {
+              type: 'subscription',
+              name: '월간 구독 (테스트)',
+              price: 14900,
+              expiryDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
+            });
+            toast({
+              title: "테스트 구독 활성화",
+              description: "30일 구독이 활성화되었습니다. (테스트용)",
+            });
+            window.location.reload();
+          }}
+          className="ghibli-button px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white rounded-full"
+        >
+          테스트 구독 활성화 (30일)
+        </Button>
       </div>
     );
   }

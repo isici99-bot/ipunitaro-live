@@ -138,8 +138,8 @@ export const useSubscription = () => {
       isSubscribed: true,
       subscriptionType: 'subscribed' as const,
       subscriptionExpiryDate: expiryDate.toISOString(),
-      credits: subscription.credits, // 기존 크레딧 유지
-      purchaseHistory: subscription.purchaseHistory // 기존 구매 기록 유지
+      credits: subscription.credits || 0, // 기존 크레딧 유지
+      purchaseHistory: subscription.purchaseHistory || [] // 기존 구매 기록 유지
     };
     
     setSubscription(newSubscription);
@@ -164,7 +164,7 @@ export const useSubscription = () => {
     const updated = {
       ...subscription,
       credits: subscription.credits + amount,
-      purchaseHistory: [...subscription.purchaseHistory, purchase]
+      purchaseHistory: [...(subscription.purchaseHistory || []), purchase]
     };
     
     setSubscription(updated);
@@ -188,7 +188,7 @@ export const useSubscription = () => {
     const remainingDays = Math.max(0, Math.ceil((expiryDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)));
     
     // 구독 타입별 원래 가격 (구매 기록에서 찾기)
-    const subscriptionPurchase = subscription.purchaseHistory
+    const subscriptionPurchase = (subscription.purchaseHistory || [])
       .filter(purchase => purchase.type === 'subscription')
       .sort((a, b) => new Date(b.purchaseDate).getTime() - new Date(a.purchaseDate).getTime())[0];
     
@@ -219,7 +219,7 @@ export const useSubscription = () => {
       subscriptionExpiryDate: undefined,
       maxDailyReadings: 1,
       credits: subscription.credits,
-      purchaseHistory: [...subscription.purchaseHistory, {
+      purchaseHistory: [...(subscription.purchaseHistory || []), {
         id: Date.now().toString(),
         type: 'refund' as const,
         name: '구독 취소 환불',
