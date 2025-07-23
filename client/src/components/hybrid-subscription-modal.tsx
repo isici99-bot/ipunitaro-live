@@ -121,7 +121,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         id: 'weekly',
         type: 'subscription',
         name: '주간 무제한',
-        price: 5900,
+        price: 3900,
         period: '7일',
         value: '무제한',
         features: ['무제한 리딩', '갤러리 접근', '기본 해석'],
