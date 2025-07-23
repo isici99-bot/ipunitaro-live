@@ -34,8 +34,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { amount, tier, type = 'subscription' } = req.body;
       
-      // 금액 유효성 검사 - 최소 50원 이상
-      const validAmount = Math.max(Math.round(amount), 50);
+      // 금액 유효성 검사 - Stripe USD 최소 금액을 위해 최소 700원 이상
+      const validAmount = Math.max(Math.round(amount), 700);
       
       const paymentIntent = await stripe.paymentIntents.create({
         amount: validAmount,
