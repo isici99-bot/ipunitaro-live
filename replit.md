@@ -632,13 +632,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **UI Updates**: Updated all button texts and page titles to reflect new naming
   - **Message Enhancement**: Improved interpretation messages to be more general rather than daily-specific
   - **User Experience**: More flexible and accessible single card reading experience
-- July 24, 2025. **PAYMENT SYSTEM FIX: Stripe minimum amount compliance**
+- July 24, 2025. **PAYMENT SYSTEM FIX: Stripe minimum amount compliance and mobile optimization**
   - **Stripe Compliance**: Updated pricing to meet Stripe's 50 cents USD minimum requirement
-  - **Price Adjustments**: ₩500→₩900 (1회), ₩1,300→₩2,400 (3회), ₩3,000→₩6,900 (9회)
+  - **Mobile-friendly Pricing**: Adjusted to ₩900 (1회), ₩2,100 (3회), ₩5,900 (9회) for Korean mobile users
+  - **JSON Parsing Fix**: Resolved checkout page parsing errors with improved URL parameter handling
   - **Server Validation**: Added minimum amount validation (700원) to prevent Stripe errors
-  - **Error Handling**: Improved checkout error messages and payment flow reliability
+  - **Error Handling**: Fixed checkout flow with dual JSON parsing approach for URL parameters
   - **Credit Processing**: Enhanced credit and subscription package handling in checkout
-  - **Debug Cleanup**: Removed console logs to reduce system noise and improve performance
 - July 20, 2025. **CODEBASE OPTIMIZATION: Lightweight app cleanup**
   - **File Cleanup**: Removed backup files, screenshots, and temporary image files
   - **Asset Optimization**: Reduced attached_assets from 60MB to 34MB by removing unused screenshots and images

@@ -256,18 +256,20 @@ export default function Checkout() {
     const urlParams = new URLSearchParams(window.location.search);
     const packageParam = urlParams.get('package');
     
-    console.log('Raw packageParam:', packageParam);
-    
     if (packageParam) {
       try {
-        const decoded = decodeURIComponent(packageParam);
-        console.log('Decoded package data:', decoded);
-        const parsed = JSON.parse(decoded);
-        console.log('Parsed package info:', parsed);
+        // URL 파라미터가 이미 디코딩된 상태일 수 있으므로 직접 파싱 시도
+        let parsed;
+        try {
+          parsed = JSON.parse(packageParam);
+        } catch (firstError) {
+          // 디코딩이 필요한 경우
+          const decoded = decodeURIComponent(packageParam);
+          parsed = JSON.parse(decoded);
+        }
         setPackageInfo(parsed);
       } catch (error) {
         console.error('패키지 정보 파싱 오류:', error);
-        console.error('Raw param:', packageParam);
         setError('패키지 정보를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.');
         setTimeout(() => setLocation('/'), 3000);
       }

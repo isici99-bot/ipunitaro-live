@@ -33,9 +33,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   // 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
     // 실제 Stripe 결제 페이지로 이동
-    console.log('Option being sent to checkout:', option);
     const packageData = encodeURIComponent(JSON.stringify(option));
-    console.log('Encoded package data:', packageData);
     window.location.href = `/checkout?package=${packageData}`;
   };
   
@@ -100,10 +98,10 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         id: 'credit-3',
         type: 'credit',
         name: '3회 패키지',
-        price: 2400,
+        price: 2100,
         originalPrice: 2700,
         value: '3크레딧',
-        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '11% 할인'],
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '22% 할인'],
         color: 'from-blue-100 to-cyan-100',
         popular: true
       },
@@ -111,7 +109,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         id: 'credit-9',
         type: 'credit',
         name: '9회 패키지',
-        price: 6900,
+        price: 5900,
         originalPrice: 8100,
         value: '9크레딧',
         features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '33% 할인'],
