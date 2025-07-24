@@ -730,6 +730,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Tarot Reading Header**: Updated page header to match new branding
   - **Marketing Optimization**: Changed for promotional purposes and domain recognition
   - **Consistent Branding**: Unified branding across all major app sections
+- July 24, 2025. **PWA ICON UPDATE: New app icon with Ipuni tarot design**
+  - **New Icon Design**: Updated PWA app icon to new Ipuni tarot card design with dark cat and golden frame
+  - **Multiple Sizes**: Generated 192x192, 512x512, and 180x180 pixel versions for comprehensive device support
+  - **Manifest Update**: Updated manifest.json with new icon references and app identity
+  - **HTML Meta Tags**: Updated all favicon and touch icon references to use new design
+  - **Cache Invalidation**: Updated service worker cache name to force icon refresh on user devices
+  - **App Store Ready**: New icon meets all PWA installation requirements for Android and iOS
 
 ## User Preferences
 
