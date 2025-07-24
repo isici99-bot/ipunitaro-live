@@ -39,7 +39,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // 카카오페이 연동을 위해서는 정식 가맹점 승인이 필요합니다
       // 현재는 테스트 모드로 결제 UI만 시뮬레이션합니다
-      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY') {
+      // Secret Key가 있어도 가맹점 승인이 안되어 있으면 401 오류 발생
+      if (true) { // 강제 테스트 모드
         // 테스트 모드: 가짜 응답 반환
         const mockResponse = {
           tid: `TEST_TID_${Date.now()}`,
@@ -107,7 +108,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { pg_token, tid, partner_order_id, partner_user_id } = req.body;
 
       // 테스트 모드일 경우 가짜 승인 응답
-      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) {
+      if (true || !KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) { // 강제 테스트 모드
         const mockApproval = {
           tid: tid,
           partner_order_id: partner_order_id,
