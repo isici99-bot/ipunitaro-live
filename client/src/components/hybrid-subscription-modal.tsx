@@ -32,9 +32,9 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   
   // 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
-    // 실제 Stripe 결제 페이지로 이동
+    // 카카오페이 결제 페이지로 이동
     const packageData = encodeURIComponent(JSON.stringify(option));
-    window.location.href = `/checkout?package=${packageData}`;
+    window.location.href = `/kakaopay-checkout?package=${packageData}`;
   };
   
   // 테스트용 즉시 구매 처리 (개발/테스트 환경)
