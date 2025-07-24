@@ -2,7 +2,7 @@
   "name": "이푸니타로 - ipunitaro.com",
   "short_name": "이푸니타로",
   "description": "이푸니와 함께하는 타로카드 여행 - ipunitaro.com",
-  "start_url": "/?new-icon=2025-0724",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#fef3c7",
   "theme_color": "#f59e0b",
@@ -10,18 +10,31 @@
   "scope": "/",
   "id": "ipunitaro-com-2025-0724",
   "lang": "ko",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/ipuni-tarot-2025-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/ipuni-tarot-2025-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/ipuni-tarot-2025-512.png", 
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/ipuni-tarot-2025-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "/ipuni-tarot-2025-180.png",
