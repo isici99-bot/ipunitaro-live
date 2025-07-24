@@ -8,6 +8,7 @@ interface KakaoPayCheckoutProps {}
 const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   const [, setLocation] = useLocation();
   const [isLoading, setIsLoading] = useState(false);
+  const [processingStep, setProcessingStep] = useState<string>('');
   const { toast } = useToast();
 
   // URL에서 패키지 정보 파싱
@@ -65,7 +66,23 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
       const redirectUrl = isMobile ? data.next_redirect_mobile_url : data.next_redirect_pc_url;
       
-      // 카카오페이 결제 페이지로 리다이렉트
+      // 테스트 모드인지 확인 (URL이 상대경로로 시작하면 테스트 모드)
+      if (redirectUrl.startsWith('/')) {
+        // 테스트 모드: 단계별 진행 시뮬레이션
+        setProcessingStep('카카오페이 연결 중...');
+        setTimeout(() => {
+          setProcessingStep('결제 정보 확인 중...');
+          setTimeout(() => {
+            setProcessingStep('결제 승인 처리 중...');
+            setTimeout(() => {
+              window.location.href = redirectUrl;
+            }, 800);
+          }, 800);
+        }, 800);
+        return;
+      }
+      
+      // 실제 카카오페이 결제 페이지로 리다이렉트
       window.location.href = redirectUrl;
       
     } catch (error: any) {
@@ -151,7 +168,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
           {isLoading ? (
             <>
               <div className="animate-spin w-5 h-5 border-2 border-black border-t-transparent rounded-full"></div>
-              결제 준비 중...
+              {processingStep || '결제 준비 중...'}
             </>
           ) : (
             <>

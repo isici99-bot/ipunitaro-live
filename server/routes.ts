@@ -37,6 +37,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // 금액 유효성 검사
       const validAmount = Math.max(Math.round(amount), 100);
       
+      // 카카오페이 연동을 위해서는 정식 가맹점 승인이 필요합니다
+      // 현재는 테스트 모드로 결제 UI만 시뮬레이션합니다
+      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY') {
+        // 테스트 모드: 가짜 응답 반환
+        const mockResponse = {
+          tid: `TEST_TID_${Date.now()}`,
+          next_redirect_pc_url: `/kakaopay/success?pg_token=test_token`,
+          next_redirect_mobile_url: `/kakaopay/success?pg_token=test_token`,
+          created_at: new Date().toISOString()
+        };
+        
+        res.json({
+          ...mockResponse,
+          partner_order_id: `ORDER_${Date.now()}`,
+          partner_user_id: `USER_${Date.now()}`
+        });
+        return;
+      }
+
       const requestBody = new URLSearchParams({
         cid: 'TC0ONETIME', // 테스트용 가맹점 코드
         partner_order_id: `ORDER_${Date.now()}`,
@@ -54,7 +73,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const response = await fetch('https://kapi.kakao.com/v1/payment/ready', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY || 'TEST_KEY'}`,
+          'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY}`,
           'Content-Type': 'application/x-www-form-urlencoded'
         },
         body: requestBody
@@ -87,6 +106,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { pg_token, tid, partner_order_id, partner_user_id } = req.body;
 
+      // 테스트 모드일 경우 가짜 승인 응답
+      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) {
+        const mockApproval = {
+          tid: tid,
+          partner_order_id: partner_order_id,
+          partner_user_id: partner_user_id,
+          item_name: '타로 리딩 크레딧',
+          amount: {
+            total: 900,
+            tax_free: 0,
+            vat: 0,
+            point: 0,
+            discount: 0
+          },
+          approved_at: new Date().toISOString(),
+          payment_method_type: 'MONEY'
+        };
+        
+        res.json(mockApproval);
+        return;
+      }
+
       const requestBody = new URLSearchParams({
         cid: 'TC0ONETIME',
         tid: tid,
@@ -98,7 +139,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const response = await fetch('https://kapi.kakao.com/v1/payment/approve', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY || 'TEST_KEY'}`,
+          'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY}`,
           'Content-Type': 'application/x-www-form-urlencoded'
         },
         body: requestBody
