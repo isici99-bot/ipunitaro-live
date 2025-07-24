@@ -725,6 +725,11 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Korean Market Compliance**: Full coverage of major Korean payment preferences for maximum user adoption
   - **Consistent User Experience**: Unified pricing and credit system across all payment methods
   - **Mobile-first Design**: Optimized for Korean mobile payment behaviors and preferences
+- July 24, 2025. **BRANDING UPDATE: Changed to ipunitaro.com for marketing purposes**
+  - **Welcome Screen Branding**: Updated main title from "이푸니의 타로 월드" to "ipunitaro.com"
+  - **Tarot Reading Header**: Updated page header to match new branding
+  - **Marketing Optimization**: Changed for promotional purposes and domain recognition
+  - **Consistent Branding**: Unified branding across all major app sections
 
 ## User Preferences
 

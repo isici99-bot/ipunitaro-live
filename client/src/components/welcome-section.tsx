@@ -104,7 +104,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
-          ✨ 이푸니의 타로 월드 ✨
+          ✨ ipunitaro.com ✨
         </motion.h1>
         
 

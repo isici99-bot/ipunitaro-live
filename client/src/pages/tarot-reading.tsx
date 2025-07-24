@@ -181,7 +181,7 @@ export default function TarotReading() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            ✨ Ipuni's Tarot World ✨
+            ✨ ipunitaro.com ✨
           </motion.h1>
           
           <motion.p 
