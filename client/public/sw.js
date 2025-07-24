@@ -1,11 +1,11 @@
 // PWA 서비스 워커
-const CACHE_NAME = 'ipunitaro-bright-v1.0.1';
+const CACHE_NAME = 'ipunitaro-professional-v1.0.2';
 const urlsToCache = [
   '/',
   '/static/css/main.css',
   '/static/js/main.js',
-  '/ipuni-bright-192.png',
-  '/ipuni-bright-512.png',
+  '/icon-192.png',
+  '/icon-512.png',
   '/manifest.json'
 ];
 
@@ -58,8 +58,8 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('push', (event) => {
   const options = {
     body: event.data ? event.data.text() : '새로운 타로 메시지가 있습니다!',
-    icon: '/ipuni-bright-192.png',
-    badge: '/ipuni-bright-192.png'
+    icon: '/icon-192.png',
+    badge: '/icon-192.png'
   };
 
   event.waitUntil(
