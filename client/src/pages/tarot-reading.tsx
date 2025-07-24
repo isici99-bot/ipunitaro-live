@@ -190,7 +190,7 @@ export default function TarotReading() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            신비로운 고양이 타로의 세계에 오신 것을 환영합니다
+            이푸니타로
           </motion.p>
         </div>
       </header>
