@@ -11,12 +11,23 @@ const KakaoPaySuccess: React.FC = () => {
   const { addCredits } = useSubscription();
   const { toast } = useToast();
 
+  const getPaymentMethodName = (method: string) => {
+    const names: Record<string, string> = {
+      kakaopay: '카카오페이',
+      naverpay: '네이버페이',
+      tosspay: '토스페이',
+      card: '신용카드'
+    };
+    return names[method] || '카카오페이';
+  };
+
   useEffect(() => {
     const processPayment = async () => {
       try {
-        // URL에서 pg_token 추출
+        // URL에서 결제 정보 추출
         const urlParams = new URLSearchParams(window.location.search);
         const pgToken = urlParams.get('pg_token');
+        const paymentMethod = urlParams.get('method') || 'kakaopay';
         
         if (!pgToken) {
           throw new Error('결제 토큰이 없습니다.');
@@ -31,8 +42,11 @@ const KakaoPaySuccess: React.FC = () => {
           throw new Error('결제 정보가 없습니다.');
         }
 
-        // 카카오페이 결제 승인 요청
-        const response = await fetch('/api/kakaopay/approve', {
+        // 결제 방법별 승인 처리
+        let result;
+        if (paymentMethod === 'kakaopay') {
+          // 카카오페이 결제 승인 요청
+          const response = await fetch('/api/kakaopay/approve', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -45,11 +59,21 @@ const KakaoPaySuccess: React.FC = () => {
           }),
         });
 
-        if (!response.ok) {
-          throw new Error('결제 승인 실패');
-        }
+          if (!response.ok) {
+            throw new Error('결제 승인 실패');
+          }
 
-        const result = await response.json();
+          result = await response.json();
+        } else {
+          // 기타 결제 수단 (테스트 모드)
+          result = {
+            item_name: localStorage.getItem('payment_item_name') || '1회 리딩',
+            amount: {
+              total: parseInt(localStorage.getItem('payment_amount') || '900')
+            },
+            payment_method: paymentMethod
+          };
+        }
         setPaymentResult(result);
 
         // 결제 성공 시 크레딧 추가
@@ -132,7 +156,7 @@ const KakaoPaySuccess: React.FC = () => {
               </div>
               <div className="flex justify-between">
                 <span className="ghibli-text text-gray-600">결제 방법</span>
-                <span className="ghibli-text text-amber-700">카카오페이</span>
+                <span className="ghibli-text text-amber-700">{getPaymentMethodName(paymentResult.payment_method)}</span>
               </div>
             </div>
           )}

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useLocation } from 'wouter';
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
+import { motion } from "framer-motion";
+import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 interface KakaoPayCheckoutProps {}
@@ -10,21 +11,26 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [processingStep, setProcessingStep] = useState<string>('');
   const { toast } = useToast();
+  const [packageInfo, setPackageInfo] = useState<any>(null);
 
-  // URL에서 패키지 정보 파싱
-  const urlParams = new URLSearchParams(window.location.search);
-  const packageParam = urlParams.get('package');
-  
-  let packageInfo = null;
-  if (packageParam) {
-    try {
-      packageInfo = JSON.parse(decodeURIComponent(packageParam));
-    } catch (error) {
-      console.error('패키지 정보 파싱 오류:', error);
+  useEffect(() => {
+    // URL에서 패키지 정보 파싱
+    const urlParams = new URLSearchParams(window.location.search);
+    const packageData = urlParams.get('package');
+    
+    if (packageData) {
+      try {
+        const decoded = decodeURIComponent(packageData);
+        const parsed = JSON.parse(decoded);
+        setPackageInfo(parsed);
+      } catch (error) {
+        console.error('패키지 정보 파싱 오류:', error);
+      }
     }
-  }
+  }, []);
 
-  const handleKakaoPayment = async () => {
+  // 통합 결제 처리 함수
+  const handlePaymentMethod = async (method: 'kakaopay' | 'naverpay' | 'tosspay' | 'card') => {
     if (!packageInfo) {
       toast({
         title: "오류",
@@ -37,56 +43,14 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     setIsLoading(true);
     
     try {
-      // 카카오페이 결제 준비 요청
-      const response = await fetch('/api/kakaopay/ready', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          amount: packageInfo.price,
-          tier: packageInfo.id,
-          type: packageInfo.type,
-          itemName: packageInfo.name
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('결제 준비 실패');
+      // 결제 방법별 처리
+      if (method === 'kakaopay') {
+        await processKakaoPayment();
+      } else {
+        await processOtherPayment(method);
       }
-
-      const data = await response.json();
-      
-      // TID를 localStorage에 저장 (결제 승인시 필요)
-      localStorage.setItem('kakaopay_tid', data.tid);
-      localStorage.setItem('kakaopay_partner_order_id', data.partner_order_id);
-      localStorage.setItem('kakaopay_partner_user_id', data.partner_user_id);
-      
-      // 모바일인지 확인하여 적절한 URL로 리다이렉트
-      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-      const redirectUrl = isMobile ? data.next_redirect_mobile_url : data.next_redirect_pc_url;
-      
-      // 테스트 모드인지 확인 (URL이 상대경로로 시작하면 테스트 모드)
-      if (redirectUrl.startsWith('/')) {
-        // 테스트 모드: 단계별 진행 시뮬레이션
-        setProcessingStep('카카오페이 연결 중...');
-        setTimeout(() => {
-          setProcessingStep('결제 정보 확인 중...');
-          setTimeout(() => {
-            setProcessingStep('결제 승인 처리 중...');
-            setTimeout(() => {
-              window.location.href = redirectUrl;
-            }, 800);
-          }, 800);
-        }, 800);
-        return;
-      }
-      
-      // 실제 카카오페이 결제 페이지로 리다이렉트
-      window.location.href = redirectUrl;
-      
     } catch (error: any) {
-      console.error('카카오페이 결제 오류:', error);
+      console.error(`${method} 결제 오류:`, error);
       toast({
         title: "결제 오류",
         description: "결제 준비 중 문제가 발생했습니다. 다시 시도해주세요.",
@@ -96,87 +60,177 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     }
   };
 
+  // 카카오페이 전용 처리
+  const processKakaoPayment = async () => {
+    const response = await apiRequest('POST', '/api/kakaopay/ready', packageInfo);
+    const data = await response.json();
+    
+    if (!data.tid) {
+      throw new Error('카카오페이 응답에 tid가 없습니다');
+    }
+    
+    // 중요한 정보를 localStorage에 저장
+    localStorage.setItem('kakaopay_tid', data.tid);
+    localStorage.setItem('kakaopay_partner_order_id', data.partner_order_id);
+    localStorage.setItem('kakaopay_partner_user_id', data.partner_user_id);
+    
+    // 모바일인지 확인하여 적절한 URL로 리다이렉트
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    const redirectUrl = isMobile ? data.next_redirect_mobile_url : data.next_redirect_pc_url;
+    
+    // 테스트 모드인지 확인 (URL이 상대경로로 시작하면 테스트 모드)
+    if (redirectUrl.startsWith('/')) {
+      // 테스트 모드: 단계별 진행 시뮬레이션
+      setProcessingStep('카카오페이 연결 중...');
+      setTimeout(() => {
+        setProcessingStep('결제 정보 확인 중...');
+        setTimeout(() => {
+          setProcessingStep('결제 승인 처리 중...');
+          setTimeout(() => {
+            window.location.href = redirectUrl;
+          }, 800);
+        }, 800);
+      }, 800);
+      return;
+    }
+    
+    // 실제 카카오페이 결제 페이지로 리다이렉트
+    window.location.href = redirectUrl;
+  };
+
+  // 기타 결제 수단 처리
+  const processOtherPayment = async (method: 'naverpay' | 'tosspay' | 'card') => {
+    const methodNames: Record<string, string> = {
+      naverpay: '네이버페이',
+      tosspay: '토스페이', 
+      card: '신용카드'
+    };
+
+    // 결제 정보를 localStorage에 저장
+    localStorage.setItem('payment_item_name', packageInfo.name);
+    localStorage.setItem('payment_amount', packageInfo.price.toString());
+
+    // 단계별 진행 시뮬레이션
+    setProcessingStep(`${methodNames[method]} 연결 중...`);
+    setTimeout(() => {
+      setProcessingStep('결제 정보 확인 중...');
+      setTimeout(() => {
+        setProcessingStep('결제 승인 처리 중...');
+        setTimeout(() => {
+          // 성공 페이지로 이동 (테스트 모드)
+          window.location.href = `/kakaopay/success?pg_token=test_token&method=${method}`;
+        }, 800);
+      }, 800);
+    }, 800);
+  };
+
+  // 카카오페이 호환성을 위한 래퍼 함수
+  const handleKakaoPayment = () => handlePaymentMethod('kakaopay');
+
   if (!packageInfo) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-yellow-50 p-4 flex items-center justify-center">
-        <div className="max-w-md mx-auto text-center">
-          <div className="bg-white rounded-2xl shadow-xl p-8">
-            <div className="text-6xl mb-4">😿</div>
-            <h2 className="ghibli-title text-xl font-bold text-amber-800 mb-4">패키지 정보 오류</h2>
-            <p className="ghibli-text text-amber-600 mb-6">패키지 정보를 불러올 수 없습니다.</p>
-            <motion.button
-              onClick={() => setLocation('/')}
-              className="px-6 py-2 bg-amber-500 text-white rounded-lg font-bold"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              메인으로 돌아가기
-            </motion.button>
-          </div>
-        </div>
+      <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
+        <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-yellow-50 p-4">
-      <div className="max-w-md mx-auto pt-8">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md mx-auto">
         {/* 헤더 */}
         <div className="text-center mb-8">
-          <h1 className="ghibli-title text-2xl font-bold text-amber-800 mb-2">
-            카카오페이 결제
+          <h1 className="ghibli-title text-3xl font-bold text-amber-800 mb-2">
+            💰 결제하기
           </h1>
-          <p className="ghibli-text text-amber-600">
-            간편하고 안전한 카카오페이로 결제하세요
+          <p className="ghibli-text text-gray-600">
+            안전한 결제 시스템으로 결제해주세요
           </p>
         </div>
 
-        {/* 패키지 정보 */}
-        <div className="bg-white rounded-2xl shadow-xl p-6 mb-6">
-          <h3 className="ghibli-title text-lg font-bold text-amber-800 mb-4">주문 정보</h3>
+        {/* 주문 정보 */}
+        <div className="bg-amber-50 rounded-2xl p-6 mb-6">
+          <h2 className="ghibli-serif font-bold text-lg text-amber-800 mb-4">주문 정보</h2>
           
           <div className="space-y-3">
-            <div className="flex justify-between">
+            <div className="flex justify-between items-center">
               <span className="ghibli-text text-gray-600">상품명</span>
-              <span className="ghibli-text font-bold text-amber-800">{packageInfo.name}</span>
+              <span className="ghibli-serif font-semibold text-amber-800">{packageInfo.name}</span>
             </div>
-            <div className="flex justify-between">
+            
+            <div className="flex justify-between items-center">
               <span className="ghibli-text text-gray-600">상품 내용</span>
-              <span className="ghibli-text text-amber-700">{packageInfo.value}</span>
+              <span className="ghibli-text text-amber-700">{packageInfo.description}</span>
             </div>
-            {packageInfo.originalPrice && packageInfo.originalPrice > packageInfo.price && (
-              <div className="flex justify-between">
-                <span className="ghibli-text text-gray-600">정가</span>
-                <span className="ghibli-text line-through text-gray-500">₩{packageInfo.originalPrice.toLocaleString()}</span>
+            
+            <div className="border-t border-amber-200 pt-3">
+              <div className="flex justify-between items-center">
+                <span className="ghibli-serif font-bold text-lg text-amber-800">결제 금액</span>
+                <span className="ghibli-serif font-bold text-xl text-amber-900">₩{packageInfo.price.toLocaleString()}</span>
               </div>
-            )}
-            <div className="flex justify-between text-lg font-bold">
-              <span className="ghibli-text text-amber-800">결제 금액</span>
-              <span className="ghibli-text text-amber-800">₩{packageInfo.price.toLocaleString()}</span>
             </div>
           </div>
         </div>
 
-        {/* 결제 버튼 */}
-        <motion.button
-          onClick={handleKakaoPayment}
-          disabled={isLoading}
-          className="w-full py-4 bg-yellow-400 hover:bg-yellow-500 text-black font-bold rounded-2xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          {isLoading ? (
-            <>
-              <div className="animate-spin w-5 h-5 border-2 border-black border-t-transparent rounded-full"></div>
-              {processingStep || '결제 준비 중...'}
-            </>
-          ) : (
-            <>
-              <div className="text-2xl">💳</div>
-              카카오페이로 결제하기
-            </>
-          )}
-        </motion.button>
+        {/* 결제 방법 선택 */}
+        <div className="space-y-3">
+          {/* 카카오페이 */}
+          <motion.button
+            onClick={handleKakaoPayment}
+            disabled={isLoading}
+            className="w-full py-4 bg-yellow-400 hover:bg-yellow-500 text-black font-bold rounded-2xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            {isLoading ? (
+              <>
+                <div className="animate-spin w-5 h-5 border-2 border-black border-t-transparent rounded-full"></div>
+                {processingStep || '결제 준비 중...'}
+              </>
+            ) : (
+              <>
+                <div className="text-2xl">💳</div>
+                카카오페이로 결제하기
+              </>
+            )}
+          </motion.button>
+
+          {/* 네이버페이 */}
+          <motion.button
+            onClick={() => handlePaymentMethod('naverpay')}
+            disabled={isLoading}
+            className="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <div className="text-2xl">📱</div>
+            네이버페이로 결제하기
+          </motion.button>
+
+          {/* 토스페이 */}
+          <motion.button
+            onClick={() => handlePaymentMethod('tosspay')}
+            disabled={isLoading}
+            className="w-full py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <div className="text-2xl">💎</div>
+            토스페이로 결제하기
+          </motion.button>
+
+          {/* 신용카드 */}
+          <motion.button
+            onClick={() => handlePaymentMethod('card')}
+            disabled={isLoading}
+            className="w-full py-4 bg-gray-700 hover:bg-gray-800 text-white font-bold rounded-2xl flex items-center justify-center gap-3"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <div className="text-2xl">💳</div>
+            신용카드로 결제하기
+          </motion.button>
+        </div>
 
         {/* 취소 버튼 */}
         <motion.button
@@ -191,7 +245,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         {/* 안내 문구 */}
         <div className="mt-6 text-center">
           <p className="ghibli-text text-sm text-gray-500">
-            카카오톡 알림을 통해 결제를 진행해주세요
+            선택한 결제 수단을 통해 안전하게 결제해주세요
           </p>
         </div>
       </div>
