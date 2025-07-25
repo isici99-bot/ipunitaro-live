@@ -781,6 +781,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Current Status**: App fully functional in all 4 languages with seamless language switching and proper AI interpretation
   - **International Market Ready**: Complete infrastructure for Japanese and Chinese market expansion
 
+- July 26, 2025. **CARD TRANSLATION COMPLETION: Fixed missing card translations causing display errors**
+  - **Critical Bug Fix**: Resolved "카드의 의미를 찾을 수 없습니다" error in Japanese/Chinese language modes
+  - **Complete Card Coverage**: Added comprehensive translations for 70+ tarot cards across all 4 languages
+  - **Suits Completed**: Cups (14 cards), Pentacles (14 cards), Wands (14 cards), Swords (14 cards), Major Arcana (22 cards), Special Ipuni card
+  - **Translation Quality**: Each card includes name, meaning, and keywords in Korean, English, Japanese, and Chinese
+  - **User Experience**: ImageModal now displays proper card information in all supported languages
+  - **International Ready**: Complete tarot deck translations support global market expansion
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
