@@ -31,7 +31,10 @@ export function useLanguage() {
   };
 
   const changeLanguage = (newLang: Language) => {
+    console.log('언어 변경:', newLang);
     setLanguage(newLang);
+    // 페이지 새로고침으로 확실한 적용
+    setTimeout(() => window.location.reload(), 100);
   };
 
   return {
