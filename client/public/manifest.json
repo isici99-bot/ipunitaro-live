@@ -1,7 +1,7 @@
 {
-  "name": "이푸니타로 - ipunitaro.com",
-  "short_name": "이푸니타로",
-  "description": "이푸니와 함께하는 타로카드 여행 - ipunitaro.com",
+  "name": "Ipunitaro - Multi-Language Tarot",
+  "short_name": "Ipunitaro",
+  "description": "Mystical tarot reading app with Cat Ipuni - Korean, English, Japanese, Chinese support",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fef3c7",
@@ -10,6 +10,28 @@
   "scope": "/",
   "id": "ipunitaro-com-2025-0724",
   "lang": "ko",
+  "locales": {
+    "ko": {
+      "name": "이푸니타로 - ipunitaro.com",
+      "short_name": "이푸니타로",
+      "description": "이푸니와 함께하는 타로카드 여행"
+    },
+    "en": {
+      "name": "Ipunitaro - Tarot Reading",
+      "short_name": "Ipunitaro",
+      "description": "Mystical tarot journey with Cat Ipuni"
+    },
+    "ja": {
+      "name": "イプニタロット - タロット占い",
+      "short_name": "イプニタロット",
+      "description": "猫イプニとの神秘的なタロットの旅"
+    },
+    "zh": {
+      "name": "伊普尼塔罗 - 塔罗占卜",
+      "short_name": "伊普尼塔罗",
+      "description": "与猫咪伊普尼的神秘塔罗之旅"
+    }
+  },
   "prefer_related_applications": false,
   "icons": [
     {

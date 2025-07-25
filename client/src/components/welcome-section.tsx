@@ -5,6 +5,8 @@ import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
 import HybridSubscriptionModal from './hybrid-subscription-modal';
 import { useSubscription } from '../hooks/useSubscription';
+import { useLanguage } from '../hooks/useLanguage';
+import { LanguageSelector } from './language-selector';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 
 // 랜덤 카드 선택 함수
@@ -22,6 +24,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
   const { remainingReadings, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
+  const { t } = useLanguage();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -97,6 +100,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
 
   return (
     <div className="text-center py-16 px-4 relative z-10">
+      <LanguageSelector />
       <div className="max-w-4xl mx-auto">
         <motion.h1 
           className="ghibli-title text-3xl md:text-5xl lg:text-7xl font-bold mb-4 text-amber-700 glow-pulse"
@@ -104,7 +108,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
-          ✨ ipunitaro.com ✨
+          ✨ {t('appTitle')} ✨
         </motion.h1>
         
 
@@ -136,7 +140,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.9 }}
         >
-          4장의 카드가 전하는 지혜로운 메시지를 만나보세요 🌸
+          {t('welcomeSubtitle')} 🌸
         </motion.p>
 
         <motion.div
@@ -153,7 +157,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               onClick={onStartReading}
               className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
             >
-              <span className="relative z-10">🌟 마법의 여행 시작하기 🌟</span>
+              <span className="relative z-10">🌟 {t('startReading')} 🌟</span>
             </Button>
           </motion.div>
           
@@ -168,7 +172,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                 variant="outline"
                 className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
               >
-                🔮 한 장 카드 리딩
+                🔮 {t('singleCardReading')}
               </Button>
             </motion.div>
           </motion.div>
