@@ -11,12 +11,24 @@ const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 // 구독 상태별 시스템 프롬프트 (기간 구독 모델)
 const getSystemPrompt = (isSubscribed: boolean, language: string = 'ko') => {
-  // 언어별 기본 설정
+  // 언어별 강력한 설정
   const languageSettings = {
-    ko: { name: '한국어', instruction: '한국어로' },
-    en: { name: 'English', instruction: 'in English' },
-    ja: { name: '日本語', instruction: 'in Japanese' },
-    zh: { name: '中文', instruction: 'in Chinese' }
+    ko: { 
+      name: '한국어', 
+      instruction: 'ONLY in Korean language (한국어로만). Never use English, Japanese, or Chinese words.'
+    },
+    en: { 
+      name: 'English', 
+      instruction: 'EXCLUSIVELY in English language. Do not use Korean, Japanese, or Chinese. English only throughout entire response.'
+    },
+    ja: { 
+      name: '日本語', 
+      instruction: 'ONLY in Japanese language (日本語のみ). Never use Korean, English, or Chinese. 日本語だけ使用してください.'
+    },
+    zh: { 
+      name: '中文', 
+      instruction: 'ONLY in Chinese language (只用中文). Never use Korean, English, or Japanese. 只能使用中文.'
+    }
   };
   
   const lang = languageSettings[language as keyof typeof languageSettings] || languageSettings.ko;
@@ -30,7 +42,7 @@ Provide basic interpretation for free users ${lang.instruction}.
 2. Keep it short, around 200-300 characters
 3. Provide only basic advice and interpretation
 4. No use of asterisks (**)
-5. Respond ${lang.instruction} regardless of the input language
+5. IMPORTANT: Respond ${lang.instruction} regardless of the input language
 
 Structure: Simple card interpretation + Brief comprehensive message`;
   } else {
@@ -55,7 +67,7 @@ Structure: Simple card interpretation + Brief comprehensive message`;
    - Balance between inner growth and external changes
    - Warm and encouraging hopeful messages
 
-Provide interpretation ${lang.instruction} with emotional storytelling and professional analysis.`;
+CRITICAL: Provide interpretation ${lang.instruction} with emotional storytelling and professional analysis. Language consistency is mandatory.`;
   }
 };
 
@@ -96,10 +108,18 @@ export async function generateAITarotReading(
       }
     }
 
-    const userInput = `${contextInfo}카드 정보:
-${cardInfo}
+    // 언어별 사용자 프롬프트 생성
+    const getLocalizedPrompt = (lang: string) => {
+      const prompts = {
+        ko: `${contextInfo}카드 정보:\n${cardInfo}\n\n위 4장의 타로 카드를 바탕으로 자연스럽고 의미있는 타로 리딩을 한국어로 작성해주세요.`,
+        en: `${contextInfo}Card Information:\n${cardInfo}\n\nPlease write a natural and meaningful tarot reading in ENGLISH ONLY based on the 4 tarot cards above. Do not use Korean, Japanese, or Chinese. Use English exclusively.`,
+        ja: `${contextInfo}カード情報:\n${cardInfo}\n\n上記4枚のタロットカードに基づいて、自然で意味のあるタロットリーディングを日本語のみで書いてください。韓国語、英語、中国語は使わず、日本語のみを使用してください。`,
+        zh: `${contextInfo}卡片信息:\n${cardInfo}\n\n请基于以上4张塔罗牌，用中文写一个自然而有意义的塔罗占卜解读。请只使用中文，不要使用韩语、英语或日语。`
+      };
+      return prompts[lang as keyof typeof prompts] || prompts.ko;
+    };
 
-위 4장의 타로 카드를 바탕으로 자연스럽고 의미있는 타로 리딩을 작성해주세요.`;
+    const userInput = getLocalizedPrompt(language);
 
     const systemPrompt = getSystemPrompt(isSubscribed, language);
     
@@ -113,25 +133,70 @@ ${cardInfo}
       max_tokens: 1000
     });
 
-    return response.choices[0].message.content || "타로 해석을 생성할 수 없습니다.";
+    // 언어별 폴백 메시지
+    const fallbackMessages = {
+      ko: "타로 해석을 생성할 수 없습니다.",
+      en: "Unable to generate tarot interpretation.",
+      ja: "タロット解釈を生成できません。",
+      zh: "无法生成塔罗牌解读。"
+    };
+
+    return response.choices[0].message.content || fallbackMessages[language as keyof typeof fallbackMessages] || fallbackMessages.ko;
   } catch (error) {
     // OpenAI 할당량 초과 또는 오류 발생 시 기본 해석 시스템으로 폴백
-    return generateFallbackReading(cards);
+    return generateFallbackReading(cards, userQuestion, situation, language);
   }
 }
 
 // 모든 사용자를 위한 풍부한 타로 해석 시스템 (전문 서적 기준)
-function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, situation?: string): string {
-  const positions = ['과거', '현재', '미래', '결론'];
-  
-  // 감성적 서론 - 랜덤 선택으로 다양성 제공
-  const openings = [
-    "신비로운 카드들이 당신의 현재와 미래를 보여주고 있습니다.",
-    "타로의 지혜가 마치 나침반처럼 당신의 길을 안내하고 있어요.", 
-    "카드 속에서 당신만의 특별한 이야기가 펼쳐지고 있습니다.",
-    "운명의 실이 어떻게 엮여있는지 함께 살펴보겠습니다.",
-    "마법 같은 순간, 카드들이 속삭이는 메시지를 들어보세요."
-  ];
+function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, situation?: string, language: string = 'ko'): string {
+  // 언어별 설정
+  const langConfig = {
+    ko: {
+      positions: ['과거', '현재', '미래', '결론'],
+      openings: [
+        "신비로운 카드들이 당신의 현재와 미래를 보여주고 있습니다.",
+        "타로의 지혜가 마치 나침반처럼 당신의 길을 안내하고 있어요.", 
+        "카드 속에서 당신만의 특별한 이야기가 펼쳐지고 있습니다.",
+        "운명의 실이 어떻게 엮여있는지 함께 살펴보겠습니다.",
+        "마법 같은 순간, 카드들이 속삭이는 메시지를 들어보세요."
+      ]
+    },
+    en: {
+      positions: ['Past', 'Present', 'Future', 'Conclusion'],
+      openings: [
+        "The mystical cards are revealing your present and future.",
+        "The wisdom of tarot guides your path like a compass.",
+        "Your unique story unfolds within these cards.",
+        "Let's explore how the threads of destiny are woven together.",
+        "Listen to the magical whispers of the cards' messages."
+      ]
+    },
+    ja: {
+      positions: ['過去', '現在', '未来', '結論'],
+      openings: [
+        "神秘的なカードがあなたの現在と未来を示しています。",
+        "タロットの知恵がコンパスのようにあなたの道を導いています。",
+        "カードの中であなただけの特別な物語が展開されています。",
+        "運命の糸がどのように織り込まれているかを一緒に見てみましょう。",
+        "魔法のような瞬間、カードがささやくメッセージを聞いてください。"
+      ]
+    },
+    zh: {
+      positions: ['过去', '现在', '未来', '结论'],
+      openings: [
+        "神秘的卡片正在展示您的现在和未来。",
+        "塔罗的智慧像指南针一样指引着您的道路。",
+        "您独特的故事在这些卡片中展开。",
+        "让我们一起探索命运之线是如何编织在一起的。",
+        "在这魔法般的时刻，聆听卡片传递的信息。"
+      ]
+    }
+  };
+
+  const config = langConfig[language as keyof typeof langConfig] || langConfig.ko;
+  const positions = config.positions;
+  const openings = config.openings;
   
   let interpretation = openings[Math.floor(Math.random() * openings.length)] + "\n\n";
   
