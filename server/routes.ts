@@ -13,7 +13,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Generate enhanced AI tarot interpretation
   app.post("/api/tarot/ai-interpretation", async (req, res) => {
     try {
-      const { cards, userQuestion, situation, isSubscribed = false } = req.body;
+      const { cards, userQuestion, situation, isSubscribed = false, language = 'ko' } = req.body;
       
       if (!cards || !Array.isArray(cards) || cards.length < 3) {
         return res.status(400).json({ 
@@ -21,7 +21,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const aiInterpretation = await generateAITarotReading(cards, userQuestion, situation, isSubscribed);
+      const aiInterpretation = await generateAITarotReading(cards, userQuestion, situation, isSubscribed, language);
       res.json({ interpretation: aiInterpretation });
     } catch (error) {
       // AI 타로 해석 생성 오류 - 기본 해석 사용

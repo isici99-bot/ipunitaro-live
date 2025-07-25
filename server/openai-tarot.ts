@@ -10,22 +10,32 @@ import {
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 // 구독 상태별 시스템 프롬프트 (기간 구독 모델)
-const getSystemPrompt = (isSubscribed: boolean) => {
+const getSystemPrompt = (isSubscribed: boolean, language: string = 'ko') => {
+  // 언어별 기본 설정
+  const languageSettings = {
+    ko: { name: '한국어', instruction: '한국어로' },
+    en: { name: 'English', instruction: 'in English' },
+    ja: { name: '日本語', instruction: 'in Japanese' },
+    zh: { name: '中文', instruction: 'in Chinese' }
+  };
+  
+  const lang = languageSettings[language as keyof typeof languageSettings] || languageSettings.ko;
   if (!isSubscribed) {
     // 무료 사용자
-    return `당신은 타로 카드의 기본적인 의미를 간단명료하게 설명하는 타로 전문가입니다.
-무료 사용자를 위한 기본 해석을 제공하세요.
+    return `You are a tarot expert who provides basic tarot card interpretations clearly and concisely.
+Provide basic interpretation for free users ${lang.instruction}.
 
-== 기본 해석 원칙 ==
-1. 각 카드의 핵심 의미만 간단히 설명
-2. 200-300자 정도의 짧은 분량
-3. 기본적인 조언과 해석만 제공
-4. 별표(**) 사용 금지
+== Basic Interpretation Principles ==
+1. Simply explain the core meaning of each card
+2. Keep it short, around 200-300 characters
+3. Provide only basic advice and interpretation
+4. No use of asterisks (**)
+5. Respond ${lang.instruction} regardless of the input language
 
-구조: 카드별 간단 해석 + 짧은 종합 메시지`;
+Structure: Simple card interpretation + Brief comprehensive message`;
   } else {
     // 구독 사용자 - VIP급 전문 해석
-      return `당신은 10년 경력의 전문 타로 마스터입니다. 전문 타로 서적의 과거/현재/미래/결론 배열법과 고급 해석 기법을 따라 깊이 있는 해석을 제공하세요.
+      return `You are a professional tarot master with 10 years of experience. Follow the past/present/future/conclusion spread method from professional tarot books and advanced interpretation techniques to provide deep insights ${lang.instruction}.
 
 == 과거/현재/미래/결론 배열법 전문 해석 원칙 ==
 1. **4장 카드 스프레드 체계**: 1.과거 → 2.현재 → 3.미래 → 4.결론
@@ -81,7 +91,8 @@ export async function generateAITarotReading(
   cards: SelectedCard[], 
   userQuestion?: string,
   situation?: string,
-  isSubscribed: boolean = false
+  isSubscribed: boolean = false,
+  language: string = 'ko'
 ): Promise<string> {
   try {
     // 카드 수에 따른 포지션 설정 (전문 타로 서적 기준)
@@ -118,7 +129,7 @@ ${cardInfo}
 
 위 4장의 타로 카드를 바탕으로 자연스럽고 의미있는 타로 리딩을 작성해주세요.`;
 
-    const systemPrompt = getSystemPrompt(isSubscribed);
+    const systemPrompt = getSystemPrompt(isSubscribed, language);
     
     const response = await openai.chat.completions.create({
       model: "gpt-4o",

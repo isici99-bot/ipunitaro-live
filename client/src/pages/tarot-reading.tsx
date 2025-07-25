@@ -27,7 +27,7 @@ export default function TarotReading() {
 
   const { toast } = useToast();
   const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const startReading = () => {
     if (!canUseService()) {
@@ -85,7 +85,8 @@ export default function TarotReading() {
           cards, 
           situation: situation || 'general',
           userQuestion: question,
-          isSubscribed: subscriptionStatus
+          isSubscribed: subscriptionStatus,
+          language: language
         }),
       });
       if (!response.ok) {
