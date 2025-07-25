@@ -4,6 +4,7 @@ import { COMPLETE_TAROT_DECK } from '@/lib/tarot-cards';
 import { TarotCard } from '@shared/schema';
 import ImageModal from '@/components/image-modal';
 import { useLanguage } from '@/hooks/useLanguage';
+import { getCardTranslation } from '@shared/tarot-translations';
 
 interface GallerySection {
   title: string;
@@ -162,10 +163,10 @@ export function CardGallery() {
                         
                         <div className="text-center">
                           <h3 className="ghibli-text font-medium text-amber-900 text-sm mb-1">
-                            {language === 'ko' ? card.nameKo : card.name}
+                            {getCardTranslation(card.name, language).name}
                           </h3>
                           <p className="ghibli-text text-xs text-amber-600 leading-tight">
-                            {language === 'ko' ? card.keywords.slice(0, 2).join(', ') : card.uprightMeaning}
+                            {getCardTranslation(card.name, language).keywords.slice(0, 2).join(' • ')}
                           </p>
                         </div>
                       </div>
