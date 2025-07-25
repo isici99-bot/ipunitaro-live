@@ -206,28 +206,36 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
     const position = positions[i];
     
     interpretation += `${position}\n`;
-    interpretation += `${card.nameKo}\n`;
+    interpretation += `${language === 'ko' ? card.nameKo : card.name}\n`;
     
     switch (i) {
       case 0: // 과거
-        interpretation += getPoeticalDescription(card, '과거') + "\n\n";
+        interpretation += getPoeticalDescription(card, positions[0], language) + "\n\n";
         break;
       case 1: // 현재
-        interpretation += getPoeticalDescription(card, '현재') + "\n\n";
+        interpretation += getPoeticalDescription(card, positions[1], language) + "\n\n";
         break;
       case 2: // 미래
-        interpretation += getPoeticalDescription(card, '미래') + "\n\n";
+        interpretation += getPoeticalDescription(card, positions[2], language) + "\n\n";
         break;
       case 3: // 결론
-        interpretation += getPoeticalDescription(card, '결론') + "\n\n";
+        interpretation += getPoeticalDescription(card, positions[3], language) + "\n\n";
         break;
     }
   }
   
-  interpretation += "종합 해석\n\n";
+  // 언어별 종합 해석 헤더
+  const comprehensiveHeaders = {
+    ko: "종합 해석",
+    en: "Comprehensive Interpretation", 
+    ja: "総合解釈",
+    zh: "综合解读"
+  };
+  
+  interpretation += comprehensiveHeaders[language as keyof typeof comprehensiveHeaders] + "\n\n";
   
   // 전문 타로 서적 기준의 구체적이고 상황별 종합 해석
-  interpretation += generateComprehensiveInterpretation(cards, userQuestion, situation);
+  interpretation += generateComprehensiveInterpretation(cards, userQuestion, situation, language);
   
 
   
@@ -235,31 +243,100 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
 }
 
 // 각 카드와 위치에 따른 감성적이고 비유적인 설명 생성
-function getPoeticalDescription(card: SelectedCard, position: string): string {
-  const metaphors: Record<string, string[]> = {
-    '과거': [
-      `당신의 뿌리 깊은 경험들이 지금의 ${card.uprightMeaning} 에너지를 만들어냈어요.`,
-      `과거로부터 흘러온 ${card.uprightMeaning}의 흔적이 현재 상황의 열쇠를 쥐고 있습니다.`,
-      `지나온 시간들 속에서 ${card.uprightMeaning}이라는 소중한 씨앗이 심어져 있었네요.`
-    ],
-    '현재': [
-      `지금 당신의 삶은 ${card.uprightMeaning}의 물결 속에 있어요.`,
-      `이 순간 당신 주변을 감싸는 ${card.uprightMeaning}의 기운이 새로운 가능성을 열고 있습니다.`,
-      `현재 당신의 마음과 상황이 ${card.uprightMeaning}의 에너지로 채워져 있어요.`
-    ],
-    '미래': [
-      `앞으로 ${card.uprightMeaning}이 가져다줄 변화의 바람이 불어올 거예요.`,
-      `미래에는 ${card.uprightMeaning}라는 아름다운 선물이 당신을 기다리고 있습니다.`,
-      `머지않아 ${card.uprightMeaning}의 빛이 당신의 길을 환하게 비출 것입니다.`
-    ],
-    '결론': [
-      `최종적으로 ${card.uprightMeaning}이라는 완성된 형태로 모든 것이 결실을 맺게 될 거예요.`,
-      `이 모든 여정의 끝에서 ${card.uprightMeaning}의 깊은 의미를 온전히 체험하게 될 것입니다.`,
-      `결국 당신은 ${card.uprightMeaning}이라는 소중한 깨달음과 성취를 얻게 될 거예요.`
-    ]
+function getPoeticalDescription(card: SelectedCard, position: string, language: string = 'ko'): string {
+  const metaphors = {
+    ko: {
+      '과거': [
+        `당신의 뿌리 깊은 경험들이 지금의 ${card.uprightMeaning} 에너지를 만들어냈어요.`,
+        `과거로부터 흘러온 ${card.uprightMeaning}의 흔적이 현재 상황의 열쇠를 쥐고 있습니다.`,
+        `지나온 시간들 속에서 ${card.uprightMeaning}이라는 소중한 씨앗이 심어져 있었네요.`
+      ],
+      '현재': [
+        `지금 당신의 삶은 ${card.uprightMeaning}의 물결 속에 있어요.`,
+        `이 순간 당신 주변을 감싸는 ${card.uprightMeaning}의 기운이 새로운 가능성을 열고 있습니다.`,
+        `현재 당신의 마음과 상황이 ${card.uprightMeaning}의 에너지로 채워져 있어요.`
+      ],
+      '미래': [
+        `앞으로 ${card.uprightMeaning}이 가져다줄 변화의 바람이 불어올 거예요.`,
+        `미래에는 ${card.uprightMeaning}라는 아름다운 선물이 당신을 기다리고 있습니다.`,
+        `머지않아 ${card.uprightMeaning}의 빛이 당신의 길을 환하게 비출 것입니다.`
+      ],
+      '결론': [
+        `최종적으로 ${card.uprightMeaning}이라는 완성된 형태로 모든 것이 결실을 맺게 될 거예요.`,
+        `이 모든 여정의 끝에서 ${card.uprightMeaning}의 깊은 의미를 온전히 체험하게 될 것입니다.`,
+        `결국 당신은 ${card.uprightMeaning}이라는 소중한 깨달음과 성취를 얻게 될 거예요.`
+      ]
+    },
+    en: {
+      'Past': [
+        `Your deep-rooted experiences have created the energy of ${card.uprightMeaning} that you see now.`,
+        `The traces of ${card.uprightMeaning} flowing from the past hold the key to your current situation.`,
+        `A precious seed of ${card.uprightMeaning} was planted in the times that have passed.`
+      ],
+      'Present': [
+        `Right now, your life is in the waves of ${card.uprightMeaning}.`,
+        `At this moment, the energy of ${card.uprightMeaning} surrounding you is opening new possibilities.`,
+        `Your current heart and situation are filled with the energy of ${card.uprightMeaning}.`
+      ],
+      'Future': [
+        `The winds of change that ${card.uprightMeaning} will bring are about to blow.`,
+        `In the future, the beautiful gift of ${card.uprightMeaning} awaits you.`,
+        `Soon, the light of ${card.uprightMeaning} will brightly illuminate your path.`
+      ],
+      'Conclusion': [
+        `Finally, everything will bear fruit in the completed form of ${card.uprightMeaning}.`,
+        `At the end of this entire journey, you will fully experience the deep meaning of ${card.uprightMeaning}.`,
+        `Eventually, you will gain the precious realization and achievement of ${card.uprightMeaning}.`
+      ]
+    },
+    ja: {
+      '過去': [
+        `あなたの根深い経験が今の${card.uprightMeaning}のエネルギーを作り出しました。`,
+        `過去から流れてきた${card.uprightMeaning}の痕跡が現在の状況の鍵を握っています。`,
+        `過ぎ去った時間の中で${card.uprightMeaning}という大切な種が植えられていました。`
+      ],
+      '現在': [
+        `今、あなたの人生は${card.uprightMeaning}の波の中にあります。`,
+        `この瞬間、あなたを包む${card.uprightMeaning}の気が新しい可能性を開いています。`,
+        `現在、あなたの心と状況が${card.uprightMeaning}のエネルギーで満たされています。`
+      ],
+      '未来': [
+        `これから${card.uprightMeaning}がもたらす変化の風が吹いてくるでしょう。`,
+        `未来には${card.uprightMeaning}という美しい贈り物があなたを待っています。`,
+        `間もなく${card.uprightMeaning}の光があなたの道を明るく照らすでしょう。`
+      ],
+      '結論': [
+        `最終的に${card.uprightMeaning}という完成された形ですべてが実を結ぶでしょう。`,
+        `この全ての旅路の終わりで${card.uprightMeaning}の深い意味を完全に体験するでしょう。`,
+        `結局、あなたは${card.uprightMeaning}という貴重な悟りと成就を得るでしょう。`
+      ]
+    },
+    zh: {
+      '过去': [
+        `您根深蒂固的经历创造了现在看到的${card.uprightMeaning}能量。`,
+        `从过去流淌而来的${card.uprightMeaning}痕迹掌握着当前状况的钥匙。`,
+        `在逝去的时光中种下了${card.uprightMeaning}这颗珍贵的种子。`
+      ],
+      '现在': [
+        `现在，您的生活正处在${card.uprightMeaning}的波浪中。`,
+        `此刻，围绕您的${card.uprightMeaning}气息正在开启新的可能性。`,
+        `现在您的心境和状况都充满了${card.uprightMeaning}的能量。`
+      ],
+      '未来': [
+        `${card.uprightMeaning}将要带来的变化之风即将吹起。`,
+        `未来，${card.uprightMeaning}这份美丽的礼物在等待着您。`,
+        `不久，${card.uprightMeaning}的光芒将明亮地照亮您的道路。`
+      ],
+      '结论': [
+        `最终，一切都将以${card.uprightMeaning}的完整形式结出果实。`,
+        `在这整个旅程的终点，您将完全体验到${card.uprightMeaning}的深刻意义。`,
+        `最终，您将获得${card.uprightMeaning}这珍贵的领悟和成就。`
+      ]
+    }
   };
   
-  const descriptions = metaphors[position] || metaphors['현재'];
+  const langMetaphors = metaphors[language as keyof typeof metaphors] || metaphors.ko;
+  const descriptions = langMetaphors[position as keyof typeof langMetaphors] || langMetaphors['현재'] || langMetaphors['Present'];
   return descriptions[Math.floor(Math.random() * descriptions.length)];
 }
 
@@ -297,18 +374,18 @@ function generateStorytellingInterpretation(cards: SelectedCard[]): string {
 }
 
 // 전문 타로 서적 기준 - 구체적이고 상황별 맞춤 종합해석 생성
-function generateComprehensiveInterpretation(cards: SelectedCard[], userQuestion?: string, situation?: string): string {
+function generateComprehensiveInterpretation(cards: SelectedCard[], userQuestion?: string, situation?: string, language: string = 'ko'): string {
   // 상황별 구체적인 해석 틀
-  const situationAnalysis = getSituationSpecificAnalysis(situation, cards);
-  const cardInteraction = getCardInteractionAnalysis(cards);
-  const practicalAdvice = getPracticalAdvice(cards, situation);
-  const timing = getTimingAnalysis(cards);
+  const situationAnalysis = getSituationSpecificAnalysis(situation, cards, language);
+  const cardInteraction = getCardInteractionAnalysis(cards, language);
+  const practicalAdvice = getPracticalAdvice(cards, situation, language);
+  const timing = getTimingAnalysis(cards, language);
   
   return `${situationAnalysis}\n\n${cardInteraction}\n\n${practicalAdvice}\n\n${timing}`;
 }
 
 // 상황별 맞춤 분석 (전문 서적 스타일)
-function getSituationSpecificAnalysis(situation: string | undefined, cards: SelectedCard[]): string {
+function getSituationSpecificAnalysis(situation: string | undefined, cards: SelectedCard[], language: string = 'ko'): string {
   const pastCard = cards[0];
   const presentCard = cards[1];  
   const futureCard = cards[2];
@@ -327,16 +404,26 @@ function getSituationSpecificAnalysis(situation: string | undefined, cards: Sele
   }
   
   // 기본 종합 분석
+  if (language === 'en') {
+    return `Looking at the overall situation, past experiences of ${pastCard.uprightMeaning} have created the current ${presentCard.uprightMeaning} situation. In the future, ${futureCard.uprightMeaning} energy will work to bring positive changes, and ultimately you will reach the completion of ${conclusionCard.uprightMeaning}.`;
+  }
   return `전체적인 상황을 보면 과거의 ${pastCard.uprightMeaning} 경험이 현재 ${presentCard.uprightMeaning} 상황을 만들어냈습니다. 앞으로는 ${futureCard.uprightMeaning} 에너지가 작용하여 긍정적인 변화를 가져올 것이며, 최종적으로 ${conclusionCard.uprightMeaning}의 완성에 도달하게 될 것입니다.`;
 }
 
 // 카드 간 상호작용 분석 (전문 서적의 "내은내로 Tip" 적용)
-function getCardInteractionAnalysis(cards: SelectedCard[]): string {
+function getCardInteractionAnalysis(cards: SelectedCard[], language: string = 'ko'): string {
+  if (language === 'en') {
+    const analyses = [
+      `Looking at the combination of Major and Minor Arcana among the 4 cards, daily practice is important even in the flow of big changes. The connection between present and future cards shows a natural energy flow.`,
+      `Examining the elemental combination of past and present cards, the balance between emotion and reason, or material and spiritual, is the key to this situation. The overall card arrangement depicts a journey of growth and completion.`,
+      `The numerological connections between the cards show that the energy pattern created by these four cards represents a flow of rise and expansion. The combination of future and conclusion cards suggests positive results will appear sooner than expected.`
+    ];
+    return analyses[Math.floor(Math.random() * analyses.length)];
+  }
+  
   const analyses = [
     `4장의 카드 중 메이저 아르카나와 마이너 아르카나의 조합을 보면, 큰 변화의 흐름 속에서도 일상적인 실천이 중요함을 알 수 있습니다. 특히 현재와 미래 카드의 연결은 자연스러운 에너지 흐름을 보여줍니다.`,
-    
     `과거와 현재 카드의 원소적 조합을 살펴보면, 감정과 이성, 혹은 물질과 정신의 균형이 이 상황의 핵심 열쇠임을 알 수 있어요. 전체적인 카드 배열은 성장과 완성의 여정을 그려냅니다.`,
-    
     `카드들 간의 수비학적 연관성을 보면, 이 네 장이 만들어내는 에너지 패턴이 상승과 확장의 흐름을 나타냅니다. 특히 미래와 결론 자리의 카드 조합은 예상보다 빠른 시일 내에 긍정적 결과가 나타날 것을 시사합니다.`
   ];
   
@@ -344,15 +431,22 @@ function getCardInteractionAnalysis(cards: SelectedCard[]): string {
 }
 
 // 실용적 조언 (구체적 행동 지침)
-function getPracticalAdvice(cards: SelectedCard[], situation?: string): string {
+function getPracticalAdvice(cards: SelectedCard[], situation?: string, language: string = 'ko'): string {
   const presentCard = cards[1];
   const futureCard = cards[2];
   
+  if (language === 'en') {
+    const advices = [
+      `Practically, make good use of the current ${presentCard.uprightMeaning} energy while preparing for ${futureCard.uprightMeaning} in advance. Especially in relationships, communicate with sincerity and consideration, and make important decisions after sufficient deliberation.`,
+      `Start with what you can execute immediately, but don't rush for results. In the current situation, patience and persistence are the most important virtues, and you need to listen to advice from people around you.`,
+      `This is a time when objective and logical approaches will bring better results than emotional judgments. When new opportunities arise, carefully review them, and look for improvements in existing relationships or situations.`
+    ];
+    return advices[Math.floor(Math.random() * advices.length)];
+  }
+  
   const advices = [
     `실질적으로는 현재 ${presentCard.uprightMeaning}의 에너지를 잘 활용하되, ${futureCard.uprightMeaning}을 위한 준비를 미리 해두는 것이 좋겠습니다. 특히 대인관계에서는 진솔함과 배려를 바탕으로 소통하시고, 중요한 결정은 충분한 숙려 후에 내리세요.`,
-    
     `당장 실행 가능한 것부터 차근차근 시작하되, 너무 성급하게 결과를 원하지는 마세요. 현재 상황에서는 인내와 지속성이 가장 중요한 덕목이며, 주변 사람들의 조언에도 귀 기울이는 자세가 필요합니다.`,
-    
     `감정적인 판단보다는 객관적이고 논리적인 접근이 더 좋은 결과를 가져올 시기입니다. 새로운 기회가 생기면 신중하게 검토해보시고, 기존의 관계나 상황에서도 더 나은 방향으로 개선할 점들을 찾아보세요.`
   ];
   
@@ -360,12 +454,19 @@ function getPracticalAdvice(cards: SelectedCard[], situation?: string): string {
 }
 
 // 타이밍 분석 (시기별 조언)
-function getTimingAnalysis(cards: SelectedCard[]): string {
+function getTimingAnalysis(cards: SelectedCard[], language: string = 'ko'): string {
+  if (language === 'en') {
+    const timings = [
+      `Timing-wise, an important turning point will appear within the next 2-3 months. Especially from mid-next month onwards, signals of positive change will start to appear one by one. You will experience significant progress by the end of this year.`,
+      `In the short term, you will start feeling small changes from 1-2 weeks later, and substantial results will appear after 2-3 months. Even if you feel like giving up at times, if you continue your efforts consistently, you will achieve results beyond expectations.`,
+      `Start with what you can execute immediately, but changes in the big picture will need about 6 months. Don't be impatient and proceed step by step, and by early next year, you will find yourself in a completely new situation.`
+    ];
+    return timings[Math.floor(Math.random() * timings.length)];
+  }
+  
   const timings = [
     `시기적으로는 앞으로 2-3개월 내에 중요한 전환점이 나타날 것으로 보입니다. 특히 다음 달 중순 이후부터는 긍정적인 변화의 신호들이 하나둘 보이기 시작할 거예요. 올해 말까지는 상당한 진전을 경험하게 될 것입니다.`,
-    
     `단기적으로는 1-2주 후부터 작은 변화들을 체감하기 시작할 것이며, 본격적인 결과는 2-3개월 후에 나타날 것입니다. 중간중간 포기하고 싶은 마음이 들더라도 꾸준히 노력을 지속한다면 기대 이상의 성과를 얻게 될 거예요.`,
-    
     `즉시 실행 가능한 것들부터 시작하되, 큰 그림에서의 변화는 6개월 정도의 시간이 필요할 것 같습니다. 조급해하지 마시고 단계별로 차근차근 진행해 나가면, 내년 초에는 완전히 새로운 상황에서 자신을 발견하게 될 것입니다.`
   ];
   

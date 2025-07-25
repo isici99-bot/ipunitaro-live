@@ -391,8 +391,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - Enhanced ImageModal to display card information in selected language with proper keywords
   - Updated all main page subscription-related texts with multi-language support
   - Fixed Daily Fortune page to generate both Korean and English versions of personalized messages
-  - **Current Status**: App fully functional in all 4 languages with seamless language switching
-  - **User Testing**: Confirmed through screenshots that all UI elements properly display in selected language
+  - **CRITICAL AI INTERPRETATION FIX**: Resolved multi-language AI interpretation system completely
+    - Root cause: OpenAI API quota exceeded, triggering fallback system that wasn't multi-language enabled
+    - Enhanced OpenAI prompts with "EXCLUSIVELY", "ONLY" language directives for stronger language enforcement
+    - Implemented complete multi-language fallback system supporting Korean, English, Japanese, and Chinese
+    - All fallback functions (getPoeticalDescription, generateComprehensiveInterpretation, getTimingAnalysis) now language-aware
+    - Added language-specific error messages and position names for each supported language
+    - Verified through curl testing: English, Japanese, and Chinese AI interpretations working correctly
+  - **Current Status**: App fully functional in all 4 languages with seamless language switching and proper AI interpretation
+  - **International Market Ready**: Complete infrastructure for Japanese and Chinese market expansion
 - July 15, 2025. **Added complete Pentacles suit for material prosperity readings**
   - Added comprehensive 12-card Pentacles suit: Ace, Four, Five, Six, Seven, Eight, Nine, Ten of Pentacles
   - Included all court cards: Page, Knight, Queen, King of Pentacles with detailed Korean interpretations
