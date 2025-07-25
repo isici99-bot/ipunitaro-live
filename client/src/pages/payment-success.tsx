@@ -176,7 +176,7 @@ const PaymentSuccess = () => {
           transition={{ delay: 0.8 }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => setLocation("/")}
+          onClick={() => setLocation("/tarot-reading")}
           className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
         >
           <span className="mr-2">{messages.button}</span>

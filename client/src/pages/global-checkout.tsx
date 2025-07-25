@@ -239,13 +239,17 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
         const result = await response.json();
         
         // 결제 정보를 localStorage에 저장
+        const creditAmount = packageInfo.id === 'credit-1' ? 1 :
+                            packageInfo.id === 'credit-3' ? 3 :
+                            packageInfo.id === 'credit-9' ? 9 : 1;
+        
         const paymentInfo = {
           method: paymentMethod,
           amount: packageInfo.price,
           currency: language === 'en' ? 'USD' :
                     language === 'ja' ? 'JPY' :
                     language === 'zh' ? 'CNY' : 'KRW',
-          credits: 1, // 기본적으로 1 크레딧
+          credits: creditAmount,
           transactionId: result.transactionId
         };
         localStorage.setItem('completed_payment', JSON.stringify(paymentInfo));
