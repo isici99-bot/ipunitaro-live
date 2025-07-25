@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { useEffect } from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { TarotCard } from '@shared/schema';
+import { getCardTranslation } from '@shared/tarot-translations';
 
 interface ImageModalProps {
   isOpen: boolean;
@@ -65,11 +66,11 @@ export default function ImageModal({ isOpen, onClose, imageUrl, card, cardName, 
               {(card || cardName) && (
                 <div className="p-6 bg-gradient-to-b from-amber-50 to-white">
                   <h3 className="text-amber-800 text-2xl font-bold mb-2 ghibli-title text-center">
-                    {card ? (language === 'ko' ? card.nameKo : card.name) : cardName}
+                    {card ? getCardTranslation(card.name, language).name : cardName}
                   </h3>
                   {(card || cardMeaning) && (
                     <p className="text-amber-600 text-lg ghibli-text text-center">
-                      {card ? (language === 'ko' ? card.uprightMeaning : card.keywords.join(', ')) : cardMeaning}
+                      {card ? getCardTranslation(card.name, language).keywords.join(' • ') : cardMeaning}
                     </p>
                   )}
                 </div>

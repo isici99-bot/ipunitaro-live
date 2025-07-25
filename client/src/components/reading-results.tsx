@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import ImageModal from "./image-modal";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
+import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -43,19 +44,20 @@ export default function ReadingResults({
 
   // 모든 사용자 동일한 4장 카드 포지션
   const getPositionNames = () => {
-    const positions = t('cardPositions') as any;
+    const positions = POSITION_TRANSLATIONS[language as keyof typeof POSITION_TRANSLATIONS];
     return [positions.past, positions.present, positions.future, positions.conclusion];
   };
 
   const handleImageClick = (card: SelectedCard, cardIndex?: number) => {
     const positions = getPositionNames();
     const positionName = cardIndex !== undefined ? positions[cardIndex] : '';
+    const cardTranslation = getCardTranslation(card.name, language);
     
     setModalImage({
       isOpen: true,
       imageUrl: card.imageUrl,
-      cardName: language === 'ko' ? card.nameKo : card.name,
-      cardMeaning: `${positionName ? `${positionName} • ` : ''}${language === 'ko' ? card.uprightMeaning : card.keywords.join(', ')}`
+      cardName: cardTranslation.name,
+      cardMeaning: `${positionName ? `${positionName} • ` : ''}${cardTranslation.keywords.join(' • ')}`
     });
   };
 
@@ -113,20 +115,28 @@ export default function ReadingResults({
           </div>
         );
       }
-      // Check if this line is a card name
-      else if (cards.find(card => card.nameKo === line.trim())) {
-        const cardMatch = cards.find(card => card.nameKo === line.trim())!;
+      // Check if this line is a card name (check both Korean and translated names)
+      else if (cards.find(card => 
+        card.nameKo === line.trim() || 
+        getCardTranslation(card.name, language).name === line.trim() ||
+        card.name === line.trim()
+      )) {
+        const cardMatch = cards.find(card => 
+          card.nameKo === line.trim() || 
+          getCardTranslation(card.name, language).name === line.trim() ||
+          card.name === line.trim()
+        )!;
         
         result.push(
           <div key={i} className="text-center my-6">
             <div className="inline-block bg-white rounded-xl p-3 shadow-lg border border-amber-200">
               <img 
                 src={cardMatch.imageUrl} 
-                alt={cardMatch.nameKo}
+                alt={getCardTranslation(cardMatch.name, language).name}
                 className="w-20 h-28 object-cover rounded-lg mx-auto mb-2 cursor-pointer hover:scale-105 transition-transform duration-200"
                 onClick={() => handleImageClick(cardMatch)}
               />
-              <div className="text-amber-600 text-base font-bold ghibli-title">{cardMatch.nameKo}</div>
+              <div className="text-amber-600 text-base font-bold ghibli-title">{getCardTranslation(cardMatch.name, language).name}</div>
             </div>
           </div>
         );
@@ -279,18 +289,18 @@ export default function ReadingResults({
                     </div>
                   </div>
                   <div className="p-8 text-center bg-gradient-to-b from-amber-50 to-white">
-                    <h3 className="ghibli-text font-bold text-amber-800 mb-3 text-2xl">{language === 'ko' ? card.nameKo : card.name}</h3>
-                    <p className="ghibli-text text-amber-600 text-lg mb-4 italic">{language === 'ko' ? card.name : card.nameKo}</p>
+                    <h3 className="ghibli-text font-bold text-amber-800 mb-3 text-2xl">{getCardTranslation(card.name, language).name}</h3>
+                    <p className="ghibli-text text-amber-600 text-lg mb-4 italic">{card.name}</p>
                     <div className="ghibli-card inline-block px-5 py-3 rounded-full bg-amber-100 border border-amber-300 mb-4">
                       <div className="ghibli-text text-amber-700 text-lg font-bold">
                         {positions[index]}
                       </div>
                     </div>
                     <div className="ghibli-text text-amber-600/80 text-lg leading-relaxed">
-                      {card.keywords.join(' • ')}
+                      {getCardTranslation(card.name, language).keywords.join(' • ')}
                     </div>
                     <div className="ghibli-text text-amber-700 text-lg mt-3 px-2 leading-relaxed">
-                      {language === 'ko' ? card.uprightInterpretation : card.keywords.join(' • ')}
+                      {getCardTranslation(card.name, language).meaning}
                     </div>
                   </div>
                 </motion.div>
