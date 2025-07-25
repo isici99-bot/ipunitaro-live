@@ -15,7 +15,7 @@ interface GallerySection {
 
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");
@@ -162,10 +162,10 @@ export function CardGallery() {
                         
                         <div className="text-center">
                           <h3 className="ghibli-text font-medium text-amber-900 text-sm mb-1">
-                            {card.nameKo}
+                            {language === 'ko' ? card.nameKo : card.name}
                           </h3>
                           <p className="ghibli-text text-xs text-amber-600 leading-tight">
-                            {card.keywords.slice(0, 2).join(', ')}
+                            {language === 'ko' ? card.keywords.slice(0, 2).join(', ') : card.uprightMeaning}
                           </p>
                         </div>
                       </div>
@@ -185,7 +185,7 @@ export function CardGallery() {
           className="text-center mt-12"
         >
           <a href="/" className="inline-flex items-center text-amber-700 hover:text-amber-900 transition-colors text-lg">
-            ← 타로 리딩으로 돌아가기
+            ← {t('backToReading')}
           </a>
         </motion.div>
       </div>
@@ -196,8 +196,7 @@ export function CardGallery() {
           isOpen={true}
           onClose={() => setSelectedCard(null)}
           imageUrl={selectedCard.imageUrl}
-          cardName={selectedCard.nameKo}
-          cardMeaning={selectedCard.uprightMeaning}
+          card={selectedCard}
         />
       )}
     </div>

@@ -94,7 +94,8 @@ export const translations = {
     swordsTitle: "소드 (Swords)",
     swordsDesc: "지성, 소통, 갈등, 진실의 영역",
     wandsTitle: "완드 (Wands)",
-    wandsDesc: "열정, 창의성, 에너지, 의지의 영역"
+    wandsDesc: "열정, 창의성, 에너지, 의지의 영역",
+    backToReading: "타로 리딩으로 돌아가기"
   },
 
   en: {
@@ -188,7 +189,8 @@ export const translations = {
     swordsTitle: "Swords",
     swordsDesc: "Realm of intellect, communication, conflict, and truth",
     wandsTitle: "Wands",
-    wandsDesc: "Realm of passion, creativity, energy, and willpower"
+    wandsDesc: "Realm of passion, creativity, energy, and willpower",
+    backToReading: "Back to Tarot Reading"
   },
 
   ja: {
@@ -268,7 +270,22 @@ export const translations = {
       galleryAccess: "ギャラリーアクセス",
       realPayment: "実際のお支払い",
       testPayment: "テスト購入"
-    }
+    },
+    
+    // カードギャラリー
+    cardGalleryTitle: "神秘的なタロットカードギャラリー",
+    cardGallerySubtitle: "{total}枚の美しいタロットカードを探索",
+    majorArcanaTitle: "メジャーアルカナ",
+    majorArcanaDesc: "人生の主要なテーマと精神的な旅を表す22枚のカード",
+    cupsTitle: "カップ",
+    cupsDesc: "感情、愛、人間関係、直感の領域",
+    pentaclesTitle: "ペンタクル",
+    pentaclesDesc: "物質的な富、健康、実用的な事柄の領域",
+    swordsTitle: "ソード",
+    swordsDesc: "知性、コミュニケーション、葛藤、真実の領域",
+    wandsTitle: "ワンド",
+    wandsDesc: "情熱、創造性、エネルギー、意志力の領域",
+    backToReading: "タロットリーディングに戻る"
   },
 
   zh: {
@@ -348,7 +365,22 @@ export const translations = {
       galleryAccess: "画廊访问",
       realPayment: "实际付款",
       testPayment: "测试购买"
-    }
+    },
+    
+    // 卡牌画廊
+    cardGalleryTitle: "神秘塔罗卡牌画廊",
+    cardGallerySubtitle: "探索{total}张美丽的塔罗卡牌",
+    majorArcanaTitle: "大阿卡纳",
+    majorArcanaDesc: "代表人生重大主题和精神旅程的22张卡牌",
+    cupsTitle: "圣杯",
+    cupsDesc: "情感、爱情、人际关系和直觉的领域",
+    pentaclesTitle: "金币",
+    pentaclesDesc: "物质财富、健康和实际事务的领域",
+    swordsTitle: "宝剑",
+    swordsDesc: "智慧、沟通、冲突和真相的领域",
+    wandsTitle: "权杖",
+    wandsDesc: "激情、创造力、能量和意志力的领域",
+    backToReading: "返回塔罗占卜"
   }
 };
 
