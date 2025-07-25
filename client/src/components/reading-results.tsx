@@ -43,15 +43,19 @@ export default function ReadingResults({
 
   // 모든 사용자 동일한 4장 카드 포지션
   const getPositionNames = () => {
-    return [t('cardPositions.past'), t('cardPositions.present'), t('cardPositions.future'), t('cardPositions.conclusion')];
+    const positions = t('cardPositions') as any;
+    return [positions.past, positions.present, positions.future, positions.conclusion];
   };
 
-  const handleImageClick = (card: SelectedCard) => {
+  const handleImageClick = (card: SelectedCard, cardIndex?: number) => {
+    const positions = getPositionNames();
+    const positionName = cardIndex !== undefined ? positions[cardIndex] : '';
+    
     setModalImage({
       isOpen: true,
       imageUrl: card.imageUrl,
       cardName: language === 'ko' ? card.nameKo : card.name,
-      cardMeaning: language === 'ko' ? card.uprightMeaning : card.keywords.join(', ')
+      cardMeaning: `${positionName ? `${positionName} • ` : ''}${language === 'ko' ? card.uprightMeaning : card.keywords.join(', ')}`
     });
   };
 
@@ -259,7 +263,7 @@ export default function ReadingResults({
                 >
                   <div 
                     className="aspect-[2/3] relative overflow-hidden cursor-pointer group"
-                    onClick={() => handleImageClick(card)}
+                    onClick={() => handleImageClick(card, index)}
                   >
                     <img
                       src={card.imageUrl}
@@ -352,7 +356,7 @@ export default function ReadingResults({
                   {t('newAdventure')}
                 </h3>
                 <p className="ghibli-text text-amber-600 text-lg mb-6 leading-relaxed">
-                  {t('anotherJourney').split('\n').map((line, i) => (
+                  {t('anotherJourney').split('\n').map((line: string, i: number) => (
                     <span key={i}>
                       {line}
                       {i === 0 && <br />}
