@@ -102,7 +102,12 @@ export const translations = {
     unlimitedMagicalFeatures: "구독하고 모든 기능 이용하기 ✨",
     subscribeNow: "구독 관리",
     premiumActive: "구독 이용중 • 무제한 리딩 • 갤러리 접근 가능",
-    viewGallery: "카드 갤러리 보기"
+    viewGallery: "카드 갤러리 보기",
+    
+    // Daily Fortune 페이지
+    todaysMessage: "오늘의 메시지",
+    newReading: "새로운 카드 뽑기",
+    mysticalCardWaiting: "신비로운 카드가 당신을 기다리고 있어요"
   },
 
   en: {
@@ -204,7 +209,12 @@ export const translations = {
     unlimitedMagicalFeatures: "Subscribe for unlimited magical features ✨",
     subscribeNow: "Manage Subscription",
     premiumActive: "Premium active • Unlimited readings • Gallery access",
-    viewGallery: "View Card Gallery"
+    viewGallery: "View Card Gallery",
+    
+    // Daily Fortune page
+    todaysMessage: "Today's Message",
+    newReading: "Draw New Card",
+    mysticalCardWaiting: "A mystical card is waiting for you"
   },
 
   ja: {
@@ -306,7 +316,12 @@ export const translations = {
     unlimitedMagicalFeatures: "購読してすべての機能を利用 ✨",
     subscribeNow: "購読管理",
     premiumActive: "プレミアム利用中 • 無制限リーディング • ギャラリーアクセス",
-    viewGallery: "カードギャラリーを見る"
+    viewGallery: "カードギャラリーを見る",
+    
+    // Daily Fortune ページ
+    todaysMessage: "今日のメッセージ",
+    newReading: "新しいカードを引く",
+    mysticalCardWaiting: "神秘的なカードがあなたを待っています"
   },
 
   zh: {
@@ -408,7 +423,12 @@ export const translations = {
     unlimitedMagicalFeatures: "订阅使用所有功能 ✨",
     subscribeNow: "管理订阅",
     premiumActive: "高级会员激活 • 无限占卜 • 画廊访问",
-    viewGallery: "查看卡牌画廊"
+    viewGallery: "查看卡牌画廊",
+    
+    // Daily Fortune 页面
+    todaysMessage: "今日信息",
+    newReading: "抽取新卡牌",
+    mysticalCardWaiting: "神秘的卡牌正在等待您"
   }
 };
 

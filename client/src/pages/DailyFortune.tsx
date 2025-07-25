@@ -55,7 +55,7 @@ export function DailyFortune() {
   const [showImageModal, setShowImageModal] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const drawCard = () => {
     // 오늘의 운세는 무료로 제공 - 구독 체크 없이 바로 실행
@@ -109,8 +109,7 @@ export function DailyFortune() {
               <div className="ghibli-card w-64 h-96 mx-auto mb-8 p-8 flex flex-col items-center justify-center cursor-pointer bg-gradient-to-br from-amber-100 to-orange-100 border-2 border-amber-200 hover:shadow-xl transition-all duration-300">
                 <div className="text-6xl mb-4">🎴</div>
                 <p className="ghibli-text text-amber-700 text-center text-lg">
-                  신비로운 카드가<br />
-                  당신을 기다리고 있어요
+                  {t('mysticalCardWaiting')}
                 </p>
               </div>
             </motion.div>
@@ -159,7 +158,7 @@ export function DailyFortune() {
                   transition={{ delay: 0.3 }}
                   className="ghibli-title text-2xl text-amber-800 mt-4"
                 >
-                  {selectedCard?.nameKo}
+                  {selectedCard ? (language === 'ko' ? selectedCard.nameKo : selectedCard.name) : ''}
                 </motion.p>
               </motion.div>
             </div>
@@ -173,11 +172,13 @@ export function DailyFortune() {
                 className="ghibli-card p-8 bg-white/90 backdrop-blur-sm"
               >
                 <h3 className="ghibli-title text-2xl text-amber-800 mb-4 text-center">
-                  🌸 오늘의 메시지 🌸
+                  🌸 {t('todaysMessage')} 🌸
                 </h3>
                 <div className="ghibli-text text-amber-700 text-lg leading-relaxed space-y-4">
                   <p className="ghibli-title text-center text-xl font-semibold mb-4">
-                    {cardPosition === 'upright' ? selectedCard.uprightMeaning : selectedCard.reversedMeaning}
+                    {cardPosition === 'upright' ? 
+                      (language === 'ko' ? selectedCard.uprightMeaning : selectedCard.keywords.join(', ')) : 
+                      (language === 'ko' ? selectedCard.reversedMeaning : selectedCard.keywords.join(', '))}
                   </p>
                   <div className="space-y-3">
                     {generateDailyFortuneMessage(selectedCard, cardPosition).split('\n').map((line, index) => (
@@ -201,7 +202,7 @@ export function DailyFortune() {
                 onClick={() => setLocation('/')}
                 className="ghibli-button text-xl px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                🌟 마법의 여행 시작하기 🌟
+                🌟 {t('startJourney')} 🌟
               </Button>
             </motion.div>
           </motion.div>
@@ -213,8 +214,10 @@ export function DailyFortune() {
             isOpen={showImageModal}
             onClose={() => setShowImageModal(false)}
             imageUrl={selectedCard.imageUrl}
-            cardName={selectedCard.nameKo}
-            cardMeaning={cardPosition === 'upright' ? selectedCard.uprightMeaning : selectedCard.reversedMeaning}
+            cardName={language === 'ko' ? selectedCard.nameKo : selectedCard.name}
+            cardMeaning={cardPosition === 'upright' ? 
+              (language === 'ko' ? selectedCard.uprightMeaning : selectedCard.keywords.join(', ')) : 
+              (language === 'ko' ? selectedCard.reversedMeaning : selectedCard.keywords.join(', '))}
           />
         )}
         
