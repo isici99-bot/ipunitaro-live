@@ -34,9 +34,10 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   
   // 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
+    // localStorage에 패키지 정보 저장 (URL 길이 제한 방지)
+    localStorage.setItem('checkout_package', JSON.stringify(option));
     // 카카오페이 결제 페이지로 이동
-    const packageData = encodeURIComponent(JSON.stringify(option));
-    window.location.href = `/kakaopay-checkout?package=${packageData}`;
+    window.location.href = `/kakaopay-checkout`;
   };
   
   // 테스트용 즉시 구매 처리 (개발/테스트 환경)

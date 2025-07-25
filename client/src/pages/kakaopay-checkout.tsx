@@ -16,7 +16,23 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   const { t } = useLanguage();
 
   useEffect(() => {
-    // URL에서 패키지 정보 파싱
+    // localStorage에서 패키지 정보 가져오기 (1차 시도)
+    const localPackageData = localStorage.getItem('checkout_package');
+    
+    if (localPackageData) {
+      try {
+        const parsed = JSON.parse(localPackageData);
+        console.log('Package from localStorage:', parsed);
+        setPackageInfo(parsed);
+        // 사용 후 삭제
+        localStorage.removeItem('checkout_package');
+        return;
+      } catch (error) {
+        console.error('localStorage 패키지 파싱 오류:', error);
+      }
+    }
+
+    // URL에서 패키지 정보 파싱 (2차 시도 - 백업)
     const urlParams = new URLSearchParams(window.location.search);
     const packageData = urlParams.get('package');
     
@@ -24,12 +40,34 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       try {
         const decoded = decodeURIComponent(packageData);
         const parsed = JSON.parse(decoded);
+        console.log('Package from URL:', parsed);
         setPackageInfo(parsed);
       } catch (error) {
-        console.error('패키지 정보 파싱 오류:', error);
+        console.error('URL 패키지 정보 파싱 오류:', error);
+        
+        // 파싱 실패 시 기본값 설정
+        const fallbackPackage = {
+          id: 'fallback',
+          type: 'credit',
+          name: '1회 리딩',
+          price: 900,
+          value: '1크레딧',
+          features: ['타로 리딩 1회'],
+          color: 'from-green-100 to-emerald-100'
+        };
+        setPackageInfo(fallbackPackage);
+        
+        toast({
+          title: "알림",
+          description: "기본 패키지로 설정되었습니다.",
+        });
       }
+    } else {
+      // 패키지 정보가 없으면 홈으로 리다이렉트
+      console.log('No package data found, redirecting to home');
+      setLocation("/");
     }
-  }, []);
+  }, [setLocation, toast]);
 
   // 통합 결제 처리 함수
   const handlePaymentMethod = async (method: 'kakaopay' | 'naverpay' | 'tosspay' | 'card') => {
@@ -39,6 +77,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         description: "패키지 정보가 없습니다.",
         variant: "destructive",
       });
+      setLocation("/");
       return;
     }
 
@@ -162,7 +201,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
             
             <div className="flex justify-between items-center">
               <span className="ghibli-text text-gray-600">{t('productContent')}</span>
-              <span className="ghibli-text text-amber-700">{packageInfo.description}</span>
+              <span className="ghibli-text text-amber-700">{packageInfo.value || packageInfo.description || '타로 리딩'}</span>
             </div>
             
             <div className="border-t border-amber-200 pt-3">
