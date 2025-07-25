@@ -15,6 +15,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { cards, userQuestion, situation, isSubscribed = false, language = 'ko' } = req.body;
       
+      // 언어 설정 디버그 로그
+      console.log('🌐 언어 설정:', language);
+      
       if (!cards || !Array.isArray(cards) || cards.length < 3) {
         return res.status(400).json({ 
           error: "최소 3장의 카드 정보가 필요합니다." 

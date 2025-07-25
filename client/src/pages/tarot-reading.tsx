@@ -76,6 +76,9 @@ export default function TarotReading() {
       const currentTier = getCurrentTier();
       const subscriptionStatus = currentTier === 'subscribed';
       
+      // 언어 설정 디버그
+      console.log('🌐 클라이언트 언어 설정:', language);
+      
       const response = await fetch("/api/tarot/ai-interpretation", {
         method: "POST",
         headers: {
