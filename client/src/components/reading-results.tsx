@@ -5,6 +5,7 @@ import { SelectedCard } from "@shared/schema";
 import { useState, useEffect } from "react";
 import ImageModal from "./image-modal";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -38,18 +39,19 @@ export default function ReadingResults({
   });
 
   const { getCurrentTier } = useSubscription();
+  const { t, language } = useLanguage();
 
   // 모든 사용자 동일한 4장 카드 포지션
   const getPositionNames = () => {
-    return ['과거', '현재', '미래', '결론'];
+    return [t('cardPositions.past'), t('cardPositions.present'), t('cardPositions.future'), t('cardPositions.conclusion')];
   };
 
   const handleImageClick = (card: SelectedCard) => {
     setModalImage({
       isOpen: true,
       imageUrl: card.imageUrl,
-      cardName: card.nameKo,
-      cardMeaning: card.uprightMeaning
+      cardName: language === 'ko' ? card.nameKo : card.name,
+      cardMeaning: language === 'ko' ? card.uprightMeaning : card.keywords.join(', ')
     });
   };
 
@@ -181,7 +183,7 @@ export default function ReadingResults({
           <div className="ghibli-card bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-6 border-2 border-blue-200 shadow-lg max-w-4xl mx-auto">
             <div className="text-2xl mb-3">💫</div>
             <h3 className="ghibli-title text-lg font-bold text-blue-800 mb-3">
-              {question ? '당신의 질문' : '선택하신 상황'}
+              {question ? t('yourQuestion') : t('selectedSituation')}
             </h3>
             <p className="ghibli-text text-blue-700 text-xl font-medium leading-relaxed">
               {question || situation}
@@ -197,11 +199,11 @@ export default function ReadingResults({
         className="text-center mb-12"
       >
         <h2 className="ghibli-title text-3xl md:text-4xl font-bold text-amber-700 mb-6 leading-relaxed glow-pulse">
-          당신만을 위한 특별한 이야기 ✨
+          {t('yourSpecialStory')}
         </h2>
         <div className="ghibli-card inline-block px-8 py-4 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
           <p className="ghibli-text text-amber-600 text-lg">
-            {selectedCards.length}장의 카드가 전하는 따뜻한 메시지를 확인해보세요
+            {language === 'ko' ? `${selectedCards.length}${t('discovermessages')}` : `Discover the warm messages from ${selectedCards.length} ${t('discovermessages')}`}
           </p>
         </div>
       </motion.div>
@@ -273,8 +275,8 @@ export default function ReadingResults({
                     </div>
                   </div>
                   <div className="p-8 text-center bg-gradient-to-b from-amber-50 to-white">
-                    <h3 className="ghibli-text font-bold text-amber-800 mb-3 text-2xl">{card.nameKo}</h3>
-                    <p className="ghibli-text text-amber-600 text-lg mb-4 italic">{card.name}</p>
+                    <h3 className="ghibli-text font-bold text-amber-800 mb-3 text-2xl">{language === 'ko' ? card.nameKo : card.name}</h3>
+                    <p className="ghibli-text text-amber-600 text-lg mb-4 italic">{language === 'ko' ? card.name : card.nameKo}</p>
                     <div className="ghibli-card inline-block px-5 py-3 rounded-full bg-amber-100 border border-amber-300 mb-4">
                       <div className="ghibli-text text-amber-700 text-lg font-bold">
                         {positions[index]}
@@ -284,7 +286,7 @@ export default function ReadingResults({
                       {card.keywords.join(' • ')}
                     </div>
                     <div className="ghibli-text text-amber-700 text-lg mt-3 px-2 leading-relaxed">
-                      {card.uprightInterpretation}
+                      {language === 'ko' ? card.uprightInterpretation : card.keywords.join(' • ')}
                     </div>
                   </div>
                 </motion.div>
@@ -309,14 +311,14 @@ export default function ReadingResults({
             <div className="absolute bottom-4 right-4 text-amber-300 text-2xl gentle-bounce" style={{ animationDelay: '1.5s' }}>🌟</div>
             
             <h3 className="ghibli-title text-3xl font-bold text-amber-700 mb-8 text-center glow-pulse">
-              마법 같은 이야기의 완성 ✨
+              {t('completionStory')}
             </h3>
             
             {isLoadingAI ? (
               <div className="text-center py-8">
                 <div className="inline-flex items-center gap-3 text-amber-600">
                   <div className="animate-spin w-6 h-6 border-4 border-amber-300 border-t-amber-600 rounded-full"></div>
-                  <span className="ghibli-text text-lg">타로 마스터가 해석을 준비하고 있어요...</span>
+                  <span className="ghibli-text text-lg">{t('aiInterpreting')}</span>
                 </div>
               </div>
             ) : (
@@ -347,11 +349,15 @@ export default function ReadingResults({
               
               <div className="relative z-10 text-center">
                 <h3 className="ghibli-title text-3xl font-bold text-amber-700 mb-4 glow-pulse">
-                  🌙 새로운 모험을 떠나보세요 🌙
+                  {t('newAdventure')}
                 </h3>
                 <p className="ghibli-text text-amber-600 text-lg mb-6 leading-relaxed">
-                  마법 같은 이야기가 또 다른 여행을 기다리고 있어요.<br />
-                  카드들이 전하는 새로운 메시지를 만나보세요.
+                  {t('anotherJourney').split('\n').map((line, i) => (
+                    <span key={i}>
+                      {line}
+                      {i === 0 && <br />}
+                    </span>
+                  ))}
                 </p>
                 
                 <motion.div
@@ -363,7 +369,7 @@ export default function ReadingResults({
                     className="ghibli-button ghibli-text text-white font-bold py-5 px-12 rounded-full shadow-xl border-0 text-xl relative overflow-hidden group"
                   >
                     <span className="relative z-10 flex items-center gap-3">
-                      🎋 새로운 모험 떠나기 🎋
+                      {t('startNewAdventure')}
                     </span>
                     <div className="absolute inset-0 bg-gradient-to-r from-rose-400 to-purple-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
                   </Button>
@@ -388,7 +394,7 @@ export default function ReadingResults({
                 variant="outline"
                 className="ghibli-button bg-white/80 text-amber-700 border-amber-300 hover:bg-amber-50 font-medium py-3 px-8 rounded-full text-base shadow-md ghibli-text"
               >
-                🔒 프리미엄 카드 갤러리
+                {t('premiumGallery')}
               </Button>
             </motion.div>
           </div>

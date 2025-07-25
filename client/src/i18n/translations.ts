@@ -107,7 +107,21 @@ export const translations = {
     // Daily Fortune 페이지
     todaysMessage: "오늘의 메시지",
     newReading: "새로운 카드 뽑기",
-    mysticalCardWaiting: "신비로운 카드가 당신을 기다리고 있어요"
+    mysticalCardWaiting: "신비로운 카드가 당신을 기다리고 있어요",
+    
+    // Reading Results 페이지
+    comprehensiveInterpretation: "종합 해석",
+    aiInterpreting: "타로 마스터가 해석을 준비하고 있어요...",
+    experienceFullMeaning: "은 의미를 온전히 체험하게 될 것입니다.",
+    yourQuestion: "당신의 질문",
+    selectedSituation: "선택하신 상황",
+    yourSpecialStory: "당신만을 위한 특별한 이야기 ✨",
+    discovermessages: "장의 카드가 전하는 따뜻한 메시지를 확인해보세요",
+    completionStory: "마법 같은 이야기의 완성 ✨",
+    newAdventure: "🌙 새로운 모험을 떠나보세요 🌙",
+    anotherJourney: "마법 같은 이야기가 또 다른 여행을 기다리고 있어요.\n카드들이 전하는 새로운 메시지를 만나보세요.",
+    startNewAdventure: "🎋 새로운 모험 떠나기 🎋",
+    premiumGallery: "🔒 프리미엄 카드 갤러리"
   },
 
   en: {
@@ -214,7 +228,21 @@ export const translations = {
     // Daily Fortune page
     todaysMessage: "Today's Message",
     newReading: "Draw New Card",
-    mysticalCardWaiting: "A mystical card is waiting for you"
+    mysticalCardWaiting: "A mystical card is waiting for you",
+    
+    // Reading Results page
+    comprehensiveInterpretation: "Comprehensive Interpretation",
+    aiInterpreting: "Tarot master is preparing your interpretation...",
+    experienceFullMeaning: " will allow you to experience the full meaning.",
+    yourQuestion: "Your Question",
+    selectedSituation: "Selected Situation",
+    yourSpecialStory: "Your Special Story ✨",
+    discovermessages: "cards delivering warm messages",
+    completionStory: "Completion of Your Magical Story ✨",
+    newAdventure: "🌙 Embark on a New Adventure 🌙",
+    anotherJourney: "Another magical journey awaits you.\nDiscover new messages from the cards.",
+    startNewAdventure: "🎋 Start New Adventure 🎋",
+    premiumGallery: "🔒 Premium Card Gallery"
   },
 
   ja: {
@@ -321,7 +349,21 @@ export const translations = {
     // Daily Fortune ページ
     todaysMessage: "今日のメッセージ",
     newReading: "新しいカードを引く",
-    mysticalCardWaiting: "神秘的なカードがあなたを待っています"
+    mysticalCardWaiting: "神秘的なカードがあなたを待っています",
+    
+    // Reading Results ページ
+    comprehensiveInterpretation: "総合解釈",
+    aiInterpreting: "タロットマスターが解釈を準備しています...",
+    experienceFullMeaning: "の意味を完全に体験することになるでしょう。",
+    yourQuestion: "あなたの質問",
+    selectedSituation: "選択した状況",
+    yourSpecialStory: "あなたの特別な物語 ✨",
+    discovermessages: "枚のカードからの暖かいメッセージを確認してください",
+    completionStory: "魔法のような物語の完成 ✨",
+    newAdventure: "🌙 新しい冒険に出かけましょう 🌙",
+    anotherJourney: "魔法のような物語が別の旅を待っています。\nカードが伝える新しいメッセージに出会ってください。",
+    startNewAdventure: "🎋 新しい冒険を始める 🎋",
+    premiumGallery: "🔒 プレミアムカードギャラリー"
   },
 
   zh: {
@@ -428,7 +470,21 @@ export const translations = {
     // Daily Fortune 页面
     todaysMessage: "今日信息",
     newReading: "抽取新卡牌",
-    mysticalCardWaiting: "神秘的卡牌正在等待您"
+    mysticalCardWaiting: "神秘的卡牌正在等待您",
+    
+    // Reading Results 页面
+    comprehensiveInterpretation: "综合解读",
+    aiInterpreting: "塔罗大师正在准备您的解读...",
+    experienceFullMeaning: "将让您完全体验其含义。",
+    yourQuestion: "您的问题",
+    selectedSituation: "选择的情况",
+    yourSpecialStory: "您的特别故事 ✨",
+    discovermessages: "张卡牌传达的温暖信息",
+    completionStory: "魔法故事的完成 ✨",
+    newAdventure: "🌙 踏上新的冒险 🌙",
+    anotherJourney: "另一个魔法之旅等待着您。\n发现卡牌传达的新信息。",
+    startNewAdventure: "🎋 开始新冒险 🎋",
+    premiumGallery: "🔒 高级卡牌画廊"
   }
 };
 
