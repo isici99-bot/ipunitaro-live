@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -29,6 +30,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const { addCredits, activateSubscription } = useSubscription();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
+  const { t } = useLanguage();
   
   // 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {

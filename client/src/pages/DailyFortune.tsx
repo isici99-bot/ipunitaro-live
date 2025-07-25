@@ -6,6 +6,7 @@ import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import ImageModal from "@/components/image-modal";
+import { useLanguage } from "@/hooks/useLanguage";
 
 // 감성적이고 몰입감 있는 한 장 카드 리딩 메시지 생성
 function generateDailyFortuneMessage(card: TarotCard, position: 'upright' | 'reversed'): string {
@@ -54,6 +55,7 @@ export function DailyFortune() {
   const [showImageModal, setShowImageModal] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const drawCard = () => {
     // 오늘의 운세는 무료로 제공 - 구독 체크 없이 바로 실행
@@ -84,10 +86,10 @@ export function DailyFortune() {
           className="text-center mb-12"
         >
           <h1 className="ghibli-title text-5xl md:text-6xl mb-4 text-amber-900">
-            🌟 한 장 카드 리딩 🌟
+            🌟 {t('singleCardReading')} 🌟
           </h1>
           <p className="ghibli-text text-xl text-amber-700 mb-6">
-            마음에 필요한 특별한 메시지를 받아보세요
+            {t('dailyFortuneMessage')}
           </p>
         </motion.div>
 
@@ -122,7 +124,7 @@ export function DailyFortune() {
                 onClick={drawCard}
                 className="ghibli-button text-xl px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                ✨ 한 장 카드 뽑기 ✨
+                ✨ {t('dailyFortuneButton')} ✨
               </Button>
             </motion.div>
           </motion.div>

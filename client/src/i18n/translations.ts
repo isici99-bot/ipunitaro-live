@@ -49,7 +49,52 @@ export const translations = {
     question: "질문",
     comprehensive: "종합 해석",
     error: "오류",
-    cardDataError: "타로 카드 데이터를 불러올 수 없습니다"
+    cardDataError: "타로 카드 데이터를 불러올 수 없습니다",
+    
+    // Daily Fortune 페이지
+    dailyFortuneTitle: "오늘의 메시지",
+    dailyFortuneSubtitle: "창조성 부족, 의존성, 과보호",
+    dailyFortuneMessage: "지금 당신에게 필요한 특별한 메시지가 도착했어요. 마치 여행제의 빛이 당신의 하루를 환하게 비추고 있는 것 같아요. 내면의 목소리에 귀 기울이며 지혜를 찾아보세요. 작은 행복들이 당신을 찾아갈 특별한 시간이 될 것 같아요.",
+    dailyFortuneButton: "마법의 여행 시작하기",
+    
+    // 결제 관련
+    paymentTitle: "결제하기",
+    paymentSubtitle: "안전한 결제 시스템으로 결제해주세요",
+    orderInfo: "주문 정보",
+    productName: "상품명",
+    productContent: "상품 내용",
+    paymentAmount: "결제 금액",
+    oneReading: "1회 리딩",
+    kakaoPayButton: "카카오페이로 결제하기",
+    naverPayButton: "네이버페이로 결제하기",
+    tossPayButton: "토스페이로 결제하기",
+    
+    // 구독 모달
+    subscriptionModal: {
+      title: "필요에 맞는 최적의 방식으로 타로를 즐기세요",
+      individualPurchase: "개별 구매",
+      testPurchase: "테스트 구매",
+      credit1: "1크레딧",
+      fourCardSpread: "4카드 스프레드",
+      basicAnalysis: "기본 해석",
+      galleryAccess: "갤러리 접근",
+      realPayment: "실제 결제하기",
+      testPayment: "테스트 구매"
+    },
+    
+    // 카드 갤러리
+    cardGalleryTitle: "신비로운 타로 카드 갤러리",
+    cardGallerySubtitle: "총 {total}장의 아름다운 타로 카드를 만나보세요",
+    majorArcanaTitle: "메이저 아르카나",
+    majorArcanaDesc: "인생의 큰 주제와 영적 여정을 담은 22장의 카드",
+    cupsTitle: "컵 (Cups)",
+    cupsDesc: "감정, 사랑, 인간관계, 직관의 영역",
+    pentaclesTitle: "펜타클 (Pentacles)",
+    pentaclesDesc: "물질, 돈, 건강, 실용적인 영역",
+    swordsTitle: "소드 (Swords)",
+    swordsDesc: "지성, 소통, 갈등, 진실의 영역",
+    wandsTitle: "완드 (Wands)",
+    wandsDesc: "열정, 창의성, 에너지, 의지의 영역"
   },
 
   en: {
@@ -98,7 +143,52 @@ export const translations = {
     question: "Question",
     comprehensive: "Comprehensive Reading",
     error: "Error",
-    cardDataError: "Unable to load tarot card data"
+    cardDataError: "Unable to load tarot card data",
+    
+    // Daily Fortune page
+    dailyFortuneTitle: "Today's Message",
+    dailyFortuneSubtitle: "Lack of creativity, dependency, overprotection",
+    dailyFortuneMessage: "A special message you need right now has arrived. It feels like the light of travel is illuminating your day brightly. Listen to your inner voice and seek wisdom. Small joys will find you during this special time.",
+    dailyFortuneButton: "Start Magical Journey",
+    
+    // Payment related
+    paymentTitle: "Payment",
+    paymentSubtitle: "Please pay through our secure payment system",
+    orderInfo: "Order Information",
+    productName: "Product Name",
+    productContent: "Product Content",
+    paymentAmount: "Payment Amount",
+    oneReading: "1 Reading",
+    kakaoPayButton: "Pay with KakaoPay",
+    naverPayButton: "Pay with NaverPay",
+    tossPayButton: "Pay with TossPay",
+    
+    // Subscription modal
+    subscriptionModal: {
+      title: "Enjoy tarot in the optimal way that suits your needs",
+      individualPurchase: "Individual Purchase",
+      testPurchase: "Test Purchase",
+      credit1: "1 Credit",
+      fourCardSpread: "4-Card Spread",
+      basicAnalysis: "Basic Analysis",
+      galleryAccess: "Gallery Access",
+      realPayment: "Real Payment",
+      testPayment: "Test Purchase"
+    },
+    
+    // Card Gallery
+    cardGalleryTitle: "Mystical Tarot Card Gallery",
+    cardGallerySubtitle: "Explore {total} beautiful tarot cards",
+    majorArcanaTitle: "Major Arcana",
+    majorArcanaDesc: "22 cards representing life's major themes and spiritual journey",
+    cupsTitle: "Cups",
+    cupsDesc: "Realm of emotions, love, relationships, and intuition",
+    pentaclesTitle: "Pentacles",
+    pentaclesDesc: "Realm of material wealth, health, and practical matters",
+    swordsTitle: "Swords",
+    swordsDesc: "Realm of intellect, communication, conflict, and truth",
+    wandsTitle: "Wands",
+    wandsDesc: "Realm of passion, creativity, energy, and willpower"
   },
 
   ja: {
@@ -147,7 +237,38 @@ export const translations = {
     question: "質問",
     comprehensive: "総合解釈",
     error: "エラー",
-    cardDataError: "タロットカードデータを読み込めません"
+    cardDataError: "タロットカードデータを読み込めません",
+    
+    // Daily Fortune ページ
+    dailyFortuneTitle: "今日のメッセージ",
+    dailyFortuneSubtitle: "創造性不足、依存性、過保護",
+    dailyFortuneMessage: "今あなたに必要な特別なメッセージが届きました。まるで旅の光があなたの一日を明るく照らしているようです。内なる声に耳を傾け、知恵を見つけてみてください。小さな幸せがあなたを見つける特別な時間になるでしょう。",
+    dailyFortuneButton: "魔法の旅を始める",
+    
+    // 決済関連
+    paymentTitle: "お支払い",
+    paymentSubtitle: "安全な決済システムでお支払いください",
+    orderInfo: "注文情報",
+    productName: "商品名",
+    productContent: "商品内容",
+    paymentAmount: "お支払い金額",
+    oneReading: "1回リーディング",
+    kakaoPayButton: "カカオペイで決済",
+    naverPayButton: "ネイバーペイで決済",
+    tossPayButton: "トスペイで決済",
+    
+    // サブスクリプションモーダル
+    subscriptionModal: {
+      title: "あなたのニーズに最適な方法でタロットをお楽しみください",
+      individualPurchase: "個別購入",
+      testPurchase: "テスト購入",
+      credit1: "1クレジット",
+      fourCardSpread: "4枚カードスプレッド",
+      basicAnalysis: "基本解釈",
+      galleryAccess: "ギャラリーアクセス",
+      realPayment: "実際のお支払い",
+      testPayment: "テスト購入"
+    }
   },
 
   zh: {
@@ -196,7 +317,38 @@ export const translations = {
     question: "问题",
     comprehensive: "综合解读",
     error: "错误",
-    cardDataError: "无法加载塔罗牌数据"
+    cardDataError: "无法加载塔罗牌数据",
+    
+    // Daily Fortune页面
+    dailyFortuneTitle: "今日信息",
+    dailyFortuneSubtitle: "缺乏创造力，依赖性，过度保护",
+    dailyFortuneMessage: "您现在需要的特别信息已经到达。就像旅行的光芒照亮了您的一天。倾听内心的声音，寻找智慧。小小的幸福将在这个特别的时刻找到您。",
+    dailyFortuneButton: "开始魔法之旅",
+    
+    // 支付相关
+    paymentTitle: "付款",
+    paymentSubtitle: "请通过安全的支付系统付款",
+    orderInfo: "订单信息",
+    productName: "商品名称",
+    productContent: "商品内容",
+    paymentAmount: "付款金额",
+    oneReading: "1次占卜",
+    kakaoPayButton: "使用KakaoPay付款",
+    naverPayButton: "使用NaverPay付款",
+    tossPayButton: "使用TossPay付款",
+    
+    // 订阅模态框
+    subscriptionModal: {
+      title: "以最适合您需求的方式享受塔罗",
+      individualPurchase: "单次购买",
+      testPurchase: "测试购买",
+      credit1: "1积分",
+      fourCardSpread: "4张牌占卜",
+      basicAnalysis: "基础解析",
+      galleryAccess: "画廊访问",
+      realPayment: "实际付款",
+      testPayment: "测试购买"
+    }
   }
 };
 

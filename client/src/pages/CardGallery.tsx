@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { COMPLETE_TAROT_DECK } from '@/lib/tarot-cards';
 import { TarotCard } from '@shared/schema';
 import ImageModal from '@/components/image-modal';
+import { useLanguage } from '@/hooks/useLanguage';
 
 interface GallerySection {
   title: string;
@@ -14,6 +15,7 @@ interface GallerySection {
 
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
+  const { t } = useLanguage();
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");
@@ -24,36 +26,36 @@ export function CardGallery() {
 
   const gallerySections: GallerySection[] = [
     {
-      title: "메이저 아르카나",
-      description: "인생의 큰 주제와 영적 여정을 담은 22장의 카드",
+      title: t('majorArcanaTitle'),
+      description: t('majorArcanaDesc'),
       cards: majorArcana,
       color: "from-purple-400 to-pink-400",
       icon: "✨"
     },
     {
-      title: "컵 (Cups)",
-      description: "감정, 사랑, 인간관계, 직관의 영역",
+      title: t('cupsTitle'),
+      description: t('cupsDesc'),
       cards: cups,
       color: "from-blue-400 to-cyan-400",
       icon: "💧"
     },
     {
-      title: "펜타클 (Pentacles)",
-      description: "물질, 돈, 건강, 실용적인 영역",
+      title: t('pentaclesTitle'),
+      description: t('pentaclesDesc'),
       cards: pentacles,
       color: "from-green-400 to-emerald-400",
       icon: "💰"
     },
     {
-      title: "소드 (Swords)",
-      description: "지성, 소통, 갈등, 진실의 영역",
+      title: t('swordsTitle'),
+      description: t('swordsDesc'),
       cards: swords,
       color: "from-gray-400 to-slate-400",
       icon: "⚔️"
     },
     {
-      title: "완드 (Wands)",
-      description: "열정, 창의성, 에너지, 의지의 영역",
+      title: t('wandsTitle'),
+      description: t('wandsDesc'),
       cards: wands,
       color: "from-orange-400 to-red-400",
       icon: "🔥"
@@ -76,10 +78,10 @@ export function CardGallery() {
           className="text-center mb-12"
         >
           <h1 className="ghibli-title text-5xl md:text-6xl mb-6 text-amber-900">
-            이푸니의 타로 갤러리
+            {t('cardGalleryTitle')}
           </h1>
           <p className="ghibli-text text-xl text-amber-700 max-w-3xl mx-auto mb-8">
-            {totalCards}장의 완전한 타로 덱을 둘러보세요. 각 카드의 의미와 상징을 깊이 있게 탐험할 수 있습니다.
+            {t('cardGallerySubtitle').replace('{total}', totalCards.toString())}
           </p>
           
           <div className="bg-white/70 backdrop-blur-sm rounded-2xl p-6 border border-amber-200 shadow-lg inline-block">

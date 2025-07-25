@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface KakaoPayCheckoutProps {}
 
@@ -12,6 +13,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   const [processingStep, setProcessingStep] = useState<string>('');
   const { toast } = useToast();
   const [packageInfo, setPackageInfo] = useState<any>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     // URL에서 패키지 정보 파싱
@@ -141,31 +143,31 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         {/* 헤더 */}
         <div className="text-center mb-8">
           <h1 className="ghibli-title text-3xl font-bold text-amber-800 mb-2">
-            💰 결제하기
+            💰 {t('paymentTitle')}
           </h1>
           <p className="ghibli-text text-gray-600">
-            안전한 결제 시스템으로 결제해주세요
+            {t('paymentSubtitle')}
           </p>
         </div>
 
         {/* 주문 정보 */}
         <div className="bg-amber-50 rounded-2xl p-6 mb-6">
-          <h2 className="ghibli-serif font-bold text-lg text-amber-800 mb-4">주문 정보</h2>
+          <h2 className="ghibli-serif font-bold text-lg text-amber-800 mb-4">{t('orderInfo')}</h2>
           
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="ghibli-text text-gray-600">상품명</span>
+              <span className="ghibli-text text-gray-600">{t('productName')}</span>
               <span className="ghibli-serif font-semibold text-amber-800">{packageInfo.name}</span>
             </div>
             
             <div className="flex justify-between items-center">
-              <span className="ghibli-text text-gray-600">상품 내용</span>
+              <span className="ghibli-text text-gray-600">{t('productContent')}</span>
               <span className="ghibli-text text-amber-700">{packageInfo.description}</span>
             </div>
             
             <div className="border-t border-amber-200 pt-3">
               <div className="flex justify-between items-center">
-                <span className="ghibli-serif font-bold text-lg text-amber-800">결제 금액</span>
+                <span className="ghibli-serif font-bold text-lg text-amber-800">{t('paymentAmount')}</span>
                 <span className="ghibli-serif font-bold text-xl text-amber-900">₩{packageInfo.price.toLocaleString()}</span>
               </div>
             </div>
@@ -190,7 +192,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
             ) : (
               <>
                 <div className="text-2xl">💳</div>
-                카카오페이로 결제하기
+                {t('kakaoPayButton')}
               </>
             )}
           </motion.button>
@@ -204,7 +206,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
             whileTap={{ scale: 0.98 }}
           >
             <div className="text-2xl">📱</div>
-            네이버페이로 결제하기
+            {t('naverPayButton')}
           </motion.button>
 
           {/* 토스페이 */}
@@ -216,7 +218,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
             whileTap={{ scale: 0.98 }}
           >
             <div className="text-2xl">💎</div>
-            토스페이로 결제하기
+            {t('tossPayButton')}
           </motion.button>
 
           {/* 신용카드 */}
