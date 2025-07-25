@@ -157,7 +157,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               onClick={onStartReading}
               className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
             >
-              <span className="relative z-10">🌟 {t('startReading')} 🌟</span>
+              <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
             </Button>
           </motion.div>
           

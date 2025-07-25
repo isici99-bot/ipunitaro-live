@@ -2,25 +2,29 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface QuestionInputProps {
   onSubmit: (question: string, situation: string) => void;
 }
 
-const situations = [
-  { id: 'love', label: '연애운', icon: '💕' },
-  { id: 'career', label: '직장/진로', icon: '💼' },
-  { id: 'health', label: '건강운', icon: '🌱' },
-  { id: 'money', label: '금전/재물', icon: '💰' },
-  { id: 'relationships', label: '가족/인간관계', icon: '👥' },
-  { id: 'growth', label: '학업/성장', icon: '📚' },
-  { id: 'dreams', label: '꿈/영감', icon: '🌟' },
-  { id: 'general', label: '일반운세', icon: '🔮' }
-];
+// 상황 선택 옵션을 다국어로 처리하기 위해 컴포넌트 내부로 이동
 
 export default function QuestionInput({ onSubmit }: QuestionInputProps) {
   const [question, setQuestion] = useState('');
   const [selectedSituation, setSelectedSituation] = useState('');
+  const { t } = useLanguage();
+
+  const situations = [
+    { id: 'love', label: '연애운', icon: '💕' },
+    { id: 'career', label: '직장/진로', icon: '💼' },
+    { id: 'health', label: '건강운', icon: '🌱' },
+    { id: 'money', label: '금전/재물', icon: '💰' },
+    { id: 'family', label: '가족/인간관계', icon: '👥' },
+    { id: 'study', label: '학업/성장', icon: '📚' },
+    { id: 'dreams', label: '꿈/영감', icon: '🌟' },
+    { id: 'general', label: '일반운세', icon: '🔮' }
+  ];
 
   const handleQuestionSubmit = () => {
     if (question.trim()) {
@@ -63,7 +67,7 @@ export default function QuestionInput({ onSubmit }: QuestionInputProps) {
           <Textarea
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="예: 새로운 직장으로 이직하는 것이 좋을까요?"
+            placeholder={t('questionPlaceholder')}
             className="min-h-[100px] text-lg border-2 border-amber-200 focus:border-amber-400 rounded-xl resize-none"
           />
           <div className="flex justify-center mt-4">
@@ -72,7 +76,7 @@ export default function QuestionInput({ onSubmit }: QuestionInputProps) {
               disabled={!question.trim()}
               className="ghibli-button px-8 py-3 text-lg font-medium rounded-full"
             >
-              질문으로 타로 보기 🔮
+              {t('submitQuestion')} 🔮
             </Button>
           </div>
         </div>

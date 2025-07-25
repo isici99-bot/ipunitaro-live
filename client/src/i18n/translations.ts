@@ -31,10 +31,25 @@ export const translations = {
       dreams: "꿈/영감"
     },
     
+    // 카드 선택
+    selectCardsInstruction: "직감으로 4장의 카드를 선택해주세요",
+    selectedCount: "선택된 카드",
+    maxCards: "장",
+    cardsPreparing: "카드를 준비하는 중...",
+    
+    // 질문 입력
+    questionPlaceholder: "궁금한 것을 자유롭게 물어보세요",
+    submitQuestion: "질문하고 타로 보기",
+    
+    // 버튼
+    startJourney: "마법의 여행 시작하기",
+    
     // 공통
     loading: "로딩 중...",
     question: "질문",
-    comprehensive: "종합 해석"
+    comprehensive: "종합 해석",
+    error: "오류",
+    cardDataError: "타로 카드 데이터를 불러올 수 없습니다"
   },
 
   en: {
@@ -46,7 +61,17 @@ export const translations = {
     cardGallery: "Explore Card Gallery",
     
     // Tarot reading
-    selectCards: "Choose 4 cards with your intuition",
+    selectCardsInstruction: "Choose 4 cards with your intuition",
+    selectedCount: "Selected cards",
+    maxCards: "cards",
+    cardsPreparing: "Preparing cards...",
+    
+    // Question input
+    questionPlaceholder: "Ask anything you're curious about",
+    submitQuestion: "Ask and get tarot reading",
+    
+    // Buttons
+    startJourney: "Start Magical Journey",
     submitCards: "Submit Cards",
     cardPositions: {
       past: "Past",
@@ -71,7 +96,9 @@ export const translations = {
     // Common
     loading: "Loading...",
     question: "Question",
-    comprehensive: "Comprehensive Reading"
+    comprehensive: "Comprehensive Reading",
+    error: "Error",
+    cardDataError: "Unable to load tarot card data"
   },
 
   ja: {
@@ -83,7 +110,17 @@ export const translations = {
     cardGallery: "カードギャラリーを見る",
     
     // タロットリーディング
-    selectCards: "直感で4枚のカードを選んでください",
+    selectCardsInstruction: "直感で4枚のカードを選んでください",
+    selectedCount: "選択したカード",
+    maxCards: "枚",
+    cardsPreparing: "カードを準備中...",
+    
+    // 質問入力
+    questionPlaceholder: "気になることを自由に質問してください",
+    submitQuestion: "質問してタロット占い",
+    
+    // ボタン
+    startJourney: "魔法の旅を始める",
     submitCards: "カードを提出",
     cardPositions: {
       past: "過去",
@@ -108,7 +145,9 @@ export const translations = {
     // 共通
     loading: "読み込み中...",
     question: "質問",
-    comprehensive: "総合解釈"
+    comprehensive: "総合解釈",
+    error: "エラー",
+    cardDataError: "タロットカードデータを読み込めません"
   },
 
   zh: {
@@ -120,7 +159,17 @@ export const translations = {
     cardGallery: "浏览卡牌画廊",
     
     // 塔罗占卜
-    selectCards: "请凭直觉选择4张卡牌",
+    selectCardsInstruction: "请凭直觉选择4张卡牌",
+    selectedCount: "已选择卡牌",
+    maxCards: "张",
+    cardsPreparing: "准备卡牌中...",
+    
+    // 问题输入
+    questionPlaceholder: "请自由提问任何想了解的事情",
+    submitQuestion: "提问并占卜",
+    
+    // 按钮
+    startJourney: "开始魔法之旅",
     submitCards: "提交卡牌",
     cardPositions: {
       past: "过去",
@@ -145,7 +194,9 @@ export const translations = {
     // 通用
     loading: "加载中...",
     question: "问题",
-    comprehensive: "综合解读"
+    comprehensive: "综合解读",
+    error: "错误",
+    cardDataError: "无法加载塔罗牌数据"
   }
 };
 

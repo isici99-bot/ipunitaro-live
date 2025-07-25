@@ -12,6 +12,7 @@ import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useLanguage } from "@/hooks/useLanguage";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
@@ -26,6 +27,7 @@ export default function TarotReading() {
 
   const { toast } = useToast();
   const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const { t } = useLanguage();
 
   const startReading = () => {
     if (!canUseService()) {
@@ -43,8 +45,8 @@ export default function TarotReading() {
     // 타로 카드 배열 확인 및 초기화
     if (!TAROT_CARDS || TAROT_CARDS.length === 0) {
       toast({
-        title: "오류",
-        description: "타로 카드 데이터를 불러올 수 없습니다.",
+        title: t('error'),
+        description: t('cardDataError'),
         variant: "destructive",
       });
       return;
