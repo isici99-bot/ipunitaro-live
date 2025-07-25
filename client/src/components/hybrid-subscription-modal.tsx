@@ -30,14 +30,21 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const { addCredits, activateSubscription } = useSubscription();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   
-  // 결제 처리 함수
+  // 글로벌 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
     // localStorage에 패키지 정보 저장 (URL 길이 제한 방지)
     localStorage.setItem('checkout_package', JSON.stringify(option));
-    // 카카오페이 결제 페이지로 이동
-    window.location.href = `/kakaopay-checkout`;
+    
+    // 언어별 결제 페이지 분기
+    if (language === 'ko') {
+      // 한국: 기존 카카오페이 시스템 유지
+      window.location.href = `/kakaopay-checkout`;
+    } else {
+      // 해외: 글로벌 결제 시스템
+      window.location.href = `/global-checkout`;
+    }
   };
   
   // 테스트용 즉시 구매 처리 (개발/테스트 환경)

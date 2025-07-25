@@ -69,6 +69,14 @@ export const translations = {
     naverPayButton: "네이버페이로 결제하기",
     tossPayButton: "토스페이로 결제하기",
     
+    // 글로벌 결제
+    globalCheckout: "결제 완료하기",
+    selectPaymentMethod: "원하시는 결제 방법을 선택해주세요",
+    orderSummary: "주문 정보",
+    paymentMethods: "결제 방법",
+    completePayment: "결제 완료하기",
+    cancelAndReturn: "취소하고 홈으로 돌아가기",
+    
     // 구독 모달
     subscriptionModal: {
       title: "필요에 맞는 최적의 방식으로 타로를 즐기세요",
@@ -189,6 +197,14 @@ export const translations = {
     kakaoPayButton: "Pay with KakaoPay",
     naverPayButton: "Pay with NaverPay",
     tossPayButton: "Pay with TossPay",
+    
+    // Global Payment
+    globalCheckout: "Complete Purchase",
+    selectPaymentMethod: "Please select your preferred payment method",
+    orderSummary: "Order Summary",
+    paymentMethods: "Payment Methods",
+    completePayment: "Complete Purchase",
+    cancelAndReturn: "Cancel and Return Home",
     
     // Subscription modal
     subscriptionModal: {
@@ -311,6 +327,14 @@ export const translations = {
     naverPayButton: "ネイバーペイで決済",
     tossPayButton: "トスペイで決済",
     
+    // グローバル決済
+    globalCheckout: "ご購入の完了",
+    selectPaymentMethod: "お好みの決済方法を選択してください",
+    orderSummary: "ご注文内容",
+    paymentMethods: "決済方法",
+    completePayment: "ご購入の完了",
+    cancelAndReturn: "キャンセルしてホームに戻る",
+    
     // サブスクリプションモーダル
     subscriptionModal: {
       title: "あなたのニーズに最適な方法でタロットをお楽しみください",
@@ -426,8 +450,16 @@ export const translations = {
     orderInfo: "订单信息",
     productName: "商品名称",
     productContent: "商品内容",
-    paymentAmount: "付款金额",
+    paymentAmount: "支付金额",
     oneReading: "1次占卜",
+    
+    // 全球支付
+    globalCheckout: "完成购买",
+    selectPaymentMethod: "选择您偏好的支付方式",
+    orderSummary: "订单摘要",
+    paymentMethods: "支付方式",
+    completePayment: "完成购买",
+    cancelAndReturn: "取消并返回首页",
     kakaoPayButton: "使用KakaoPay付款",
     naverPayButton: "使用NaverPay付款",
     tossPayButton: "使用TossPay付款",
