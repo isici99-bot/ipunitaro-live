@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { generateAITarotReading } from "./openai-tarot";
+import { generateTarotInterpretation } from "./openai-tarot";
 
 // 글로벌 결제 처리 함수들
 async function processStripePayment(params: any) {
@@ -96,7 +96,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const aiInterpretation = await generateAITarotReading(cards, userQuestion, situation, isSubscribed, language);
+      const aiInterpretation = await generateTarotInterpretation({
+        cards,
+        userQuestion,
+        situation,
+        isSubscribed,
+        language
+      });
       res.json({ interpretation: aiInterpretation });
     } catch (error) {
       // AI 타로 해석 생성 오류 - 기본 해석 사용
