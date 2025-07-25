@@ -95,7 +95,14 @@ export const translations = {
     swordsDesc: "지성, 소통, 갈등, 진실의 영역",
     wandsTitle: "완드 (Wands)",
     wandsDesc: "열정, 창의성, 에너지, 의지의 영역",
-    backToReading: "타로 리딩으로 돌아가기"
+    backToReading: "타로 리딩으로 돌아가기",
+    
+    // 무료 제한 관련
+    freeLimit: "무료 체험: 오늘 0회 남음",
+    unlimitedMagicalFeatures: "구독하고 모든 기능 이용하기 ✨",
+    subscribeNow: "구독 관리",
+    premiumActive: "구독 이용중 • 무제한 리딩 • 갤러리 접근 가능",
+    viewGallery: "카드 갤러리 보기"
   },
 
   en: {
@@ -190,7 +197,14 @@ export const translations = {
     swordsDesc: "Realm of intellect, communication, conflict, and truth",
     wandsTitle: "Wands",
     wandsDesc: "Realm of passion, creativity, energy, and willpower",
-    backToReading: "Back to Tarot Reading"
+    backToReading: "Back to Tarot Reading",
+    
+    // Free limit related
+    freeLimit: "Free trial: 0 readings left today",
+    unlimitedMagicalFeatures: "Subscribe for unlimited magical features ✨",
+    subscribeNow: "Manage Subscription",
+    premiumActive: "Premium active • Unlimited readings • Gallery access",
+    viewGallery: "View Card Gallery"
   },
 
   ja: {
@@ -285,7 +299,14 @@ export const translations = {
     swordsDesc: "知性、コミュニケーション、葛藤、真実の領域",
     wandsTitle: "ワンド",
     wandsDesc: "情熱、創造性、エネルギー、意志力の領域",
-    backToReading: "タロットリーディングに戻る"
+    backToReading: "タロットリーディングに戻る",
+    
+    // 無料制限関連
+    freeLimit: "無料体験：今日残り0回",
+    unlimitedMagicalFeatures: "購読してすべての機能を利用 ✨",
+    subscribeNow: "購読管理",
+    premiumActive: "プレミアム利用中 • 無制限リーディング • ギャラリーアクセス",
+    viewGallery: "カードギャラリーを見る"
   },
 
   zh: {
@@ -380,7 +401,14 @@ export const translations = {
     swordsDesc: "智慧、沟通、冲突和真相的领域",
     wandsTitle: "权杖",
     wandsDesc: "激情、创造力、能量和意志力的领域",
-    backToReading: "返回塔罗占卜"
+    backToReading: "返回塔罗占卜",
+    
+    // 免费限制相关
+    freeLimit: "免费体验：今日剩余0次",
+    unlimitedMagicalFeatures: "订阅使用所有功能 ✨",
+    subscribeNow: "管理订阅",
+    premiumActive: "高级会员激活 • 无限占卜 • 画廊访问",
+    viewGallery: "查看卡牌画廊"
   }
 };
 
