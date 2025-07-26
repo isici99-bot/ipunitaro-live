@@ -28,8 +28,8 @@ export function LanguageSelector() {
 
   return (
     <div className="fixed top-4 right-4 z-50">
-      {/* 간단한 언어 버튼들 */}
-      <div className="flex gap-2">
+      {/* 세로로 배치된 언어 버튼들 */}
+      <div className="flex flex-col gap-2">
         {availableLanguages.map((lang) => (
           <button
             key={lang}
