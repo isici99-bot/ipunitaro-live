@@ -12,8 +12,7 @@ export function useWebAudioBGM(options: WebAudioBGMOptions = {}) {
   
   const audioContextRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
-  const oscillatorsRef = useRef<OscillatorNode[]>([]);
-  const noiseNodeRef = useRef<AudioBufferSourceNode | null>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // 웹 오디오 API 지원 확인
   useEffect(() => {
@@ -21,21 +20,98 @@ export function useWebAudioBGM(options: WebAudioBGMOptions = {}) {
     setIsSupported(!!AudioContext);
   }, []);
 
-  // 브라운 노이즈 생성
-  const createBrownNoise = useCallback((audioContext: AudioContext, duration: number = 60) => {
-    const bufferSize = audioContext.sampleRate * duration;
-    const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
-    const data = buffer.getChannelData(0);
+  // 80년대 스타일 음표 재생
+  const playRetroNote = useCallback((audioContext: AudioContext, gainNode: GainNode, frequency: number, duration: number, startTime: number, waveType: OscillatorType = 'square') => {
+    const osc = audioContext.createOscillator();
+    const envelope = audioContext.createGain();
     
-    let lastOut = 0;
-    for (let i = 0; i < bufferSize; i++) {
-      const white = Math.random() * 2 - 1;
-      data[i] = lastOut = (lastOut + (0.02 * white)) / 1.02;
-      data[i] *= 3.5; // 볼륨 조정
-      data[i] = Math.max(-1, Math.min(1, data[i])); // 클리핑 방지
-    }
+    osc.type = waveType;
+    osc.frequency.value = frequency;
     
-    return buffer;
+    // 80년대 스타일 엔벨로프
+    envelope.gain.setValueAtTime(0, startTime);
+    envelope.gain.linearRampToValueAtTime(0.3, startTime + 0.01);
+    envelope.gain.exponentialRampToValueAtTime(0.1, startTime + duration * 0.8);
+    envelope.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+    
+    osc.connect(envelope);
+    envelope.connect(gainNode);
+    
+    osc.start(startTime);
+    osc.stop(startTime + duration);
+  }, []);
+
+  // 80년대 게임 멜로디 패턴
+  const playRetroMelody = useCallback((audioContext: AudioContext, gainNode: GainNode) => {
+    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; // C4, D4, E4, G4, A4, C5
+    const melodyPattern = [0, 2, 4, 2, 3, 1, 4, 3, 0, 2, 1, 0];
+    const bassPattern = [0, 0, 1, 1];
+    
+    let currentTime = audioContext.currentTime;
+    
+    // 메인 멜로디
+    melodyPattern.forEach((noteIndex, i) => {
+      const startTime = currentTime + (i * 0.3);
+      playRetroNote(audioContext, gainNode, notes[noteIndex], 0.25, startTime, 'square');
+    });
+    
+    // 베이스 라인
+    bassPattern.forEach((noteIndex, i) => {
+      const startTime = currentTime + (i * 0.9);
+      playRetroNote(audioContext, gainNode, notes[noteIndex] * 0.5, 0.8, startTime, 'square');
+    });
+    
+    // 아르페지오
+    [0, 2, 4, 2].forEach((noteIndex, i) => {
+      const startTime = currentTime + 3.0 + (i * 0.15);
+      playRetroNote(audioContext, gainNode, notes[noteIndex] * 2, 0.1, startTime, 'triangle');
+    });
+  }, [playRetroNote]);
+
+  // 80년대 드럼 비트
+  const playRetroDrums = useCallback((audioContext: AudioContext, gainNode: GainNode) => {
+    const currentTime = audioContext.currentTime;
+    
+    // 킥 드럼 (저주파 사인파)
+    [0, 1, 2, 3].forEach(beat => {
+      const osc = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(60, currentTime + beat);
+      osc.frequency.exponentialRampToValueAtTime(30, currentTime + beat + 0.1);
+      
+      envelope.gain.setValueAtTime(0.4, currentTime + beat);
+      envelope.gain.exponentialRampToValueAtTime(0.001, currentTime + beat + 0.2);
+      
+      osc.connect(envelope);
+      envelope.connect(gainNode);
+      
+      osc.start(currentTime + beat);
+      osc.stop(currentTime + beat + 0.2);
+    });
+    
+    // 스네어 (고주파 노이즈)
+    [1, 3].forEach(beat => {
+      const osc = audioContext.createOscillator();
+      const envelope = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      
+      osc.type = 'square';
+      osc.frequency.value = 200;
+      filter.type = 'highpass';
+      filter.frequency.value = 2000;
+      
+      envelope.gain.setValueAtTime(0.2, currentTime + beat);
+      envelope.gain.exponentialRampToValueAtTime(0.001, currentTime + beat + 0.1);
+      
+      osc.connect(filter);
+      filter.connect(envelope);
+      envelope.connect(gainNode);
+      
+      osc.start(currentTime + beat);
+      osc.stop(currentTime + beat + 0.1);
+    });
   }, []);
 
   // BGM 시작
@@ -53,73 +129,33 @@ export function useWebAudioBGM(options: WebAudioBGMOptions = {}) {
       gainNode.connect(audioContext.destination);
       gainNodeRef.current = gainNode;
 
-      // 기본 드론 톤들 (신비로운 화성)
-      const frequencies = [55, 82.4, 110, 165]; // A1, E2, A2, E3
-      const oscillators: OscillatorNode[] = [];
-
-      frequencies.forEach((freq, index) => {
-        const oscillator = audioContext.createOscillator();
-        const oscGain = audioContext.createGain();
-        
-        oscillator.type = 'sine';
-        oscillator.frequency.value = freq;
-        
-        // 각 오실레이터마다 다른 볼륨
-        const volumes = [0.15, 0.12, 0.08, 0.06];
-        oscGain.gain.value = volumes[index] || 0.05;
-        
-        oscillator.connect(oscGain);
-        oscGain.connect(gainNode);
-        
-        // 부드러운 시작
-        oscillator.start();
-        oscillators.push(oscillator);
-      });
-
-      oscillatorsRef.current = oscillators;
-
-      // 브라운 노이즈 추가 (대기감)
-      const noiseBuffer = createBrownNoise(audioContext);
-      const noiseSource = audioContext.createBufferSource();
-      const noiseGain = audioContext.createGain();
+      // 80년대 게임 음악 재생
+      const playPattern = () => {
+        if (audioContextRef.current && gainNodeRef.current) {
+          playRetroMelody(audioContext, gainNode);
+          playRetroDrums(audioContext, gainNode);
+        }
+      };
       
-      noiseSource.buffer = noiseBuffer;
-      noiseSource.loop = true;
-      noiseGain.gain.value = 0.03;
+      // 즉시 재생
+      playPattern();
       
-      noiseSource.connect(noiseGain);
-      noiseGain.connect(gainNode);
-      noiseSource.start();
-      
-      noiseNodeRef.current = noiseSource;
+      // 4초마다 반복
+      const interval = setInterval(playPattern, 4000);
+      intervalRef.current = interval;
 
       setIsPlaying(true);
       
     } catch (error) {
       console.log('BGM 시작 실패:', error);
     }
-  }, [isSupported, volume, createBrownNoise]);
+  }, [isSupported, volume, playRetroMelody, playRetroDrums]);
 
   // BGM 정지
   const stopBGM = useCallback(() => {
-    if (oscillatorsRef.current.length > 0) {
-      oscillatorsRef.current.forEach(osc => {
-        try {
-          osc.stop();
-        } catch (e) {
-          // 이미 정지된 경우 무시
-        }
-      });
-      oscillatorsRef.current = [];
-    }
-
-    if (noiseNodeRef.current) {
-      try {
-        noiseNodeRef.current.stop();
-      } catch (e) {
-        // 이미 정지된 경우 무시
-      }
-      noiseNodeRef.current = null;
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
 
     if (audioContextRef.current) {

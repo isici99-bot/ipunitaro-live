@@ -110,8 +110,8 @@ export function BGMController({ className = "" }: BGMControllerProps) {
       </div>
 
       {!userInteracted && (
-        <div className="absolute top-16 right-0 bg-yellow-100/90 p-2 rounded-lg shadow-lg text-xs text-yellow-800 whitespace-nowrap animate-pulse border border-yellow-300">
-          🎵 클릭하여 BGM 활성화
+        <div className="absolute top-16 right-0 bg-blue-100/90 p-2 rounded-lg shadow-lg text-xs text-blue-800 whitespace-nowrap animate-pulse border border-blue-300">
+          🎮 80년대 게임 음악 활성화
         </div>
       )}
     </div>

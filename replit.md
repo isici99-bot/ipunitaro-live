@@ -799,13 +799,14 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Environment**: Added .env.example for easy deployment configuration
   - **Status**: ✅ Ready for worldwide deployment with 4-language support
 
-- July 26, 2025. **BGM SYSTEM IMPLEMENTATION: Mystical ambient soundscape**
-  - **Web Audio API Integration**: Real-time BGM generation using browser native audio capabilities
-  - **Mystical Soundscape**: Drone tones (A1, E2, A2, E3) with brown noise for atmospheric texture
+- July 26, 2025. **BGM SYSTEM IMPLEMENTATION: 80s retro game music**
+  - **Web Audio API Integration**: Real-time chiptune BGM generation using browser native audio capabilities
+  - **80s Game Music Style**: Square wave melodies, pentatonic scales, classic arcade drum patterns
+  - **Retro Sound Elements**: ADSR envelopes, arpeggios, kick/snare drum synthesis
   - **User-friendly Controls**: Fixed position BGM controller with play/pause and volume adjustment
   - **Browser Compliance**: Respects autoplay policies with user interaction requirement
-  - **Ambient Design**: Seamless integration with Ghibli-inspired tarot atmosphere
-  - **Performance Optimized**: No external audio files required, pure JavaScript audio synthesis
+  - **Nostalgic Design**: Classic 8-bit computer game audio aesthetic
+  - **Performance Optimized**: No external audio files required, pure JavaScript chiptune synthesis
 
 ## User Preferences
 
