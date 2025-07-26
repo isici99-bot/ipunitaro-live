@@ -16,7 +16,6 @@ import SubscriptionPage from "@/pages/subscription-page";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
-import { BGMController } from "@/components/BGMController";
 
 function Router() {
   return (
@@ -42,7 +41,6 @@ function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <Toaster />
-        <BGMController />
         <Router />
       </QueryClientProvider>
     </ErrorBoundary>
