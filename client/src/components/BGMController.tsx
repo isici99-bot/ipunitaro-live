@@ -46,8 +46,7 @@ export function BGMController({ className = "" }: BGMControllerProps) {
     changeVolume(value[0]);
   };
 
-  // 디버깅을 위한 로그
-  console.log('BGM Controller 렌더링:', { isSupported, isPlaying, volume });
+  // BGM 컨트롤러 상태 확인
 
   if (!isSupported) {
     return (
@@ -111,7 +110,7 @@ export function BGMController({ className = "" }: BGMControllerProps) {
       </div>
 
       {!userInteracted && (
-        <div className="absolute top-16 right-0 bg-yellow-100 p-2 rounded-lg shadow-lg text-xs text-yellow-800 whitespace-nowrap animate-pulse">
+        <div className="absolute top-16 right-0 bg-yellow-100/90 p-2 rounded-lg shadow-lg text-xs text-yellow-800 whitespace-nowrap animate-pulse border border-yellow-300">
           🎵 클릭하여 BGM 활성화
         </div>
       )}
