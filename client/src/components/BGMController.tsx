@@ -46,21 +46,32 @@ export function BGMController({ className = "" }: BGMControllerProps) {
     changeVolume(value[0]);
   };
 
+  // 디버깅을 위한 로그
+  console.log('BGM Controller 렌더링:', { isSupported, isPlaying, volume });
+
+  if (!isSupported) {
+    return (
+      <div className="fixed top-4 right-4 z-50 bg-red-100 p-2 rounded text-xs text-red-800">
+        브라우저가 오디오를 지원하지 않습니다
+      </div>
+    );
+  }
+
   return (
-    <div className={`fixed top-4 right-4 z-50 ${className}`}>
-      <div className="flex items-center gap-2 bg-amber-50/90 dark:bg-amber-900/20 backdrop-blur-sm rounded-full p-2 shadow-lg border border-amber-200/50">
+    <div className={`fixed top-4 right-4 z-[9999] ${className}`}>
+      <div className="flex items-center gap-2 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-full p-3 shadow-2xl border-2 border-amber-300 dark:border-amber-600">
         {/* 재생/일시정지 버튼 */}
         <Button
           variant="ghost"
           size="sm"
           onClick={handleToggle}
-          className="rounded-full w-8 h-8 p-0 hover:bg-amber-100 dark:hover:bg-amber-800/30"
+          className="rounded-full w-10 h-10 p-0 hover:bg-amber-100 dark:hover:bg-amber-800/30 bg-amber-50"
           title={isPlaying ? "BGM 일시정지" : "BGM 재생"}
         >
           {isPlaying ? (
-            <Pause className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+            <Pause className="w-5 h-5 text-amber-800 dark:text-amber-300" />
           ) : (
-            <Play className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+            <Play className="w-5 h-5 text-amber-800 dark:text-amber-300" />
           )}
         </Button>
 
@@ -70,13 +81,13 @@ export function BGMController({ className = "" }: BGMControllerProps) {
             variant="ghost"
             size="sm"
             onClick={() => setShowControls(!showControls)}
-            className="rounded-full w-8 h-8 p-0 hover:bg-amber-100 dark:hover:bg-amber-800/30"
+            className="rounded-full w-10 h-10 p-0 hover:bg-amber-100 dark:hover:bg-amber-800/30 bg-amber-50"
             title="볼륨 조절"
           >
             {volume > 0 ? (
-              <Volume2 className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+              <Volume2 className="w-5 h-5 text-amber-800 dark:text-amber-300" />
             ) : (
-              <VolumeX className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+              <VolumeX className="w-5 h-5 text-amber-800 dark:text-amber-300" />
             )}
           </Button>
 
@@ -99,15 +110,9 @@ export function BGMController({ className = "" }: BGMControllerProps) {
         </div>
       </div>
 
-      {!userInteracted && isSupported && (
-        <div className="absolute top-12 right-0 bg-amber-100 dark:bg-amber-900/40 p-2 rounded-lg shadow-lg text-xs text-amber-800 dark:text-amber-200 whitespace-nowrap">
-          클릭하여 BGM을 활성화하세요
-        </div>
-      )}
-      
-      {!isSupported && (
-        <div className="absolute top-12 right-0 bg-red-100 dark:bg-red-900/40 p-2 rounded-lg shadow-lg text-xs text-red-800 dark:text-red-200 whitespace-nowrap">
-          브라우저가 오디오를 지원하지 않습니다
+      {!userInteracted && (
+        <div className="absolute top-16 right-0 bg-yellow-100 p-2 rounded-lg shadow-lg text-xs text-yellow-800 whitespace-nowrap animate-pulse">
+          🎵 클릭하여 BGM 활성화
         </div>
       )}
     </div>
