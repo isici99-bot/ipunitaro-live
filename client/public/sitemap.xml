@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
+  <!-- Main page in multiple languages -->
+  <url>
+    <loc>https://ipunitaro.com/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ipunitaro.com/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ipunitaro.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ipunitaro.com/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://ipunitaro.com/?lang=zh"/>
+  </url>
+
+  <!-- Card Gallery -->
+  <url>
+    <loc>https://ipunitaro.com/gallery</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ipunitaro.com/gallery?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ipunitaro.com/gallery?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ipunitaro.com/gallery?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://ipunitaro.com/gallery?lang=zh"/>
+  </url>
+
+  <!-- Single Card Reading -->
+  <url>
+    <loc>https://ipunitaro.com/single-reading</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://ipunitaro.com/single-reading?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ipunitaro.com/single-reading?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ipunitaro.com/single-reading?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://ipunitaro.com/single-reading?lang=zh"/>
+  </url>
+
+</urlset>

@@ -20,6 +20,35 @@ interface TarotInterpretationRequest {
   language: string;
 }
 
+function getLanguageName(lang: string): string {
+  switch (lang) {
+    case 'ko': return 'Korean';
+    case 'en': return 'English';
+    case 'ja': return 'Japanese';
+    case 'zh': return 'Chinese';
+    default: return 'Korean';
+  }
+}
+
+function createUserPrompt(cards: SelectedCard[], userQuestion: string | undefined, situation: string | undefined, language: string): string {
+  const positions = ['과거', '현재', '미래', '결론'];
+  let prompt = '';
+  
+  if (userQuestion) {
+    prompt += `Question: ${userQuestion}\n\n`;
+  }
+  if (situation) {
+    prompt += `Situation: ${situation}\n\n`;
+  }
+  
+  prompt += 'Cards drawn:\n';
+  cards.forEach((card, index) => {
+    prompt += `${positions[index]}: ${card.name} (${card.nameKo})\n`;
+  });
+  
+  return prompt;
+}
+
 export async function generateTarotInterpretation({
   cards,
   userQuestion,
@@ -30,14 +59,13 @@ export async function generateTarotInterpretation({
   console.log(`🌐 언어 설정: ${language}`);
   
   try {
-    // AI interpretation with strong language enforcement
     const systemPrompt = `You are a professional tarot reader with 10 years of experience. 
 
-CRITICAL LANGUAGE INSTRUCTION: You MUST respond EXCLUSIVELY in ${getLanguageName(language)}. Do NOT mix languages. Do NOT use Korean words if the language is not Korean.
+CRITICAL LANGUAGE INSTRUCTION: You MUST respond EXCLUSIVELY in ${getLanguageName(language)}. Do NOT mix languages.
 
 LANGUAGE RULES:
 - If language is 'ko': Use ONLY Korean
-- If language is 'en': Use ONLY English
+- If language is 'en': Use ONLY English  
 - If language is 'ja': Use ONLY Japanese
 - If language is 'zh': Use ONLY Chinese
 
@@ -58,257 +86,139 @@ Use emotional storytelling that creates hope and motivation.`;
         { role: "system", content: systemPrompt },
         { role: "user", content: userPrompt }
       ],
+      max_tokens: 2000,
       temperature: 0.8,
-      max_tokens: 1500,
     });
 
-    return completion.choices[0]?.message?.content || generateFallbackReading(cards, userQuestion, situation, language);
-  } catch (error) {
-    console.error('OpenAI API 오류:', error);
-    return generateFallbackReading(cards, userQuestion, situation, language);
+    return completion.choices[0]?.message?.content || "해석을 생성할 수 없습니다.";
+    
+  } catch (error: any) {
+    console.log(`OpenAI API 오류: ${error}`);
+    
+    // 폴백: 기본 해석 시스템 사용
+    return generateComprehensiveInterpretation(cards, userQuestion, situation, language);
   }
 }
 
-function getLanguageName(language: string): string {
-  const names = {
-    ko: "Korean",
-    en: "English", 
-    ja: "Japanese",
-    zh: "Chinese"
-  };
-  return names[language as keyof typeof names] || "Korean";
-}
-
-function createUserPrompt(cards: SelectedCard[], userQuestion?: string, situation?: string, language: string = 'ko'): string {
-  const positions = getPositions(language);
-  const questionText = userQuestion ? `User question: ${userQuestion}` : '';
-  const situationText = situation ? `Situation: ${situation}` : '';
+// 폴백 해석 시스템 (언어 지원)
+function generateComprehensiveInterpretation(
+  cards: SelectedCard[], 
+  userQuestion?: string, 
+  situation?: string,
+  language: string = 'ko'
+): string {
+  const positions = getPositionNames(language);
+  const openings = getOpeningMessages(language);
+  const selectedOpening = openings[Math.floor(Math.random() * openings.length)];
   
-  let prompt = `Please provide a tarot interpretation in ${getLanguageName(language)} for this 4-card spread:\n\n`;
+  let interpretation = selectedOpening + "\n\n";
   
+  // 개별 카드 분석
   cards.forEach((card, index) => {
-    const translation = getCardTranslation(card.name, language);
-    prompt += `${positions[index]}: ${translation.name} (${translation.meaning})\n`;
-  });
-  
-  if (questionText) prompt += `\n${questionText}`;
-  if (situationText) prompt += `\n${situationText}`;
-  
-  prompt += `\n\nRemember: Respond ONLY in ${getLanguageName(language)}. Do not mix languages.`;
-  
-  return prompt;
-}
-
-function getPositions(language: string): string[] {
-  const positions = POSITION_TRANSLATIONS[language as keyof typeof POSITION_TRANSLATIONS] || POSITION_TRANSLATIONS.ko;
-  return [positions.past, positions.present, positions.future, positions.conclusion];
-}
-
-// Multi-language fallback system
-function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, situation?: string, language: string = 'ko'): string {
-  const langConfig = {
-    ko: {
-      positions: ['과거', '현재', '미래', '결론'],
-      openings: [
-        "신비로운 카드들이 당신의 현재와 미래를 보여주고 있습니다.",
-        "타로의 지혜가 마치 나침반처럼 당신의 길을 안내하고 있어요.", 
-        "카드 속에서 당신만의 특별한 이야기가 펼쳐지고 있습니다.",
-        "운명의 실이 어떻게 엮여있는지 함께 살펴보겠습니다.",
-        "마법 같은 순간, 카드들이 속삭이는 메시지를 들어보세요."
-      ],
-      comprehensive: "종합 해석",
-      situationAnalysis: {
-        "연애": "연애 상황에서 과거 자리의 카드는 이전 관계나 감정적 경험이 현재 상황에 영향을 주고 있음을 의미합니다.",
-        "default": "현재 상황을 이해하기 위해 과거의 경험과 현재의 에너지를 살펴보겠습니다."
-      },
-      additionalAnalysis: "현재 카드는 당신의 마음 상태를 보여주며, 미래에는 긍정적인 변화가 예상됩니다. 최종적으로 만족스러운 결과에 도달하게 될 것입니다."
-    },
-    en: {
-      positions: ['Past', 'Present', 'Future', 'Conclusion'],
-      openings: [
-        "The mystical cards are revealing your present and future.",
-        "The wisdom of tarot guides your path like a compass.",
-        "Your unique story unfolds within these cards.",
-        "Let's explore how the threads of destiny are woven together.",
-        "Listen to the magical whispers of the cards' messages."
-      ],
-      comprehensive: "Comprehensive Reading",
-      situationAnalysis: {
-        "연애": "In romantic situations, the past position card indicates how previous relationships or emotional experiences are influencing your current situation.",
-        "default": "To understand your current situation, let's examine the energies from your past experiences and present state."
-      },
-      additionalAnalysis: "The present card shows your current state of mind, and positive changes are expected in the future. You will ultimately reach a satisfying outcome."
-    },
-    ja: {
-      positions: ['過去', '現在', '未来', '結論'],
-      openings: [
-        "神秘的なカードがあなたの現在と未来を示しています。",
-        "タロットの知恵がコンパスのようにあなたの道を導いています。",
-        "カードの中であなただけの特別な物語が展開されています。",
-        "運命の糸がどのように織り込まれているかを一緒に見てみましょう。",
-        "魔法のような瞬間、カードがささやくメッセージを聞いてください。"
-      ],
-      comprehensive: "総合解釈",
-      situationAnalysis: {
-        "연애": "恋愛状況において、過去の位置のカードは以前の関係や感情的経験が現在の状況に影響を与えていることを意味します。",
-        "default": "現在の状況を理解するために、過去の経験と現在のエネルギーを見てみましょう。"
-      },
-      additionalAnalysis: "現在のカードはあなたの心の状態を示しており、未来には前向きな変化が期待されます。最終的に満足のいく結果に到達するでしょう。"
-    },
-    zh: {
-      positions: ['过去', '现在', '未来', '结论'],
-      openings: [
-        "神秘的卡片正在展示您的现在和未来。",
-        "塔罗的智慧像指南针一样指引着您的道路。",
-        "您独特的故事在这些卡片中展开。",
-        "让我们一起探索命运之线是如何编织在一起的。",
-        "在这魔法般的时刻，聆听卡片传递的信息。"
-      ],
-      comprehensive: "综合解读",
-      situationAnalysis: {
-        "연애": "在恋爱情况下，过去位置的卡片表示以前的关系或情感经历正在影响您当前的情况。",
-        "default": "为了理解您当前的情况，让我们看看过去的经验和现在的能量。"
-      },
-      additionalAnalysis: "现在的卡片显示了您当前的心理状态，未来预期会有积极的变化。您最终将达到令人满意的结果。"
-    }
-  };
-
-  const currentLang = langConfig[language as keyof typeof langConfig] || langConfig.ko;
-  const randomOpening = currentLang.openings[Math.floor(Math.random() * currentLang.openings.length)];
-  
-  // 카드별 해석 생성
-  let interpretation = randomOpening + "\n\n";
-  
-  cards.forEach((card, index) => {
-    const translation = getCardTranslation(card.name, language);
-    const positionName = currentLang.positions[index];
-    const description = getPoeticalDescription(card, positionName, language);
+    const cardTranslation = CARD_TRANSLATIONS[card.name];
+    const positionName = positions[index];
     
-    interpretation += `${positionName}\n${translation.name}\n${description}\n\n`;
+    if (cardTranslation) {
+      const cardInfo = cardTranslation[language as keyof typeof cardTranslation] || cardTranslation.ko;
+      interpretation += `**${positionName}**: ${cardInfo.name}\n`;
+      interpretation += `${getPoeticalDescription(cardInfo, positionName, language)}\n\n`;
+    }
   });
   
-  // 종합 해석 추가
-  interpretation += `${currentLang.comprehensive}\n\n`;
+  // 종합 해석
+  interpretation += getSummaryMessage(language) + "\n";
+  interpretation += getComprehensiveAnalysis(cards, language) + "\n\n";
   
-  const situationKey = situation && currentLang.situationAnalysis[situation] ? situation : "default";
-  const situationText = currentLang.situationAnalysis[situationKey];
-  
-  interpretation += situationText + " ";
-  interpretation += currentLang.additionalAnalysis;
+  // 조언 및 타이밍
+  interpretation += getAdviceMessage(language) + "\n";
+  interpretation += getTimingAnalysis(cards, language);
   
   return interpretation;
 }
 
-// Multi-language card description generator
-function getPoeticalDescription(card: SelectedCard, position: string, language: string): string {
-  const translation = getCardTranslation(card.name, language);
-  
-  const metaphors = {
-    ko: {
-      '과거': [
-        `당신의 뿌리 깊은 경험이 지금 보이는 ${translation.meaning}의 에너지를 만들어냈습니다.`,
-        `과거에서 흘러나온 ${translation.meaning}의 흔적이 현재 상황의 열쇠를 쥐고 있어요.`,
-        `지나간 시간 속에서 ${translation.meaning}이라는 소중한 씨앗이 심어졌습니다.`
-      ],
-      '현재': [
-        `지금 당신의 삶은 ${translation.meaning}의 물결 속에 있습니다.`,
-        `이 순간, 당신을 둘러싼 ${translation.meaning}의 기운이 새로운 가능성을 열어주고 있어요.`,
-        `현재 당신의 마음과 상황이 ${translation.meaning}의 에너지로 가득 차 있습니다.`
-      ],
-      '미래': [
-        `${translation.meaning}이 가져올 변화의 바람이 불어오려 하고 있습니다.`,
-        `미래에는 ${translation.meaning}이라는 아름다운 선물이 당신을 기다리고 있어요.`,
-        `머지않아 ${translation.meaning}의 빛이 당신의 길을 환하게 비출 것입니다.`
-      ],
-      '결론': [
-        `최종적으로 모든 것이 ${translation.meaning}의 완성된 형태로 결실을 맺을 것입니다.`,
-        `이 모든 여정의 끝에서 당신은 ${translation.meaning}의 깊은 의미를 온전히 체험하게 될 거예요.`,
-        `결국 당신은 ${translation.meaning}이라는 소중한 깨달음과 성취를 얻게 될 것입니다.`
-      ]
-    },
-    en: {
-      'Past': [
-        `Your deep-rooted experiences have created the energy of ${translation.meaning} that you see now.`,
-        `The traces of ${translation.meaning} flowing from the past hold the key to your current situation.`,
-        `A precious seed of ${translation.meaning} was planted in the times that have passed.`
-      ],
-      'Present': [
-        `Your life is currently in the waves of ${translation.meaning}.`,
-        `At this moment, the energy of ${translation.meaning} surrounding you is opening new possibilities.`,
-        `Your current heart and situation are filled with the energy of ${translation.meaning}.`
-      ],
-      'Future': [
-        `The winds of change that ${translation.meaning} will bring are about to blow.`,
-        `In the future, a beautiful gift of ${translation.meaning} awaits you.`,
-        `Soon, the light of ${translation.meaning} will brightly illuminate your path.`
-      ],
-      'Conclusion': [
-        `Finally, everything will bear fruit in the completed form of ${translation.meaning}.`,
-        `At the end of this entire journey, you will fully experience the deep meaning of ${translation.meaning}.`,
-        `Ultimately, you will gain the precious realization and achievement of ${translation.meaning}.`
-      ]
-    },
-    ja: {
-      '過去': [
-        `あなたの根深い経験が今の${translation.meaning}のエネルギーを作り出しました。`,
-        `過去から流れてきた${translation.meaning}の痕跡が現在の状況の鍵を握っています。`,
-        `過ぎ去った時の中で${translation.meaning}という貴重な種が植えられました。`
-      ],
-      '現在': [
-        `今、あなたの人生は${translation.meaning}の波の中にあります。`,
-        `この瞬間、あなたを取り巻く${translation.meaning}の気が新しい可能性を開いています。`,
-        `現在、あなたの心と状況が${translation.meaning}のエネルギーで満たされています。`
-      ],
-      '未来': [
-        `${translation.meaning}がもたらす変化の風が吹こうとしています。`,
-        `未来には${translation.meaning}という美しい贈り物があなたを待っています。`,
-        `間もなく${translation.meaning}の光があなたの道を明るく照らすでしょう。`
-      ],
-      '結論': [
-        `最終的に${translation.meaning}という完成された形ですべてが実を結ぶでしょう。`,
-        `この全ての旅路の終わりで${translation.meaning}の深い意味を完全に体験するでしょう。`,
-        `結局、あなたは${translation.meaning}という貴重な悟りと成就を得るでしょう。`
-      ]
-    },
-    zh: {
-      '过去': [
-        `您根深蒂固的经历创造了现在看到的${translation.meaning}能量。`,
-        `从过去流淌而来的${translation.meaning}痕迹掌握着当前状况的钥匙。`,
-        `在逝去的时光中种下了${translation.meaning}这颗珍贵的种子。`
-      ],
-      '现在': [
-        `现在，您的生活正处在${translation.meaning}的波浪中。`,
-        `此刻，围绕您的${translation.meaning}气息正在开启新的可能性。`,
-        `现在您的心境和状况都充满了${translation.meaning}的能量。`
-      ],
-      '未来': [
-        `${translation.meaning}将要带来的变化之风即将吹起。`,
-        `未来，${translation.meaning}这份美丽的礼物在等待着您。`,
-        `不久，${translation.meaning}的光芒将明亮地照亮您的道路。`
-      ],
-      '结论': [
-        `最终，一切都将以${translation.meaning}的完整形式结出果实。`,
-        `在这整个旅程的终点，您将完全体验到${translation.meaning}的深刻意义。`,
-        `最终，您将获得${translation.meaning}这珍贵的领悟和成就。`
-      ]
-    }
-  };
-  
-  const langMetaphors = metaphors[language as keyof typeof metaphors] || metaphors.ko;
-  const descriptions = langMetaphors[position as keyof typeof langMetaphors] || langMetaphors['현재'] || langMetaphors['Present'] || langMetaphors['過去'] || langMetaphors['过去'];
-  return descriptions && descriptions.length > 0 ? descriptions[Math.floor(Math.random() * descriptions.length)] : `${translation.name}의 에너지가 ${position} 위치에서 작용하고 있습니다.`;
+function getPositionNames(language: string): string[] {
+  const translations = POSITION_TRANSLATIONS[language as keyof typeof POSITION_TRANSLATIONS] || POSITION_TRANSLATIONS.ko;
+  return [translations.past, translations.present, translations.future, translations.conclusion];
 }
 
-// Card translation function
-function getCardTranslation(cardName: string, language: string) {
-  const translation = CARD_TRANSLATIONS[cardName];
-  if (!translation) {
-    return {
-      name: cardName,
-      meaning: "카드의 에너지",
-      keywords: ["에너지", "변화"]
-    };
-  }
+function getOpeningMessages(language: string): string[] {
+  const messages = {
+    ko: [
+      "마법의 순간이 펼쳐집니다. 카드들이 당신만을 위한 특별한 메시지를 가져왔습니다.",
+      "신비로운 에너지가 흐르는 이 순간, 타로 카드를 통해 당신의 이야기를 들어보겠습니다.",
+      "우주의 지혜가 이 카드들을 통해 당신에게 전하려는 메시지가 있습니다."
+    ],
+    en: [
+      "A magical moment unfolds before us. The cards have brought a special message just for you.",
+      "In this moment of mystical energy, let us listen to your story through the tarot cards.",
+      "The wisdom of the universe has a message to convey to you through these cards."
+    ],
+    ja: [
+      "魔法のような瞬間が展開されます。カードがあなただけのための特別なメッセージを運んできました。",
+      "神秘的なエネルギーが流れるこの瞬間、タロットカードを通してあなたの物語を聞いてみましょう。",
+      "宇宙の知恵がこれらのカードを通してあなたに伝えようとするメッセージがあります。"
+    ],
+    zh: [
+      "魔法般的时刻正在展开。卡片为你带来了专属的特殊信息。",
+      "在这神秘能量流动的时刻，让我们通过塔罗牌聆听你的故事。",
+      "宇宙的智慧通过这些卡片向你传达着信息。"
+    ]
+  };
   
-  return translation[language as keyof typeof translation] || translation.ko;
+  return messages[language as keyof typeof messages] || messages.ko;
+}
+
+function getPoeticalDescription(cardInfo: any, position: string, language: string): string {
+  const descriptions = {
+    ko: `${cardInfo.meaning}을 상징하는 이 카드는 ${position}의 흐름 속에서 마치 ${cardInfo.keywords[0]}의 빛처럼 당신을 인도합니다.`,
+    en: `This card symbolizing ${cardInfo.meaning} guides you like the light of ${cardInfo.keywords[0]} in the flow of ${position}.`,
+    ja: `${cardInfo.meaning}を象徴するこのカードは、${position}の流れの中で${cardInfo.keywords[0]}の光のようにあなたを導きます。`,
+    zh: `象征着${cardInfo.meaning}的这张卡片，在${position}的流动中如${cardInfo.keywords[0]}之光般指引着你。`
+  };
+  
+  return descriptions[language as keyof typeof descriptions] || descriptions.ko;
+}
+
+function getSummaryMessage(language: string): string {
+  const messages = {
+    ko: "🌟 **종합 해석**",
+    en: "🌟 **Comprehensive Interpretation**",
+    ja: "🌟 **総合解釈**",
+    zh: "🌟 **综合解释**"
+  };
+  
+  return messages[language as keyof typeof messages] || messages.ko;
+}
+
+function getComprehensiveAnalysis(cards: SelectedCard[], language: string): string {
+  const analyses = {
+    ko: "카드들이 전하는 메시지를 종합해보면, 과거의 경험이 현재의 상황을 만들어냈고, 이는 미래로 이어지는 중요한 전환점이 될 것입니다. 모든 카드가 조화롭게 연결되어 당신만의 독특한 여정을 보여주고 있습니다.",
+    en: "Synthesizing the messages from the cards, past experiences have created the current situation, which will become an important turning point leading to the future. All cards are harmoniously connected, showing your unique journey.",
+    ja: "カードが伝えるメッセージを総合すると、過去の経験が現在の状況を作り出し、これが未来につながる重要な転換点となるでしょう。すべてのカードが調和よく結ばれ、あなただけの独特な旅路を示しています。",
+    zh: "综合卡片传达的信息，过去的经历创造了现在的情况，这将成为通向未来的重要转折点。所有卡片和谐地连接在一起，展示着你独特的人生旅程。"
+  };
+  
+  return analyses[language as keyof typeof analyses] || analyses.ko;
+}
+
+function getAdviceMessage(language: string): string {
+  const messages = {
+    ko: "🎯 **실천적 조언**",
+    en: "🎯 **Practical Advice**", 
+    ja: "🎯 **実践的アドバイス**",
+    zh: "🎯 **实用建议**"
+  };
+  
+  return messages[language as keyof typeof messages] || messages.ko;
+}
+
+function getTimingAnalysis(cards: SelectedCard[], language: string): string {
+  const timings = {
+    ko: "타이밍 면에서 보면, 현재는 새로운 변화를 받아들일 준비가 된 시기입니다. 앞으로 2-3개월 내에 중요한 기회가 찾아올 가능성이 높으니, 마음의 준비를 하시기 바랍니다.",
+    en: "In terms of timing, now is a time when you are ready to embrace new changes. There is a high possibility that important opportunities will come within the next 2-3 months, so please prepare your heart.",
+    ja: "タイミング的に見ると、今は新しい変化を受け入れる準備ができた時期です。今後2〜3ヶ月以内に重要な機会が訪れる可能性が高いので、心の準備をしてください。",
+    zh: "从时机来看，现在是准备迎接新变化的时候。未来2-3个月内很可能会有重要机会到来，请做好心理准备。"
+  };
+  
+  return timings[language as keyof typeof timings] || timings.ko;
 }
