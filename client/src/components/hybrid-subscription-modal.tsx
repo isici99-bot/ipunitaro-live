@@ -5,8 +5,8 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { useLanguage } from "@/hooks/useLanguage";
-import { usePlatformDetection } from "@/hooks/usePlatformDetection";
-import PayPalSubscription from "./PayPalSubscription";
+// import { usePlatformDetection } from "@/hooks/usePlatformDetection";
+// import PayPalSubscription from "./PayPalSubscription";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -33,12 +33,9 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
-  const platform = usePlatformDetection();
-  
-  // 플랫폼별 결제 처리  
-  const isWebPlatform = platform === 'web';
-  const showPayPal = isWebPlatform;  // 웹에서는 PayPal 결제
-  const showIAP = !isWebPlatform;    // 앱에서는 IAP 결제
+  // 플랫폼별 결제 처리 - 임시로 웹 플랫폼으로 고정
+  const showPayPal = true;   // 웹에서는 PayPal 결제 (임시)
+  const showIAP = false;     // 앱에서는 IAP 결제 (임시 비활성화)
   
   // 한국 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
