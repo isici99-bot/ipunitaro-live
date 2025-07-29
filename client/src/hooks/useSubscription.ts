@@ -20,7 +20,6 @@ interface PurchaseRecord {
 }
 
 export const useSubscription = () => {
-  // 기본값을 먼저 설정
   const [subscription, setSubscription] = useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
     maxDailyReadings: 1, // 무료 사용자 하루 1회

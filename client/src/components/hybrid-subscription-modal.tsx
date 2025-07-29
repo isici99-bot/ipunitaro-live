@@ -5,8 +5,8 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { useLanguage } from "@/hooks/useLanguage";
-// import { usePlatformDetection } from "@/hooks/usePlatformDetection";
-// import PayPalSubscription from "./PayPalSubscription";
+import { usePlatformDetection } from "@/hooks/usePlatformDetection";
+import PayPalSubscription from "./PayPalSubscription";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -33,9 +33,12 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
-  // 플랫폼별 결제 처리 - 임시로 웹 플랫폼으로 고정
-  const showPayPal = true;   // 웹에서는 PayPal 결제 (임시)
-  const showIAP = false;     // 앱에서는 IAP 결제 (임시 비활성화)
+  const platform = usePlatformDetection();
+  
+  // 플랫폼별 결제 처리  
+  const isWebPlatform = platform === 'web';
+  const showPayPal = isWebPlatform;  // 웹에서는 PayPal 결제
+  const showIAP = !isWebPlatform;    // 앱에서는 IAP 결제
   
   // 한국 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
@@ -364,17 +367,11 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                         {showPayPal && (
                           <div className="space-y-2">
                             <div className="text-xs text-gray-500 mb-2">International Payment</div>
-                            <Button
-                              className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
-                              onClick={() => {
-                                toast({
-                                  title: "PayPal 결제",
-                                  description: "PayPal 시스템 준비 중입니다. 곧 이용 가능합니다.",
-                                });
-                              }}
-                            >
-                              💳 PayPal로 결제 (USD ${(option.price / 1350).toFixed(2)})
-                            </Button>
+                            <PayPalButton
+                              amount={(option.price / 1350).toFixed(2)} // USD 환산 (대략 환율)
+                              currency="USD"
+                              intent="CAPTURE"
+                            />
                           </div>
                         )}
                         

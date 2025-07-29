@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -26,19 +26,12 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const subscriptionHook = useSubscription();
-  const { 
-    canUseService = () => false, 
-    useReading = () => false, 
-    showUpgradeModal = false, 
-    setShowUpgradeModal = () => {}, 
-    getCurrentTier = () => 'free' 
-  } = subscriptionHook || {};
+  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
   const { t, language } = useLanguage();
 
   const startReading = () => {
-    if (!canUseService || !canUseService()) {
-      if (setShowUpgradeModal) setShowUpgradeModal(true);
+    if (!canUseService()) {
+      setShowUpgradeModal(true);
       return;
     }
     
@@ -80,7 +73,7 @@ export default function TarotReading() {
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async ({ cards }: { cards: SelectedCard[] }) => {
-      const currentTier = getCurrentTier ? getCurrentTier() : 'free';
+      const currentTier = getCurrentTier();
       const subscriptionStatus = currentTier === 'subscribed';
       
       // 언어 설정 디버그
@@ -108,9 +101,8 @@ export default function TarotReading() {
 
   const revealCards = async () => {
     // 사용량 차감 처리
-    if (!useReading || !useReading()) {
+    if (!useReading()) {
       // 사용권이 부족할 때 모달 표시
-      if (setShowUpgradeModal) setShowUpgradeModal(true);
       return;
     }
     
