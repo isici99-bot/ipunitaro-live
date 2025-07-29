@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useReducer, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -16,22 +16,64 @@ import { useLanguage } from "@/hooks/useLanguage";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
-export default function TarotReading() {
-  // State 초기화
-  const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
-  const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
-  const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
-  const [aiInterpretation, setAiInterpretation] = useState<string>('');
-  const [question, setQuestion] = useState<string>('');
-  const [situation, setSituation] = useState<string>('');
+interface AppState {
+  currentStep: AppStep;
+  selectedCards: SelectedCard[];
+  shuffledDeck: TarotCard[];
+  aiInterpretation: string;
+  question: string;
+  situation: string;
+}
 
-  // Hooks
+type AppAction = 
+  | { type: 'SET_STEP'; step: AppStep }
+  | { type: 'SET_CARDS'; cards: SelectedCard[] }
+  | { type: 'SET_DECK'; deck: TarotCard[] }
+  | { type: 'SET_AI_INTERPRETATION'; interpretation: string }
+  | { type: 'SET_QUESTION'; question: string }
+  | { type: 'SET_SITUATION'; situation: string }
+  | { type: 'ADD_CARD'; card: SelectedCard }
+  | { type: 'RESET' };
+
+const initialState: AppState = {
+  currentStep: 'welcome',
+  selectedCards: [],
+  shuffledDeck: [],
+  aiInterpretation: '',
+  question: '',
+  situation: ''
+};
+
+function appReducer(state: AppState, action: AppAction): AppState {
+  switch (action.type) {
+    case 'SET_STEP':
+      return { ...state, currentStep: action.step };
+    case 'SET_CARDS':
+      return { ...state, selectedCards: action.cards };
+    case 'SET_DECK':
+      return { ...state, shuffledDeck: action.deck };
+    case 'SET_AI_INTERPRETATION':
+      return { ...state, aiInterpretation: action.interpretation };
+    case 'SET_QUESTION':
+      return { ...state, question: action.question };
+    case 'SET_SITUATION':
+      return { ...state, situation: action.situation };
+    case 'ADD_CARD':
+      return { ...state, selectedCards: [...state.selectedCards, action.card] };
+    case 'RESET':
+      return initialState;
+    default:
+      return state;
+  }
+}
+
+export default function TarotReading() {
+  const [state, dispatch] = useReducer(appReducer, initialState);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const subscription = useSubscription();
   const language = useLanguage();
 
-  // 로딩 체크
   if (!subscription || !language) {
     return (
       <div className="h-screen flex items-center justify-center">
@@ -48,41 +90,41 @@ export default function TarotReading() {
       setShowUpgradeModal(true);
       return;
     }
-    setCurrentStep('question');
+    dispatch({ type: 'SET_STEP', step: 'question' });
   };
 
   const handleQuestionSubmit = (inputQuestion: string, inputSituation: string) => {
-    setQuestion(inputQuestion);
-    setSituation(inputSituation);
+    dispatch({ type: 'SET_QUESTION', question: inputQuestion });
+    dispatch({ type: 'SET_SITUATION', situation: inputSituation });
     
     if (!TAROT_CARDS || TAROT_CARDS.length === 0) {
       toast({
         title: t('error'),
-        description: t('cardDataError'),
+        description: "카드 데이터 오류",
         variant: "destructive",
       });
       return;
     }
     
     const shuffled = shuffleCards(TAROT_CARDS);
-    setShuffledDeck(shuffled.slice(0, 12));
-    setCurrentStep('selection');
+    dispatch({ type: 'SET_DECK', deck: shuffled.slice(0, 12) });
+    dispatch({ type: 'SET_STEP', step: 'selection' });
   };
 
   const selectCard = (card: TarotCard) => {
-    if (selectedCards.length >= 4) return;
+    if (state.selectedCards.length >= 4) return;
 
     const newSelectedCard: SelectedCard = {
       ...card,
       position: generateRandomPosition(),
-      positionIndex: selectedCards.length
+      positionIndex: state.selectedCards.length
     };
 
-    setSelectedCards(prev => [...prev, newSelectedCard]);
+    dispatch({ type: 'ADD_CARD', card: newSelectedCard });
   };
 
   const revealCards = () => {
-    if (selectedCards.length !== 4) {
+    if (state.selectedCards.length !== 4) {
       toast({
         title: t('error'),
         description: "4장의 카드를 선택해주세요",
@@ -92,19 +134,14 @@ export default function TarotReading() {
     }
 
     useReading();
-    setCurrentStep('results');
+    dispatch({ type: 'SET_STEP', step: 'results' });
   };
 
   const resetReading = () => {
-    setCurrentStep('welcome');
-    setSelectedCards([]);
-    setShuffledDeck([]);
-    setAiInterpretation('');
-    setQuestion('');
-    setSituation('');
+    dispatch({ type: 'RESET' });
   };
 
-  const overallReading = generateOverallReading(selectedCards);
+  const overallReading = generateOverallReading(state.selectedCards);
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async () => {
@@ -112,9 +149,9 @@ export default function TarotReading() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          selectedCards,
-          question,
-          situation,
+          selectedCards: state.selectedCards,
+          question: state.question,
+          situation: state.situation,
           language: language.language
         }),
       });
@@ -127,7 +164,7 @@ export default function TarotReading() {
       return data.interpretation;
     },
     onSuccess: (interpretation) => {
-      setAiInterpretation(interpretation);
+      dispatch({ type: 'SET_AI_INTERPRETATION', interpretation });
     },
     onError: (error) => {
       console.error('AI interpretation error:', error);
@@ -135,10 +172,10 @@ export default function TarotReading() {
   });
 
   useEffect(() => {
-    if (currentStep === 'results' && selectedCards.length === 4 && !aiInterpretation) {
+    if (state.currentStep === 'results' && state.selectedCards.length === 4 && !state.aiInterpretation) {
       aiInterpretationMutation.mutate();
     }
-  }, [currentStep, selectedCards.length, aiInterpretation]);
+  }, [state.currentStep, state.selectedCards.length, state.aiInterpretation]);
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -192,7 +229,7 @@ export default function TarotReading() {
       {/* Main Content */}
       <main className="container mx-auto px-4 relative z-10">
         <AnimatePresence mode="wait">
-          {currentStep === 'welcome' && (
+          {state.currentStep === 'welcome' && (
             <motion.div
               key="welcome"
               initial={{ opacity: 0, y: 20 }}
@@ -204,7 +241,7 @@ export default function TarotReading() {
             </motion.div>
           )}
 
-          {currentStep === 'question' && (
+          {state.currentStep === 'question' && (
             <motion.div
               key="question"
               initial={{ opacity: 0, y: 20 }}
@@ -218,7 +255,7 @@ export default function TarotReading() {
             </motion.div>
           )}
 
-          {currentStep === 'selection' && (
+          {state.currentStep === 'selection' && (
             <motion.div
               key="selection"
               initial={{ opacity: 0, y: 20 }}
@@ -227,15 +264,15 @@ export default function TarotReading() {
               transition={{ duration: 0.5 }}
             >
               <CardSelection
-                shuffledDeck={shuffledDeck}
-                selectedCards={selectedCards}
+                shuffledDeck={state.shuffledDeck}
+                selectedCards={state.selectedCards}
                 onSelectCard={selectCard}
                 onRevealCards={revealCards}
               />
             </motion.div>
           )}
 
-          {currentStep === 'results' && (
+          {state.currentStep === 'results' && (
             <motion.div
               key="results"
               initial={{ opacity: 0, y: 20 }}
@@ -244,12 +281,12 @@ export default function TarotReading() {
               transition={{ duration: 0.5 }}
             >
               <ReadingResults
-                selectedCards={selectedCards}
-                overallReading={aiInterpretation || overallReading}
+                selectedCards={state.selectedCards}
+                overallReading={state.aiInterpretation || overallReading}
                 onNewReading={resetReading}
                 isLoadingAI={aiInterpretationMutation.isPending}
-                question={question}
-                situation={situation}
+                question={state.question}
+                situation={state.situation}
               />
             </motion.div>
           )}
