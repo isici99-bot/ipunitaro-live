@@ -799,6 +799,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Environment**: Added .env.example for easy deployment configuration
   - **Status**: ✅ Ready for worldwide deployment with 4-language support
 
+- July 29, 2025. **ROLLBACK: PayPal integration removed for stability**
+  - **Issue Resolution**: Removed PayPal SDK integration that was causing application issues
+  - **Files Cleaned**: Deleted PayPal-related components, pages, and server routes
+  - **System Stability**: Restored to previous working state with Korean payment focus
+  - **Current Status**: App functioning normally with KakaoPay system only
+  - **Revenue Strategy**: Maintaining Korean market focus with existing payment infrastructure
+
 - July 26, 2025. **BGM SYSTEM REMOVED: User preference for clean interface**
   - **Complete BGM Removal**: Removed all background music components and audio systems
   - **Clean Interface**: Eliminated BGM controller overlay that was covering UI elements
