@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
 interface SubscriptionStatus {
   dailyReadingsUsed: number;
@@ -31,7 +31,7 @@ export const useSubscription = () => {
 
   const [showUpgradeModal, setShowUpgradeModal] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     // 일일 사용량 초기화 (매일 자정)
     const lastReset = localStorage.getItem('lastReadingReset');
     const today = new Date().toDateString();
