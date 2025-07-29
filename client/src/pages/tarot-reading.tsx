@@ -17,18 +17,21 @@ import { useLanguage } from "@/hooks/useLanguage";
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
 function TarotReading() {
+  // 모든 useState를 명시적 초기값으로 안전하게 초기화
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
   const [aiInterpretation, setAiInterpretation] = useState<string>('');
   const [question, setQuestion] = useState<string>('');
   const [situation, setSituation] = useState<string>('');
+  
+  // 모든 hooks를 최상단에서 조건 없이 호출
   const [, setLocation] = useLocation();
-
   const { toast } = useToast();
   const subscription = useSubscription();
   const language = useLanguage();
   
+  // 로딩 상태 처리
   if (!subscription || !language) {
     return (
       <div className="h-screen flex items-center justify-center">
