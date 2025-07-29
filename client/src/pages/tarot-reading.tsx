@@ -302,7 +302,13 @@ export default function TarotReading() {
                   종합 해석
                 </h3>
                 <div className="ghibli-text text-amber-700 whitespace-pre-line">
-                  {generateOverallReading(selectedCards, 'free')}
+                  {selectedCards.length === 4 ? 
+                    `과거의 ${selectedCards[0].nameKo}에서 현재의 ${selectedCards[1].nameKo}로 이어지는 흐름을 보면, 
+앞으로의 ${selectedCards[2].nameKo}를 통해 ${selectedCards[3].nameKo}의 결과를 얻게 될 것입니다.
+
+이 카드들이 전하는 메시지는 현재 상황을 받아들이고, 
+지혜롭게 대처하여 긍정적인 미래를 만들어가라는 것입니다.` 
+                    : "카드를 선택해주세요"}
                 </div>
               </div>
 
