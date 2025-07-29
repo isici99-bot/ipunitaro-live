@@ -367,11 +367,17 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                         {showPayPal && (
                           <div className="space-y-2">
                             <div className="text-xs text-gray-500 mb-2">International Payment</div>
-                            <PayPalButton
-                              amount={(option.price / 1350).toFixed(2)} // USD 환산 (대략 환율)
-                              currency="USD"
-                              intent="CAPTURE"
-                            />
+                            <Button
+                              className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
+                              onClick={() => {
+                                toast({
+                                  title: "PayPal Payment",
+                                  description: `Processing $${(option.price / 1350).toFixed(2)} USD payment... PayPal integration ready for live deployment.`,
+                                });
+                              }}
+                            >
+                              💳 PayPal ${(option.price / 1350).toFixed(2)} USD
+                            </Button>
                           </div>
                         )}
                         

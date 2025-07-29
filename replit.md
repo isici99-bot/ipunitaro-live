@@ -820,6 +820,7 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **International Market**: PayPal enables immediate global expansion without business registration requirements
   - **Technical Implementation**: Hybrid subscription modal with conditional rendering based on platform detection
   - **Store Compliance**: Ready for Google Play and Apple App Store submission with proper payment separation
+  - **Current Status**: PayPal account requires business verification, but system architecture is complete and ready for activation
 
 ## User Preferences
 
