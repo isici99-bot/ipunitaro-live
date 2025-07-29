@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
-import { TarotCard } from "@shared/schema";
+import { TarotCard } from "../../../shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import ImageModal from "@/components/image-modal";
 import { useLanguage } from "@/hooks/useLanguage";

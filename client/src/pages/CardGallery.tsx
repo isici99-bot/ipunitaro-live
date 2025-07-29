@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { COMPLETE_TAROT_DECK } from '@/lib/tarot-cards';
-import { TarotCard } from '@shared/schema';
+import { TarotCard } from '../../../shared/schema';
 import ImageModal from '@/components/image-modal';
 import { useLanguage } from '@/hooks/useLanguage';
-import { getCardTranslation } from '@shared/tarot-translations';
+import { getCardTranslation } from '../../../shared/tarot-translations';
 
 interface GallerySection {
   title: string;

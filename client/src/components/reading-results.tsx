@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
-import { SelectedCard } from "@shared/schema";
+import { SelectedCard } from "../../../shared/schema";
 import { useState, useEffect } from "react";
 import ImageModal from "./image-modal";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
-import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
+import { getCardTranslation, POSITION_TRANSLATIONS } from "../../../shared/tarot-translations";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];

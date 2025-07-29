@@ -26,8 +26,9 @@ export function useLanguage() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const t = (key: keyof typeof translations.ko): any => {
-    return translations[language][key] || translations.en[key] || key;
+  const t = (key: string): any => {
+    const translation = (translations as any)[language]?.[key] || (translations as any).en?.[key] || key;
+    return translation;
   };
 
   const changeLanguage = (newLang: Language) => {
