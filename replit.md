@@ -811,6 +811,16 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Market Strategy**: Targeting Korean users primarily with familiar payment methods
   - **Revenue Model**: ₩900-₩9,900 credit packages and ₩4,900-₩99,000 subscription tiers
 
+- July 29, 2025. **MULTI-PLATFORM PAYMENT SEPARATION: Google/Apple Store Policy Compliance**
+  - **Platform Detection System**: Implemented usePlatformDetection hook to differentiate web vs app environments
+  - **Payment Method Separation**: Web platforms show PayPal integration, app platforms show IAP (In-App Purchase) buttons
+  - **Google/Apple Compliance**: Strict separation ensures no external payment methods in app store versions
+  - **PayPal Integration**: Server-side PayPal SDK with routes for setup, order creation, and capture
+  - **Revenue Strategy**: Multi-phase approach targeting ₩689만/month (₩455만 international + ₩234만 Korean)
+  - **International Market**: PayPal enables immediate global expansion without business registration requirements
+  - **Technical Implementation**: Hybrid subscription modal with conditional rendering based on platform detection
+  - **Store Compliance**: Ready for Google Play and Apple App Store submission with proper payment separation
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
