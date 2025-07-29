@@ -342,16 +342,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // PayPal 결제 라우트 추가
-  app.get("/paypal/setup", async (req, res) => {
+  app.get("/setup", async (req, res) => {
     await loadPaypalDefault(req, res);
   });
 
-  app.post("/paypal/order", async (req, res) => {
+  app.post("/order", async (req, res) => {
     // Request body should contain: { intent, amount, currency }
     await createPaypalOrder(req, res);
   });
 
-  app.post("/paypal/order/:orderID/capture", async (req, res) => {
+  app.post("/order/:orderID/capture", async (req, res) => {
     await capturePaypalOrder(req, res);
   });
 

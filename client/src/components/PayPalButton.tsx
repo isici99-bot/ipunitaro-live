@@ -23,12 +23,14 @@ interface PayPalButtonProps {
   amount: string;
   currency: string;
   intent: string;
+  onSuccess?: () => void;
 }
 
 export default function PayPalButton({
   amount,
   currency,
   intent,
+  onSuccess,
 }: PayPalButtonProps) {
   const createOrder = async () => {
     const orderPayload = {
@@ -61,6 +63,11 @@ export default function PayPalButton({
     console.log("onApprove", data);
     const orderData = await captureOrder(data.orderId);
     console.log("Capture result", orderData);
+    
+    // 결제 성공 시 콜백 실행
+    if (onSuccess && orderData.status === 'COMPLETED') {
+      onSuccess();
+    }
   };
 
   const onCancel = async (data: any) => {

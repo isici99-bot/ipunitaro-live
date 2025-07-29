@@ -367,11 +367,19 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                         {showPayPal && (
                           <div className="space-y-2">
                             <div className="text-xs text-gray-500 mb-2">International Payment</div>
-                            <PayPalButton
-                              amount={(option.price / 1350).toFixed(2)} // USD 환산 (대략 환율)
-                              currency="USD"
-                              intent="CAPTURE"
-                            />
+                            <Button
+                              onClick={() => {
+                                // PayPal 결제 처리 - 별도 페이지로 이동
+                                localStorage.setItem('paypal_package', JSON.stringify({
+                                  ...option,
+                                  usdAmount: (option.price / 1350).toFixed(2)
+                                }));
+                                window.location.href = '/paypal-checkout';
+                              }}
+                              className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
+                            >
+                              PayPal 결제 (${(option.price / 1350).toFixed(2)})
+                            </Button>
                           </div>
                         )}
                         

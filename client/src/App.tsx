@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import TarotReading from "@/pages/tarot-reading";
 import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
+import PayPalCheckout from "@/pages/PayPalCheckout";
 import KakaoPayCheckout from "@/pages/kakaopay-checkout";
 import GlobalCheckout from "@/pages/global-checkout";
 import KakaoPaySuccess from "@/pages/kakaopay-success";
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
       <Route path="/daily-fortune" component={DailyFortune} />
+      <Route path="/paypal-checkout" component={PayPalCheckout} />
       <Route path="/kakaopay-checkout" component={KakaoPayCheckout} />
       <Route path="/global-checkout" component={GlobalCheckout} />
       <Route path="/kakaopay/success" component={KakaoPaySuccess} />
