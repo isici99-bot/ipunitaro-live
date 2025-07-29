@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -16,7 +16,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
-const TarotReading: React.FC = () => {
+function TarotReading() {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
@@ -283,6 +283,6 @@ const TarotReading: React.FC = () => {
       />
     </div>
   );
-};
+}
 
 export default TarotReading;
