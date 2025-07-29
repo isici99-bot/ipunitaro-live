@@ -1,136 +1,98 @@
-import React from "react";
+import React, { useEffect, useReducer } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 
-interface TarotReadingState {
-  currentStep: 'welcome' | 'question' | 'selection' | 'results';
-  selectedCards: SelectedCard[];
-  shuffledDeck: TarotCard[];
+// 매우 단순한 상태 타입
+type Step = 'welcome' | 'question' | 'selection' | 'results';
+
+// 상태 구조체
+interface State {
+  step: Step;
+  cards: SelectedCard[];
+  deck: TarotCard[];
   question: string;
   situation: string;
 }
 
-class TarotReadingComponent {
-  private state: TarotReadingState = {
-    currentStep: 'welcome',
-    selectedCards: [],
-    shuffledDeck: [],
-    question: '',
-    situation: ''
-  };
+// 액션 타입
+type Action = 
+  | { type: 'GO_TO_STEP'; step: Step }
+  | { type: 'SET_QUESTION'; question: string }
+  | { type: 'SET_SITUATION'; situation: string }
+  | { type: 'SET_DECK'; deck: TarotCard[] }
+  | { type: 'ADD_CARD'; card: SelectedCard }
+  | { type: 'RESET' };
 
-  private updateCallbacks: (() => void)[] = [];
+// 초기 상태
+const initialState: State = {
+  step: 'welcome',
+  cards: [],
+  deck: [],
+  question: '',
+  situation: ''
+};
 
-  subscribe(callback: () => void) {
-    this.updateCallbacks.push(callback);
-    return () => {
-      const index = this.updateCallbacks.indexOf(callback);
-      if (index > -1) {
-        this.updateCallbacks.splice(index, 1);
-      }
-    };
-  }
-
-  private notify() {
-    this.updateCallbacks.forEach(callback => callback());
-  }
-
-  getState() {
-    return { ...this.state };
-  }
-
-  setStep(step: TarotReadingState['currentStep']) {
-    this.state.currentStep = step;
-    this.notify();
-  }
-
-  setQuestion(question: string) {
-    this.state.question = question;
-    this.notify();
-  }
-
-  setSituation(situation: string) {
-    this.state.situation = situation;
-    this.notify();
-  }
-
-  shuffleDeck() {
-    const shuffled = shuffleCards(TAROT_CARDS);
-    this.state.shuffledDeck = shuffled.slice(0, 12);
-    this.notify();
-  }
-
-  selectCard(card: TarotCard) {
-    if (this.state.selectedCards.length >= 4) return;
-
-    const newSelectedCard: SelectedCard = {
-      ...card,
-      position: generateRandomPosition(),
-      positionIndex: this.state.selectedCards.length
-    };
-
-    this.state.selectedCards.push(newSelectedCard);
-    this.notify();
-  }
-
-  reset() {
-    this.state = {
-      currentStep: 'welcome',
-      selectedCards: [],
-      shuffledDeck: [],
-      question: '',
-      situation: ''
-    };
-    this.notify();
+// 리듀서 함수
+function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case 'GO_TO_STEP':
+      return { ...state, step: action.step };
+    case 'SET_QUESTION':
+      return { ...state, question: action.question };
+    case 'SET_SITUATION':
+      return { ...state, situation: action.situation };
+    case 'SET_DECK':
+      return { ...state, deck: action.deck };
+    case 'ADD_CARD':
+      return { ...state, cards: [...state.cards, action.card] };
+    case 'RESET':
+      return initialState;
+    default:
+      return state;
   }
 }
 
-// 전역 인스턴스
-const tarotInstance = new TarotReadingComponent();
-
 export default function TarotReading() {
-  // 간단한 forceUpdate 메커니즘
-  const [, forceUpdate] = React.useReducer(x => x + 1, 0);
-
-  React.useEffect(() => {
-    const unsubscribe = tarotInstance.subscribe(() => {
-      forceUpdate();
-    });
-    return unsubscribe;
-  }, []);
-
-  const state = tarotInstance.getState();
+  const [state, dispatch] = useReducer(reducer, initialState);
 
   const startReading = () => {
-    tarotInstance.setStep('question');
+    dispatch({ type: 'GO_TO_STEP', step: 'question' });
   };
 
   const handleQuestionSubmit = (inputQuestion: string, inputSituation: string) => {
-    tarotInstance.setQuestion(inputQuestion);
-    tarotInstance.setSituation(inputSituation);
-    tarotInstance.shuffleDeck();
-    tarotInstance.setStep('selection');
+    dispatch({ type: 'SET_QUESTION', question: inputQuestion });
+    dispatch({ type: 'SET_SITUATION', situation: inputSituation });
+    
+    const shuffled = shuffleCards(TAROT_CARDS);
+    dispatch({ type: 'SET_DECK', deck: shuffled.slice(0, 12) });
+    dispatch({ type: 'GO_TO_STEP', step: 'selection' });
   };
 
   const selectCard = (card: TarotCard) => {
-    tarotInstance.selectCard(card);
+    if (state.cards.length >= 4) return;
+
+    const newCard: SelectedCard = {
+      ...card,
+      position: generateRandomPosition(),
+      positionIndex: state.cards.length
+    };
+
+    dispatch({ type: 'ADD_CARD', card: newCard });
   };
 
   const revealCards = () => {
-    if (state.selectedCards.length !== 4) {
+    if (state.cards.length !== 4) {
       alert("4장의 카드를 선택해주세요");
       return;
     }
-    tarotInstance.setStep('results');
+    dispatch({ type: 'GO_TO_STEP', step: 'results' });
   };
 
   const resetReading = () => {
-    tarotInstance.reset();
+    dispatch({ type: 'RESET' });
   };
-
-  const overallReading = generateOverallReading(state.selectedCards);
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -184,79 +146,32 @@ export default function TarotReading() {
       {/* Main Content */}
       <main className="container mx-auto px-4 relative z-10">
         <AnimatePresence mode="wait">
-          {state.currentStep === 'welcome' && (
-            <motion.div
-              key="welcome"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-              className="text-center space-y-8"
-            >
-              <div className="ghibli-card p-8 max-w-2xl mx-auto">
-                <h2 className="ghibli-title text-2xl mb-6 text-amber-800">
-                  신비로운 타로 여행을 시작해보세요
-                </h2>
-                <p className="ghibli-text text-amber-700 mb-8">
-                  4장의 카드로 과거, 현재, 미래, 결론을 알아보는<br />
-                  마법같은 시간이 기다리고 있어요
-                </p>
-                <Button 
-                  onClick={startReading}
-                  className="ghibli-button text-lg px-8 py-4"
-                >
-                  🔮 마법의 여행 시작하기
-                </Button>
-              </div>
-            </motion.div>
+          {state.step === 'welcome' && (
+            <WelcomeView key="welcome" onStart={startReading} />
           )}
 
-          {state.currentStep === 'question' && (
-            <motion.div
-              key="question"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-              className="max-w-2xl mx-auto"
-            >
-              <QuestionInputComponent onSubmit={handleQuestionSubmit} />
-            </motion.div>
+          {state.step === 'question' && (
+            <QuestionView key="question" onSubmit={handleQuestionSubmit} />
           )}
 
-          {state.currentStep === 'selection' && (
-            <motion.div
-              key="selection"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <CardSelectionComponent
-                shuffledDeck={state.shuffledDeck}
-                selectedCards={state.selectedCards}
-                onSelectCard={selectCard}
-                onRevealCards={revealCards}
-              />
-            </motion.div>
+          {state.step === 'selection' && (
+            <SelectionView 
+              key="selection" 
+              deck={state.deck}
+              cards={state.cards}
+              onSelect={selectCard}
+              onReveal={revealCards}
+            />
           )}
 
-          {state.currentStep === 'results' && (
-            <motion.div
+          {state.step === 'results' && (
+            <ResultsView 
               key="results"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <ReadingResultsComponent
-                selectedCards={state.selectedCards}
-                overallReading={overallReading}
-                onNewReading={resetReading}
-                question={state.question}
-                situation={state.situation}
-              />
-            </motion.div>
+              cards={state.cards}
+              question={state.question}
+              situation={state.situation}
+              onReset={resetReading}
+            />
           )}
         </AnimatePresence>
       </main>
@@ -264,14 +179,38 @@ export default function TarotReading() {
   );
 }
 
-// 간단한 컴포넌트들
-function QuestionInputComponent({ onSubmit }: { onSubmit: (q: string, s: string) => void }) {
+// 각 뷰 컴포넌트들
+function WelcomeView({ onStart }: { onStart: () => void }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.5 }}
+      className="text-center space-y-8"
+    >
+      <div className="ghibli-card p-8 max-w-2xl mx-auto">
+        <h2 className="ghibli-title text-2xl mb-6 text-amber-800">
+          신비로운 타로 여행을 시작해보세요
+        </h2>
+        <p className="ghibli-text text-amber-700 mb-8">
+          4장의 카드로 과거, 현재, 미래, 결론을 알아보는<br />
+          마법같은 시간이 기다리고 있어요
+        </p>
+        <Button 
+          onClick={onStart}
+          className="ghibli-button text-lg px-8 py-4"
+        >
+          🔮 마법의 여행 시작하기
+        </Button>
+      </div>
+    </motion.div>
+  );
+}
+
+function QuestionView({ onSubmit }: { onSubmit: (q: string, s: string) => void }) {
   const [question, setQuestion] = React.useState('');
   const [situation, setSituation] = React.useState('');
-
-  const handleSubmit = () => {
-    onSubmit(question, situation);
-  };
 
   const situations = [
     { id: 'love', name: '연애', icon: '💕' },
@@ -285,87 +224,101 @@ function QuestionInputComponent({ onSubmit }: { onSubmit: (q: string, s: string)
   ];
 
   return (
-    <div className="ghibli-card p-8">
-      <h2 className="ghibli-title text-2xl mb-6 text-center text-amber-800">
-        무엇이 궁금하신가요?
-      </h2>
-      
-      <div className="space-y-6">
-        <div>
-          <label className="ghibli-text block mb-2 text-amber-700">질문을 입력해주세요 (선택사항)</label>
-          <textarea
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="예: 새로운 직장으로 이직해도 될까요?"
-            className="w-full p-4 border border-amber-200 rounded-lg ghibli-text resize-none"
-            rows={3}
-          />
-        </div>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.5 }}
+      className="max-w-2xl mx-auto"
+    >
+      <div className="ghibli-card p-8">
+        <h2 className="ghibli-title text-2xl mb-6 text-center text-amber-800">
+          무엇이 궁금하신가요?
+        </h2>
+        
+        <div className="space-y-6">
+          <div>
+            <label className="ghibli-text block mb-2 text-amber-700">질문을 입력해주세요 (선택사항)</label>
+            <textarea
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="예: 새로운 직장으로 이직해도 될까요?"
+              className="w-full p-4 border border-amber-200 rounded-lg ghibli-text resize-none"
+              rows={3}
+            />
+          </div>
 
-        <div>
-          <label className="ghibli-text block mb-4 text-amber-700">상황을 선택해주세요</label>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {situations.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setSituation(item.id)}
-                className={`ghibli-card p-4 text-center transition-all hover:scale-105 ${
-                  situation === item.id ? 'ring-2 ring-amber-400 bg-amber-50' : ''
-                }`}
-              >
-                <div className="text-2xl mb-2">{item.icon}</div>
-                <div className="ghibli-text text-sm text-amber-700">{item.name}</div>
-              </button>
-            ))}
+          <div>
+            <label className="ghibli-text block mb-4 text-amber-700">상황을 선택해주세요</label>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {situations.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setSituation(item.id)}
+                  className={`ghibli-card p-4 text-center transition-all hover:scale-105 ${
+                    situation === item.id ? 'ring-2 ring-amber-400 bg-amber-50' : ''
+                  }`}
+                >
+                  <div className="text-2xl mb-2">{item.icon}</div>
+                  <div className="ghibli-text text-sm text-amber-700">{item.name}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="text-center pt-4">
+            <Button 
+              onClick={() => onSubmit(question, situation)}
+              disabled={!situation}
+              className="ghibli-button px-8 py-3"
+            >
+              카드 선택하기 ✨
+            </Button>
           </div>
         </div>
-
-        <div className="text-center pt-4">
-          <Button 
-            onClick={handleSubmit}
-            disabled={!situation}
-            className="ghibli-button px-8 py-3"
-          >
-            카드 선택하기 ✨
-          </Button>
-        </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
-function CardSelectionComponent({ 
-  shuffledDeck, 
-  selectedCards, 
-  onSelectCard, 
-  onRevealCards 
+function SelectionView({ 
+  deck, 
+  cards, 
+  onSelect, 
+  onReveal 
 }: {
-  shuffledDeck: TarotCard[];
-  selectedCards: SelectedCard[];
-  onSelectCard: (card: TarotCard) => void;
-  onRevealCards: () => void;
+  deck: TarotCard[];
+  cards: SelectedCard[];
+  onSelect: (card: TarotCard) => void;
+  onReveal: () => void;
 }) {
   return (
-    <div className="space-y-8">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-8"
+    >
       <div className="text-center">
         <h2 className="ghibli-title text-2xl mb-4 text-amber-800">
           직감으로 4장의 카드를 선택하세요
         </h2>
         <p className="ghibli-text text-amber-600">
-          선택한 카드: {selectedCards.length}/4
+          선택한 카드: {cards.length}/4
         </p>
       </div>
 
       <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto">
-        {shuffledDeck.map((card, index) => (
+        {deck.map((card, index) => (
           <motion.div
             key={index}
             className={`aspect-[2/3] cursor-pointer ${
-              selectedCards.some(sc => sc.id === card.id) ? 'opacity-50' : ''
+              cards.some(sc => sc.id === card.id) ? 'opacity-50' : ''
             }`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => onSelectCard(card)}
+            onClick={() => onSelect(card)}
           >
             <div className="w-full h-full bg-gradient-to-br from-purple-900 to-blue-900 rounded-lg flex items-center justify-center">
               <div className="text-white text-center">
@@ -377,37 +330,42 @@ function CardSelectionComponent({
         ))}
       </div>
 
-      {selectedCards.length === 4 && (
+      {cards.length === 4 && (
         <div className="text-center">
           <Button 
-            onClick={onRevealCards}
+            onClick={onReveal}
             className="ghibli-button px-8 py-3 text-lg"
           >
             카드 제출하기 ✨
           </Button>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
-function ReadingResultsComponent({
-  selectedCards,
-  overallReading,
-  onNewReading,
+function ResultsView({
+  cards,
   question,
-  situation
+  situation,
+  onReset
 }: {
-  selectedCards: SelectedCard[];
-  overallReading: string;
-  onNewReading: () => void;
+  cards: SelectedCard[];
   question: string;
   situation: string;
+  onReset: () => void;
 }) {
   const positions = ['과거', '현재', '미래', '결론'];
+  const overallReading = generateOverallReading(cards);
 
   return (
-    <div className="space-y-8">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      transition={{ duration: 0.5 }}
+      className="space-y-8"
+    >
       <div className="text-center">
         <h2 className="ghibli-title text-2xl mb-4 text-amber-800">
           타로 리딩 결과
@@ -425,7 +383,7 @@ function ReadingResultsComponent({
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        {selectedCards.map((card, index) => (
+        {cards.map((card, index) => (
           <div key={index} className="text-center">
             <h3 className="ghibli-text font-semibold mb-3 text-amber-700">
               {positions[index]}
@@ -458,12 +416,12 @@ function ReadingResultsComponent({
 
       <div className="text-center">
         <Button 
-          onClick={onNewReading}
+          onClick={onReset}
           className="ghibli-button px-8 py-3"
         >
           새로운 리딩 시작하기 🔮
         </Button>
       </div>
-    </div>
+    </motion.div>
   );
 }
