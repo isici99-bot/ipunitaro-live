@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -26,10 +26,11 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
+  
+  // hooks를 조건 없이 항상 호출
   const subscription = useSubscription();
   const language = useLanguage();
   
-  // null 체크 추가
   if (!subscription || !language) {
     return <div className="h-screen flex items-center justify-center">
       <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />

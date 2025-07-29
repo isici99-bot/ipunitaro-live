@@ -32,9 +32,10 @@ export const useSubscription = () => {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   useEffect(() => {
-    // 일일 사용량 초기화 (매일 자정)
-    const lastReset = localStorage.getItem('lastReadingReset');
-    const today = new Date().toDateString();
+    try {
+      // 일일 사용량 초기화 (매일 자정)
+      const lastReset = localStorage.getItem('lastReadingReset');
+      const today = new Date().toDateString();
     if (lastReset !== today) {
       // 새로운 날이므로 구독 상태 확인 후 초기화
       const savedSubscription = localStorage.getItem('subscription_status');
@@ -80,6 +81,9 @@ export const useSubscription = () => {
         }
         setSubscription(parsed);
       }
+    }
+    } catch (error) {
+      console.error('Subscription initialization error:', error);
     }
   }, []);
 
