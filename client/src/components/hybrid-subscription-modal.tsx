@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -27,7 +27,7 @@ interface PricingOption {
 }
 
 const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
-  const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription'>('credit');
+  const [selectedTab, setSelectedTab] = React.useState<'credit' | 'subscription'>('credit');
   const { addCredits, activateSubscription } = useSubscription();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
