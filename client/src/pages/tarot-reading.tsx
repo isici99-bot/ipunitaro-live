@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -26,12 +26,19 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const subscriptionHook = useSubscription();
+  const { 
+    canUseService = () => false, 
+    useReading = () => false, 
+    showUpgradeModal = false, 
+    setShowUpgradeModal = () => {}, 
+    getCurrentTier = () => 'free' 
+  } = subscriptionHook || {};
   const { t, language } = useLanguage();
 
   const startReading = () => {
-    if (!canUseService()) {
-      setShowUpgradeModal(true);
+    if (!canUseService || !canUseService()) {
+      if (setShowUpgradeModal) setShowUpgradeModal(true);
       return;
     }
     
@@ -103,6 +110,7 @@ export default function TarotReading() {
     // 사용량 차감 처리
     if (!useReading || !useReading()) {
       // 사용권이 부족할 때 모달 표시
+      if (setShowUpgradeModal) setShowUpgradeModal(true);
       return;
     }
     

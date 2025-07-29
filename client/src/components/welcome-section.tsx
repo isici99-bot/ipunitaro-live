@@ -23,7 +23,13 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const { remainingReadings, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
+  const subscriptionHook = useSubscription();
+  const { 
+    remainingReadings = 0, 
+    showUpgradeModal = false, 
+    setShowUpgradeModal = () => {}, 
+    hasGalleryAccess = () => false 
+  } = subscriptionHook || {};
   const { t } = useLanguage();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
