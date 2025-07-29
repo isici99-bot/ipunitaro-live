@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { generateTarotInterpretation } from "./openai-tarot";
+import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
 
 // 글로벌 결제 처리 함수들
 async function processStripePayment(params: any) {
@@ -338,6 +339,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: `결제 승인 중 오류가 발생했습니다: ${error.message}` 
       });
     }
+  });
+
+  // PayPal 결제 라우트 추가
+  app.get("/paypal/setup", async (req, res) => {
+    await loadPaypalDefault(req, res);
+  });
+
+  app.post("/paypal/order", async (req, res) => {
+    // Request body should contain: { intent, amount, currency }
+    await createPaypalOrder(req, res);
+  });
+
+  app.post("/paypal/order/:orderID/capture", async (req, res) => {
+    await capturePaypalOrder(req, res);
   });
 
   const httpServer = createServer(app);

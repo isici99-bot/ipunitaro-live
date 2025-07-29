@@ -5,6 +5,8 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { useLanguage } from "@/hooks/useLanguage";
+import { usePlatformDetection } from "@/hooks/usePlatformDetection";
+import PayPalSubscription from "./PayPalSubscription";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -31,6 +33,12 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
+  const platform = usePlatformDetection();
+  
+  // 플랫폼별 결제 처리  
+  const isWebPlatform = platform === 'web';
+  const showPayPal = isWebPlatform;  // 웹에서는 PayPal 결제
+  const showIAP = !isWebPlatform;    // 앱에서는 IAP 결제
   
   // 한국 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
@@ -354,21 +362,43 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                         ))}
                       </ul>
                       
-                      {/* 구매 버튼들 */}
+                      {/* 플랫폼별 결제 버튼들 */}
                       <div className="space-y-2">
-                        <Button
-                          onClick={() => handlePurchase(option)}
-                          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
-                        >
-                          실제 결제하기
-                        </Button>
-                        <Button
-                          onClick={() => handleTestPurchase(option)}
-                          variant="outline"
-                          className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 font-medium py-2 px-4 rounded-lg"
-                        >
-                          테스트 구매
-                        </Button>
+                        {showPayPal && (
+                          <div className="space-y-2">
+                            <div className="text-xs text-gray-500 mb-2">International Payment</div>
+                            <PayPalButton
+                              amount={(option.price / 1350).toFixed(2)} // USD 환산 (대략 환율)
+                              currency="USD"
+                              intent="CAPTURE"
+                            />
+                          </div>
+                        )}
+                        
+                        {showIAP && (
+                          <div className="space-y-2">
+                            <Button
+                              onClick={() => handleTestPurchase(option)}
+                              className="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg"
+                            >
+                              App Store 결제
+                            </Button>
+                            <div className="text-xs text-gray-500">
+                              앱스토어 내 결제로 진행됩니다
+                            </div>
+                          </div>
+                        )}
+                        
+                        {/* 개발/테스트용 버튼 (모든 플랫폼) */}
+                        <div className="pt-2 border-t border-gray-200">
+                          <Button
+                            onClick={() => handleTestPurchase(option)}
+                            variant="outline"
+                            className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 font-medium py-1 px-4 rounded-lg text-xs"
+                          >
+                            테스트 구매 (개발용)
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </motion.div>
