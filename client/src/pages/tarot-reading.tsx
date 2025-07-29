@@ -104,7 +104,7 @@ export default function TarotReading() {
     setSituation('');
   };
 
-  const overallReading = generateOverallReading(selectedCards, question, situation);
+  const overallReading = generateOverallReading(selectedCards);
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async () => {
