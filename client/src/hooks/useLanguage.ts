@@ -13,27 +13,17 @@ function detectLanguage(): Language {
 
 export function useLanguage() {
   const [language, setLanguage] = useState<Language>(() => {
-    try {
-      // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
-      const saved = localStorage.getItem('ipunitaro-language') as Language;
-      return saved || detectLanguage();
-    } catch (error) {
-      return 'ko'; // 기본값
-    }
+    // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
+    const saved = localStorage.getItem('ipunitaro-language') as Language;
+    return saved || detectLanguage();
   });
 
   useEffect(() => {
-    try {
-      // 언어 변경시 localStorage에 저장
-      localStorage.setItem('ipunitaro-language', language);
-      
-      // HTML lang 속성 업데이트
-      if (document.documentElement) {
-        document.documentElement.lang = language;
-      }
-    } catch (error) {
-      console.error('Language setting error:', error);
-    }
+    // 언어 변경시 localStorage에 저장
+    localStorage.setItem('ipunitaro-language', language);
+    
+    // HTML lang 속성 업데이트
+    document.documentElement.lang = language;
   }, [language]);
 
   const t = (key: keyof typeof translations.ko): any => {

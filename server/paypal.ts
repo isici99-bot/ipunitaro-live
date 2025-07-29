@@ -36,7 +36,10 @@ if (PAYPAL_CLIENT_ID && PAYPAL_CLIENT_SECRET) {
       oAuthClientSecret: PAYPAL_CLIENT_SECRET,
     },
     timeout: 0,
-    environment: Environment.Production, // Live mode for real PayPal account
+    environment:
+                  process.env.NODE_ENV === "production"
+                    ? Environment.Production
+                    : Environment.Sandbox,
     logging: {
       logLevel: LogLevel.Info,
       logRequest: {

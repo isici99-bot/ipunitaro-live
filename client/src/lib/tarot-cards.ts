@@ -1320,7 +1320,3 @@ function generateGeneralReading(cardNames: string[]): string {
 
 앞으로의 운세 발전을 위해서는 긍정적인 마음가짐과 꾸준한 노력, 그리고 주변 사람들과의 좋은 관계 유지가 필요합니다.`;
 }
-
-// Export tarotCards alias for backward compatibility
-export const tarotCards = COMPLETE_TAROT_DECK;
-

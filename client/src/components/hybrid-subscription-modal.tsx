@@ -371,12 +371,12 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                               className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
                               onClick={() => {
                                 toast({
-                                  title: "PayPal Payment",
-                                  description: `Processing $${(option.price / 1350).toFixed(2)} USD payment... PayPal integration ready for live deployment.`,
+                                  title: "PayPal 결제",
+                                  description: "PayPal 시스템 준비 중입니다. 곧 이용 가능합니다.",
                                 });
                               }}
                             >
-                              💳 PayPal ${(option.price / 1350).toFixed(2)} USD
+                              💳 PayPal로 결제 (USD ${(option.price / 1350).toFixed(2)})
                             </Button>
                           </div>
                         )}
