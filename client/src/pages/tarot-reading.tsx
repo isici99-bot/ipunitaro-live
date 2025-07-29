@@ -53,7 +53,7 @@ export default function TarotReading() {
   };
 
   const shuffledCards = React.useMemo(() => {
-    const majorArcana = tarotCards.filter(card => card.suit === 'major');
+    const majorArcana = tarotCards.filter(card => card.type === 'major');
     return [...majorArcana].sort(() => Math.random() - 0.5).slice(0, 12);
   }, []);
 
