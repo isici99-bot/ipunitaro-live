@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { TarotCard } from '../../../shared/schema';
 import { getCardTranslation } from '../../../shared/tarot-translations';
