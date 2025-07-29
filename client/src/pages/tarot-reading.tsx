@@ -26,8 +26,18 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
-  const { t, language } = useLanguage();
+  const subscription = useSubscription();
+  const language = useLanguage();
+  
+  // null 체크 추가
+  if (!subscription || !language) {
+    return <div className="h-screen flex items-center justify-center">
+      <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+    </div>;
+  }
+  
+  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = subscription;
+  const { t } = language;
 
   const startReading = () => {
     if (!canUseService()) {
