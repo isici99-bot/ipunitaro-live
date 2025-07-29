@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -16,22 +16,22 @@ import { useLanguage } from "@/hooks/useLanguage";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
-function TarotReading() {
-  // 모든 useState를 명시적 초기값으로 안전하게 초기화
+export default function TarotReading() {
+  // State 초기화
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
   const [aiInterpretation, setAiInterpretation] = useState<string>('');
   const [question, setQuestion] = useState<string>('');
   const [situation, setSituation] = useState<string>('');
-  
-  // 모든 hooks를 최상단에서 조건 없이 호출
+
+  // Hooks
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const subscription = useSubscription();
   const language = useLanguage();
-  
-  // 로딩 상태 처리
+
+  // 로딩 체크
   if (!subscription || !language) {
     return (
       <div className="h-screen flex items-center justify-center">
@@ -39,7 +39,7 @@ function TarotReading() {
       </div>
     );
   }
-  
+
   const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = subscription;
   const { t } = language;
 
@@ -48,7 +48,6 @@ function TarotReading() {
       setShowUpgradeModal(true);
       return;
     }
-    
     setCurrentStep('question');
   };
 
@@ -56,7 +55,6 @@ function TarotReading() {
     setQuestion(inputQuestion);
     setSituation(inputSituation);
     
-    // 타로 카드 배열 확인 및 초기화
     if (!TAROT_CARDS || TAROT_CARDS.length === 0) {
       toast({
         title: t('error'),
@@ -71,90 +69,30 @@ function TarotReading() {
     setCurrentStep('selection');
   };
 
-  const selectCard = (card: TarotCard, index: number) => {
-    if (selectedCards.length >= 4) return; // 4장 고정
-    
-    const position = generateRandomPosition();
-    
-    const selectedCard: SelectedCard = {
+  const selectCard = (card: TarotCard) => {
+    if (selectedCards.length >= 4) return;
+
+    const newSelectedCard: SelectedCard = {
       ...card,
-      position,
+      position: generateRandomPosition(),
       positionIndex: selectedCards.length
     };
 
-    setSelectedCards(prev => [...prev, selectedCard]);
+    setSelectedCards(prev => [...prev, newSelectedCard]);
   };
 
-  const aiInterpretationMutation = useMutation({
-    mutationFn: async ({ cards }: { cards: SelectedCard[] }) => {
-      const currentTier = getCurrentTier();
-      const subscriptionStatus = currentTier === 'subscribed';
-      
-      // 언어 설정 디버그
-      console.log('🌐 클라이언트 언어 설정:', language);
-      
-      const response = await fetch("/api/tarot/ai-interpretation", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ 
-          cards, 
-          situation: situation || 'general',
-          userQuestion: question,
-          isSubscribed: subscriptionStatus,
-          language: language
-        }),
-      });
-      if (!response.ok) {
-        throw new Error("Failed to generate AI interpretation");
-      }
-      return response.json();
-    },
-  });
-
-  const revealCards = async () => {
-    // 사용량 차감 처리
-    if (!useReading()) {
-      // 사용권이 부족할 때 모달 표시
-      return;
-    }
-    
-    setCurrentStep('results');
-    
-    // Scroll to top first, then scroll to current situation card
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
-      const currentSituationElement = document.getElementById('current-situation-card');
-      if (currentSituationElement) {
-        currentSituationElement.scrollIntoView({ 
-          behavior: 'smooth', 
-          block: 'start',
-          inline: 'nearest'
-        });
-      }
-    }, 1000);
-    
-    // Try to generate AI interpretation first
-    try {
-      const aiResult = await aiInterpretationMutation.mutateAsync({
-        cards: selectedCards
-      });
-      
-      // Set AI interpretation for display
-      setAiInterpretation(aiResult.interpretation);
-    } catch (error) {
-      // AI 해석 생성 실패 시 기본 해석 사용
+  const revealCards = () => {
+    if (selectedCards.length !== 4) {
       toast({
-        title: "해석 생성 실패",
-        description: "기본 해석을 사용합니다.",
+        title: t('error'),
+        description: "4장의 카드를 선택해주세요",
         variant: "destructive",
       });
-      
-      // Fallback to basic interpretation
-      const interpretation = generateOverallReading(selectedCards);
-      setAiInterpretation(interpretation);
+      return;
     }
+
+    useReading();
+    setCurrentStep('results');
   };
 
   const resetReading = () => {
@@ -162,9 +100,45 @@ function TarotReading() {
     setSelectedCards([]);
     setShuffledDeck([]);
     setAiInterpretation('');
+    setQuestion('');
+    setSituation('');
   };
 
-  const overallReading = selectedCards.length === 4 ? generateOverallReading(selectedCards) : '';
+  const overallReading = generateOverallReading(selectedCards, question, situation);
+
+  const aiInterpretationMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch('/api/tarot/ai-interpretation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          selectedCards,
+          question,
+          situation,
+          language: language.language
+        }),
+      });
+      
+      if (!response.ok) {
+        throw new Error('AI interpretation failed');
+      }
+      
+      const data = await response.json();
+      return data.interpretation;
+    },
+    onSuccess: (interpretation) => {
+      setAiInterpretation(interpretation);
+    },
+    onError: (error) => {
+      console.error('AI interpretation error:', error);
+    },
+  });
+
+  useEffect(() => {
+    if (currentStep === 'results' && selectedCards.length === 4 && !aiInterpretation) {
+      aiInterpretationMutation.mutate();
+    }
+  }, [currentStep, selectedCards.length, aiInterpretation]);
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -238,7 +212,9 @@ function TarotReading() {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5 }}
             >
-              <QuestionInput onSubmit={handleQuestionSubmit} />
+              <QuestionInput
+                onSubmit={handleQuestionSubmit}
+              />
             </motion.div>
           )}
 
@@ -287,5 +263,3 @@ function TarotReading() {
     </div>
   );
 }
-
-export default TarotReading;
