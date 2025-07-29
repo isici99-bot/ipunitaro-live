@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -16,7 +16,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
-export default function TarotReading() {
+const TarotReading: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
@@ -26,15 +26,15 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  
-  // hooks를 조건 없이 항상 호출
   const subscription = useSubscription();
   const language = useLanguage();
   
   if (!subscription || !language) {
-    return <div className="h-screen flex items-center justify-center">
-      <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-    </div>;
+    return (
+      <div className="h-screen flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
   }
   
   const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = subscription;
@@ -283,4 +283,6 @@ export default function TarotReading() {
       />
     </div>
   );
-}
+};
+
+export default TarotReading;
