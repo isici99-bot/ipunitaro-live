@@ -12,7 +12,7 @@ function detectLanguage(): Language {
 }
 
 export function useLanguage() {
-  const [language, setLanguage] = useState<Language>(() => {
+  const [language, setLanguage] = React.useState<Language>(() => {
     // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
     const saved = localStorage.getItem('ipunitaro-language') as Language;
     return saved || detectLanguage();

@@ -17,12 +17,12 @@ import { useLanguage } from "@/hooks/useLanguage";
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
 export default function TarotReading() {
-  const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
-  const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
-  const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
-  const [aiInterpretation, setAiInterpretation] = useState<string>('');
-  const [question, setQuestion] = useState<string>('');
-  const [situation, setSituation] = useState<string>('');
+  const [currentStep, setCurrentStep] = React.useState<AppStep>('welcome');
+  const [selectedCards, setSelectedCards] = React.useState<SelectedCard[]>([]);
+  const [shuffledDeck, setShuffledDeck] = React.useState<TarotCard[]>([]);
+  const [aiInterpretation, setAiInterpretation] = React.useState<string>('');
+  const [question, setQuestion] = React.useState<string>('');
+  const [situation, setSituation] = React.useState<string>('');
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();

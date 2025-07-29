@@ -11,8 +11,8 @@ interface QuestionInputProps {
 // 상황 선택 옵션을 다국어로 처리하기 위해 컴포넌트 내부로 이동
 
 export default function QuestionInput({ onSubmit }: QuestionInputProps) {
-  const [question, setQuestion] = useState('');
-  const [selectedSituation, setSelectedSituation] = useState('');
+  const [question, setQuestion] = React.useState('');
+  const [selectedSituation, setSelectedSituation] = React.useState('');
   const { t, language } = useLanguage();
 
   const getSituationLabel = (id: string) => {

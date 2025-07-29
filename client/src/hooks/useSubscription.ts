@@ -20,7 +20,7 @@ interface PurchaseRecord {
 }
 
 export const useSubscription = () => {
-  const [subscription, setSubscription] = useState<SubscriptionStatus>({
+  const [subscription, setSubscription] = React.useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
     maxDailyReadings: 1, // 무료 사용자 하루 1회
     isSubscribed: false,
@@ -29,7 +29,7 @@ export const useSubscription = () => {
     purchaseHistory: []
   });
 
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [showUpgradeModal, setShowUpgradeModal] = React.useState(false);
 
   useEffect(() => {
     // 일일 사용량 초기화 (매일 자정)
