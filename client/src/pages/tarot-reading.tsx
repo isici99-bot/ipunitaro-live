@@ -1,15 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 
 export default function TarotReading() {
-  const [currentStep, setCurrentStep] = React.useState('welcome');
-  const [question, setQuestion] = React.useState('');
-  const [situation, setSituation] = React.useState('');
-  const [selectedCards, setSelectedCards] = React.useState<SelectedCard[]>([]);
-  const [shuffledDeck, setShuffledDeck] = React.useState<TarotCard[]>([]);
+  const [currentStep, setCurrentStep] = useState('welcome');
+  const [question, setQuestion] = useState('');
+  const [situation, setSituation] = useState('');
+  const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
+  const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
 
   const handleStartReading = () => {
     setCurrentStep('question');
