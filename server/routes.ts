@@ -341,18 +341,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // PayPal 결제 라우트 추가
+  // PayPal 결제 라우트 추가 (오류 처리 포함)
   app.get("/paypal/setup", async (req, res) => {
-    await loadPaypalDefault(req, res);
+    try {
+      await loadPaypalDefault(req, res);
+    } catch (error) {
+      console.error("PayPal setup error:", error);
+      res.status(503).json({ error: "PayPal service temporarily unavailable" });
+    }
   });
 
   app.post("/paypal/order", async (req, res) => {
-    // Request body should contain: { intent, amount, currency }
-    await createPaypalOrder(req, res);
+    try {
+      await createPaypalOrder(req, res);
+    } catch (error) {
+      console.error("PayPal order creation error:", error);
+      res.status(503).json({ error: "PayPal service temporarily unavailable" });
+    }
   });
 
   app.post("/paypal/order/:orderID/capture", async (req, res) => {
-    await capturePaypalOrder(req, res);
+    try {
+      await capturePaypalOrder(req, res);
+    } catch (error) {
+      console.error("PayPal capture error:", error);
+      res.status(503).json({ error: "PayPal service temporarily unavailable" });
+    }
   });
 
   const httpServer = createServer(app);
