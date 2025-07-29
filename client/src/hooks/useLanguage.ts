@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { translations, Language } from '../i18n/translations';
 
 // 브라우저 언어 감지
