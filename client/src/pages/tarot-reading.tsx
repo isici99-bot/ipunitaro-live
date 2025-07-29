@@ -73,7 +73,7 @@ export default function TarotReading() {
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async ({ cards }: { cards: SelectedCard[] }) => {
-      const currentTier = getCurrentTier();
+      const currentTier = getCurrentTier ? getCurrentTier() : 'free';
       const subscriptionStatus = currentTier === 'subscribed';
       
       // 언어 설정 디버그
@@ -101,7 +101,7 @@ export default function TarotReading() {
 
   const revealCards = async () => {
     // 사용량 차감 처리
-    if (!useReading()) {
+    if (!useReading || !useReading()) {
       // 사용권이 부족할 때 모달 표시
       return;
     }
