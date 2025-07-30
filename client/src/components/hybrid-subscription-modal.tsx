@@ -1,11 +1,10 @@
-import * as React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { useLanguage } from "@/hooks/useLanguage";
-
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -27,12 +26,11 @@ interface PricingOption {
 }
 
 const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
-  const [selectedTab, setSelectedTab] = React.useState<'credit' | 'subscription'>('credit');
+  const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription'>('credit');
   const { addCredits, activateSubscription } = useSubscription();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
-
   
   // 한국 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {

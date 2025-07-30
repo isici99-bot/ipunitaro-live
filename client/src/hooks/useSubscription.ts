@@ -1,4 +1,4 @@
-import * as React from 'react';
+import { useState, useEffect } from 'react';
 
 interface SubscriptionStatus {
   dailyReadingsUsed: number;
@@ -20,7 +20,7 @@ interface PurchaseRecord {
 }
 
 export const useSubscription = () => {
-  const [subscription, setSubscription] = React.useState<SubscriptionStatus>({
+  const [subscription, setSubscription] = useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
     maxDailyReadings: 1, // 무료 사용자 하루 1회
     isSubscribed: false,
@@ -29,9 +29,9 @@ export const useSubscription = () => {
     purchaseHistory: []
   });
 
-  const [showUpgradeModal, setShowUpgradeModal] = React.useState(false);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     // 일일 사용량 초기화 (매일 자정)
     const lastReset = localStorage.getItem('lastReadingReset');
     const today = new Date().toDateString();

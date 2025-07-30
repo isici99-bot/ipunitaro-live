@@ -1,9 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
-import { TarotCard } from '../../../shared/schema';
-import { getCardTranslation } from '../../../shared/tarot-translations';
+import { TarotCard } from '@shared/schema';
+import { getCardTranslation } from '@shared/tarot-translations';
 
 interface ImageModalProps {
   isOpen: boolean;

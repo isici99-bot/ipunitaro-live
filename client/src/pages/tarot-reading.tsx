@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -8,7 +8,7 @@ import QuestionInput from "@/components/question-input";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
-import { TarotCard, SelectedCard } from "../../../shared/schema";
+import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -17,12 +17,12 @@ import { useLanguage } from "@/hooks/useLanguage";
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
 export default function TarotReading() {
-  const [currentStep, setCurrentStep] = React.useState<AppStep>('welcome');
-  const [selectedCards, setSelectedCards] = React.useState<SelectedCard[]>([]);
-  const [shuffledDeck, setShuffledDeck] = React.useState<TarotCard[]>([]);
-  const [aiInterpretation, setAiInterpretation] = React.useState<string>('');
-  const [question, setQuestion] = React.useState<string>('');
-  const [situation, setSituation] = React.useState<string>('');
+  const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
+  const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
+  const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
+  const [aiInterpretation, setAiInterpretation] = useState<string>('');
+  const [question, setQuestion] = useState<string>('');
+  const [situation, setSituation] = useState<string>('');
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();

@@ -1,4 +1,4 @@
-import * as React from 'react';
+import { useState, useEffect } from 'react';
 import { translations, Language } from '../i18n/translations';
 
 // 브라우저 언어 감지
@@ -12,13 +12,13 @@ function detectLanguage(): Language {
 }
 
 export function useLanguage() {
-  const [language, setLanguage] = React.useState<Language>(() => {
+  const [language, setLanguage] = useState<Language>(() => {
     // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
     const saved = localStorage.getItem('ipunitaro-language') as Language;
     return saved || detectLanguage();
   });
 
-  React.useEffect(() => {
+  useEffect(() => {
     // 언어 변경시 localStorage에 저장
     localStorage.setItem('ipunitaro-language', language);
     
@@ -26,9 +26,8 @@ export function useLanguage() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const t = (key: string): any => {
-    const translation = (translations as any)[language]?.[key] || (translations as any).en?.[key] || key;
-    return translation;
+  const t = (key: keyof typeof translations.ko): any => {
+    return translations[language][key] || translations.en[key] || key;
   };
 
   const changeLanguage = (newLang: Language) => {

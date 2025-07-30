@@ -58,7 +58,61 @@
   </head>
   <body>
     <div id="root"></div>
-
+    <script>
+      // PWA 캐시 강제 업데이트
+      async function forceCacheUpdate() {
+        if ('serviceWorker' in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          for (let registration of registrations) {
+            await registration.unregister();
+          }
+          
+          if ('caches' in window) {
+            const cacheNames = await caches.keys();
+            await Promise.all(
+              cacheNames.map(cacheName => caches.delete(cacheName))
+            );
+          }
+          
+          // 새 서비스 워커 등록
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+              registration.update();
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        }
+      }
+      
+      // 항상 캐시 클리어 실행 (가격 업데이트를 위해)
+      const urlParams = new URLSearchParams(window.location.search);
+      const shouldForceUpdate = urlParams.get('force-update') === '2025-0724' || 
+                               urlParams.get('v') === '2025-pricing-update' || 
+                               window.location.search.includes('clear-cache') ||
+                               !localStorage.getItem('pricing-updated-0724');
+      
+      if (shouldForceUpdate) {
+        // localStorage도 클리어
+        localStorage.clear();
+        localStorage.setItem('pricing-updated-0724', 'true');
+        forceCacheUpdate();
+      } else {
+        // 일반 서비스 워커 등록
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+              .then((registration) => {
+                console.log('SW registered: ', registration);
+              })
+              .catch((registrationError) => {
+                console.log('SW registration failed: ', registrationError);
+              });
+          });
+        }
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

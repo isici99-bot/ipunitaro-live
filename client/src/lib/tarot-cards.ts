@@ -1,4 +1,4 @@
-import { TarotCard } from "../../../shared/schema";
+import { TarotCard } from "@shared/schema";
 
 // Import actual card images
 import chariotImage from "@assets/chariot_1752571327917.webp";

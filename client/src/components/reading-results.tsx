@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
-import { SelectedCard } from "../../../shared/schema";
-import * as React from "react";
+import { SelectedCard } from "@shared/schema";
+import { useState, useEffect } from "react";
 import ImageModal from "./image-modal";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
-import { getCardTranslation, POSITION_TRANSLATIONS } from "../../../shared/tarot-translations";
+import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -25,9 +25,9 @@ export default function ReadingResults({
   question = '',
   situation = ''
 }: ReadingResultsProps) {
-  const [revealedCards, setRevealedCards] = React.useState<number[]>([]);
-  const [isRevealing, setIsRevealing] = React.useState(true);
-  const [modalImage, setModalImage] = React.useState<{
+  const [revealedCards, setRevealedCards] = useState<number[]>([]);
+  const [isRevealing, setIsRevealing] = useState(true);
+  const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
     imageUrl: string;
     cardName: string;
@@ -167,7 +167,7 @@ export default function ReadingResults({
     return <>{result}</>;
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (selectedCards.length >= 3) {
       setRevealedCards([]);
       setIsRevealing(true);

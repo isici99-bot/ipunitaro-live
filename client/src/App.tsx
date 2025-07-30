@@ -1,4 +1,3 @@
-import * as React from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -7,8 +6,8 @@ import { Toaster } from "@/components/ui/toaster";
 import TarotReading from "@/pages/tarot-reading";
 import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
-
 import KakaoPayCheckout from "@/pages/kakaopay-checkout";
+import GlobalCheckout from "@/pages/global-checkout";
 import KakaoPaySuccess from "@/pages/kakaopay-success";
 import KakaoPayCancel from "@/pages/kakaopay-cancel";
 import KakaoPayFail from "@/pages/kakaopay-fail";
@@ -24,8 +23,8 @@ function Router() {
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
       <Route path="/daily-fortune" component={DailyFortune} />
-
       <Route path="/kakaopay-checkout" component={KakaoPayCheckout} />
+      <Route path="/global-checkout" component={GlobalCheckout} />
       <Route path="/kakaopay/success" component={KakaoPaySuccess} />
       <Route path="/kakaopay/cancel" component={KakaoPayCancel} />
       <Route path="/kakaopay/fail" component={KakaoPayFail} />
