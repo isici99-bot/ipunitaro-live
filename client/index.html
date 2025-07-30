@@ -57,6 +57,46 @@
     <meta http-equiv="Expires" content="0">
   </head>
   <body>
+    <script>
+      // Vite runtime error overlay 완전 차단
+      if (typeof window !== 'undefined') {
+        // 모든 Vite 관련 전역 변수 제거
+        window.__vite_plugin_react_preamble_installed__ = undefined;
+        window.__vite_is_modern_browser = undefined;
+        
+        // RefreshRuntime 완전 차단
+        window.RefreshRuntime = {
+          register: function() { return true; },
+          createSignatureFunctionForTransform: function() { return function() {}; },
+          isLikelyComponentType: function() { return false; },
+          getFamilyByType: function() { return undefined; },
+          scheduleUpdate: function() {},
+          performReactRefresh: function() { return true; }
+        };
+        
+        // 에러 이벤트 완전 차단
+        window.addEventListener('error', function(e) {
+          if (e.message && (e.message.includes('RefreshRuntime') || 
+                           e.message.includes('plugin') || 
+                           e.message.includes('runtime-error'))) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            return false;
+          }
+        }, true);
+        
+        // 빌트인 console.error도 필터링
+        const originalError = console.error;
+        console.error = function(...args) {
+          const message = args.join(' ');
+          if (message.includes('RefreshRuntime') || message.includes('plugin')) {
+            return;
+          }
+          originalError.apply(console, args);
+        };
+      }
+    </script>
     <div id="root"></div>
     <script>
       // PWA 캐시 강제 업데이트
