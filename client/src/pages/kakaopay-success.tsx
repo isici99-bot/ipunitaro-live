@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import * as React from 'react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 import { useSubscription } from '@/hooks/useSubscription';
 import { useToast } from "@/hooks/use-toast";
 
-const KakaoPaySuccess: React.FC = () => {
+function KakaoPaySuccess() {
   const [, setLocation] = useLocation();
-  const [isProcessing, setIsProcessing] = useState(true);
-  const [paymentResult, setPaymentResult] = useState<any>(null);
+  const [isProcessing, setIsProcessing] = React.useState(true);
+  const [paymentResult, setPaymentResult] = React.useState<any>(null);
   const { addCredits } = useSubscription();
   const { toast } = useToast();
 
@@ -21,7 +21,7 @@ const KakaoPaySuccess: React.FC = () => {
     return names[method] || '카카오페이';
   };
 
-  useEffect(() => {
+  React.useEffect(() => {
     const processPayment = async () => {
       try {
         // URL에서 결제 정보 추출
@@ -177,6 +177,6 @@ const KakaoPaySuccess: React.FC = () => {
       </div>
     </div>
   );
-};
+}
 
 export default KakaoPaySuccess;
