@@ -41,7 +41,7 @@ function App() {
               앱이 성공적으로 로드되었습니다!
             </div>
           </div>
-          <Toaster />
+{/* <Toaster /> */}
           <Router />
         </QueryClientProvider>
       </ErrorBoundary>
