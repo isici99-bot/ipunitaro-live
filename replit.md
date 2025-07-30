@@ -811,6 +811,15 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Market Strategy**: Targeting Korean users primarily with familiar payment methods
   - **Revenue Model**: ₩900-₩9,900 credit packages and ₩4,900-₩99,000 subscription tiers
 
+- July 30, 2025. **COMPLETE FREE APP CONVERSION: Removed all monetization systems**
+  - **Payment System Removal**: Completely removed all payment integrations (KakaoPay, Stripe, etc.)
+  - **Subscription Elimination**: Removed all subscription modals, payment buttons, and tier restrictions
+  - **Free Unlimited Access**: All users now have unlimited tarot readings without any restrictions
+  - **Gallery Access**: Card gallery now freely accessible to all users
+  - **Premium Features**: All AI interpretations and premium features available for free
+  - **Code Cleanup**: Simplified codebase by removing payment routes and subscription logic
+  - **User Experience**: Clean, distraction-free tarot reading experience without monetization barriers
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.

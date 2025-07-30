@@ -22,7 +22,7 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const { remainingReadings, hasGalleryAccess } = useSubscription();
+  const { hasGalleryAccess } = useSubscription();
   const { t } = useLanguage();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
@@ -142,43 +142,24 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             </motion.div>
           </motion.div>
 
-          {/* Subscription Status Display */}
+          {/* Free Service Display */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.5 }}
-            className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
+            className="mt-8 p-4 bg-gradient-to-r from-emerald-50 to-green-50 rounded-xl border border-emerald-200"
           >
-            {!hasGalleryAccess() ? (
-              <>
-                <p className="ghibli-text text-emerald-700 text-sm">
-                  ✨ 완전 무료! 무제한 타로 리딩을 즐기세요 ✨
-                </p>
-                <div className="mt-2 flex gap-2 justify-center">
-                  <button
-                    onClick={() => setLocation('/gallery')}
-                    className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
-                  >
-                    카드 갤러리 보기 🎨
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <p className="ghibli-text text-emerald-700 text-sm">
-                  ✨ 완전 무료! 무제한 타로 리딩을 즐기세요 ✨
-                </p>
-                <div className="mt-2 flex gap-2 justify-center">
-                  <button
-                    onClick={() => setLocation('/gallery')}
-                    className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
-                  >
-                    {t('viewGallery')} 🎨
-                  </button>
-
-                </div>
-              </>
-            )}
+            <p className="ghibli-text text-emerald-700 text-sm">
+              ✨ 완전 무료! 무제한 타로 리딩을 즐기세요 ✨
+            </p>
+            <div className="mt-2 flex gap-2 justify-center">
+              <button
+                onClick={() => setLocation('/gallery')}
+                className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
+              >
+                카드 갤러리 보기 🎨
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       </div>

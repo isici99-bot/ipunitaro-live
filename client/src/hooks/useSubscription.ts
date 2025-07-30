@@ -199,7 +199,7 @@ export const useSubscription = () => {
     return refundInfo;
   };
 
-  const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
+  const remainingReadings = 999999; // 무제한
 
   return {
     subscription,
