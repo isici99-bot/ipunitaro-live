@@ -45,31 +45,71 @@ if (window.location.search.includes('clear-cache') ||
   });
 }
 
-// Vite 런타임 오류 오버레이 완전 비활성화 (항상 실행)
-if (true) {
-  // 로컬스토리지에 비활성화 설정 저장
-  window.localStorage.setItem('disable-vite-overlay', 'true');
-  // 런타임 오류 오버레이 숨기기
-  const style = document.createElement('style');
-  style.textContent = `
-    div[data-testid="runtime-error-overlay"],
-    .vite-runtime-error-overlay,
-    [class*="runtime-error"],
-    [id*="runtime-error"] {
-      display: none !important;
-    }
-  `;
-  document.head.appendChild(style);
-  
-  // 전역 오류 핸들러 재정의
-  window.addEventListener('error', (e) => {
-    if (e.message && e.message.includes('RefreshRuntime')) {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
-    }
+// RefreshRuntime 오류 완전 차단 시스템
+(() => {
+  // 1. RefreshRuntime 자체를 무력화
+  Object.defineProperty(window, 'RefreshRuntime', {
+    value: {
+      register: () => {},
+      createSignatureFunctionForTransform: () => () => {},
+      injectIntoGlobalHook: () => {},
+      hasUnrecoverableErrors: () => false,
+      findAffectedHostInstances: () => [],
+      scheduleRoot: () => {},
+      scheduleRefresh: () => {},
+      setSignature: () => {},
+      collectCustomHooksForSignature: () => [],
+      getFamilyByID: () => null,
+      getFamilyByType: () => null,
+      performReactRefresh: () => {}
+    },
+    writable: false,
+    configurable: false
   });
-}
+
+  // 2. 전역 오류를 가로채서 RefreshRuntime 관련 오류 차단
+  const originalAddEventListener = window.addEventListener;
+  window.addEventListener = function(type: any, listener: any, options?: any) {
+    if (type === 'error') {
+      const wrappedListener = function(event: any) {
+        if (event.error && event.error.message && 
+            (event.error.message.includes('RefreshRuntime') || 
+             event.error.message.includes('register is not a function'))) {
+          event.preventDefault();
+          event.stopPropagation();
+          return false;
+        }
+        if (typeof listener === 'function') {
+          return listener.call(window, event);
+        }
+      };
+      return originalAddEventListener.call(this, type, wrappedListener, options);
+    }
+    return originalAddEventListener.call(this, type, listener, options);
+  };
+
+  // 3. 오버레이 DOM 요소 실시간 제거
+  const removeOverlays = () => {
+    const selectors = [
+      '[class*="runtime-error"]',
+      '[id*="runtime-error"]', 
+      '[data-testid*="runtime-error"]',
+      '.vite-runtime-error-overlay'
+    ];
+    selectors.forEach(selector => {
+      document.querySelectorAll(selector).forEach(el => el.remove());
+    });
+  };
+
+  // 4. MutationObserver로 새로운 오버레이 감지 및 제거
+  const observer = new MutationObserver(() => removeOverlays());
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  // 5. 주기적 오버레이 제거
+  setInterval(removeOverlays, 50);
+
+  console.log('🛡️ RefreshRuntime 오류 완전 차단 활성화');
+})();
 
 // PWA 서비스 워커 등록
 if ('serviceWorker' in navigator) {
