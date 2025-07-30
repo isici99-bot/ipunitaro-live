@@ -113,16 +113,10 @@
         console.log('✅ 모든 캐시 클리어 완료');
       }
       
-      // 페이지 로드 시 항상 캐시 클리어 실행
-      clearAllCaches().then(() => {
-        console.log('🔄 페이지 새로고침');
-        // 캐시 클리어 후 한 번만 새로고침
-        if (!sessionStorage.getItem('cache-cleared')) {
-          sessionStorage.setItem('cache-cleared', 'true');
-          window.location.reload();
-        }
-      });
+      // 즉시 캐시 클리어 실행
+      clearAllCaches();
     </script>
+    <script src="/sw-unregister.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
