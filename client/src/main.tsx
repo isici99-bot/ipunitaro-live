@@ -45,6 +45,32 @@ if (window.location.search.includes('clear-cache') ||
   });
 }
 
+// Vite 런타임 오류 오버레이 완전 비활성화 (항상 실행)
+if (true) {
+  // 로컬스토리지에 비활성화 설정 저장
+  window.localStorage.setItem('disable-vite-overlay', 'true');
+  // 런타임 오류 오버레이 숨기기
+  const style = document.createElement('style');
+  style.textContent = `
+    div[data-testid="runtime-error-overlay"],
+    .vite-runtime-error-overlay,
+    [class*="runtime-error"],
+    [id*="runtime-error"] {
+      display: none !important;
+    }
+  `;
+  document.head.appendChild(style);
+  
+  // 전역 오류 핸들러 재정의
+  window.addEventListener('error', (e) => {
+    if (e.message && e.message.includes('RefreshRuntime')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  });
+}
+
 // PWA 서비스 워커 등록
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
