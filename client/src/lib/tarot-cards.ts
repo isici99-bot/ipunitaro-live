@@ -27,21 +27,7 @@ import towerImage from "@assets/the tower_1752571831264.webp";
 import wheelOfFortuneImage from "@assets/wheel of fortune_1752571831264.webp";
 import worldImage from "@assets/world_1752571831264.webp";
 
-// 카드 셔플 함수
-export function shuffleCards(cards: TarotCard[]): TarotCard[] {
-  return [...cards].sort(() => Math.random() - 0.5);
-}
 
-// 랜덤 포지션 생성 함수
-export function generateRandomPosition() {
-  const positions = ['past', 'present', 'future', 'conclusion'];
-  return positions[Math.floor(Math.random() * positions.length)];
-}
-
-// 전체 해석 생성 함수
-export function generateOverallReading(selectedCards: SelectedCard[]): string {
-  return `당신이 선택한 ${selectedCards.length}장의 카드가 전하는 메시지입니다. 각 카드는 과거, 현재, 미래, 결론의 흐름 속에서 당신의 삶에 대한 깊은 통찰을 제공합니다.`;
-}
 
 // Cups Suit - 14 cards
 import aceOfCupsImage from "@assets/ace of cups_1752572919615.webp";
@@ -1128,7 +1114,7 @@ export const TAROT_CARDS: TarotCard[] = [
   }
 ];
 
-export const TAROT_CARDS = COMPLETE_TAROT_DECK;
+
 
 // Helper functions
 export function generateRandomPosition(): 'upright' | 'reversed' {

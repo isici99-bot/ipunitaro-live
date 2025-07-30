@@ -33,6 +33,14 @@ function App() {
     <div className="min-h-screen paper-texture watercolor-bg">
       <ErrorBoundary>
         <QueryClientProvider client={queryClient}>
+          <div className="p-8">
+            <h1 className="text-4xl font-bold text-center mb-8 text-amber-800">
+              이푸니타로 - 타로 카드 리딩
+            </h1>
+            <div className="text-center text-lg text-amber-700 mb-8">
+              앱이 성공적으로 로드되었습니다!
+            </div>
+          </div>
           <Toaster />
           <Router />
         </QueryClientProvider>

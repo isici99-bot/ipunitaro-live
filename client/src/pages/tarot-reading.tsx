@@ -9,7 +9,7 @@ import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 
 import { TarotCard, SelectedCard } from "@shared/schema";
-import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards-clean";
+import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
