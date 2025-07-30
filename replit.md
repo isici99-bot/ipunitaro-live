@@ -805,11 +805,12 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **User Preference**: Removed per user request for cleaner visual experience
   - **Performance**: Reduced bundle size by removing audio synthesis code
 
-- July 26, 2025. **KOREAN PAYMENT SYSTEM FOCUS: Optimized for Korean market**
-  - **Stripe Limitation**: Removed Stripe integration due to Korean business registration restrictions
-  - **Korean PG Focus**: Concentrated on KakaoPay, NaverPay, TossPay for domestic market
-  - **Market Strategy**: Targeting Korean users primarily with familiar payment methods
-  - **Revenue Model**: ₩900-₩9,900 credit packages and ₩4,900-₩99,000 subscription tiers
+- July 30, 2025. **GOOGLE PLAY STORE OPTIMIZATION: Complete payment system removal**
+  - **Full Monetization Removal**: Eliminated all payment, subscription, and billing systems
+  - **Pure Tarot Experience**: App now focuses solely on tarot reading functionality
+  - **Google Play Compliance**: Prepared for distribution through Google Play Store
+  - **Clean Codebase**: Removed KakaoPay, Stripe, subscription modals, and checkout systems
+  - **Free Access**: All tarot reading features are now completely free for all users
 
 ## User Preferences
 

@@ -7,11 +7,9 @@ import WelcomeSection from "@/components/welcome-section";
 import QuestionInput from "@/components/question-input";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
-import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
-import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
@@ -26,15 +24,9 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
   const { t, language } = useLanguage();
 
   const startReading = () => {
-    if (!canUseService()) {
-      setShowUpgradeModal(true);
-      return;
-    }
-    
     setCurrentStep('question');
   };
 
@@ -88,7 +80,7 @@ export default function TarotReading() {
           cards, 
           situation: situation || 'general',
           userQuestion: question,
-          isSubscribed: subscriptionStatus,
+          isSubscribed: false,
           language: language
         }),
       });
@@ -100,12 +92,6 @@ export default function TarotReading() {
   });
 
   const revealCards = async () => {
-    // 사용량 차감 처리
-    if (!useReading()) {
-      // 사용권이 부족할 때 모달 표시
-      return;
-    }
-    
     setCurrentStep('results');
     
     // Scroll to top first, then scroll to current situation card
@@ -266,10 +252,7 @@ export default function TarotReading() {
         </AnimatePresence>
       </main>
 
-      <HybridSubscriptionModal
-        isOpen={showUpgradeModal}
-        onClose={() => setShowUpgradeModal(false)}
-      />
+
     </div>
   );
 }

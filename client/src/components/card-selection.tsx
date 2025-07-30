@@ -2,7 +2,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { useState } from "react";
-import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 
 interface CardSelectionProps {
@@ -19,7 +18,6 @@ export default function CardSelection({
   onRevealCards 
 }: CardSelectionProps) {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
-  const { getCurrentTier } = useSubscription();
   const { t } = useLanguage();
 
   // 모든 사용자에게 4장 고정
