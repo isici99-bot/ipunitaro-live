@@ -27,12 +27,14 @@ function App() {
   console.log('🎯 App 컴포넌트 렌더링 시작');
   
   return (
-    <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <Toaster />
-        <Router />
-      </QueryClientProvider>
-    </ErrorBoundary>
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100">
+      <ErrorBoundary>
+        <QueryClientProvider client={queryClient}>
+          <Toaster />
+          <Router />
+        </QueryClientProvider>
+      </ErrorBoundary>
+    </div>
   );
 }
 

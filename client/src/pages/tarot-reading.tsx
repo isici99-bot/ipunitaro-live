@@ -17,6 +17,8 @@ import { useLanguage } from "@/hooks/useLanguage";
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
 export default function TarotReading() {
+  console.log('📱 TarotReading 컴포넌트 렌더링 시작');
+  
   const [currentStep, setCurrentStep] = useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = useState<SelectedCard[]>([]);
   const [shuffledDeck, setShuffledDeck] = useState<TarotCard[]>([]);
@@ -28,6 +30,8 @@ export default function TarotReading() {
   const { toast } = useToast();
   const { useReading } = useSubscription();
   const { t, language } = useLanguage();
+  
+  console.log('📱 현재 단계:', currentStep);
 
   const startReading = () => {
     setCurrentStep('question');
@@ -146,121 +150,60 @@ export default function TarotReading() {
 
   const overallReading = selectedCards.length === 4 ? generateOverallReading(selectedCards) : '';
 
+  // 테스트용 간단한 렌더링
+  if (currentStep === 'welcome') {
+    console.log('📱 Welcome 단계 렌더링');
+  }
+
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Floating magical elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute text-2xl"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0.3, 0.8, 0.3] }}
-            transition={{
-              duration: 4 + Math.random() * 4,
-              repeat: Infinity,
-              delay: Math.random() * 3,
-              ease: "easeInOut",
-            }}
-          >
-            {['🌸', '🍃', '✨', '🌟', '🦋'][Math.floor(Math.random() * 5)]}
-          </motion.div>
-        ))}
-      </div>
-      
-      {/* Header */}
-      <header className="text-center py-8 relative z-10">
-        <div className="container mx-auto px-4">
-          <motion.h1 
-            className="ghibli-title text-3xl md:text-4xl font-bold text-amber-700 glow-pulse mb-4"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            ✨ ipunitaro.com ✨
-          </motion.h1>
-          
-          <motion.p 
-            className="ghibli-text text-lg text-amber-600 mb-6"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            이푸니타로
-          </motion.p>
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 p-4">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-4xl font-bold text-center mb-8 text-amber-800">
+          ipunitaro.com
+        </h1>
+        
+        {/* 테스트용 현재 단계 표시 */}
+        <div className="bg-white p-4 rounded-lg shadow-lg mb-8">
+          <p className="text-lg">현재 단계: {currentStep}</p>
+          <p className="text-sm text-gray-600">TarotReading 컴포넌트가 정상 작동 중입니다</p>
         </div>
-      </header>
 
-      {/* Main Content */}
-      <main className="container mx-auto px-4 relative z-10">
-        <AnimatePresence mode="wait">
-          {currentStep === 'welcome' && (
-            <motion.div
-              key="welcome"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <WelcomeSection onStartReading={startReading} />
-            </motion.div>
-          )}
+        {currentStep === 'welcome' && (
+          <div className="text-center">
+            <WelcomeSection onStartReading={startReading} />
+          </div>
+        )}
 
-          {currentStep === 'question' && (
-            <motion.div
-              key="question"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <QuestionInput onSubmit={handleQuestionSubmit} />
-            </motion.div>
-          )}
+        {/* 기존 코드들... */}
+        {currentStep === 'question' && (
+          <QuestionInput onSubmit={handleQuestionSubmit} />
+        )}
 
-          {currentStep === 'selection' && (
-            <motion.div
-              key="selection"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <CardSelection
-                shuffledDeck={shuffledDeck}
-                selectedCards={selectedCards}
-                onSelectCard={selectCard}
-                onRevealCards={revealCards}
-              />
-            </motion.div>
-          )}
+        {currentStep === 'selection' && shuffledDeck.length > 0 && (
+          <div>
+            <CardSelection
+              cards={shuffledDeck}
+              onCardSelect={selectCard}
+              selectedCards={selectedCards}
+              onRevealCards={revealCards}
+              isRevealing={aiInterpretationMutation.isPending}
+              question={question}
+              situation={situation}
+            />
+          </div>
+        )}
 
-          {currentStep === 'results' && (
-            <motion.div
-              key="results"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              <ReadingResults
-                selectedCards={selectedCards}
-                overallReading={aiInterpretation || overallReading}
-                onNewReading={resetReading}
-                isLoadingAI={aiInterpretationMutation.isPending}
-                question={question}
-                situation={situation}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </main>
-
-
+        {currentStep === 'results' && selectedCards.length === 4 && (
+          <ReadingResults
+            selectedCards={selectedCards}
+            overallReading={overallReading}
+            aiInterpretation={aiInterpretation}
+            onReset={resetReading}
+            question={question}
+            situation={situation}
+          />
+        )}
+      </div>
     </div>
   );
 }
