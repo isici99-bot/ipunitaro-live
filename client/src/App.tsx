@@ -23,6 +23,9 @@ function Router() {
 }
 
 function App() {
+  // 앱 로딩 확인용 콘솔 로그
+  console.log('🎯 App 컴포넌트 렌더링 시작');
+  
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>

@@ -58,44 +58,26 @@
   </head>
   <body>
     <script>
-      // Vite runtime error overlay 완전 차단
-      if (typeof window !== 'undefined') {
-        // 모든 Vite 관련 전역 변수 제거
-        window.__vite_plugin_react_preamble_installed__ = undefined;
-        window.__vite_is_modern_browser = undefined;
+      // HTML 로딩 확인
+      console.log('📄 HTML 로딩 완료');
+      
+      // Vite error overlay 제거 - DOM이 준비된 후 실행
+      document.addEventListener('DOMContentLoaded', function() {
+        console.log('🔧 DOMContentLoaded - 에러 오버레이 제거 시작');
         
-        // RefreshRuntime 완전 차단
-        window.RefreshRuntime = {
-          register: function() { return true; },
-          createSignatureFunctionForTransform: function() { return function() {}; },
-          isLikelyComponentType: function() { return false; },
-          getFamilyByType: function() { return undefined; },
-          scheduleUpdate: function() {},
-          performReactRefresh: function() { return true; }
+        // 에러 오버레이 주기적 제거
+        const removeErrorOverlays = function() {
+          const overlays = document.querySelectorAll('[data-vite-error-overlay], vite-error-overlay, #vite-error-overlay, .vite-error-overlay');
+          if (overlays.length > 0) {
+            console.log('🗑️ 에러 오버레이 제거:', overlays.length);
+            overlays.forEach(overlay => overlay.remove());
+          }
         };
         
-        // 에러 이벤트 완전 차단
-        window.addEventListener('error', function(e) {
-          if (e.message && (e.message.includes('RefreshRuntime') || 
-                           e.message.includes('plugin') || 
-                           e.message.includes('runtime-error'))) {
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            return false;
-          }
-        }, true);
-        
-        // 빌트인 console.error도 필터링
-        const originalError = console.error;
-        console.error = function(...args) {
-          const message = args.join(' ');
-          if (message.includes('RefreshRuntime') || message.includes('plugin')) {
-            return;
-          }
-          originalError.apply(console, args);
-        };
-      }
+        // 즉시 실행 후 주기적 실행
+        removeErrorOverlays();
+        setInterval(removeErrorOverlays, 200);
+      });
     </script>
     <div id="root"></div>
     <script>

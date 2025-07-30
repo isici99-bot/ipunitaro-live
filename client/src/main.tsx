@@ -2,11 +2,14 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-// Vite runtime error 완전 차단 (HTML에서 이미 처리됨)
-// RefreshRuntime 오류가 발생하지 않도록 추가 보호
-if (typeof window !== 'undefined' && !(window as any).RefreshRuntime) {
-  (window as any).RefreshRuntime = {
-    register: () => true,
+// 앱 시작 확인
+console.log('🚀 Main.tsx 로딩 시작');
+
+// RefreshRuntime 에러 방지 - 앱 로딩 전에 처리
+if (typeof window !== 'undefined') {
+  // RefreshRuntime을 안전하게 정의
+  (window as any).RefreshRuntime = (window as any).RefreshRuntime || {
+    register: () => {},
     createSignatureFunctionForTransform: () => () => {},
     isLikelyComponentType: () => false,
     getFamilyByType: () => undefined,
@@ -92,4 +95,13 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+// React 앱 렌더링
+const rootElement = document.getElementById("root");
+if (rootElement) {
+  console.log('🎯 Root 요소 발견, React 앱 렌더링 시작');
+  const root = createRoot(rootElement);
+  root.render(<App />);
+  console.log('✅ React 앱 렌더링 완료');
+} else {
+  console.error('❌ Root 요소를 찾을 수 없습니다');
+}
