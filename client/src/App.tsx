@@ -6,6 +6,11 @@ import { Toaster } from "@/components/ui/toaster";
 import TarotReading from "@/pages/tarot-reading";
 import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
+import KakaoPayCheckout from "@/pages/kakaopay-checkout";
+import KakaoPaySuccess from "@/pages/kakaopay-success";
+import KakaoPayCancel from "@/pages/kakaopay-cancel";
+import KakaoPayFail from "@/pages/kakaopay-fail";
+import SubscriptionPage from "@/pages/subscription-page";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
@@ -16,6 +21,11 @@ function Router() {
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
       <Route path="/daily-fortune" component={DailyFortune} />
+      <Route path="/kakaopay-checkout" component={KakaoPayCheckout} />
+      <Route path="/kakaopay/success" component={KakaoPaySuccess} />
+      <Route path="/kakaopay/cancel" component={KakaoPayCancel} />
+      <Route path="/kakaopay/fail" component={KakaoPayFail} />
+      <Route path="/subscription" component={SubscriptionPage} />
 
       <Route component={NotFound} />
     </Switch>
@@ -23,18 +33,13 @@ function Router() {
 }
 
 function App() {
-  // 앱 로딩 확인용 콘솔 로그
-  console.log('🎯 App 컴포넌트 렌더링 시작');
-  
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100">
-      <ErrorBoundary>
-        <QueryClientProvider client={queryClient}>
-          <Toaster />
-          <Router />
-        </QueryClientProvider>
-      </ErrorBoundary>
-    </div>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <Toaster />
+        <Router />
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

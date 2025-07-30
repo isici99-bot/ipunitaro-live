@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
+import HybridSubscriptionModal from './hybrid-subscription-modal';
 import { useSubscription } from '../hooks/useSubscription';
 import { useLanguage } from '../hooks/useLanguage';
 import { LanguageSelector } from './language-selector';
@@ -22,7 +23,7 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
-  const { hasGalleryAccess } = useSubscription();
+  const { remainingReadings, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
   const { t } = useLanguage();
   const [modalImage, setModalImage] = useState<{
     isOpen: boolean;
@@ -45,7 +46,41 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
       setRandomCard(getRandomWelcomeCard());
     }, 9000);
 
-    // 완전 무료 앱 - 결제 관련 코드 제거
+    // 결제 성공 시 구독 정보 처리
+    const urlParams = new URLSearchParams(window.location.search);
+    const paymentIntentId = urlParams.get('payment_intent');
+    const paymentIntentClientSecret = urlParams.get('payment_intent_client_secret');
+    
+    if (paymentIntentId && paymentIntentClientSecret) {
+      // 결제 정보 확인 및 구독 활성화
+      const verifyPayment = async () => {
+        try {
+          const response = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ paymentIntentId }),
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            alert(`결제가 성공적으로 완료되었습니다! 구독 서비스를 이용해보세요.`);
+          } else {
+            alert('결제 확인 중 오류가 발생했습니다.');
+          }
+        } catch (error) {
+          alert('결제 확인 중 오류가 발생했습니다.');
+        }
+        
+        // URL 파라미터 정리
+        const newUrl = window.location.pathname;
+        window.history.replaceState({}, '', newUrl);
+      };
+      
+      verifyPayment();
+    }
 
     return () => clearInterval(interval);
   }, []);
@@ -122,7 +157,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               onClick={onStartReading}
               className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
             >
-              <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
+              <span className="relative z-10">🌟 {t('startReading')} 🌟</span>
             </Button>
           </motion.div>
           
@@ -142,24 +177,54 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             </motion.div>
           </motion.div>
 
-          {/* Free Service Display */}
+          {/* Subscription Status Display */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.5 }}
-            className="mt-8 p-4 bg-gradient-to-r from-emerald-50 to-green-50 rounded-xl border border-emerald-200"
+            className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
           >
-            <p className="ghibli-text text-emerald-700 text-sm">
-              ✨ 완전 무료! 무제한 타로 리딩을 즐기세요 ✨
-            </p>
-            <div className="mt-2 flex gap-2 justify-center">
-              <button
-                onClick={() => setLocation('/gallery')}
-                className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
-              >
-                카드 갤러리 보기 🎨
-              </button>
-            </div>
+            {!hasGalleryAccess() ? (
+              <>
+                <p className="ghibli-text text-amber-700 text-sm">
+                  💫 무료 체험: 오늘 {remainingReadings}회 남음
+                </p>
+                <div className="mt-2 flex gap-2 justify-center">
+                  <button
+                    onClick={() => setShowUpgradeModal(true)}
+                    className="px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
+                  >
+                    구독하고 모든 기능 이용하기 ✨
+                  </button>
+                  <button
+                    onClick={() => setLocation('/subscription')}
+                    className="px-4 py-2 bg-gray-500 text-white rounded-full text-sm font-bold hover:bg-gray-600 transition-colors"
+                  >
+                    구독 관리 💰
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="ghibli-text text-amber-700 text-sm">
+                  💎 구독 이용중 • 무제한 리딩 • 갤러리 접근 가능
+                </p>
+                <div className="mt-2 flex gap-2 justify-center">
+                  <button
+                    onClick={() => setLocation('/gallery')}
+                    className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
+                  >
+                    카드 갤러리 보기 🎨
+                  </button>
+                  <button
+                    onClick={() => setLocation('/subscription')}
+                    className="px-4 py-2 bg-amber-500 text-white rounded-full text-sm font-bold hover:bg-amber-600 transition-colors"
+                  >
+                    구독 관리 💰
+                  </button>
+                </div>
+              </>
+            )}
           </motion.div>
         </motion.div>
       </div>
@@ -173,7 +238,10 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
         cardMeaning={modalImage.cardMeaning}
       />
 
-
+      <HybridSubscriptionModal
+        isOpen={showUpgradeModal}
+        onClose={() => setShowUpgradeModal(false)}
+      />
     </div>
   );
 }

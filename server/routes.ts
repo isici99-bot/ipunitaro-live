@@ -1,78 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { generateTarotInterpretation } from "./openai-tarot";
-
-// 글로벌 결제 처리 함수들
-async function processStripePayment(params: any) {
-  // Stripe 글로벌 결제 처리 (테스트 모드)
-  console.log('🔵 Stripe 결제 처리:', params);
-  
-  // 실제 구현시 Stripe API 연동
-  return {
-    success: true,
-    transactionId: `stripe_${Date.now()}`,
-    method: 'stripe',
-    amount: params.amount,
-    currency: params.currency,
-    status: 'completed'
-  };
-}
-
-async function processPayPalPayment(params: any) {
-  // PayPal 글로벌 결제 처리 (테스트 모드)
-  console.log('🟡 PayPal 결제 처리:', params);
-  
-  return {
-    success: true,
-    transactionId: `paypal_${Date.now()}`,
-    method: 'paypal',
-    amount: params.amount,
-    currency: params.currency,
-    status: 'completed'
-  };
-}
-
-async function processJapanPayment(params: any) {
-  // 일본 결제 처리 (엑심베이 API 연동)
-  console.log('🟢 일본 결제 처리:', params);
-  
-  return {
-    success: true,
-    transactionId: `japan_${Date.now()}`,
-    method: params.method,
-    amount: params.amount,
-    currency: 'JPY',
-    status: 'completed'
-  };
-}
-
-async function processChinaPayment(params: any) {
-  // 중국 결제 처리 (엑심베이 API 연동)
-  console.log('🔴 중국 결제 처리:', params);
-  
-  return {
-    success: true,
-    transactionId: `china_${Date.now()}`,
-    method: params.method,
-    amount: params.amount,
-    currency: 'CNY',
-    status: 'completed'
-  };
-}
-
-async function processKoreaPayment(params: any) {
-  // 한국 결제 처리 (기존 카카오페이 등)
-  console.log('🟠 한국 결제 처리:', params);
-  
-  return {
-    success: true,
-    transactionId: `korea_${Date.now()}`,
-    method: params.method,
-    amount: params.amount,
-    currency: 'KRW',
-    status: 'completed'
-  };
-}
+import { generateAITarotReading } from "./openai-tarot";
 
 // 카카오페이 Admin Key 확인
 const KAKAOPAY_ADMIN_KEY = process.env.KAKAOPAY_ADMIN_KEY;
@@ -81,15 +9,11 @@ if (!KAKAOPAY_ADMIN_KEY) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // 완전 무료 앱 - 결제 기능 제거
 
   // Generate enhanced AI tarot interpretation
   app.post("/api/tarot/ai-interpretation", async (req, res) => {
     try {
-      const { cards, userQuestion, situation, isSubscribed = false, language = 'ko' } = req.body;
-      
-      // 언어 설정 디버그 로그
-      console.log('🌐 언어 설정:', language);
+      const { cards, userQuestion, situation, isSubscribed = false } = req.body;
       
       if (!cards || !Array.isArray(cards) || cards.length < 3) {
         return res.status(400).json({ 
@@ -97,13 +21,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const aiInterpretation = await generateTarotInterpretation({
-        cards,
-        userQuestion,
-        situation,
-        isSubscribed,
-        language
-      });
+      const aiInterpretation = await generateAITarotReading(cards, userQuestion, situation, isSubscribed);
       res.json({ interpretation: aiInterpretation });
     } catch (error) {
       // AI 타로 해석 생성 오류 - 기본 해석 사용
@@ -111,106 +29,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // 글로벌 결제 처리 (엑심베이, 페이레터 등 통합)
-  app.post("/api/global-payment/process", async (req, res) => {
-    try {
-      const { paymentMethod, packageInfo, language, amount, currency } = req.body;
-      
-      console.log(`🌍 글로벌 결제 요청: ${paymentMethod}, ${currency} ${amount}, 언어: ${language}`);
-      
-      // 통화별 금액 변환
-      const convertAmount = (krwAmount: number, targetCurrency: string) => {
-        const rates = {
-          'USD': 1300,  // 1 USD = 1300 KRW
-          'JPY': 10,    // 1 JPY = 10 KRW  
-          'CNY': 200,   // 1 CNY = 200 KRW
-          'KRW': 1      // 1 KRW = 1 KRW
-        };
-        return Math.round(krwAmount / (rates[targetCurrency as keyof typeof rates] || 1));
-      };
-
-      const convertedAmount = convertAmount(amount, currency);
-      
-      // 결제 방법별 처리
-      switch (paymentMethod) {
-        case 'stripe':
-        case 'stripe_jp':
-          // Stripe 글로벌 신용카드 결제
-          const stripeResponse = await processStripePayment({
-            amount: convertedAmount,
-            currency: currency.toLowerCase(),
-            packageInfo,
-            language
-          });
-          res.json(stripeResponse);
-          break;
-          
-        case 'paypal':
-          // PayPal 글로벌 결제
-          const paypalResponse = await processPayPalPayment({
-            amount: convertedAmount,
-            currency,
-            packageInfo,
-            language
-          });
-          res.json(paypalResponse);
-          break;
-          
-        case 'jcb':
-        case 'konbini':
-          // 일본 전용 결제 (엑심베이 API)
-          const japanResponse = await processJapanPayment({
-            method: paymentMethod,
-            amount: convertedAmount,
-            currency: 'JPY',
-            packageInfo,
-            language
-          });
-          res.json(japanResponse);
-          break;
-          
-        case 'wechatpay':
-        case 'alipay':
-        case 'unionpay':
-          // 중국 전용 결제 (엑심베이 API)
-          const chinaResponse = await processChinaPayment({
-            method: paymentMethod,
-            amount: convertedAmount,
-            currency: 'CNY', 
-            packageInfo,
-            language
-          });
-          res.json(chinaResponse);
-          break;
-          
-        case 'kakaopay':
-        case 'naverpay':
-        case 'tosspay':
-        case 'card_kr':
-          // 한국 결제 (기존 카카오페이 등)
-          const koreaResponse = await processKoreaPayment({
-            method: paymentMethod,
-            amount,
-            currency: 'KRW',
-            packageInfo,
-            language
-          });
-          res.json(koreaResponse);
-          break;
-          
-        default:
-          throw new Error(`지원하지 않는 결제 방법: ${paymentMethod}`);
-      }
-      
-    } catch (error: any) {
-      console.error('글로벌 결제 처리 오류:', error);
-      res.status(500).json({ 
-        message: `결제 처리 중 오류가 발생했습니다: ${error.message}` 
-      });
-    }
-  });
-
-  // 카카오페이 결제 준비 (기존 유지)
+  // 카카오페이 결제 준비
   app.post("/api/kakaopay/ready", async (req, res) => {
     try {
       const { amount, tier, type = 'credit', itemName } = req.body;

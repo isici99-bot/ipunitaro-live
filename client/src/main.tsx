@@ -2,22 +2,6 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-// 앱 시작 확인
-console.log('🚀 Main.tsx 로딩 시작');
-
-// RefreshRuntime 에러 방지 - 앱 로딩 전에 처리
-if (typeof window !== 'undefined') {
-  // RefreshRuntime을 안전하게 정의
-  (window as any).RefreshRuntime = (window as any).RefreshRuntime || {
-    register: () => {},
-    createSignatureFunctionForTransform: () => () => {},
-    isLikelyComponentType: () => false,
-    getFamilyByType: () => undefined,
-    scheduleUpdate: () => {},
-    performReactRefresh: () => true
-  };
-}
-
 // 완전한 캐시 클리어 및 강제 리로드 (PWA 아이콘 갱신용)
 async function clearAllCaches() {
   try {
@@ -95,13 +79,4 @@ if ('serviceWorker' in navigator) {
   });
 }
 
-// React 앱 렌더링
-const rootElement = document.getElementById("root");
-if (rootElement) {
-  console.log('🎯 Root 요소 발견, React 앱 렌더링 시작');
-  const root = createRoot(rootElement);
-  root.render(<App />);
-  console.log('✅ React 앱 렌더링 완료');
-} else {
-  console.error('❌ Root 요소를 찾을 수 없습니다');
-}
+createRoot(document.getElementById("root")!).render(<App />);

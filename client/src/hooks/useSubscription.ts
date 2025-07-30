@@ -22,10 +22,10 @@ interface PurchaseRecord {
 export const useSubscription = () => {
   const [subscription, setSubscription] = useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
-    maxDailyReadings: 999999, // 무제한 무료 사용
-    isSubscribed: true, // 모든 사용자 무료 프리미엄
-    subscriptionType: 'subscribed',
-    credits: 999999,
+    maxDailyReadings: 1, // 무료 사용자 하루 1회
+    isSubscribed: false,
+    subscriptionType: 'free',
+    credits: 0,
     purchaseHistory: []
   });
 
@@ -37,7 +37,7 @@ export const useSubscription = () => {
     const today = new Date().toDateString();
     if (lastReset !== today) {
       // 새로운 날이므로 구독 상태 확인 후 초기화
-      const savedSubscription = localStorage.getItem('subscription_status');
+      const savedSubscription = localStorage.getItem('subscription');
       let parsedSubscription = savedSubscription ? JSON.parse(savedSubscription) : null;
       
       // 구독 만료 확인
@@ -66,17 +66,17 @@ export const useSubscription = () => {
         purchaseHistory: []
       };
       setSubscription(defaultSubscription);
-      localStorage.setItem('subscription_status', JSON.stringify(defaultSubscription));
+      localStorage.setItem('subscription', JSON.stringify(defaultSubscription));
       localStorage.setItem('lastReadingReset', today);
     } else {
       // 저장된 구독 정보 로드
-      const savedSubscription = localStorage.getItem('subscription_status');
+      const savedSubscription = localStorage.getItem('subscription');
       if (savedSubscription) {
         const parsed = JSON.parse(savedSubscription);
         // 최대 읽기 횟수가 1이 아닌 경우 수정
         if (parsed.maxDailyReadings !== 1) {
           parsed.maxDailyReadings = 1;
-          localStorage.setItem('subscription_status', JSON.stringify(parsed));
+          localStorage.setItem('subscription', JSON.stringify(parsed));
         }
         setSubscription(parsed);
       }
@@ -84,11 +84,46 @@ export const useSubscription = () => {
   }, []);
 
   const canUseService = () => {
-    return true; // 완전 무료 앱
+    // 구독 사용자는 무제한
+    if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') {
+      return true;
+    }
+    
+    // 크레딧이 있는 경우
+    if (subscription.credits > 0) {
+      return true;
+    }
+    
+    // 무료 사용자는 하루 1회 제한
+    return subscription.dailyReadingsUsed < subscription.maxDailyReadings;
   };
 
   const useReading = () => {
-    return true; // 완전 무료 앱 - 사용량 제한 없음
+    if (!canUseService()) {
+      setShowUpgradeModal(true);
+      return false;
+    }
+
+    // 구독 사용자는 사용량 추적하지 않음
+    if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') {
+      return true;
+    }
+
+    // 크레딧이 있는 경우 크레딧 차감
+    if (subscription.credits > 0) {
+      const updated = { ...subscription, credits: subscription.credits - 1 };
+      setSubscription(updated);
+      localStorage.setItem('subscription', JSON.stringify(updated));
+      return true;
+    }
+
+    // 무료 사용자 일일 사용량 차감
+    const newUsed = subscription.dailyReadingsUsed + 1;
+    const updated = { ...subscription, dailyReadingsUsed: newUsed };
+    setSubscription(updated);
+    localStorage.setItem('subscription', JSON.stringify(updated));
+
+    return true;
   };
 
 
@@ -108,12 +143,12 @@ export const useSubscription = () => {
     };
     
     setSubscription(newSubscription);
-    localStorage.setItem('subscription_status', JSON.stringify(newSubscription));
+    localStorage.setItem('subscription', JSON.stringify(newSubscription));
   };
 
-  // 갤러리 접근 권한 (완전 무료)
+  // 갤러리 접근 권한 (구독자는 무제한, 무료사용자는 제한)
   const hasGalleryAccess = () => {
-    return true; // 완전 무료 앱 - 모든 사용자 갤러리 접근 가능
+    return subscription.isSubscribed && subscription.subscriptionType === 'subscribed';
   };
 
   const addCredits = (amount: number, purchaseInfo: any) => {
@@ -133,7 +168,7 @@ export const useSubscription = () => {
     };
     
     setSubscription(updated);
-    localStorage.setItem('subscription_status', JSON.stringify(updated));
+    localStorage.setItem('subscription', JSON.stringify(updated));
   };
 
   const getCurrentTier = (): 'free' | 'subscribed' | 'credit' => {
@@ -199,7 +234,7 @@ export const useSubscription = () => {
     return refundInfo;
   };
 
-  const remainingReadings = 999999; // 무제한
+  const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
 
   return {
     subscription,

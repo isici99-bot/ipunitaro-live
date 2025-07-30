@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
-import { useLanguage } from "@/hooks/useLanguage";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -30,15 +29,12 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const { addCredits, activateSubscription } = useSubscription();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
-  const { t, language } = useLanguage();
   
-  // 한국 결제 처리 함수
+  // 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
-    // localStorage에 패키지 정보 저장
-    localStorage.setItem('checkout_package', JSON.stringify(option));
-    
-    // 한국 결제 시스템으로 이동 (카카오페이, 네이버페이, 토스페이 등)
-    window.location.href = `/kakaopay-checkout`;
+    // 카카오페이 결제 페이지로 이동
+    const packageData = encodeURIComponent(JSON.stringify(option));
+    window.location.href = `/kakaopay-checkout?package=${packageData}`;
   };
   
   // 테스트용 즉시 구매 처리 (개발/테스트 환경)
@@ -87,151 +83,102 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   
   // 하이브리드 모델 - 3가지 구매 옵션
   // 업데이트된 가격 - 2025.07.24
-  const getPricingOptions = (): Record<string, PricingOption[]> => {
-    const getTranslatedFeatures = (features: string[]) => {
-      return features.map(feature => {
-        switch (feature) {
-          case '4카드 스프레드':
-            return language === 'en' ? '4-Card Spread' :
-                   language === 'ja' ? '4カードスプレッド' :
-                   language === 'zh' ? '4张牌摊位' : '4카드 스프레드';
-          case '기본 해석':
-            return language === 'en' ? 'Basic Reading' :
-                   language === 'ja' ? '基本解釈' :
-                   language === 'zh' ? '基础解读' : '기본 해석';
-          case '갤러리 접근':
-            return language === 'en' ? 'Gallery Access' :
-                   language === 'ja' ? 'ギャラリーアクセス' :
-                   language === 'zh' ? '画廊访问' : '갤러리 접근';
-          case '22% 할인':
-            return language === 'en' ? '22% Discount' :
-                   language === 'ja' ? '22%割引' :
-                   language === 'zh' ? '22%折扣' : '22% 할인';
-          case '33% 할인':
-            return language === 'en' ? '33% Discount' :
-                   language === 'ja' ? '33%割引' :
-                   language === 'zh' ? '33%折扣' : '33% 할인';
-          case '무제한 리딩':
-            return language === 'en' ? 'Unlimited Readings' :
-                   language === 'ja' ? '無制限リーディング' :
-                   language === 'zh' ? '无限阅读' : '무제한 리딩';
-          default:
-            return feature;
-        }
-      });
-    };
-    
-    return {
-      credit: [
-        {
-          id: 'credit-1',
-          type: 'credit',
-          name: language === 'en' ? '1 Reading' :
-                language === 'ja' ? '1回リーディング' :
-                language === 'zh' ? '1次占卜' : '1회 리딩',
-          price: 900,
-          value: language === 'en' ? '1 Credit' :
-                 language === 'ja' ? '1クレジット' :
-                 language === 'zh' ? '1积分' : '1크레딧',
-          features: getTranslatedFeatures(['4카드 스프레드', '기본 해석', '갤러리 접근']),
-          color: 'from-green-100 to-emerald-100'
-        },
-        {
-          id: 'credit-3',
-          type: 'credit',
-          name: language === 'en' ? '3-Reading Package' :
-                language === 'ja' ? '3回パッケージ' :
-                language === 'zh' ? '3次套餐' : '3회 패키지',
-          price: 2100,
-          originalPrice: 2700,
-          value: language === 'en' ? '3 Credits' :
-                 language === 'ja' ? '3クレジット' :
-                 language === 'zh' ? '3积分' : '3크레딧',
-          features: getTranslatedFeatures(['4카드 스프레드', '기본 해석', '갤러리 접근', '22% 할인']),
-          color: 'from-blue-100 to-cyan-100',
-          popular: true
-        },
-        {
-          id: 'credit-9',
-          type: 'credit',
-          name: language === 'en' ? '9-Reading Package' :
-                language === 'ja' ? '9回パッケージ' :
-                language === 'zh' ? '9次套餐' : '9회 패키지',
-          price: 5900,
-          originalPrice: 8100,
-          value: language === 'en' ? '9 Credits' :
-                 language === 'ja' ? '9クレジット' :
-                 language === 'zh' ? '9积分' : '9크레딧',
-          features: getTranslatedFeatures(['4카드 스프레드', '기본 해석', '갤러리 접근', '33% 할인']),
-          color: 'from-purple-100 to-pink-100',
-          bestValue: true
-        }
-      ],
-      subscription: [
-        {
-          id: 'weekly',
-          type: 'subscription',
-          name: language === 'en' ? 'Weekly Unlimited' :
-                language === 'ja' ? '週間無制限' :
-                language === 'zh' ? '周无限' : '주간 무제한',
-          price: 3300,
-          period: language === 'en' ? '7 days' :
-                  language === 'ja' ? '7日' :
-                  language === 'zh' ? '7天' : '7일',
-          value: language === 'en' ? 'Unlimited' :
-                 language === 'ja' ? '無制限' :
-                 language === 'zh' ? '无限' : '무제한',
-          features: getTranslatedFeatures(['무제한 리딩', '갤러리 접근', '기본 해석']),
-          color: 'from-green-100 to-emerald-100'
-        },
-        {
-          id: 'monthly',
-          type: 'subscription',
-          name: language === 'en' ? 'Monthly Unlimited' :
-                language === 'ja' ? '月間無制限' :
-                language === 'zh' ? '月无限' : '월간 무제한',
-          price: 9900,
-          period: language === 'en' ? '30 days' :
-                  language === 'ja' ? '30日' :
-                  language === 'zh' ? '30天' : '30일',
-          value: language === 'en' ? 'Unlimited' :
-                 language === 'ja' ? '無制限' :
-                 language === 'zh' ? '无限' : '무제한',
-          features: getTranslatedFeatures(['무제한 리딩', '갤러리 접근', '기본 해석']),
-          color: 'from-blue-100 to-cyan-100',
-          popular: true
-        },
-        {
-          id: 'quarterly',
-          type: 'subscription',
-          name: language === 'en' ? '3-Month Unlimited' :
-                language === 'ja' ? '3ヶ月無制限' :
-                language === 'zh' ? '3个月无限' : '3개월 무제한',
-          price: 19900,
-          originalPrice: 29700,
-          period: language === 'en' ? '90 days' :
-                  language === 'ja' ? '90日' :
-                  language === 'zh' ? '90天' : '90일',
-          value: language === 'en' ? 'Unlimited' :
-                 language === 'ja' ? '無制限' :
-                 language === 'zh' ? '无限' : '무제한',
-          features: getTranslatedFeatures(['무제한 리딩', '갤러리 접근', '기본 해석', '33% 할인']),
-          color: 'from-purple-100 to-pink-100',
-          bestValue: true
-        }
-      ]
-    };
+  const pricingOptions: Record<string, PricingOption[]> = {
+    credit: [
+      {
+        id: 'credit-1',
+        type: 'credit',
+        name: '1회 리딩',
+        price: 900,
+        value: '1크레딧',
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근'],
+        color: 'from-green-100 to-emerald-100'
+      },
+      {
+        id: 'credit-3',
+        type: 'credit',
+        name: '3회 패키지',
+        price: 2100,
+        originalPrice: 2700,
+        value: '3크레딧',
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '22% 할인'],
+        color: 'from-blue-100 to-cyan-100',
+        popular: true
+      },
+      {
+        id: 'credit-9',
+        type: 'credit',
+        name: '9회 패키지',
+        price: 5900,
+        originalPrice: 8100,
+        value: '9크레딧',
+        features: ['4카드 스프레드', '기본 해석', '갤러리 접근', '33% 할인'],
+        color: 'from-purple-100 to-pink-100',
+        bestValue: true
+      }
+    ],
+    subscription: [
+      {
+        id: 'weekly',
+        type: 'subscription',
+        name: '주간 무제한',
+        price: 3300,
+        period: '7일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석'],
+        color: 'from-green-100 to-emerald-100'
+      },
+      {
+        id: 'monthly',
+        type: 'subscription',
+        name: '월간 무제한',
+        price: 9900,
+        period: '30일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석'],
+        color: 'from-blue-100 to-cyan-100',
+        popular: true
+      },
+      {
+        id: 'quarterly',
+        type: 'subscription',
+        name: '3개월 무제한',
+        price: 19900,
+        originalPrice: 29700,
+        period: '90일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석', '33% 할인'],
+        color: 'from-purple-100 to-pink-100',
+        bestValue: true
+      },
+      {
+        id: 'halfyearly',
+        type: 'subscription',
+        name: '6개월 무제한',
+        price: 29900,
+        originalPrice: 59400,
+        period: '180일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석', '50% 할인'],
+        color: 'from-indigo-100 to-purple-100'
+      },
+      {
+        id: 'yearly',
+        type: 'subscription',
+        name: '1년 무제한',
+        price: 39900,
+        originalPrice: 118800,
+        period: '365일',
+        value: '무제한',
+        features: ['무제한 리딩', '갤러리 접근', '기본 해석', '66% 할인'],
+        color: 'from-amber-100 to-orange-100'
+      }
+    ]
   };
 
-  const pricingOptions = getPricingOptions();
-
   const tabNames = {
-    credit: language === 'en' ? 'Credit Purchase' :
-            language === 'ja' ? 'クレジット購入' :
-            language === 'zh' ? '积分购买' : '개별 구매',
-    subscription: language === 'en' ? 'Subscription' :
-                  language === 'ja' ? 'サブスクリプション' :
-                  language === 'zh' ? '订阅' : '정기 구독'
+    credit: '개별 구매',
+    subscription: '정기 구독'
   };
 
 
@@ -268,14 +215,10 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
               
               <div className="text-4xl mb-4">✨</div>
               <h2 className="ghibli-title text-2xl font-bold text-blue-800 mb-2">
-                {language === 'en' ? 'Choose Your Tarot Journey' :
-                 language === 'ja' ? 'あなたのタロットの旅を選択してください' :
-                 language === 'zh' ? '选择您的塔罗之旅' : '당신만의 타로 여정을 선택하세요'}
+                당신만의 타로 여정을 선택하세요
               </h2>
               <p className="ghibli-text text-gray-600">
-                {language === 'en' ? 'Enjoy tarot in the way that best suits your needs' :
-                 language === 'ja' ? 'あなたのニーズに最適な方法でタロットをお楽しみください' :
-                 language === 'zh' ? '以最适合您需要的方式享受塔罗' : '필요에 맞는 최적의 방식으로 타로를 즐기세요'}
+                필요에 맞는 최적의 방식으로 타로를 즐기세요
               </p>
             </div>
 
@@ -315,18 +258,14 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                     {option.popular && (
                       <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
                         <div className="bg-purple-500 text-white text-xs px-3 py-1 rounded-full">
-                          {language === 'en' ? 'Popular' :
-                           language === 'ja' ? '人気' :
-                           language === 'zh' ? '热门' : '인기'}
+                          인기
                         </div>
                       </div>
                     )}
                     {option.bestValue && (
                       <div className="absolute -top-2 left-1/2 transform -translate-x-1/2">
                         <div className="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">
-                          {language === 'en' ? 'Best Value' :
-                           language === 'ja' ? '最高の価値' :
-                           language === 'zh' ? '超值' : 'Best Value'}
+                          Best Value
                         </div>
                       </div>
                     )}
