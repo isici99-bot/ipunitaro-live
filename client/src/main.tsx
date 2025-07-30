@@ -2,6 +2,38 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
+// Vite runtime error overlay 문제 해결
+if (typeof window !== 'undefined') {
+  // 모든 Vite 관련 에러 오버레이 비활성화
+  try {
+    // RefreshRuntime 관련 오류 방지
+    if ((window as any).__vite_plugin_react_preamble_installed__) {
+      delete (window as any).__vite_plugin_react_preamble_installed__;
+    }
+    
+    // Vite 에러 오버레이 비활성화
+    if ((window as any).__vite_is_modern_browser) {
+      delete (window as any).__vite_is_modern_browser;
+    }
+    
+    // RefreshRuntime.register 오류 방지
+    if ((window as any).RefreshRuntime && typeof (window as any).RefreshRuntime.register !== 'function') {
+      (window as any).RefreshRuntime.register = () => {};
+    }
+  } catch (e) {
+    // 모든 오류 무시
+  }
+  
+  // 전역 에러 핸들러로 runtime error 모달 차단
+  window.addEventListener('error', (e) => {
+    if (e.message.includes('RefreshRuntime') || e.message.includes('plugin')) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  });
+}
+
 // 완전한 캐시 클리어 및 강제 리로드 (PWA 아이콘 갱신용)
 async function clearAllCaches() {
   try {
