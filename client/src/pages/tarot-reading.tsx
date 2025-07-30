@@ -65,8 +65,6 @@ export default function TarotReading() {
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async ({ cards }: { cards: SelectedCard[] }) => {
-      const currentTier = getCurrentTier();
-      const subscriptionStatus = currentTier === 'subscribed';
       
       // 언어 설정 디버그
       console.log('🌐 클라이언트 언어 설정:', language);
@@ -80,7 +78,7 @@ export default function TarotReading() {
           cards, 
           situation: situation || 'general',
           userQuestion: question,
-          isSubscribed: false,
+          isSubscribed: true, // 모든 사용자를 프리미엄으로 처리
           language: language
         }),
       });
