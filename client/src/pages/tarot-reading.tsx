@@ -3,13 +3,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import WelcomeSection from "@/components/welcome-section";
+import WelcomeSection from "@/components/welcome-section-ghibli";
 import QuestionInput from "@/components/question-input";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 
 import { TarotCard, SelectedCard } from "@shared/schema";
-import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
+import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards-clean";
 import { useToast } from "@/hooks/use-toast";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -57,17 +57,16 @@ export default function TarotReading() {
   };
 
   const selectCard = (card: TarotCard, index: number) => {
-    if (selectedCards.length >= 4) return; // 4장 고정
+    if (selectedCards.length >= 4) return;
     
-    const position = generateRandomPosition();
-    
-    const selectedCard: SelectedCard = {
-      ...card,
-      position,
-      positionIndex: selectedCards.length
+    const positions = ['past', 'present', 'future', 'conclusion'] as const;
+    const newSelectedCard: SelectedCard = {
+      card: card,
+      position: positions[selectedCards.length],
+      isReversed: false
     };
-
-    setSelectedCards(prev => [...prev, selectedCard]);
+    
+    setSelectedCards(prev => [...prev, newSelectedCard]);
   };
 
   const aiInterpretationMutation = useMutation({
@@ -156,136 +155,68 @@ export default function TarotReading() {
   }
 
   return (
-    <div style={{ 
-      minHeight: '100vh', 
-      background: '#f3f4f6', 
-      padding: '20px',
-      fontFamily: 'Arial, sans-serif'
-    }}>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ 
-          fontSize: '2rem', 
-          fontWeight: 'bold', 
-          textAlign: 'center', 
-          marginBottom: '2rem',
-          color: '#b45309'
-        }}>
-          ipunitaro.com 타로앱
-        </h1>
-        
-        <div style={{ 
-          background: 'white', 
-          padding: '20px', 
-          borderRadius: '8px', 
-          boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-          marginBottom: '20px'
-        }}>
-          <p style={{ fontSize: '1.2rem', margin: '0 0 10px 0' }}>현재 단계: {currentStep}</p>
-          <p style={{ fontSize: '0.9rem', color: '#666', margin: 0 }}>TarotReading 컴포넌트가 정상 작동 중입니다</p>
-        </div>
-
-        {currentStep === 'welcome' && (
-          <div style={{ textAlign: 'center' }}>
-            <div style={{ 
-              background: 'white', 
-              padding: '40px', 
-              borderRadius: '8px', 
-              boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-            }}>
-              <h2 style={{ 
-                fontSize: '1.8rem', 
-                fontWeight: 'bold', 
-                marginBottom: '20px',
-                color: '#b45309'
-              }}>
-                이푸니타로에 오신 것을 환영합니다!
-              </h2>
-              <p style={{ 
-                color: '#666', 
-                marginBottom: '30px',
-                fontSize: '1rem'
-              }}>
-                신비로운 타로 카드의 세계로 여행을 떠나보세요
-              </p>
-              <button 
-                onClick={startReading}
-                style={{
-                  background: '#d97706',
-                  color: 'white',
-                  padding: '12px 32px',
-                  borderRadius: '8px',
-                  border: 'none',
-                  fontSize: '1.1rem',
-                  fontWeight: '600',
-                  cursor: 'pointer'
-                }}
-              >
-                타로 리딩 시작하기
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* 기존 코드들... */}
-        {currentStep === 'question' && (
-          <div style={{ background: 'white', padding: '40px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '20px', color: '#b45309' }}>질문 입력</h2>
-            <p style={{ color: '#666', marginBottom: '20px' }}>궁금한 것을 물어보세요</p>
-            <button 
-              onClick={() => setCurrentStep('selection')}
-              style={{
-                background: '#2563eb',
-                color: 'white',
-                padding: '10px 24px',
-                borderRadius: '6px',
-                border: 'none',
-                cursor: 'pointer'
-              }}
+    <div className="min-h-screen paper-texture watercolor-bg">
+      <div className="container mx-auto px-4 py-8">
+        <AnimatePresence mode="wait">
+          {currentStep === 'welcome' && (
+            <motion.div
+              key="welcome"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
             >
-              다음 단계로
-            </button>
-          </div>
-        )}
+              <WelcomeSection onStart={startReading} />
+            </motion.div>
+          )}
 
-        {currentStep === 'selection' && (
-          <div style={{ background: 'white', padding: '40px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '20px', color: '#b45309' }}>카드 선택</h2>
-            <p style={{ color: '#666', marginBottom: '20px' }}>카드를 선택해주세요</p>
-            <button 
-              onClick={() => setCurrentStep('results')}
-              style={{
-                background: '#16a34a',
-                color: 'white',
-                padding: '10px 24px',
-                borderRadius: '6px',
-                border: 'none',
-                cursor: 'pointer'
-              }}
+          {currentStep === 'question' && (
+            <motion.div
+              key="question"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -50 }}
+              transition={{ duration: 0.6 }}
             >
-              결과 보기
-            </button>
-          </div>
-        )}
+              <QuestionInput onSubmit={handleQuestionSubmit} />
+            </motion.div>
+          )}
 
-        {currentStep === 'results' && (
-          <div style={{ background: 'white', padding: '40px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '20px', color: '#b45309' }}>타로 결과</h2>
-            <p style={{ color: '#666', marginBottom: '20px' }}>여기에 타로 결과가 표시됩니다</p>
-            <button 
-              onClick={() => setCurrentStep('welcome')}
-              style={{
-                background: '#9333ea',
-                color: 'white',
-                padding: '10px 24px',
-                borderRadius: '6px',
-                border: 'none',
-                cursor: 'pointer'
-              }}
+          {currentStep === 'selection' && (
+            <motion.div
+              key="selection"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -50 }}
+              transition={{ duration: 0.6 }}
             >
-              처음으로
-            </button>
-          </div>
-        )}
+              <CardSelection
+                shuffledDeck={shuffledDeck}
+                selectedCards={selectedCards.map(sc => sc.card)}
+                onSelectCard={selectCard}
+                onComplete={revealCards}
+              />
+            </motion.div>
+          )}
+
+          {currentStep === 'results' && (
+            <motion.div
+              key="results"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.1 }}
+              transition={{ duration: 0.8 }}
+            >
+              <ReadingResults
+                selectedCards={selectedCards}
+                interpretation={aiInterpretation || overallReading}
+                question={question}
+                situation={situation}
+                onNewReading={resetReading}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

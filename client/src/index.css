@@ -1,8 +1,115 @@
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap');
+/* 중복 제거 */
+
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* 지브리 스타일 폰트 및 스타일 */
+body {
+  font-family: "Gowun Batang", "Noto Serif KR", serif;
+  background: linear-gradient(135deg, #f6f3e7 0%, #e8dcc6 100%);
+  min-height: 100vh;
+}
+
+.ghibli-title {
+  font-family: "Nanum Brush Script", "Gowun Batang", cursive;
+  color: #8b5a3c;
+  text-shadow: 2px 2px 4px rgba(139, 90, 60, 0.2);
+}
+
+.ghibli-text {
+  font-family: "Gowun Batang", "Noto Serif KR", serif;
+  color: #5d4e37;
+  line-height: 1.6;
+}
+
+.ghibli-serif {
+  font-family: "Noto Serif KR", serif;
+  color: #8b5a3c;
+}
+
+.ghibli-card {
+  background: linear-gradient(145deg, #fff9f0 0%, #f5f1e8 100%);
+  border: 2px solid rgba(139, 90, 60, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(139, 90, 60, 0.15);
+  transition: all 0.3s ease;
+}
+
+.ghibli-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(139, 90, 60, 0.25);
+}
+
+.ghibli-button {
+  background: linear-gradient(145deg, #d4a574 0%, #c49660 100%);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 24px;
+  font-family: "Gowun Batang", serif;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 16px rgba(139, 90, 60, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.ghibli-button:hover {
+  background: linear-gradient(145deg, #c49660 0%, #b8894c 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 90, 60, 0.4);
+}
+
+/* 마법 입자 애니메이션 */
+@keyframes float-up {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+}
+
+@keyframes card-reveal {
+  0% { transform: rotateY(180deg) scale(0.8); opacity: 0; }
+  50% { transform: rotateY(90deg) scale(0.9); }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+.float-up { animation: float-up 3s ease-out infinite; }
+.gentle-bounce { animation: gentle-bounce 2s ease-in-out infinite; }
+.glow-pulse { animation: glow-pulse 2s ease-in-out infinite; }
+.card-reveal { animation: card-reveal 0.8s ease-out; }
+
+/* 배경 텍스처 */
+.paper-texture {
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 200, 255, 0.05) 0%, transparent 50%);
+}
+
+/* 워터컬러 그라데이션 */
+.watercolor-bg {
+  background: 
+    linear-gradient(135deg, rgba(255,248,220,0.8) 0%, rgba(255,239,213,0.6) 25%, rgba(237,224,212,0.4) 50%, rgba(205,180,150,0.6) 75%, rgba(160,120,90,0.8) 100%),
+    radial-gradient(circle at 30% 20%, rgba(255,215,0,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(255,165,0,0.1) 0%, transparent 50%);
+}
+
+/* CSS 3D 카드 플립 */
+.perspective-1000 { perspective: 1000px; }
+.transform-style-preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
 
 :root {
   /* Ghibli-inspired color palette */
