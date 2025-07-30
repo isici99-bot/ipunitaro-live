@@ -170,7 +170,20 @@ export default function TarotReading() {
 
         {currentStep === 'welcome' && (
           <div className="text-center">
-            <WelcomeSection onStartReading={startReading} />
+            <div className="bg-white p-8 rounded-lg shadow-lg">
+              <h2 className="text-2xl font-bold mb-4 text-amber-700">
+                이푸니타로에 오신 것을 환영합니다!
+              </h2>
+              <p className="text-gray-600 mb-6">
+                신비로운 타로 카드의 세계로 여행을 떠나보세요
+              </p>
+              <button 
+                onClick={startReading}
+                className="bg-amber-600 text-white px-8 py-3 rounded-lg hover:bg-amber-700 transition-colors text-lg font-semibold"
+              >
+                타로 리딩 시작하기
+              </button>
+            </div>
           </div>
         )}
 
