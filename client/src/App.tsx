@@ -10,7 +10,6 @@ import KakaoPayCheckout from "@/pages/kakaopay-checkout";
 import KakaoPaySuccess from "@/pages/kakaopay-success";
 import KakaoPayCancel from "@/pages/kakaopay-cancel";
 import KakaoPayFail from "@/pages/kakaopay-fail";
-
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
 
