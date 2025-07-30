@@ -156,30 +156,69 @@ export default function TarotReading() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 p-4">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-center mb-8 text-amber-800">
-          ipunitaro.com
+    <div style={{ 
+      minHeight: '100vh', 
+      background: '#f3f4f6', 
+      padding: '20px',
+      fontFamily: 'Arial, sans-serif'
+    }}>
+      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+        <h1 style={{ 
+          fontSize: '2rem', 
+          fontWeight: 'bold', 
+          textAlign: 'center', 
+          marginBottom: '2rem',
+          color: '#b45309'
+        }}>
+          ipunitaro.com 타로앱
         </h1>
         
-        {/* 테스트용 현재 단계 표시 */}
-        <div className="bg-white p-4 rounded-lg shadow-lg mb-8">
-          <p className="text-lg">현재 단계: {currentStep}</p>
-          <p className="text-sm text-gray-600">TarotReading 컴포넌트가 정상 작동 중입니다</p>
+        <div style={{ 
+          background: 'white', 
+          padding: '20px', 
+          borderRadius: '8px', 
+          boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+          marginBottom: '20px'
+        }}>
+          <p style={{ fontSize: '1.2rem', margin: '0 0 10px 0' }}>현재 단계: {currentStep}</p>
+          <p style={{ fontSize: '0.9rem', color: '#666', margin: 0 }}>TarotReading 컴포넌트가 정상 작동 중입니다</p>
         </div>
 
         {currentStep === 'welcome' && (
-          <div className="text-center">
-            <div className="bg-white p-8 rounded-lg shadow-lg">
-              <h2 className="text-2xl font-bold mb-4 text-amber-700">
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ 
+              background: 'white', 
+              padding: '40px', 
+              borderRadius: '8px', 
+              boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+            }}>
+              <h2 style={{ 
+                fontSize: '1.8rem', 
+                fontWeight: 'bold', 
+                marginBottom: '20px',
+                color: '#b45309'
+              }}>
                 이푸니타로에 오신 것을 환영합니다!
               </h2>
-              <p className="text-gray-600 mb-6">
+              <p style={{ 
+                color: '#666', 
+                marginBottom: '30px',
+                fontSize: '1rem'
+              }}>
                 신비로운 타로 카드의 세계로 여행을 떠나보세요
               </p>
               <button 
                 onClick={startReading}
-                className="bg-amber-600 text-white px-8 py-3 rounded-lg hover:bg-amber-700 transition-colors text-lg font-semibold"
+                style={{
+                  background: '#d97706',
+                  color: 'white',
+                  padding: '12px 32px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  fontSize: '1.1rem',
+                  fontWeight: '600',
+                  cursor: 'pointer'
+                }}
               >
                 타로 리딩 시작하기
               </button>
@@ -189,12 +228,19 @@ export default function TarotReading() {
 
         {/* 기존 코드들... */}
         {currentStep === 'question' && (
-          <div className="bg-white p-8 rounded-lg shadow-lg">
-            <h2 className="text-2xl font-bold mb-4 text-amber-700">질문 입력</h2>
-            <p className="text-gray-600 mb-4">궁금한 것을 물어보세요</p>
+          <div style={{ background: 'white', padding: '40px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '20px', color: '#b45309' }}>질문 입력</h2>
+            <p style={{ color: '#666', marginBottom: '20px' }}>궁금한 것을 물어보세요</p>
             <button 
               onClick={() => setCurrentStep('selection')}
-              className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+              style={{
+                background: '#2563eb',
+                color: 'white',
+                padding: '10px 24px',
+                borderRadius: '6px',
+                border: 'none',
+                cursor: 'pointer'
+              }}
             >
               다음 단계로
             </button>
@@ -202,12 +248,19 @@ export default function TarotReading() {
         )}
 
         {currentStep === 'selection' && (
-          <div className="bg-white p-8 rounded-lg shadow-lg">
-            <h2 className="text-2xl font-bold mb-4 text-amber-700">카드 선택</h2>
-            <p className="text-gray-600 mb-4">카드를 선택해주세요</p>
+          <div style={{ background: 'white', padding: '40px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '20px', color: '#b45309' }}>카드 선택</h2>
+            <p style={{ color: '#666', marginBottom: '20px' }}>카드를 선택해주세요</p>
             <button 
               onClick={() => setCurrentStep('results')}
-              className="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700"
+              style={{
+                background: '#16a34a',
+                color: 'white',
+                padding: '10px 24px',
+                borderRadius: '6px',
+                border: 'none',
+                cursor: 'pointer'
+              }}
             >
               결과 보기
             </button>
@@ -215,12 +268,19 @@ export default function TarotReading() {
         )}
 
         {currentStep === 'results' && (
-          <div className="bg-white p-8 rounded-lg shadow-lg">
-            <h2 className="text-2xl font-bold mb-4 text-amber-700">타로 결과</h2>
-            <p className="text-gray-600 mb-4">여기에 타로 결과가 표시됩니다</p>
+          <div style={{ background: 'white', padding: '40px', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+            <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '20px', color: '#b45309' }}>타로 결과</h2>
+            <p style={{ color: '#666', marginBottom: '20px' }}>여기에 타로 결과가 표시됩니다</p>
             <button 
               onClick={() => setCurrentStep('welcome')}
-              className="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700"
+              style={{
+                background: '#9333ea',
+                color: 'white',
+                padding: '10px 24px',
+                borderRadius: '6px',
+                border: 'none',
+                cursor: 'pointer'
+              }}
             >
               처음으로
             </button>
