@@ -189,32 +189,42 @@ export default function TarotReading() {
 
         {/* 기존 코드들... */}
         {currentStep === 'question' && (
-          <QuestionInput onSubmit={handleQuestionSubmit} />
-        )}
-
-        {currentStep === 'selection' && shuffledDeck.length > 0 && (
-          <div>
-            <CardSelection
-              cards={shuffledDeck}
-              onCardSelect={selectCard}
-              selectedCards={selectedCards}
-              onRevealCards={revealCards}
-              isRevealing={aiInterpretationMutation.isPending}
-              question={question}
-              situation={situation}
-            />
+          <div className="bg-white p-8 rounded-lg shadow-lg">
+            <h2 className="text-2xl font-bold mb-4 text-amber-700">질문 입력</h2>
+            <p className="text-gray-600 mb-4">궁금한 것을 물어보세요</p>
+            <button 
+              onClick={() => setCurrentStep('selection')}
+              className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+            >
+              다음 단계로
+            </button>
           </div>
         )}
 
-        {currentStep === 'results' && selectedCards.length === 4 && (
-          <ReadingResults
-            selectedCards={selectedCards}
-            overallReading={overallReading}
-            aiInterpretation={aiInterpretation}
-            onReset={resetReading}
-            question={question}
-            situation={situation}
-          />
+        {currentStep === 'selection' && (
+          <div className="bg-white p-8 rounded-lg shadow-lg">
+            <h2 className="text-2xl font-bold mb-4 text-amber-700">카드 선택</h2>
+            <p className="text-gray-600 mb-4">카드를 선택해주세요</p>
+            <button 
+              onClick={() => setCurrentStep('results')}
+              className="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700"
+            >
+              결과 보기
+            </button>
+          </div>
+        )}
+
+        {currentStep === 'results' && (
+          <div className="bg-white p-8 rounded-lg shadow-lg">
+            <h2 className="text-2xl font-bold mb-4 text-amber-700">타로 결과</h2>
+            <p className="text-gray-600 mb-4">여기에 타로 결과가 표시됩니다</p>
+            <button 
+              onClick={() => setCurrentStep('welcome')}
+              className="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700"
+            >
+              처음으로
+            </button>
+          </div>
         )}
       </div>
     </div>
