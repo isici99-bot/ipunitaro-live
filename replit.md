@@ -799,12 +799,13 @@ This is a full-stack web application for tarot card readings, featuring an inter
   - **Environment**: Added .env.example for easy deployment configuration
   - **Status**: ✅ Ready for worldwide deployment with 4-language support
 
-- July 29, 2025. **ROLLBACK: PayPal integration removed for stability**
-  - **Issue Resolution**: Removed PayPal SDK integration that was causing application issues
-  - **Files Cleaned**: Deleted PayPal-related components, pages, and server routes
-  - **System Stability**: Restored to previous working state with Korean payment focus
-  - **Current Status**: App functioning normally with KakaoPay system only
-  - **Revenue Strategy**: Maintaining Korean market focus with existing payment infrastructure
+- July 30, 2025. **COMPLETE PAYPAL REMOVAL: Korean payment focus restored**
+  - **Issue Resolution**: Completely removed all PayPal and global payment integration causing RefreshRuntime errors
+  - **Files Removed**: Deleted global-checkout.tsx and all PayPal-related server routes
+  - **React Compatibility**: Fixed all React 18.3.1 namespace import issues in remaining components
+  - **System Stability**: Restored to stable Korean payment focus with KakaoPay, NaverPay, TossPay
+  - **Current Status**: App functioning normally without RefreshRuntime errors
+  - **Revenue Strategy**: Concentrated on Korean market with familiar domestic payment methods
 
 - July 29, 2025. **✅ REACT COMPATIBILITY ISSUE COMPLETELY RESOLVED**
   - **Root Cause**: React 19.1.1 auto-update caused compatibility issues with project dependencies
