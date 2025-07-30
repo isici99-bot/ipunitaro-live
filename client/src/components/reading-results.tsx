@@ -39,7 +39,7 @@ export default function ReadingResults({
     cardMeaning: ''
   });
 
-  const { getCurrentTier } = useSubscription();
+  const {} = useSubscription();
   const { t, language } = useLanguage();
 
   // 모든 사용자 동일한 4장 카드 포지션

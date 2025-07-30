@@ -81,6 +81,7 @@ if (!KAKAOPAY_ADMIN_KEY) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // 완전 무료 앱 - 결제 기능 제거
 
   // Generate enhanced AI tarot interpretation
   app.post("/api/tarot/ai-interpretation", async (req, res) => {

@@ -22,10 +22,10 @@ interface PurchaseRecord {
 export const useSubscription = () => {
   const [subscription, setSubscription] = useState<SubscriptionStatus>({
     dailyReadingsUsed: 0,
-    maxDailyReadings: 1, // 무료 사용자 하루 1회
-    isSubscribed: false,
-    subscriptionType: 'free',
-    credits: 0,
+    maxDailyReadings: 999999, // 무제한 무료 사용
+    isSubscribed: true, // 모든 사용자 무료 프리미엄
+    subscriptionType: 'subscribed',
+    credits: 999999,
     purchaseHistory: []
   });
 
@@ -84,46 +84,11 @@ export const useSubscription = () => {
   }, []);
 
   const canUseService = () => {
-    // 구독 사용자는 무제한
-    if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') {
-      return true;
-    }
-    
-    // 크레딧이 있는 경우
-    if (subscription.credits > 0) {
-      return true;
-    }
-    
-    // 무료 사용자는 하루 1회 제한
-    return subscription.dailyReadingsUsed < subscription.maxDailyReadings;
+    return true; // 완전 무료 앱
   };
 
   const useReading = () => {
-    if (!canUseService()) {
-      setShowUpgradeModal(true);
-      return false;
-    }
-
-    // 구독 사용자는 사용량 추적하지 않음
-    if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') {
-      return true;
-    }
-
-    // 크레딧이 있는 경우 크레딧 차감
-    if (subscription.credits > 0) {
-      const updated = { ...subscription, credits: subscription.credits - 1 };
-      setSubscription(updated);
-      localStorage.setItem('subscription_status', JSON.stringify(updated));
-      return true;
-    }
-
-    // 무료 사용자 일일 사용량 차감
-    const newUsed = subscription.dailyReadingsUsed + 1;
-    const updated = { ...subscription, dailyReadingsUsed: newUsed };
-    setSubscription(updated);
-    localStorage.setItem('subscription_status', JSON.stringify(updated));
-
-    return true;
+    return true; // 완전 무료 앱 - 사용량 제한 없음
   };
 
 
@@ -146,9 +111,9 @@ export const useSubscription = () => {
     localStorage.setItem('subscription_status', JSON.stringify(newSubscription));
   };
 
-  // 갤러리 접근 권한 (구독자는 무제한, 무료사용자는 제한)
+  // 갤러리 접근 권한 (완전 무료)
   const hasGalleryAccess = () => {
-    return subscription.isSubscribed && subscription.subscriptionType === 'subscribed';
+    return true; // 완전 무료 앱 - 모든 사용자 갤러리 접근 가능
   };
 
   const addCredits = (amount: number, purchaseInfo: any) => {

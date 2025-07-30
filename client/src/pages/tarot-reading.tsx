@@ -7,7 +7,7 @@ import WelcomeSection from "@/components/welcome-section";
 import QuestionInput from "@/components/question-input";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
-import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
+
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
@@ -26,15 +26,10 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const { useReading } = useSubscription();
   const { t, language } = useLanguage();
 
   const startReading = () => {
-    if (!canUseService()) {
-      setShowUpgradeModal(true);
-      return;
-    }
-    
     setCurrentStep('question');
   };
 
@@ -73,8 +68,7 @@ export default function TarotReading() {
 
   const aiInterpretationMutation = useMutation({
     mutationFn: async ({ cards }: { cards: SelectedCard[] }) => {
-      const currentTier = getCurrentTier();
-      const subscriptionStatus = currentTier === 'subscribed';
+      const subscriptionStatus = true; // 모든 사용자 프리미엄
       
       // 언어 설정 디버그
       console.log('🌐 클라이언트 언어 설정:', language);
@@ -266,10 +260,7 @@ export default function TarotReading() {
         </AnimatePresence>
       </main>
 
-      <HybridSubscriptionModal
-        isOpen={showUpgradeModal}
-        onClose={() => setShowUpgradeModal(false)}
-      />
+
     </div>
   );
 }

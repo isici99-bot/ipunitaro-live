@@ -6,13 +6,6 @@ import { Toaster } from "@/components/ui/toaster";
 import TarotReading from "@/pages/tarot-reading";
 import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
-import KakaoPayCheckout from "@/pages/kakaopay-checkout";
-import GlobalCheckout from "@/pages/global-checkout";
-import KakaoPaySuccess from "@/pages/kakaopay-success";
-import KakaoPayCancel from "@/pages/kakaopay-cancel";
-import KakaoPayFail from "@/pages/kakaopay-fail";
-import PaymentSuccess from "@/pages/payment-success";
-import SubscriptionPage from "@/pages/subscription-page";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
@@ -23,13 +16,6 @@ function Router() {
       <Route path="/" component={TarotReading} />
       <Route path="/gallery" component={CardGallery} />
       <Route path="/daily-fortune" component={DailyFortune} />
-      <Route path="/kakaopay-checkout" component={KakaoPayCheckout} />
-      <Route path="/global-checkout" component={GlobalCheckout} />
-      <Route path="/kakaopay/success" component={KakaoPaySuccess} />
-      <Route path="/kakaopay/cancel" component={KakaoPayCancel} />
-      <Route path="/kakaopay/fail" component={KakaoPayFail} />
-      <Route path="/payment-success" component={PaymentSuccess} />
-      <Route path="/subscription" component={SubscriptionPage} />
 
       <Route component={NotFound} />
     </Switch>
