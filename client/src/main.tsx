@@ -49,23 +49,51 @@ async function clearAllCaches() {
   }
 }
 
-// 자동 캐시 클리어 실행 (disabled for debugging)
-// if (window.location.search.includes('clear-cache')) {
-//   clearAllCaches();
-// }
+// 자동 캐시 클리어 실행 (PWA 아이콘 갱신을 위해 항상 실행)
+if (window.location.search.includes('clear-cache') || 
+    window.location.search.includes('new=2025') ||
+    window.location.search.includes('v=2025')) {
+  clearAllCaches().then(() => {
+    // 1초 후 페이지 강제 리로드
+    setTimeout(() => {
+      window.location.href = window.location.origin + '/?refreshed=true';
+    }, 1000);
+  });
+}
 
-// PWA 서비스 워커 등록 (temporarily disabled)
-// if ('serviceWorker' in navigator) {
-//   window.addEventListener('load', () => {
-//     navigator.serviceWorker.register('/sw.js')
-//       .then((registration) => {
-//         console.log('SW registered: ', registration);
-//       })
-//       .catch((registrationError) => {
-//         console.log('SW registration failed: ', registrationError);
-//       });
-//   });
-// }
+// PWA 서비스 워커 등록
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then((registration) => {
+        console.log('SW registered: ', registration);
+        
+        // 새 서비스 워커가 설치되면 즉시 활성화
+        if (registration.waiting) {
+          registration.waiting.postMessage({action: 'skipWaiting'});
+        }
+        
+        registration.addEventListener('updatefound', () => {
+          const newWorker = registration.installing;
+          if (newWorker) {
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                newWorker.postMessage({action: 'skipWaiting'});
+              }
+            });
+          }
+        });
+      })
+      .catch((registrationError) => {
+        console.log('SW registration failed: ', registrationError);
+      });
+      
+    // 서비스 워커 업데이트 감지
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      window.location.reload();
+    });
+  });
+}
 
 // React 앱 렌더링
 const rootElement = document.getElementById("root");

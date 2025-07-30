@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { TAROT_CARDS } from '@/lib/tarot-cards';
+import { COMPLETE_TAROT_DECK } from '@/lib/tarot-cards';
 import { TarotCard } from '@shared/schema';
 import ImageModal from '@/components/image-modal';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -19,11 +19,11 @@ export function CardGallery() {
   const { t, language } = useLanguage();
 
   // 카드들을 타입과 슈트별로 분류
-  const majorArcana = TAROT_CARDS.filter(card => card.type === "major");
-  const cups = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "cups");
-  const pentacles = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "pentacles");
-  const swords = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "swords");
-  const wands = TAROT_CARDS.filter(card => card.type === "minor" && card.suit === "wands");
+  const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");
+  const cups = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "cups");
+  const pentacles = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "pentacles");
+  const swords = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "swords");
+  const wands = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "wands");
 
   const gallerySections: GallerySection[] = [
     {
@@ -63,7 +63,7 @@ export function CardGallery() {
     }
   ];
 
-  const totalCards = TAROT_CARDS.length;
+  const totalCards = COMPLETE_TAROT_DECK.length;
 
   const handleCardClick = (card: TarotCard) => {
     setSelectedCard(card);

@@ -76,10 +76,9 @@ export interface TarotCard {
   imageUrl: string;
 }
 
-export interface SelectedCard {
-  card: TarotCard;
-  position: 'past' | 'present' | 'future' | 'conclusion';
-  isReversed: boolean;
+export interface SelectedCard extends TarotCard {
+  position: 'upright' | 'reversed';
+  positionIndex: number; // 0: current, 1: obstacle, 2: advice, 3: future
 }
 
 export interface ReadingResult {

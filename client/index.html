@@ -43,7 +43,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
     <link rel="shortcut icon" href="/icon-192.png">
-    <!-- <link rel="manifest" href="/manifest.json"> -->
+    <link rel="manifest" href="/manifest.json">
     
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#f59e0b">
@@ -51,11 +51,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="이푸니타로">
     
-    <!-- 강력한 캐시 버스팅 -->
+    <!-- 캐시 버스팅 -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <meta name="cache-version" content="2025-07-30-fix">
   </head>
   <body>
     <script>
@@ -82,41 +81,60 @@
     </script>
     <div id="root"></div>
     <script>
-      // 모든 캐시와 Service Worker 완전 제거
-      async function clearAllCaches() {
-        console.log('🧹 모든 캐시 클리어 시작');
-        
-        // Service Worker 모두 해제
+      // PWA 캐시 강제 업데이트
+      async function forceCacheUpdate() {
         if ('serviceWorker' in navigator) {
           const registrations = await navigator.serviceWorker.getRegistrations();
           for (let registration of registrations) {
             await registration.unregister();
-            console.log('🗑️ Service Worker 해제됨');
           }
-        }
-        
-        // 모든 캐시 삭제
-        if ('caches' in window) {
-          const cacheNames = await caches.keys();
-          await Promise.all(
-            cacheNames.map(cacheName => {
-              console.log('🗑️ 캐시 삭제:', cacheName);
-              return caches.delete(cacheName);
+          
+          if ('caches' in window) {
+            const cacheNames = await caches.keys();
+            await Promise.all(
+              cacheNames.map(cacheName => caches.delete(cacheName))
+            );
+          }
+          
+          // 새 서비스 워커 등록
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+              registration.update();
             })
-          );
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
         }
-        
-        // localStorage 완전 클리어
-        localStorage.clear();
-        sessionStorage.clear();
-        
-        console.log('✅ 모든 캐시 클리어 완료');
       }
       
-      // 즉시 캐시 클리어 실행
-      clearAllCaches();
+      // 항상 캐시 클리어 실행 (가격 업데이트를 위해)
+      const urlParams = new URLSearchParams(window.location.search);
+      const shouldForceUpdate = urlParams.get('force-update') === '2025-0724' || 
+                               urlParams.get('v') === '2025-pricing-update' || 
+                               window.location.search.includes('clear-cache') ||
+                               !localStorage.getItem('pricing-updated-0724');
+      
+      if (shouldForceUpdate) {
+        // localStorage도 클리어
+        localStorage.clear();
+        localStorage.setItem('pricing-updated-0724', 'true');
+        forceCacheUpdate();
+      } else {
+        // 일반 서비스 워커 등록
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+              .then((registration) => {
+                console.log('SW registered: ', registration);
+              })
+              .catch((registrationError) => {
+                console.log('SW registration failed: ', registrationError);
+              });
+          });
+        }
+      }
     </script>
-    <script src="/sw-unregister.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

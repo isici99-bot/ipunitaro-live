@@ -1,4 +1,4 @@
-import { TarotCard, SelectedCard } from "@shared/schema";
+import { TarotCard } from "@shared/schema";
 
 // Import actual card images
 import chariotImage from "@assets/chariot_1752571327917.webp";
@@ -26,8 +26,6 @@ import starImage from "@assets/the star_1752571831263.webp";
 import towerImage from "@assets/the tower_1752571831264.webp";
 import wheelOfFortuneImage from "@assets/wheel of fortune_1752571831264.webp";
 import worldImage from "@assets/world_1752571831264.webp";
-
-
 
 // Cups Suit - 14 cards
 import aceOfCupsImage from "@assets/ace of cups_1752572919615.webp";
@@ -96,7 +94,7 @@ import threeOfWandsImage from "@assets/three of wands_1752575486105.webp";
 // Placeholder for remaining cards
 const PLACEHOLDER_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200' viewBox='0 0 120 200'%3E%3Crect width='120' height='200' fill='%23e5e7eb' rx='10'/%3E%3Ctext x='60' y='100' text-anchor='middle' font-family='serif' font-size='14' fill='%23374151'%3ECard Image%3C/text%3E%3C/svg%3E";
 
-export const TAROT_CARDS: TarotCard[] = [
+export const COMPLETE_TAROT_DECK: TarotCard[] = [
   // Major Arcana - 22 cards
   {
     id: 0,
@@ -1114,7 +1112,7 @@ export const TAROT_CARDS: TarotCard[] = [
   }
 ];
 
-
+export const TAROT_CARDS = COMPLETE_TAROT_DECK;
 
 // Helper functions
 export function generateRandomPosition(): 'upright' | 'reversed' {
