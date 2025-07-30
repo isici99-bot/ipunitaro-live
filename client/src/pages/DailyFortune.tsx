@@ -266,5 +266,3 @@ export function DailyFortune() {
     </div>
   );
 }
-
-export default DailyFortune;

@@ -4,6 +4,7 @@ import { RefreshCw } from "lucide-react";
 import { SelectedCard } from "@shared/schema";
 import { useState, useEffect } from "react";
 import ImageModal from "./image-modal";
+import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
 
@@ -38,6 +39,7 @@ export default function ReadingResults({
     cardMeaning: ''
   });
 
+  const { getCurrentTier } = useSubscription();
   const { t, language } = useLanguage();
 
   // 모든 사용자 동일한 4장 카드 포지션

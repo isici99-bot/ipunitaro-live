@@ -4,28 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Vite 런타임 오류 오버레이 완전 제거 */
-div[data-testid="runtime-error-overlay"],
-.vite-runtime-error-overlay,
-[class*="runtime-error"],
-[id*="runtime-error"],
-[data-vite-plugin="runtime-error"],
-iframe[src*="runtime-error"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  position: absolute !important;
-  left: -9999px !important;
-  top: -9999px !important;
-}
-
-/* 추가 런타임 오류 관련 요소 제거 */
-*[class*="RefreshRuntime"],
-*[id*="RefreshRuntime"] {
-  display: none !important;
-}
-
 :root {
   /* Ghibli-inspired color palette */
   --background: hsl(35, 25%, 96%);
