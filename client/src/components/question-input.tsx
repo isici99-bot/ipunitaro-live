@@ -1,183 +1,177 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { useLanguage } from "@/hooks/useLanguage";
+import { useState } from 'react';
 
 interface QuestionInputProps {
   onSubmit: (question: string, situation: string) => void;
 }
 
-// 상황 선택 옵션을 다국어로 처리하기 위해 컴포넌트 내부로 이동
-
 export default function QuestionInput({ onSubmit }: QuestionInputProps) {
   const [question, setQuestion] = useState('');
   const [selectedSituation, setSelectedSituation] = useState('');
-  const { t, language } = useLanguage();
-
-  const getSituationLabel = (id: string) => {
-    const labels = {
-      ko: {
-        love: '연애운',
-        career: '직장/진로',
-        health: '건강운',
-        money: '금전/재물',
-        family: '가족/인간관계',
-        study: '학업/성장',
-        dreams: '꿈/영감',
-        general: '일반운세'
-      },
-      en: {
-        love: 'Love',
-        career: 'Career',
-        health: 'Health',
-        money: 'Money/Wealth',
-        family: 'Family/Relationships',
-        study: 'Study/Growth',
-        dreams: 'Dreams/Inspiration',
-        general: 'General Fortune'
-      },
-      ja: {
-        love: '恋愛運',
-        career: '仕事/進路',
-        health: '健康運',
-        money: '金銭/財物',
-        family: '家族/人間関係',
-        study: '学業/成長',
-        dreams: '夢/インスピレーション',
-        general: '一般運勢'
-      },
-      zh: {
-        love: '恋爱运',
-        career: '职场/进路',
-        health: '健康运',
-        money: '金钱/财物',
-        family: '家庭/人际关系',
-        study: '学业/成长',
-        dreams: '梦想/灵感',
-        general: '一般运势'
-      }
-    };
-    
-    return labels[language as keyof typeof labels]?.[id as keyof typeof labels.ko] || labels.ko[id as keyof typeof labels.ko];
-  };
 
   const situations = [
-    { id: 'love', label: getSituationLabel('love'), icon: '💕' },
-    { id: 'career', label: getSituationLabel('career'), icon: '💼' },
-    { id: 'health', label: getSituationLabel('health'), icon: '🌱' },
-    { id: 'money', label: getSituationLabel('money'), icon: '💰' },
-    { id: 'family', label: getSituationLabel('family'), icon: '👥' },
-    { id: 'study', label: getSituationLabel('study'), icon: '📚' },
-    { id: 'dreams', label: getSituationLabel('dreams'), icon: '🌟' },
-    { id: 'general', label: getSituationLabel('general'), icon: '🔮' }
+    { id: 'love', name: '연애', icon: '💕' },
+    { id: 'career', name: '직장/진로', icon: '💼' },
+    { id: 'health', name: '건강', icon: '🏥' },
+    { id: 'money', name: '금전/재물', icon: '💰' },
+    { id: 'family', name: '가족/인간관계', icon: '👨‍👩‍👧‍👦' },
+    { id: 'study', name: '학업/성장', icon: '📚' },
+    { id: 'general', name: '일반운세', icon: '🔮' },
+    { id: 'dreams', name: '꿈/영감', icon: '🌟' }
   ];
 
-  const handleQuestionSubmit = () => {
-    if (question.trim()) {
-      onSubmit(question, selectedSituation || 'general');
+  const handleSubmit = () => {
+    if (question.trim() || selectedSituation) {
+      onSubmit(question.trim(), selectedSituation || 'general');
     }
   };
 
   const handleSituationSelect = (situationId: string) => {
     setSelectedSituation(situationId);
-    onSubmit('', situationId);
+    // 상황 선택 시 바로 진행
+    onSubmit(question.trim(), situationId);
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 relative z-10">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-8"
-      >
-        <h2 className="ghibli-title text-3xl md:text-4xl font-bold text-amber-700 mb-4">
-          ✨ {language === 'en' ? 'What story are you curious about?' :
-              language === 'ja' ? 'どんなお話が気になりますか？' :
-              language === 'zh' ? '您想了解什么故事？' :
-              '어떤 이야기가 궁금하신가요?'} ✨
-        </h2>
-        <p className="ghibli-text text-lg text-amber-600 mb-8">
-          {language === 'en' ? 'Please enter your question or select a situation' :
-           language === 'ja' ? '質問を入力するか、状況を選択してください' :
-           language === 'zh' ? '请输入您的问题或选择情况' :
-           '질문을 입력하시거나 상황을 선택해보세요'}
-        </p>
-      </motion.div>
+    <div style={{ 
+      background: 'white', 
+      padding: '40px', 
+      borderRadius: '8px', 
+      boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+      maxWidth: '600px',
+      margin: '0 auto'
+    }}>
+      <h2 style={{ 
+        fontSize: '1.8rem', 
+        fontWeight: 'bold', 
+        marginBottom: '20px',
+        color: '#b45309',
+        textAlign: 'center'
+      }}>
+        질문이나 상황을 선택해주세요
+      </h2>
+      
+      {/* 질문 입력 */}
+      <div style={{ marginBottom: '30px' }}>
+        <label style={{ 
+          display: 'block', 
+          marginBottom: '10px',
+          fontWeight: '600',
+          color: '#374151'
+        }}>
+          궁금한 것이 있다면 질문해주세요 (선택사항)
+        </label>
+        <textarea
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          placeholder="예: 새로운 직장으로 이직해도 될까요?"
+          style={{
+            width: '100%',
+            minHeight: '100px',
+            padding: '12px',
+            border: '2px solid #e5e7eb',
+            borderRadius: '8px',
+            fontSize: '1rem',
+            resize: 'vertical',
+            fontFamily: 'inherit'
+          }}
+        />
+        {question.trim() && (
+          <button
+            onClick={handleSubmit}
+            style={{
+              background: '#d97706',
+              color: 'white',
+              padding: '12px 24px',
+              borderRadius: '8px',
+              border: 'none',
+              fontSize: '1rem',
+              fontWeight: '600',
+              cursor: 'pointer',
+              marginTop: '10px'
+            }}
+          >
+            질문으로 타로 보기
+          </button>
+        )}
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="space-y-8"
-      >
-        {/* Question Input */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-lg">
-          <h3 className="ghibli-text text-xl font-semibold text-amber-700 mb-4">
-            💭 {language === 'en' ? 'Do you have a specific question?' :
-                language === 'ja' ? '具体的な質問がありますか？' :
-                language === 'zh' ? '您有具体的问题吗？' :
-                '구체적인 질문이 있으신가요?'}
-          </h3>
-          <Textarea
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder={t('questionPlaceholder')}
-            className="min-h-[100px] text-lg border-2 border-amber-200 focus:border-amber-400 rounded-xl resize-none"
-          />
-          <div className="flex justify-center mt-4">
-            <Button
-              onClick={handleQuestionSubmit}
-              disabled={!question.trim()}
-              className="ghibli-button px-8 py-3 text-lg font-medium rounded-full"
+      {/* 구분선 */}
+      <div style={{ 
+        textAlign: 'center', 
+        margin: '30px 0',
+        position: 'relative'
+      }}>
+        <div style={{ 
+          height: '1px', 
+          background: '#e5e7eb', 
+          position: 'relative'
+        }}>
+          <span style={{ 
+            background: 'white', 
+            padding: '0 20px',
+            color: '#6b7280',
+            position: 'absolute',
+            left: '50%',
+            top: '-10px',
+            transform: 'translateX(-50%)'
+          }}>
+            또는
+          </span>
+        </div>
+      </div>
+
+      {/* 상황 선택 */}
+      <div>
+        <label style={{ 
+          display: 'block', 
+          marginBottom: '15px',
+          fontWeight: '600',
+          color: '#374151'
+        }}>
+          상황별 타로 리딩
+        </label>
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gap: '12px'
+        }}>
+          {situations.map((situation) => (
+            <button
+              key={situation.id}
+              onClick={() => handleSituationSelect(situation.id)}
+              style={{
+                background: selectedSituation === situation.id ? '#fef3c7' : '#f9fafb',
+                border: selectedSituation === situation.id ? '2px solid #d97706' : '2px solid #e5e7eb',
+                borderRadius: '8px',
+                padding: '15px',
+                textAlign: 'center',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                fontSize: '0.95rem'
+              }}
+              onMouseEnter={(e) => {
+                if (selectedSituation !== situation.id) {
+                  e.currentTarget.style.background = '#f3f4f6';
+                  e.currentTarget.style.borderColor = '#d1d5db';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (selectedSituation !== situation.id) {
+                  e.currentTarget.style.background = '#f9fafb';
+                  e.currentTarget.style.borderColor = '#e5e7eb';
+                }
+              }}
             >
-{language === 'en' ? 'Ask Question & Read Tarot' :
-                language === 'ja' ? '質問してタロットを見る' :
-                language === 'zh' ? '提问并看塔罗牌' :
-                '질문하고 타로 보기'} 🔮
-            </Button>
-          </div>
+              <div style={{ fontSize: '1.5rem', marginBottom: '5px' }}>
+                {situation.icon}
+              </div>
+              <div style={{ fontWeight: '600', color: '#374151' }}>
+                {situation.name}
+              </div>
+            </button>
+          ))}
         </div>
-
-        {/* Spacer */}
-        <div className="text-center">
-          <div className="ghibli-text text-amber-600 text-lg font-medium">
-            {language === 'en' ? 'or' :
-             language === 'ja' ? 'または' :
-             language === 'zh' ? '或者' :
-             '또는'}
-          </div>
-        </div>
-
-        {/* Situation Selection */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-lg">
-          <h3 className="ghibli-text text-xl font-semibold text-amber-700 mb-6 text-center">
-            🎯 {language === 'en' ? 'Please select a situational reading' :
-                language === 'ja' ? '状況別リーディングを選択してください' :
-                language === 'zh' ? '请选择情况别解读' :
-                '상황별 리딩을 선택해보세요'}
-          </h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {situations.map((situation) => (
-              <motion.button
-                key={situation.id}
-                onClick={() => handleSituationSelect(situation.id)}
-                className="ghibli-card p-4 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 border-2 border-amber-200 hover:border-amber-300 transition-all duration-300 group"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <div className="text-3xl mb-2 group-hover:animate-bounce">
-                  {situation.icon}
-                </div>
-                <div className="ghibli-text text-amber-700 font-medium text-sm">
-                  {situation.label}
-                </div>
-              </motion.button>
-            ))}
-          </div>
-        </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

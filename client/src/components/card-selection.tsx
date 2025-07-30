@@ -1,194 +1,263 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { TarotCard, SelectedCard } from "@shared/schema";
-import { useState } from "react";
-import { useSubscription } from "@/hooks/useSubscription";
-import { useLanguage } from "@/hooks/useLanguage";
+import { useState, useEffect } from 'react';
+import { TarotCard, SelectedCard } from '@shared/schema';
 
 interface CardSelectionProps {
-  shuffledDeck: TarotCard[];
+  cards: TarotCard[];
   selectedCards: SelectedCard[];
-  onSelectCard: (card: TarotCard, index: number) => void;
+  onCardSelect: (card: TarotCard, index: number) => void;
   onRevealCards: () => void;
+  isRevealing: boolean;
+  question?: string;
+  situation?: string;
 }
 
-export default function CardSelection({ 
-  shuffledDeck, 
-  selectedCards, 
-  onSelectCard, 
-  onRevealCards 
+export default function CardSelection({
+  cards,
+  selectedCards,
+  onCardSelect,
+  onRevealCards,
+  isRevealing,
+  question,
+  situation
 }: CardSelectionProps) {
-  const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
-  const { getCurrentTier } = useSubscription();
-  const { t } = useLanguage();
-
-  // 모든 사용자에게 4장 고정
-  const getMaxCards = () => {
-    return 4;
-  };
-
-  // 9장의 카드만 표시 (shuffledDeck이 없을 경우 빈 배열 처리)
-  const displayCards = shuffledDeck ? shuffledDeck.slice(0, 9) : [];
-  
-  // shuffledDeck이 없거나 비어있는 경우 로딩 상태 표시
-  if (!shuffledDeck || shuffledDeck.length === 0) {
-    // 카드 덱이 비어있음
-    return (
-      <div className="max-w-6xl mx-auto px-4 pt-1 pb-2 relative z-10">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-center"
-        >
-          <div className="h-screen flex items-center justify-center">
-            <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" aria-label="Loading"/>
-            <p className="ml-4 text-gray-600 ghibli-text">{t('cardsPreparing')}</p>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-  
-  // Card back design - elegant mystical pattern
-  const cardBackDesign = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Cdefs%3E%3CradialGradient id='grad' cx='50%25' cy='50%25' r='70%25'%3E%3Cstop offset='0%25' style='stop-color:%23f59e0b;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23b45309;stop-opacity:1' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='200' height='300' fill='url(%23grad)' rx='15'/%3E%3Ccircle cx='100' cy='150' r='75' fill='none' stroke='%23fef3c7' stroke-width='2' opacity='0.8'/%3E%3Ccircle cx='100' cy='150' r='55' fill='none' stroke='%23fef3c7' stroke-width='1' opacity='0.6'/%3E%3Cpath d='M100 100 L115 130 L145 130 L125 150 L135 180 L100 165 L65 180 L75 150 L55 130 L85 130 Z' fill='%23fef3c7' opacity='0.7'/%3E%3Ctext x='100' y='220' text-anchor='middle' font-family='serif' font-size='16' fill='%23fef3c7' opacity='0.8'%3EIpuni%3C/text%3E%3Ctext x='100' y='240' text-anchor='middle' font-family='serif' font-size='12' fill='%23fef3c7' opacity='0.6'%3ETarot%3C/text%3E%3C/svg%3E";
+  const [flippedCards, setFlippedCards] = useState<number[]>([]);
 
   const handleCardClick = (card: TarotCard, index: number) => {
-    if (selectedCards.some(sc => sc.id === card.id)) return;
-    if (selectedCards.length >= getMaxCards()) return;
-    
-    // 카드 뒤집기 애니메이션 시작
-    setFlippedCards(prev => new Set(prev).add(index));
-    
-    // 즉시 카드 선택 처리 (애니메이션과 함께)
-    onSelectCard(card, index);
+    if (selectedCards.length < 4 && !selectedCards.find(sc => sc.card.id === card.id)) {
+      onCardSelect(card, index);
+      setFlippedCards(prev => [...prev, index]);
+    }
   };
 
+  const isCardSelected = (cardId: number) => {
+    return selectedCards.some(sc => sc.card.id === cardId);
+  };
+
+  const positions = ['과거', '현재', '미래', '결론'];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 pt-1 pb-2 relative z-10">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="text-center mb-2"
-      >
-        <h2 className="ghibli-title text-2xl md:text-3xl font-bold text-amber-700 mb-4 leading-relaxed">
-          {t('selectCardsInstruction')} ✨
+    <div style={{ 
+      maxWidth: '800px',
+      margin: '0 auto',
+      padding: '20px'
+    }}>
+      {/* 헤더 정보 */}
+      <div style={{ 
+        background: 'white', 
+        padding: '20px', 
+        borderRadius: '8px', 
+        boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+        marginBottom: '30px',
+        textAlign: 'center'
+      }}>
+        <h2 style={{ 
+          fontSize: '1.8rem', 
+          fontWeight: 'bold', 
+          marginBottom: '10px',
+          color: '#b45309'
+        }}>
+          카드를 선택해주세요
         </h2>
-        <div className="ghibli-card inline-block px-6 py-3 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
-          <p className="ghibli-text text-amber-600 font-medium">
-            {t('selectedCount')}: {selectedCards.length}/{getMaxCards()}{t('maxCards')}
+        {question && (
+          <p style={{ 
+            color: '#6b7280', 
+            marginBottom: '10px',
+            fontSize: '1rem'
+          }}>
+            질문: "{question}"
           </p>
-        </div>
-      </motion.div>
+        )}
+        {situation && (
+          <p style={{ 
+            color: '#6b7280', 
+            fontSize: '0.9rem'
+          }}>
+            상황: {situation}
+          </p>
+        )}
+        <p style={{ 
+          color: '#374151', 
+          marginTop: '15px',
+          fontSize: '1rem'
+        }}>
+          직감으로 4장의 카드를 선택해주세요 ({selectedCards.length}/4)
+        </p>
+      </div>
 
-      <motion.div 
-        className="grid grid-cols-3 gap-2 md:gap-3 max-w-2xl md:max-w-3xl mx-auto mb-2 px-2 md:px-4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-      >
-        {displayCards.map((card, index) => {
-          const isSelected = selectedCards.some(sc => sc.id === card.id);
-          const isFlipped = flippedCards.has(index) || isSelected;
-          
-          return (
-            <motion.div
-              key={`${card.id}-${index}`}
-              className={`relative cursor-pointer ${
-                isSelected 
-                  ? 'pointer-events-none' 
-                  : 'hover:scale-105 hover:shadow-xl hover:-translate-y-2'
-              }`}
-              initial={{ opacity: 0, y: 30, scale: 0.8 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ 
-                delay: index * 0.1, 
-                duration: 0.6,
-                ease: "easeOut"
-              }}
-              whileHover={{ scale: isSelected ? 1 : 1.05, y: isSelected ? 0 : -8 }}
-              onClick={() => !isSelected && handleCardClick(card, index)}
-              style={{ perspective: '1000px' }}
-            >
-              <div className="relative w-full aspect-[2/3] rounded-lg shadow-md preserve-3d max-w-[120px] md:max-w-[140px] mx-auto">
-                <AnimatePresence mode="wait">
-                  {!isFlipped ? (
-                    // Card Back (화살표 표시 제거)
-                    <motion.div
-                      key="back"
-                      className="absolute inset-0 w-full h-full backface-hidden ghibli-card"
-                      initial={{ rotateY: 0 }}
-                      animate={{ rotateY: 0 }}
-                      exit={{ rotateY: 180 }}
-                      transition={{ duration: 0.6, ease: "easeInOut" }}
-                      style={{ transformStyle: 'preserve-3d' }}
-                    >
-                      <img
-                        src={cardBackDesign}
-                        alt="Card Back"
-                        className="w-full h-full object-cover rounded-xl"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-br from-amber-400/30 via-transparent to-amber-600/30 rounded-xl"></div>
-                      {/* 화살표 표시 제거 - 깔끔한 카드 뒷면만 표시 */}
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="text-amber-100 text-4xl opacity-80">
-                          ✨
-                        </div>
-                      </div>
-                    </motion.div>
-                  ) : (
-                    // Card Front
-                    <motion.div
-                      key="front"
-                      className="absolute inset-0 w-full h-full backface-hidden ghibli-card"
-                      initial={{ rotateY: -180 }}
-                      animate={{ rotateY: 0 }}
-                      transition={{ duration: 0.6, ease: "easeInOut" }}
-                      style={{ transformStyle: 'preserve-3d' }}
-                    >
-                      <img
-                        src={card.imageUrl}
-                        alt={card.nameKo}
-                        className="w-full h-full object-cover rounded-xl"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
-                      {isSelected && (
-                        <motion.div
-                          className="absolute inset-0 bg-amber-400/20 border-4 border-amber-400 rounded-xl"
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ duration: 0.3, delay: 0.3 }}
-                        />
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+      {/* 선택된 카드 미리보기 */}
+      {selectedCards.length > 0 && (
+        <div style={{ 
+          background: 'white', 
+          padding: '20px', 
+          borderRadius: '8px', 
+          boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+          marginBottom: '30px'
+        }}>
+          <h3 style={{ 
+            fontSize: '1.2rem', 
+            fontWeight: '600', 
+            marginBottom: '15px',
+            color: '#374151',
+            textAlign: 'center'
+          }}>
+            선택한 카드
+          </h3>
+          <div style={{ 
+            display: 'flex', 
+            justifyContent: 'center',
+            gap: '20px',
+            flexWrap: 'wrap'
+          }}>
+            {selectedCards.map((selectedCard, index) => (
+              <div key={selectedCard.card.id} style={{ textAlign: 'center' }}>
+                <div style={{ 
+                  width: '80px',
+                  height: '120px',
+                  background: '#f3f4f6',
+                  borderRadius: '8px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '8px',
+                  border: '2px solid #d97706'
+                }}>
+                  <img 
+                    src={selectedCard.card.imageUrl} 
+                    alt={selectedCard.card.nameKo}
+                    style={{ 
+                      width: '100%', 
+                      height: '100%', 
+                      objectFit: 'cover',
+                      borderRadius: '6px'
+                    }}
+                  />
+                </div>
+                <p style={{ 
+                  fontSize: '0.8rem', 
+                  color: '#6b7280',
+                  margin: 0
+                }}>
+                  {positions[index]}
+                </p>
               </div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+            ))}
+            {/* 빈 슬롯 표시 */}
+            {Array.from({ length: 4 - selectedCards.length }).map((_, index) => (
+              <div key={`empty-${index}`} style={{ textAlign: 'center' }}>
+                <div style={{ 
+                  width: '80px',
+                  height: '120px',
+                  background: '#f9fafb',
+                  borderRadius: '8px',
+                  border: '2px dashed #d1d5db',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '8px'
+                }}>
+                  <span style={{ color: '#9ca3af', fontSize: '2rem' }}>?</span>
+                </div>
+                <p style={{ 
+                  fontSize: '0.8rem', 
+                  color: '#9ca3af',
+                  margin: 0
+                }}>
+                  {positions[selectedCards.length + index]}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
-      {selectedCards.length === getMaxCards() && (
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: 30, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <Button 
-            onClick={() => {
-              onRevealCards();
+      {/* 카드 그리드 */}
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'repeat(3, 1fr)',
+        gap: '20px',
+        marginBottom: '30px'
+      }}>
+        {cards.slice(0, 9).map((card, index) => (
+          <div
+            key={card.id}
+            onClick={() => handleCardClick(card, index)}
+            style={{
+              background: 'white',
+              borderRadius: '12px',
+              padding: '15px',
+              boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+              cursor: selectedCards.length < 4 && !isCardSelected(card.id) ? 'pointer' : 'default',
+              border: isCardSelected(card.id) ? '3px solid #d97706' : '3px solid transparent',
+              opacity: isCardSelected(card.id) ? 0.7 : 1,
+              transform: flippedCards.includes(index) ? 'rotateY(180deg)' : 'rotateY(0deg)',
+              transition: 'all 0.3s ease',
+              position: 'relative',
+              textAlign: 'center'
             }}
-            className="ghibli-button ghibli-text text-white font-bold py-4 md:py-6 px-6 md:px-12 rounded-full text-lg md:text-xl shadow-xl border-0 relative overflow-hidden group"
           >
-            <span className="relative z-10 flex items-center gap-2">
-              🌸 {t('submitCards')} 🌸
-            </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-rose-300 to-amber-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-          </Button>
-        </motion.div>
+            {flippedCards.includes(index) ? (
+              // 앞면 (선택된 카드)
+              <>
+                <img 
+                  src={card.imageUrl} 
+                  alt={card.nameKo}
+                  style={{ 
+                    width: '100%', 
+                    height: '150px', 
+                    objectFit: 'cover',
+                    borderRadius: '8px',
+                    marginBottom: '10px'
+                  }}
+                />
+                <h3 style={{ 
+                  fontSize: '1rem', 
+                  fontWeight: '600', 
+                  color: '#374151',
+                  margin: 0
+                }}>
+                  {card.nameKo}
+                </h3>
+              </>
+            ) : (
+              // 뒷면 (선택 전)
+              <div style={{
+                height: '200px',
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontSize: '2rem'
+              }}>
+                ✨🔮✨
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* 카드 제출 버튼 */}
+      {selectedCards.length === 4 && (
+        <div style={{ textAlign: 'center' }}>
+          <button
+            onClick={onRevealCards}
+            disabled={isRevealing}
+            style={{
+              background: isRevealing ? '#9ca3af' : '#16a34a',
+              color: 'white',
+              padding: '15px 40px',
+              borderRadius: '12px',
+              border: 'none',
+              fontSize: '1.2rem',
+              fontWeight: '600',
+              cursor: isRevealing ? 'not-allowed' : 'pointer',
+              boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+            }}
+          >
+            {isRevealing ? '해석 생성 중...' : '카드 해석 보기'}
+          </button>
+        </div>
       )}
     </div>
   );
