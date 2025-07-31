@@ -30,7 +30,7 @@ export function LanguageSelector() {
         </button>
 
         {/* 드롭다운 메뉴 */}
-        <div className="absolute top-full right-0 mt-2 bg-white rounded-lg shadow-xl border border-amber-200 overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none group-hover:pointer-events-auto">
+        <div className="absolute top-full right-0 mt-2 bg-white rounded-lg shadow-xl border border-amber-200 overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none group-hover:pointer-events-auto z-50">
           {availableLanguages.map((lang) => (
             <button
               key={lang}
