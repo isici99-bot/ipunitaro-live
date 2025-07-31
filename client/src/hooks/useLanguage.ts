@@ -26,8 +26,18 @@ export function useLanguage() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const t = (key: keyof typeof translations.ko): any => {
-    return translations[language][key] || translations.en[key] || key;
+  const t = (key: keyof typeof translations.ko): string => {
+    const currentTranslations = translations[language];
+    const fallbackTranslations = translations.en;
+    
+    // 타입 안전성을 위한 타입 가드
+    if (currentTranslations && key in currentTranslations) {
+      return (currentTranslations as any)[key] as string;
+    }
+    if (fallbackTranslations && key in fallbackTranslations) {
+      return (fallbackTranslations as any)[key] as string;
+    }
+    return key as string;
   };
 
   const changeLanguage = (newLang: Language) => {

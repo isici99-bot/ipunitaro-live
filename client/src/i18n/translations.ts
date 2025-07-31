@@ -9,7 +9,6 @@ export const translations = {
     cardGallery: "카드 갤러리 둘러보기",
     
     // 타로 리딩
-    selectCards: "직감으로 4장의 카드를 선택해주세요",
     submitCards: "카드 제출하기",
     cardPositions: {
       past: "과거",
@@ -32,7 +31,7 @@ export const translations = {
     },
     
     // 카드 선택
-    selectCardsInstruction: "직감으로 4장의 카드를 선택해주세요",
+    selectCards: "직감으로 4장의 카드를 선택해주세요",
     selectedCount: "선택된 카드",
     maxCards: "장",
     cardsPreparing: "카드를 준비하는 중...",
