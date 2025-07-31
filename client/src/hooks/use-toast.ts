@@ -1,6 +1,6 @@
 // client/src/hooks/use-toast.ts
 
-import { useReducer, useCallback } from 'react'
+import React, { useReducer, useCallback } from 'react'
 import type { ReactNode } from 'react'
 import type { ToastActionElement, ToastProps } from '@/components/ui/toast'
 
