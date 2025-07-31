@@ -2,37 +2,13 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-// PWA 서비스 워커 등록
+// PWA 서비스 워커 임시 비활성화 (디버깅용)
+// 기존 서비스 워커 해제
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then((registration) => {
-
-        
-        // 새 서비스 워커가 설치되면 즉시 활성화
-        if (registration.waiting) {
-          registration.waiting.postMessage({action: 'skipWaiting'});
-        }
-        
-        registration.addEventListener('updatefound', () => {
-          const newWorker = registration.installing;
-          if (newWorker) {
-            newWorker.addEventListener('statechange', () => {
-              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                newWorker.postMessage({action: 'skipWaiting'});
-              }
-            });
-          }
-        });
-      })
-      .catch((registrationError) => {
-
-      });
-      
-    // 서비스 워커 업데이트 감지
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      window.location.reload();
-    });
+  navigator.serviceWorker.getRegistrations().then(function(registrations) {
+    for(let registration of registrations) {
+      registration.unregister();
+    }
   });
 }
 
