@@ -15,7 +15,6 @@ const REMOVE_DELAY_BUFFER = 300
 type ToasterToast = ToastProps & {
   id: string
   title?: ReactNode
-  description?: ReactNode
   action?: ToastActionElement
   open?: boolean
 }
@@ -63,7 +62,7 @@ function toastReducer(state: ToasterToast[], action: ToastAction): ToasterToast[
  * useToast 훅
  */
 export function useToast() {
-  const [toasts, dispatch] = useReducer(toastReducer, [], () => [])
+  const [toasts, dispatch] = useReducer(toastReducer, [])
 
   /** 새 토스트 추가 */
   const toast = useCallback((props: ToastProps) => {
