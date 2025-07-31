@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <title>Ipunitaro - Multi-Language Tarot Reading | 이푸니타로 - 다국어 타로점</title>
+    <meta name="description" content="Professional tarot reading app with Cat Ipuni in Korean, English, Japanese, Chinese. AI-powered interpretations with Ghibli-style artwork. 이푸니와 함께하는 전문 타로 리딩" />
+    <meta name="keywords" content="tarot, tarot cards, fortune telling, divination, ipuni, cat tarot, ghibli, 타로, 타로카드, 운세, 점술, 이푸니, 고양이타로, 지브리, タロット, 占い, 伊普尼, 塔罗" />
+    <meta name="author" content="ipunitaro.com" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ipunitaro - Multi-Language Tarot Reading" />
+    <meta property="og:description" content="Professional tarot reading with Cat Ipuni. AI-powered interpretations in Korean, English, Japanese, Chinese." />
+    <meta property="og:image" content="https://ipunitaro.com/icon-512.png" />
+    <meta property="og:url" content="https://ipunitaro.com" />
+    <meta property="og:site_name" content="Ipunitaro" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ipunitaro - Multi-Language Tarot Reading" />
+    <meta name="twitter:description" content="Professional tarot reading with Cat Ipuni. AI-powered interpretations." />
+    <meta name="twitter:image" content="https://ipunitaro.com/icon-512.png" />
+    
+    <!-- Language alternates -->
+    <link rel="alternate" hreflang="ko" href="https://ipunitaro.com/?lang=ko" />
+    <link rel="alternate" hreflang="en" href="https://ipunitaro.com/?lang=en" />
+    <link rel="alternate" hreflang="ja" href="https://ipunitaro.com/?lang=ja" />
+    <link rel="alternate" hreflang="zh" href="https://ipunitaro.com/?lang=zh" />
+    <link rel="alternate" hreflang="x-default" href="https://ipunitaro.com/" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ipunitaro.com/" />
+    
+    <!-- PWA 메타 태그 -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="이푸니타로">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+    <link rel="shortcut icon" href="/icon-192.png">
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#f59e0b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="이푸니타로">
+    
+    <!-- 캐시 버스팅 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // PWA 캐시 강제 업데이트
+      async function forceCacheUpdate() {
+        if ('serviceWorker' in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          for (let registration of registrations) {
+            await registration.unregister();
+          }
+          
+          if ('caches' in window) {
+            const cacheNames = await caches.keys();
+            await Promise.all(
+              cacheNames.map(cacheName => caches.delete(cacheName))
+            );
+          }
+          
+          // 새 서비스 워커 등록
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+              registration.update();
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        }
+      }
+      
+      // 항상 캐시 클리어 실행 (가격 업데이트를 위해)
+      const urlParams = new URLSearchParams(window.location.search);
+      const shouldForceUpdate = urlParams.get('force-update') === '2025-0724' || 
+                               urlParams.get('v') === '2025-pricing-update' || 
+                               window.location.search.includes('clear-cache') ||
+                               !localStorage.getItem('pricing-updated-0724');
+      
+      if (shouldForceUpdate) {
+        // localStorage도 클리어
+        localStorage.clear();
+        localStorage.setItem('pricing-updated-0724', 'true');
+        forceCacheUpdate();
+      } else {
+        // 일반 서비스 워커 등록
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+              .then((registration) => {
+                console.log('SW registered: ', registration);
+              })
+              .catch((registrationError) => {
+                console.log('SW registration failed: ', registrationError);
+              });
+          });
+        }
+      }
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
