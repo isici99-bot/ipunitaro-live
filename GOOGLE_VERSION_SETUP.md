@@ -10,7 +10,7 @@
 ## 2단계: 파일 이전
 
 아래 압축 파일을 다운로드하여 새 프로젝트에 업로드하세요:
-- `google-version-export.tar.gz` (현재 디렉토리에 생성됨)
+- `google-version-complete.tar.gz` (모든 이미지 파일 포함된 완전한 버전)
 
 **이전할 주요 파일들:**
 - `/client/` - 프론트엔드 코드
