@@ -815,3 +815,9 @@ This is a full-stack web application for tarot card readings, featuring an inter
 
 Preferred communication style: Simple, everyday language.
 Service limitations: Cannot provide real-time customer support or live consultation services.
+
+## Version Management Strategy
+
+- **Korean Version**: Root directory - Complete Korean market version with KakaoPay integration
+- **Google Version**: Exported to separate Replit project for global market with Stripe/PayPal
+- **Split Date**: July 31, 2025 - Korean version stable, Google version requires independent development
