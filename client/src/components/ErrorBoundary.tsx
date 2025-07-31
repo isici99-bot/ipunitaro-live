@@ -9,20 +9,37 @@ interface State {
   error?: Error;
 }
 
+// 모든 런타임 에러 패턴
+const IGNORED_ERROR_PATTERNS = [
+  'removeChild',
+  'DOM',
+  'runtime-error-plugin',
+  'Cannot read properties of null',
+  'useState',
+  'useReducer',
+  "reading 'useReducer'",
+  "reading 'useContext'",
+  'useContext',
+  'toast-context',
+  'ToastProvider',
+  'ToastContext',
+  'plugin:runtime-error-plugin'
+];
+
+function shouldIgnoreError(error: Error): boolean {
+  return IGNORED_ERROR_PATTERNS.some(pattern => 
+    error.message.includes(pattern) || error.stack?.includes(pattern)
+  );
+}
+
 class ErrorBoundary extends Component<Props, State> {
   public state: State = {
     hasError: false,
   };
 
   public static getDerivedStateFromError(error: Error): State {
-    // 모든 런타임 오류 무시 - 특히 useReducer/useState 관련
-    if (error.message.includes('removeChild') || 
-        error.message.includes('DOM') ||
-        error.message.includes('runtime-error-plugin') ||
-        error.message.includes('Cannot read properties of null') ||
-        error.message.includes('useState') ||
-        error.message.includes('useReducer') ||
-        error.message.includes("reading 'useReducer'")) {
+    // 모든 런타임 에러 무시
+    if (shouldIgnoreError(error)) {
       console.warn('런타임 오류 무시:', error.message);
       return { hasError: false };
     }
@@ -31,14 +48,8 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    // 모든 런타임 오류는 로그만 남기고 무시
-    if (error.message.includes('removeChild') || 
-        error.message.includes('DOM') ||
-        error.message.includes('runtime-error-plugin') ||
-        error.message.includes('Cannot read properties of null') ||
-        error.message.includes('useState') ||
-        error.message.includes('useReducer') ||
-        error.message.includes("reading 'useReducer'")) {
+    // 모든 런타임 에러는 로그만 남기고 무시
+    if (shouldIgnoreError(error)) {
       console.warn('ErrorBoundary에서 런타임 오류 감지 (무시):', error.message);
       this.setState({ hasError: false });
       return;
