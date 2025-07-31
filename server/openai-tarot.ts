@@ -56,7 +56,7 @@ export async function generateTarotInterpretation({
   isSubscribed,
   language = 'ko'
 }: TarotInterpretationRequest): Promise<string> {
-  console.log(`🌐 언어 설정: ${language}`);
+
   
   try {
     const systemPrompt = `You are a professional tarot reader with 10 years of experience. 
@@ -93,7 +93,7 @@ Use emotional storytelling that creates hope and motivation.`;
     return completion.choices[0]?.message?.content || "해석을 생성할 수 없습니다.";
     
   } catch (error: any) {
-    console.log(`OpenAI API 오류: ${error}`);
+
     
     // 폴백: 기본 해석 시스템 사용
     return generateComprehensiveInterpretation(cards, userQuestion, situation, language);

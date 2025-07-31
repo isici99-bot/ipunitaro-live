@@ -32,6 +32,7 @@ export const translations = {
     
     // 카드 선택
     selectCards: "직감으로 4장의 카드를 선택해주세요",
+    selectCardsInstruction: "직감으로 4장의 카드를 선택해주세요",
     selectedCount: "선택된 카드",
     maxCards: "장",
     cardsPreparing: "카드를 준비하는 중...",

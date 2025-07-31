@@ -5,7 +5,6 @@ import { generateTarotInterpretation } from "./openai-tarot";
 // 글로벌 결제 처리 함수들
 async function processStripePayment(params: any) {
   // Stripe 글로벌 결제 처리 (테스트 모드)
-  console.log('🔵 Stripe 결제 처리:', params);
   
   // 실제 구현시 Stripe API 연동
   return {
@@ -20,7 +19,6 @@ async function processStripePayment(params: any) {
 
 async function processPayPalPayment(params: any) {
   // PayPal 글로벌 결제 처리 (테스트 모드)
-  console.log('🟡 PayPal 결제 처리:', params);
   
   return {
     success: true,
@@ -34,7 +32,6 @@ async function processPayPalPayment(params: any) {
 
 async function processJapanPayment(params: any) {
   // 일본 결제 처리 (엑심베이 API 연동)
-  console.log('🟢 일본 결제 처리:', params);
   
   return {
     success: true,
@@ -48,7 +45,6 @@ async function processJapanPayment(params: any) {
 
 async function processChinaPayment(params: any) {
   // 중국 결제 처리 (엑심베이 API 연동)
-  console.log('🔴 중국 결제 처리:', params);
   
   return {
     success: true,
@@ -62,7 +58,6 @@ async function processChinaPayment(params: any) {
 
 async function processKoreaPayment(params: any) {
   // 한국 결제 처리 (기존 카카오페이 등)
-  console.log('🟠 한국 결제 처리:', params);
   
   return {
     success: true,
@@ -87,8 +82,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { cards, userQuestion, situation, isSubscribed = false, language = 'ko' } = req.body;
       
-      // 언어 설정 디버그 로그
-      console.log('🌐 언어 설정:', language);
+
       
       if (!cards || !Array.isArray(cards) || cards.length < 3) {
         return res.status(400).json({ 
@@ -115,7 +109,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { paymentMethod, packageInfo, language, amount, currency } = req.body;
       
-      console.log(`🌍 글로벌 결제 요청: ${paymentMethod}, ${currency} ${amount}, 언어: ${language}`);
+
       
       // 통화별 금액 변환
       const convertAmount = (krwAmount: number, targetCurrency: string) => {
