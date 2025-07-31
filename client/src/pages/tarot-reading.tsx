@@ -25,12 +25,11 @@ export default function TarotReading() {
   const [situation, setSituation] = useState<string>('');
   const [, setLocation] = useLocation();
 
-  // Hook 안전성 체크
-  if (!useToast || !useSubscription || !useLanguage) {
-    return <div>Loading...</div>;
-  }
 
+
+  // Toast hook을 안전하게 사용
   const { toast } = useToast();
+
   const subscriptionHook = useSubscription();
   const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = subscriptionHook || {};
   const languageHook = useLanguage();
@@ -53,7 +52,6 @@ export default function TarotReading() {
     if (!TAROT_CARDS || TAROT_CARDS.length === 0) {
       toast({
         title: t('error'),
-        description: t('cardDataError'),
         variant: "destructive",
       });
       return;
@@ -138,8 +136,7 @@ export default function TarotReading() {
     } catch (error) {
       // AI 해석 생성 실패 시 기본 해석 사용
       toast({
-        title: "해석 생성 실패",
-        description: "기본 해석을 사용합니다.",
+        title: "해석 생성 실패 - 기본 해석을 사용합니다",
         variant: "destructive",
       });
       
