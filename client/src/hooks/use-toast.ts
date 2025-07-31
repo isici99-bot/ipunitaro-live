@@ -15,6 +15,7 @@ const REMOVE_DELAY_BUFFER = 300
 type ToasterToast = ToastProps & {
   id: string
   title?: ReactNode
+  description?: ReactNode
   action?: ToastActionElement
   open?: boolean
 }

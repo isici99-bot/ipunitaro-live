@@ -1,19 +1,19 @@
 import React from "react"
-import { useToastContext } from "@hooks/toast-context"
+import { useToast } from "@/hooks/use-toast"
 import {
   Toast,
   ToastClose,
   ToastDescription,
-  ToastProvider as RadixToastProvider,
+  ToastProvider,
   ToastTitle,
   ToastViewport,
-} from "@components/ui/toast"
+} from "@/components/ui/toast"
 
 export function Toaster() {
-  const { toasts } = useToastContext()
+  const { toasts } = useToast()
 
   return (
-    <RadixToastProvider>
+    <ToastProvider>
       {toasts.map(({ id, title, description, action, ...props }) => (
         <Toast key={id} {...props}>
           <div className="grid gap-1">
@@ -25,6 +25,6 @@ export function Toaster() {
         </Toast>
       ))}
       <ToastViewport />
-    </RadixToastProvider>
+    </ToastProvider>
   )
 }
