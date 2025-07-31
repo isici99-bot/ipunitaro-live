@@ -12,26 +12,18 @@ function detectLanguage(): Language {
 }
 
 export function useLanguage() {
-  const [language, setLanguage] = useState<Language>('ko'); // 기본값을 한국어로 설정
+  const [language, setLanguage] = useState<Language>(() => {
+    // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
+    const saved = localStorage.getItem('ipunitaro-language') as Language;
+    return saved || detectLanguage();
+  });
 
   useEffect(() => {
-    // 컴포넌트 마운트 후 브라우저 환경에서만 실행
-    if (typeof window !== 'undefined') {
-      // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
-      const saved = localStorage.getItem('ipunitaro-language') as Language;
-      const detectedLang = saved || detectLanguage();
-      if (detectedLang !== language) {
-        setLanguage(detectedLang);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    // 언어 변경시 localStorage에 저장 (브라우저 환경에서만)
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('ipunitaro-language', language);
-      document.documentElement.lang = language;
-    }
+    // 언어 변경시 localStorage에 저장
+    localStorage.setItem('ipunitaro-language', language);
+    
+    // HTML lang 속성 업데이트
+    document.documentElement.lang = language;
   }, [language]);
 
   const t = (key: keyof typeof translations.ko): any => {
@@ -39,7 +31,10 @@ export function useLanguage() {
   };
 
   const changeLanguage = (newLang: Language) => {
+    console.log('언어 변경:', newLang);
     setLanguage(newLang);
+    // 페이지 새로고침으로 확실한 적용
+    setTimeout(() => window.location.reload(), 100);
   };
 
   return {

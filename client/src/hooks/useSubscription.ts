@@ -37,7 +37,7 @@ export const useSubscription = () => {
     const today = new Date().toDateString();
     if (lastReset !== today) {
       // 새로운 날이므로 구독 상태 확인 후 초기화
-      const savedSubscription = localStorage.getItem('subscription');
+      const savedSubscription = localStorage.getItem('subscription_status');
       let parsedSubscription = savedSubscription ? JSON.parse(savedSubscription) : null;
       
       // 구독 만료 확인
@@ -66,17 +66,17 @@ export const useSubscription = () => {
         purchaseHistory: []
       };
       setSubscription(defaultSubscription);
-      localStorage.setItem('subscription', JSON.stringify(defaultSubscription));
+      localStorage.setItem('subscription_status', JSON.stringify(defaultSubscription));
       localStorage.setItem('lastReadingReset', today);
     } else {
       // 저장된 구독 정보 로드
-      const savedSubscription = localStorage.getItem('subscription');
+      const savedSubscription = localStorage.getItem('subscription_status');
       if (savedSubscription) {
         const parsed = JSON.parse(savedSubscription);
         // 최대 읽기 횟수가 1이 아닌 경우 수정
         if (parsed.maxDailyReadings !== 1) {
           parsed.maxDailyReadings = 1;
-          localStorage.setItem('subscription', JSON.stringify(parsed));
+          localStorage.setItem('subscription_status', JSON.stringify(parsed));
         }
         setSubscription(parsed);
       }
@@ -113,7 +113,7 @@ export const useSubscription = () => {
     if (subscription.credits > 0) {
       const updated = { ...subscription, credits: subscription.credits - 1 };
       setSubscription(updated);
-      localStorage.setItem('subscription', JSON.stringify(updated));
+      localStorage.setItem('subscription_status', JSON.stringify(updated));
       return true;
     }
 
@@ -121,7 +121,7 @@ export const useSubscription = () => {
     const newUsed = subscription.dailyReadingsUsed + 1;
     const updated = { ...subscription, dailyReadingsUsed: newUsed };
     setSubscription(updated);
-    localStorage.setItem('subscription', JSON.stringify(updated));
+    localStorage.setItem('subscription_status', JSON.stringify(updated));
 
     return true;
   };
@@ -143,7 +143,7 @@ export const useSubscription = () => {
     };
     
     setSubscription(newSubscription);
-    localStorage.setItem('subscription', JSON.stringify(newSubscription));
+    localStorage.setItem('subscription_status', JSON.stringify(newSubscription));
   };
 
   // 갤러리 접근 권한 (구독자는 무제한, 무료사용자는 제한)
@@ -168,7 +168,7 @@ export const useSubscription = () => {
     };
     
     setSubscription(updated);
-    localStorage.setItem('subscription', JSON.stringify(updated));
+    localStorage.setItem('subscription_status', JSON.stringify(updated));
   };
 
   const getCurrentTier = (): 'free' | 'subscribed' | 'credit' => {

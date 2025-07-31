@@ -1,16 +1,21 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useEffect } from 'react';
+import { useLanguage } from '@/hooks/useLanguage';
+import { TarotCard } from '@shared/schema';
+import { getCardTranslation } from '@shared/tarot-translations';
 
 interface ImageModalProps {
   isOpen: boolean;
   onClose: () => void;
   imageUrl: string;
+  card?: TarotCard;
   cardName?: string;
   cardMeaning?: string;
 }
 
-export default function ImageModal({ isOpen, onClose, imageUrl, cardName, cardMeaning }: ImageModalProps) {
+export default function ImageModal({ isOpen, onClose, imageUrl, card, cardName, cardMeaning }: ImageModalProps) {
+  const { language } = useLanguage();
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -53,19 +58,19 @@ export default function ImageModal({ isOpen, onClose, imageUrl, cardName, cardMe
             <div className="bg-white rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src={imageUrl}
-                alt={cardName || "타로 카드"}
+                alt={card ? (language === 'ko' ? card.nameKo : card.name) : cardName || "타로 카드"}
                 className="w-full h-auto max-h-[70vh] object-contain"
               />
               
               {/* Card info below image */}
-              {cardName && (
+              {(card || cardName) && (
                 <div className="p-6 bg-gradient-to-b from-amber-50 to-white">
                   <h3 className="text-amber-800 text-2xl font-bold mb-2 ghibli-title text-center">
-                    {cardName}
+                    {card ? getCardTranslation(card.name, language).name : cardName}
                   </h3>
-                  {cardMeaning && (
+                  {(card || cardMeaning) && (
                     <p className="text-amber-600 text-lg ghibli-text text-center">
-                      {cardMeaning}
+                      {card ? getCardTranslation(card.name, language).keywords.join(' • ') : cardMeaning}
                     </p>
                   )}
                 </div>

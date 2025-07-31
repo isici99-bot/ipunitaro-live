@@ -157,7 +157,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               onClick={onStartReading}
               className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
             >
-              <span className="relative z-10">🌟 {t('startReading')} 🌟</span>
+              <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
             </Button>
           </motion.div>
           
@@ -187,40 +187,40 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             {!hasGalleryAccess() ? (
               <>
                 <p className="ghibli-text text-amber-700 text-sm">
-                  💫 무료 체험: 오늘 {remainingReadings}회 남음
+                  💫 {t('freeLimit').replace('0', remainingReadings.toString())}
                 </p>
                 <div className="mt-2 flex gap-2 justify-center">
                   <button
                     onClick={() => setShowUpgradeModal(true)}
                     className="px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
                   >
-                    구독하고 모든 기능 이용하기 ✨
+                    {t('unlimitedMagicalFeatures')}
                   </button>
                   <button
                     onClick={() => setLocation('/subscription')}
                     className="px-4 py-2 bg-gray-500 text-white rounded-full text-sm font-bold hover:bg-gray-600 transition-colors"
                   >
-                    구독 관리 💰
+                    {t('subscribeNow')} 💰
                   </button>
                 </div>
               </>
             ) : (
               <>
                 <p className="ghibli-text text-amber-700 text-sm">
-                  💎 구독 이용중 • 무제한 리딩 • 갤러리 접근 가능
+                  💎 {t('premiumActive')}
                 </p>
                 <div className="mt-2 flex gap-2 justify-center">
                   <button
                     onClick={() => setLocation('/gallery')}
                     className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
                   >
-                    카드 갤러리 보기 🎨
+                    {t('viewGallery')} 🎨
                   </button>
                   <button
                     onClick={() => setLocation('/subscription')}
                     className="px-4 py-2 bg-amber-500 text-white rounded-full text-sm font-bold hover:bg-amber-600 transition-colors"
                   >
-                    구독 관리 💰
+                    {t('subscribeNow')} 💰
                   </button>
                 </div>
               </>
