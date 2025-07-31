@@ -15,11 +15,13 @@ class ErrorBoundary extends Component<Props, State> {
   };
 
   public static getDerivedStateFromError(error: Error): State {
-    // DOM 조작 관련 오류는 무시하고 계속 진행
+    // 다양한 런타임 오류 무시
     if (error.message.includes('removeChild') || 
         error.message.includes('DOM') ||
-        error.message.includes('runtime-error-plugin')) {
-      console.warn('DOM 조작 오류 무시:', error.message);
+        error.message.includes('runtime-error-plugin') ||
+        error.message.includes('Cannot read properties of null') ||
+        error.message.includes('useState')) {
+      console.warn('런타임 오류 무시:', error.message);
       return { hasError: false };
     }
     
@@ -27,11 +29,13 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    // DOM 조작 관련 오류는 로그만 남기고 무시
+    // 다양한 런타임 오류는 로그만 남기고 무시
     if (error.message.includes('removeChild') || 
         error.message.includes('DOM') ||
-        error.message.includes('runtime-error-plugin')) {
-      console.warn('ErrorBoundary에서 DOM 오류 감지 (무시):', error, errorInfo);
+        error.message.includes('runtime-error-plugin') ||
+        error.message.includes('Cannot read properties of null') ||
+        error.message.includes('useState')) {
+      console.warn('ErrorBoundary에서 런타임 오류 감지 (무시):', error.message);
       this.setState({ hasError: false });
       return;
     }

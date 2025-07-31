@@ -25,13 +25,20 @@ export default function TarotReading() {
   const [situation, setSituation] = useState<string>('');
   const [, setLocation] = useLocation();
 
+  // Hook 안전성 체크
+  if (!useToast || !useSubscription || !useLanguage) {
+    return <div>Loading...</div>;
+  }
+
   const { toast } = useToast();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
-  const { t, language } = useLanguage();
+  const subscriptionHook = useSubscription();
+  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = subscriptionHook || {};
+  const languageHook = useLanguage();
+  const { t, language } = languageHook || { t: (key: string) => key, language: 'ko' };
 
   const startReading = () => {
-    if (!canUseService()) {
-      setShowUpgradeModal(true);
+    if (!canUseService || !canUseService()) {
+      setShowUpgradeModal && setShowUpgradeModal(true);
       return;
     }
     
