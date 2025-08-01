@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
-import { useToast } from "@/hooks/use-toast";
+// import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { useLanguage } from "@/hooks/useLanguage";
 
@@ -28,7 +28,8 @@ interface PricingOption {
 const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
   const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription'>('credit');
   const { addCredits, activateSubscription } = useSubscription();
-  const { toast } = useToast();
+  // const { toast } = useToast();
+  const toast = (options: any) => console.log('Toast:', options);
   const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
   
