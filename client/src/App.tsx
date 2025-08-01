@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { PerformanceMonitor } from "@/components/performance-monitor";
 import { AppPerformanceWrapper } from "@/components/app-performance-wrapper";
+import { AndroidOptimizations } from "@/components/android-optimizations";
 
 // Lazy load pages for code splitting
 const TarotReading = lazy(() => import("@/pages/tarot-reading"));
@@ -13,6 +14,7 @@ const CardGallery = lazy(() => import("@/pages/CardGallery").then(m => ({ defaul
 const DailyFortune = lazy(() => import("@/pages/DailyFortune").then(m => ({ default: m.DailyFortune })));
 const KakaoPayCheckout = lazy(() => import("@/pages/kakaopay-checkout"));
 const GlobalCheckout = lazy(() => import("@/pages/global-checkout"));
+const AndroidCheckout = lazy(() => import("@/pages/android-checkout"));
 const KakaoPaySuccess = lazy(() => import("@/pages/kakaopay-success"));
 const KakaoPayCancel = lazy(() => import("@/pages/kakaopay-cancel"));
 const KakaoPayFail = lazy(() => import("@/pages/kakaopay-fail"));
@@ -39,6 +41,7 @@ function Router() {
         <Route path="/daily-fortune" component={DailyFortune} />
         <Route path="/kakaopay-checkout" component={KakaoPayCheckout} />
         <Route path="/global-checkout" component={GlobalCheckout} />
+        <Route path="/android-checkout" component={AndroidCheckout} />
         <Route path="/kakaopay/success" component={KakaoPaySuccess} />
         <Route path="/kakaopay/cancel" component={KakaoPayCancel} />
         <Route path="/kakaopay/fail" component={KakaoPayFail} />
@@ -54,18 +57,20 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <AppPerformanceWrapper>
-        <QueryClientProvider client={queryClient}>
-          <Router />
-          <Toaster />
-          {/* 개발 모드에서만 성능 모니터 표시 */}
-          {process.env.NODE_ENV === 'development' && (
-            <Suspense fallback={null}>
-              <PerformanceMonitor />
-            </Suspense>
-          )}
-        </QueryClientProvider>
-      </AppPerformanceWrapper>
+      <AndroidOptimizations>
+        <AppPerformanceWrapper>
+          <QueryClientProvider client={queryClient}>
+            <Router />
+            <Toaster />
+            {/* 개발 모드에서만 성능 모니터 표시 */}
+            {process.env.NODE_ENV === 'development' && (
+              <Suspense fallback={null}>
+                <PerformanceMonitor />
+              </Suspense>
+            )}
+          </QueryClientProvider>
+        </AppPerformanceWrapper>
+      </AndroidOptimizations>
     </ErrorBoundary>
   );
 }
