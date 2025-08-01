@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
-// import { Toaster } from "@/components/ui/toaster";
+import { SimpleToaster } from "@/components/ui/simple-toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
 // Lazy load pages for code splitting
@@ -55,6 +55,7 @@ function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <Router />
+        <SimpleToaster />
       </QueryClientProvider>
     </ErrorBoundary>
   );

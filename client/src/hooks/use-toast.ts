@@ -63,7 +63,15 @@ function toastReducer(state: ToasterToast[], action: ToastAction): ToasterToast[
  * useToast 훅
  */
 export function useToast() {
-  const [toasts, dispatch] = useReducer(toastReducer, [], () => [])
+  // 임시로 비활성화 - React Hook 에러 방지
+  return {
+    toasts: [],
+    toast: (options: any) => console.log('Toast disabled:', options),
+    update: (toast: any) => {},
+    dismiss: (id: string) => {}
+  };
+  
+  // const [toasts, dispatch] = useReducer(toastReducer, [], () => [])
 
   /** 새 토스트 추가 */
   const toast = useCallback((props: ToastProps) => {
