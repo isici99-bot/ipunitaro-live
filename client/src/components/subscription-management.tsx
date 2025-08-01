@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import * as React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -7,8 +7,8 @@ import { useToast } from "@/hooks/use-toast-simple";
 const SubscriptionManagement: React.FC = () => {
   const { subscription, calculatePartialRefund, cancelSubscriptionWithRefund, activateSubscription, addCredits } = useSubscription();
   const { toast } = useToast();
-  const [showCancelDialog, setShowCancelDialog] = useState(false);
-  const [isProcessingRefund, setIsProcessingRefund] = useState(false);
+  const [showCancelDialog, setShowCancelDialog] = React.useState(false);
+  const [isProcessingRefund, setIsProcessingRefund] = React.useState(false);
 
   const refundInfo = calculatePartialRefund();
 

@@ -1,5 +1,5 @@
 // 간단한 Toast 훅 (useReducer 사용 안함)
-import React, { useState, useCallback } from 'react';
+import * as React from 'react';
 import type { ReactNode } from 'react';
 
 interface ToastOptions {
@@ -17,9 +17,9 @@ interface Toast extends ToastOptions {
 let toastCount = 0;
 
 export function useToast() {
-  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [toasts, setToasts] = React.useState<Toast[]>([]);
 
-  const toast = useCallback((options: ToastOptions) => {
+  const toast = React.useCallback((options: ToastOptions) => {
     const id = `toast-${++toastCount}`;
     const newToast: Toast = {
       id,
@@ -37,7 +37,7 @@ export function useToast() {
     return id;
   }, []);
 
-  const dismiss = useCallback((id: string) => {
+  const dismiss = React.useCallback((id: string) => {
     setToasts(prev => prev.filter(t => t.id !== id));
   }, []);
 
