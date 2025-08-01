@@ -4,9 +4,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import { PerformanceMonitor } from "@/components/performance-monitor";
-import { AppPerformanceWrapper } from "@/components/app-performance-wrapper";
-import { AndroidOptimizations } from "@/components/android-optimizations";
 
 // Lazy load pages for code splitting
 const TarotReading = lazy(() => import("@/pages/tarot-reading"));
@@ -47,7 +44,6 @@ function Router() {
         <Route path="/kakaopay/fail" component={KakaoPayFail} />
         <Route path="/payment-success" component={PaymentSuccess} />
         <Route path="/subscription" component={SubscriptionPage} />
-
         <Route component={NotFound} />
       </Switch>
     </Suspense>
@@ -57,20 +53,10 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <AndroidOptimizations>
-        <AppPerformanceWrapper>
-          <QueryClientProvider client={queryClient}>
-            <Router />
-            <Toaster />
-            {/* 개발 모드에서만 성능 모니터 표시 */}
-            {process.env.NODE_ENV === 'development' && (
-              <Suspense fallback={null}>
-                <PerformanceMonitor />
-              </Suspense>
-            )}
-          </QueryClientProvider>
-        </AppPerformanceWrapper>
-      </AndroidOptimizations>
+      <QueryClientProvider client={queryClient}>
+        <Router />
+        <Toaster />
+      </QueryClientProvider>
     </ErrorBoundary>
   );
 }

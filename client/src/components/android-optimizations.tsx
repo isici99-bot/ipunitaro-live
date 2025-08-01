@@ -1,74 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { App } from '@capacitor/app';
-import { StatusBar, Style } from '@capacitor/status-bar';
-import { SplashScreen } from '@capacitor/splash-screen';
-import { Haptics, ImpactStyle } from '@capacitor/haptics';
-import { Device } from '@capacitor/device';
-import { Network } from '@capacitor/network';
+import React from 'react';
 
 interface AndroidOptimizationsProps {
   children: React.ReactNode;
 }
 
+// 웹 환경에서 안전하게 작동하는 간단한 Android 최적화 컴포넌트
 export const AndroidOptimizations: React.FC<AndroidOptimizationsProps> = ({ children }) => {
-  const [isAndroid, setIsAndroid] = useState(false);
-  const [networkStatus, setNetworkStatus] = useState<'online' | 'offline'>('online');
-
-  useEffect(() => {
-    const initializeAndroid = async () => {
-      try {
-        // 디바이스 정보 확인
-        const deviceInfo = await Device.getInfo();
-        setIsAndroid(deviceInfo.platform === 'android');
-
-        if (deviceInfo.platform === 'android') {
-          // 상태바 설정
-          await StatusBar.setStyle({ style: Style.Light });
-          await StatusBar.setBackgroundColor({ color: '#b45309' });
-
-          // 스플래시 스크린 숨기기
-          await SplashScreen.hide();
-
-          // 네트워크 상태 모니터링
-          const status = await Network.getStatus();
-          setNetworkStatus(status.connected ? 'online' : 'offline');
-
-          Network.addListener('networkStatusChange', (status) => {
-            setNetworkStatus(status.connected ? 'online' : 'offline');
-          });
-
-          // 앱 상태 리스너
-          App.addListener('appStateChange', ({ isActive }) => {
-            console.log('App state changed. Is active?', isActive);
-          });
-
-          // 뒤로가기 버튼 처리
-          App.addListener('backButton', ({ canGoBack }) => {
-            if (!canGoBack) {
-              App.exitApp();
-            } else {
-              window.history.back();
-            }
-          });
-        }
-      } catch (error) {
-        console.log('Android initialization skipped (web mode)');
-      }
-    };
-
-    initializeAndroid();
-  }, []);
-
-  // 햅틱 피드백 함수
-  const triggerHaptic = async (style: ImpactStyle = ImpactStyle.Light) => {
-    if (isAndroid) {
-      try {
-        await Haptics.impact({ style });
-      } catch (error) {
-        console.log('Haptic feedback not available');
-      }
-    }
-  };
+  return <>{children}</>;
 
   // 햅틱 피드백 컨텍스트 제공
   useEffect(() => {
