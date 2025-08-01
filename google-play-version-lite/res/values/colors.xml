@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ipunitaro Brand Colors -->
+    <color name="colorPrimary">#b45309</color>
+    <color name="colorPrimaryDark">#92400e</color>
+    <color name="colorAccent">#f59e0b</color>
+    
+    <!-- Background Colors -->
+    <color name="backgroundColor">#fef3c7</color>
+    <color name="backgroundLight">#fffbeb</color>
+    
+    <!-- Text Colors -->
+    <color name="textPrimary">#78350f</color>
+    <color name="textSecondary">#a16207</color>
+    <color name="textLight">#d97706</color>
+    
+    <!-- Status Bar -->
+    <color name="statusBarColor">#92400e</color>
+    
+    <!-- Navigation -->
+    <color name="navigationBarColor">#fef3c7</color>
+    
+    <!-- Card Colors -->
+    <color name="cardBackground">#ffffff</color>
+    <color name="cardBorder">#f3e8ff</color>
+    
+    <!-- Button Colors -->
+    <color name="buttonPrimary">#b45309</color>
+    <color name="buttonSecondary">#f59e0b</color>
+    
+    <!-- Success/Error Colors -->
+    <color name="successGreen">#10b981</color>
+    <color name="errorRed">#ef4444</color>
+    <color name="warningYellow">#f59e0b</color>
+    
+    <!-- Ghibli-inspired Colors -->
+    <color name="ghibliSky">#bfdbfe</color>
+    <color name="ghibliForest">#6ee7b7</color>
+    <color name="ghibliEarth">#fbbf24</color>
+    <color name="ghibliSunset">#f9a8d4</color>
+</resources>

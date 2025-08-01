@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Your Tarot App</string>
+    <string name="title_activity_main">Your Tarot App</string>
+    <string name="package_name">com.yourdomain.tarot</string>
+    <string name="custom_url_scheme">com.yourdomain.tarot</string>
+    
+    <string name="app_description">Professional tarot card readings with AI-powered interpretations</string>
+    <string name="privacy_policy_url">https://yourdomain.com/privacy</string>
+    <string name="terms_of_service_url">https://yourdomain.com/terms</string>
+    <string name="content_rating">Everyone 10+</string>
+</resources>
