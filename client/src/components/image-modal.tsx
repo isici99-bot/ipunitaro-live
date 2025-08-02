@@ -16,7 +16,6 @@ interface ImageModalProps {
 
 export default function ImageModal({ isOpen, onClose, imageUrl, card, cardName, cardMeaning }: ImageModalProps) {
   const { language } = useLanguage();
-
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -57,21 +56,12 @@ export default function ImageModal({ isOpen, onClose, imageUrl, card, cardName, 
 
             {/* Image */}
             <div className="bg-white rounded-2xl overflow-hidden shadow-2xl">
-              {imageUrl ? (
-                <img
-                  src={imageUrl}
-                  alt={card ? (language === 'ko' ? card.nameKo : card.name) : cardName || "타로 카드"}
-                  className="w-full h-auto max-h-[70vh] object-contain"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://via.placeholder.com/300x500.png?text=Image+Not+Found";
-                  }}
-                />
-              ) : (
-                <div className="w-full h-[300px] flex items-center justify-center text-gray-500 bg-gray-100">
-                  이미지가 없습니다
-                </div>
-              )}
-
+              <img
+                src={imageUrl}
+                alt={card ? (language === 'ko' ? card.nameKo : card.name) : cardName || "타로 카드"}
+                className="w-full h-auto max-h-[70vh] object-contain"
+              />
+              
               {/* Card info below image */}
               {(card || cardName) && (
                 <div className="p-6 bg-gradient-to-b from-amber-50 to-white">

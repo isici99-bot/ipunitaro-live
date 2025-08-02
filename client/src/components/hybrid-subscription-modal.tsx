@@ -1,8 +1,8 @@
-import * as React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/hooks/useSubscription";
-import { useToast } from "@/hooks/use-toast-simple";
+import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { useLanguage } from "@/hooks/useLanguage";
 
@@ -26,19 +26,25 @@ interface PricingOption {
 }
 
 const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
-  const [selectedTab, setSelectedTab] = React.useState<'credit' | 'subscription'>('credit');
+  const [selectedTab, setSelectedTab] = useState<'credit' | 'subscription'>('credit');
   const { addCredits, activateSubscription } = useSubscription();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
   
-  // 한국 결제 처리 함수
+  // 글로벌 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
-    // localStorage에 패키지 정보 저장
+    // localStorage에 패키지 정보 저장 (URL 길이 제한 방지)
     localStorage.setItem('checkout_package', JSON.stringify(option));
     
-    // 한국 결제 시스템으로 이동 (카카오페이, 네이버페이, 토스페이 등)
-    window.location.href = `/kakaopay-checkout`;
+    // 언어별 결제 페이지 분기
+    if (language === 'ko') {
+      // 한국: 기존 카카오페이 시스템 유지
+      window.location.href = `/kakaopay-checkout`;
+    } else {
+      // 해외: 글로벌 결제 시스템
+      window.location.href = `/global-checkout`;
+    }
   };
   
   // 테스트용 즉시 구매 처리 (개발/테스트 환경)

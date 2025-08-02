@@ -13,14 +13,9 @@ function detectLanguage(): Language {
 
 export function useLanguage() {
   const [language, setLanguage] = useState<Language>(() => {
-    try {
-      // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
-      const saved = localStorage.getItem('ipunitaro-language') as Language;
-      return saved || detectLanguage();
-    } catch (error) {
-      console.warn('Language detection error:', error);
-      return 'ko';
-    }
+    // localStorage에서 저장된 언어 불러오기, 없으면 자동 감지
+    const saved = localStorage.getItem('ipunitaro-language') as Language;
+    return saved || detectLanguage();
   });
 
   useEffect(() => {
@@ -31,21 +26,12 @@ export function useLanguage() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const t = (key: keyof typeof translations.ko): string => {
-    const currentTranslations = translations[language];
-    const fallbackTranslations = translations.en;
-    
-    // 타입 안전성을 위한 타입 가드
-    if (currentTranslations && key in currentTranslations) {
-      return (currentTranslations as any)[key] as string;
-    }
-    if (fallbackTranslations && key in fallbackTranslations) {
-      return (fallbackTranslations as any)[key] as string;
-    }
-    return key as string;
+  const t = (key: keyof typeof translations.ko): any => {
+    return translations[language][key] || translations.en[key] || key;
   };
 
   const changeLanguage = (newLang: Language) => {
+    console.log('언어 변경:', newLang);
     setLanguage(newLang);
     // 페이지 새로고침으로 확실한 적용
     setTimeout(() => window.location.reload(), 100);

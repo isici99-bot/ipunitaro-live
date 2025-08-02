@@ -1,12 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { COMPLETE_TAROT_DECK } from '@/lib/tarot-cards';
 import { TarotCard } from '@shared/schema';
 import ImageModal from '@/components/image-modal';
 import { useLanguage } from '@/hooks/useLanguage';
 import { getCardTranslation } from '@shared/tarot-translations';
-import { OptimizedImage } from '@/components/optimized-image';
-import { useDebounce } from '@/hooks/useDebounce';
 
 interface GallerySection {
   title: string;
@@ -18,79 +16,52 @@ interface GallerySection {
 
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
   const { t, language } = useLanguage();
-  
-  // 검색어 디바운싱
-  const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
-  // 카드들을 타입과 슈트별로 분류 (메모이제이션)
-  const { majorArcana, cups, pentacles, swords, wands } = useMemo(() => ({
-    majorArcana: COMPLETE_TAROT_DECK.filter(card => card.type === "major"),
-    cups: COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "cups"),
-    pentacles: COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "pentacles"),
-    swords: COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "swords"),
-    wands: COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "wands")
-  }), []);
+  // 카드들을 타입과 슈트별로 분류
+  const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");
+  const cups = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "cups");
+  const pentacles = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "pentacles");
+  const swords = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "swords");
+  const wands = COMPLETE_TAROT_DECK.filter(card => card.type === "minor" && card.suit === "wands");
 
-  // 검색 필터링
-  const filteredCards = useMemo(() => {
-    if (!debouncedSearchTerm) return { majorArcana, cups, pentacles, swords, wands };
-    
-    const searchLower = debouncedSearchTerm.toLowerCase();
-    const filterCards = (cards: TarotCard[]) => cards.filter(card => 
-      card.nameKo.toLowerCase().includes(searchLower) ||
-      card.nameEn.toLowerCase().includes(searchLower) ||
-      card.nameJa.toLowerCase().includes(searchLower) ||
-      card.nameZh.toLowerCase().includes(searchLower)
-    );
-
-    return {
-      majorArcana: filterCards(majorArcana),
-      cups: filterCards(cups),
-      pentacles: filterCards(pentacles),
-      swords: filterCards(swords),
-      wands: filterCards(wands)
-    };
-  }, [debouncedSearchTerm, majorArcana, cups, pentacles, swords, wands]);
-
-  const gallerySections: GallerySection[] = useMemo(() => [
+  const gallerySections: GallerySection[] = [
     {
       title: t('majorArcanaTitle'),
       description: t('majorArcanaDesc'),
-      cards: filteredCards.majorArcana,
+      cards: majorArcana,
       color: "from-purple-400 to-pink-400",
       icon: "✨"
     },
     {
       title: t('cupsTitle'),
       description: t('cupsDesc'),
-      cards: filteredCards.cups,
+      cards: cups,
       color: "from-blue-400 to-cyan-400",
       icon: "💧"
     },
     {
       title: t('pentaclesTitle'),
       description: t('pentaclesDesc'),
-      cards: filteredCards.pentacles,
+      cards: pentacles,
       color: "from-green-400 to-emerald-400",
       icon: "💰"
     },
     {
       title: t('swordsTitle'),
       description: t('swordsDesc'),
-      cards: filteredCards.swords,
+      cards: swords,
       color: "from-gray-400 to-slate-400",
       icon: "⚔️"
     },
     {
       title: t('wandsTitle'),
       description: t('wandsDesc'),
-      cards: filteredCards.wands,
+      cards: wands,
       color: "from-orange-400 to-red-400",
       icon: "🔥"
     }
-  ], [t, filteredCards]);
+  ];
 
   const totalCards = COMPLETE_TAROT_DECK.length;
 

@@ -4,42 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 성능 최적화 CSS */
-/* GPU 가속을 위한 transform3d 활용 */
-.gpu-accelerate {
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
-
-/* 이미지 로딩 최적화 */
-.lazy-image {
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.lazy-image.loaded {
-  opacity: 1;
-}
-
-/* 스크롤 성능 향상 */
-.scroll-smooth {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* 애니메이션 성능 최적화 */
-.will-change-transform {
-  will-change: transform;
-}
-
-.will-change-auto {
-  will-change: auto;
-}
-
-/* 폰트 로딩 최적화 */
-@font-display: swap;
-
 :root {
   /* Ghibli-inspired color palette */
   --background: hsl(35, 25%, 96%);

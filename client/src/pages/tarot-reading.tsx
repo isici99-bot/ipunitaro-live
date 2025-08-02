@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -25,19 +25,13 @@ export default function TarotReading() {
   const [situation, setSituation] = useState<string>('');
   const [, setLocation] = useLocation();
 
-
-
-  // Toast hook을 안전하게 사용
   const { toast } = useToast();
-
-  const subscriptionHook = useSubscription();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = subscriptionHook || {};
-  const languageHook = useLanguage();
-  const { t, language } = languageHook || { t: (key: string) => key, language: 'ko' };
+  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const { t, language } = useLanguage();
 
   const startReading = () => {
-    if (!canUseService || !canUseService()) {
-      setShowUpgradeModal && setShowUpgradeModal(true);
+    if (!canUseService()) {
+      setShowUpgradeModal(true);
       return;
     }
     
@@ -52,6 +46,7 @@ export default function TarotReading() {
     if (!TAROT_CARDS || TAROT_CARDS.length === 0) {
       toast({
         title: t('error'),
+        description: t('cardDataError'),
         variant: "destructive",
       });
       return;
@@ -81,7 +76,8 @@ export default function TarotReading() {
       const currentTier = getCurrentTier();
       const subscriptionStatus = currentTier === 'subscribed';
       
-
+      // 언어 설정 디버그
+      console.log('🌐 클라이언트 언어 설정:', language);
       
       const response = await fetch("/api/tarot/ai-interpretation", {
         method: "POST",
@@ -136,7 +132,8 @@ export default function TarotReading() {
     } catch (error) {
       // AI 해석 생성 실패 시 기본 해석 사용
       toast({
-        title: "해석 생성 실패 - 기본 해석을 사용합니다",
+        title: "해석 생성 실패",
+        description: "기본 해석을 사용합니다.",
         variant: "destructive",
       });
       
