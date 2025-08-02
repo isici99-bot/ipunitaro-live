@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { translations, Language } from '../i18n/translations';
 
 // 브라우저 언어 감지
