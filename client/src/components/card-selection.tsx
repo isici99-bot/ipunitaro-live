@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TarotCard, SelectedCard } from "@shared/schema";
@@ -18,7 +18,7 @@ export default function CardSelection({
   onSelectCard, 
   onRevealCards 
 }: CardSelectionProps) {
-  const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
+  const [flippedCards, setFlippedCards] = React.useState<Set<number>>(new Set());
   const { getCurrentTier } = useSubscription();
   const { t } = useLanguage();
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import * as React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
@@ -22,10 +22,10 @@ interface WelcomeSectionProps {
 
 export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
-  const [randomCard, setRandomCard] = useState(() => getRandomWelcomeCard());
+  const [randomCard, setRandomCard] = React.useState(() => getRandomWelcomeCard());
   const { remainingReadings, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
   const { t } = useLanguage();
-  const [modalImage, setModalImage] = useState<{
+  const [modalImage, setModalImage] = React.useState<{
     isOpen: boolean;
     imageUrl: string;
     cardName: string;
@@ -37,7 +37,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
     cardMeaning: ''
   });
 
-  useEffect(() => {
+  React.useEffect(() => {
     // Generate a new random card on each visit
     setRandomCard(getRandomWelcomeCard());
 
