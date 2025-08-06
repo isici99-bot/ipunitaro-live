@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import * as React from 'react';
 import { useLanguage } from '../hooks/useLanguage';
 import { Language } from '../i18n/translations';
 
@@ -18,7 +18,7 @@ const languageFlags = {
 
 export function LanguageSelector() {
   const { language, changeLanguage, availableLanguages } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = React.useState(false);
 
   const handleLanguageChange = (lang: Language) => {
     console.log('언어 선택됨:', lang);

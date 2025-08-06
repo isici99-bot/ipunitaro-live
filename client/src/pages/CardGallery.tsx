@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import * as React from 'react';
 import { motion } from 'framer-motion';
 import { COMPLETE_TAROT_DECK } from '@/lib/tarot-cards';
 import { TarotCard } from '@shared/schema';
@@ -15,7 +15,7 @@ interface GallerySection {
 }
 
 export function CardGallery() {
-  const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
+  const [selectedCard, setSelectedCard] = React.useState<TarotCard | null>(null);
   const { t, language } = useLanguage();
 
   // 카드들을 타입과 슈트별로 분류

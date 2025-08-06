@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import * as React from "react";
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { apiRequest } from "@/lib/queryClient";
@@ -10,10 +10,10 @@ interface GlobalCheckoutProps {}
 
 const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
   const [, setLocation] = useLocation();
-  const [isLoading, setIsLoading] = useState(false);
-  const [processingStep, setProcessingStep] = useState<string>('');
+  const [isLoading, setIsLoading] = React.useState(false);
+  const [processingStep, setProcessingStep] = React.useState<string>('');
   const { toast } = useToast();
-  const [packageInfo, setPackageInfo] = useState<any>(null);
+  const [packageInfo, setPackageInfo] = React.useState<any>(null);
   const { t, language } = useLanguage();
 
   // 국가별 결제 방법 정의
@@ -132,7 +132,7 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
 
   const paymentMethods = getPaymentMethods();
 
-  useEffect(() => {
+  React.useEffect(() => {
     // localStorage에서 패키지 정보 가져오기
     const localPackageData = localStorage.getItem('checkout_package');
     

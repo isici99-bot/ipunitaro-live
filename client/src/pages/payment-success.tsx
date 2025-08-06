@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import * as React from "react";
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { CheckCircle, ArrowRight, Gift, Sparkles } from "lucide-react";
@@ -7,9 +7,9 @@ import { useLanguage } from "@/hooks/useLanguage";
 const PaymentSuccess = () => {
   const [, setLocation] = useLocation();
   const { t, language } = useLanguage();
-  const [showAnimation, setShowAnimation] = useState(false);
+  const [showAnimation, setShowAnimation] = React.useState(false);
 
-  useEffect(() => {
+  React.useEffect(() => {
     // 결제 완료 애니메이션 시작
     setShowAnimation(true);
     

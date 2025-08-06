@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import * as React from 'react';
 import { motion } from 'framer-motion';
 
 interface LazyImageProps {
@@ -20,8 +20,8 @@ export default function LazyImage({
   onError,
   priority = false
 }: LazyImageProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = React.useState(false);
+  const [hasError, setHasError] = React.useState(false);
 
   return (
     <div className="relative overflow-hidden">

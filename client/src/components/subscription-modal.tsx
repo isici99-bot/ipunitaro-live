@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface SubscriptionModalProps {
@@ -17,7 +17,7 @@ interface SubscriptionTier {
 }
 
 const SubscriptionModal: React.FC<SubscriptionModalProps> = ({ isOpen, onClose }) => {
-  const [selectedTier, setSelectedTier] = useState<string | null>(null);
+  const [selectedTier, setSelectedTier] = React.useState<string | null>(null);
   
   // 6개 구독 티어 모델 (원래 시스템)
   const subscriptionTiers: SubscriptionTier[] = [

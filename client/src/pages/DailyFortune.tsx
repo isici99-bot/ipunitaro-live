@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import * as React from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
@@ -89,10 +89,10 @@ function generateDailyFortuneMessage(card: TarotCard, position: 'upright' | 'rev
 }
 
 export function DailyFortune() {
-  const [selectedCard, setSelectedCard] = useState<TarotCard | null>(null);
-  const [cardPosition, setCardPosition] = useState<'upright' | 'reversed' | null>(null);
-  const [isRevealed, setIsRevealed] = useState(false);
-  const [showImageModal, setShowImageModal] = useState(false);
+  const [selectedCard, setSelectedCard] = React.useState<TarotCard | null>(null);
+  const [cardPosition, setCardPosition] = React.useState<'upright' | 'reversed' | null>(null);
+  const [isRevealed, setIsRevealed] = React.useState(false);
+  const [showImageModal, setShowImageModal] = React.useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const { t, language } = useLanguage();

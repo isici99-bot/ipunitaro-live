@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import * as React from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import {
   Elements,
@@ -26,10 +26,10 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) =
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [clientSecret, setClientSecret] = useState<string>('');
+  const [isProcessing, setIsProcessing] = React.useState(false);
+  const [clientSecret, setClientSecret] = React.useState<string>('');
 
-  useEffect(() => {
+  React.useEffect(() => {
     // 결제 인텐트 생성
     const createPaymentIntent = async () => {
       try {
@@ -248,10 +248,10 @@ const CheckoutForm: React.FC<CheckoutFormProps> = ({ packageInfo, onSuccess }) =
 
 export default function Checkout() {
   const [, setLocation] = useLocation();
-  const [packageInfo, setPackageInfo] = useState<any>(null);
-  const [error, setError] = useState<string>('');
+  const [packageInfo, setPackageInfo] = React.useState<any>(null);
+  const [error, setError] = React.useState<string>('');
 
-  useEffect(() => {
+  React.useEffect(() => {
     // URL에서 패키지 정보 파싱
     const urlParams = new URLSearchParams(window.location.search);
     const packageParam = urlParams.get('package');
