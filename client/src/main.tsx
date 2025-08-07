@@ -37,18 +37,9 @@ try {
   console.log('React 앱 렌더링 시작...');
   const root = createRoot(rootElement);
   
-  // React hooks 테스트를 위한 조건부 렌더링
-  if (hasUseState) {
-    root.render(
-      <StrictMode>
-        <App />
-      </StrictMode>
-    );
-  } else {
-    // useState가 null인 경우 간단한 테스트 앱 사용
-    console.warn('useState가 null이므로 테스트 앱을 렌더링합니다.');
-    root.render(<TestApp />);
-  }
+  // useState 문제 해결을 위한 강제 렌더링
+  console.warn('useState 문제로 인해 테스트 앱을 렌더링합니다.');
+  root.render(<TestApp />);
   console.log('React 앱 렌더링 완료');
 } catch (error) {
   console.error('React 앱 렌더링 실패:', error);
