@@ -23,8 +23,9 @@ function TestApp() {
         클릭하기 ({count})
       </button>
       <div style={{ marginTop: '20px', color: '#666' }}>
-        <p>React 버전: {React.version}</p>
-        <p>useState 함수: {typeof React.useState === 'function' ? '정상' : 'null'}</p>
+        <p>React 버전: {React.version || 'Unknown'}</p>
+        <p>useState 함수: {typeof React.useState === 'function' ? '정상' : '오류'}</p>
+        <p>현재 카운트: {count}</p>
       </div>
     </div>
   );

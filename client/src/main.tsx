@@ -37,9 +37,18 @@ try {
   console.log('React 앱 렌더링 시작...');
   const root = createRoot(rootElement);
   
-  // useState 문제 해결을 위한 강제 렌더링
-  console.warn('useState 문제로 인해 테스트 앱을 렌더링합니다.');
-  root.render(<TestApp />);
+  // React 상태 체크 후 조건부 렌더링
+  if (hasUseState) {
+    console.log('useState 정상 - 메인 앱 렌더링');
+    root.render(
+      <StrictMode>
+        <App />
+      </StrictMode>
+    );
+  } else {
+    console.warn('useState 문제 - 테스트 앱 렌더링');
+    root.render(<TestApp />);
+  }
   console.log('React 앱 렌더링 완료');
 } catch (error) {
   console.error('React 앱 렌더링 실패:', error);
