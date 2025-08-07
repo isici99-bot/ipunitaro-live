@@ -1,0 +1,36 @@
+# Replit deployment ignore file
+# 이 파일에 명시된 항목들은 배포 시 제외됩니다
+
+# Development files
+.local/
+.git/
+.cache/
+
+# Build files
+node_modules/
+dist/
+.next/
+.turbo/
+
+# Large assets not needed for deployment
+attached_assets/*.png
+attached_assets/*.jpg
+attached_assets/*.zip
+attached_assets/Screenshot_*
+
+# Archive files
+*.tar.gz
+*.zip
+
+# Temporary files
+*.log
+*.tmp
+*.cache
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
