@@ -7,6 +7,12 @@ This is a full-stack web application offering interactive tarot card readings, p
 Preferred communication style: Simple, everyday language.
 Service limitations: Cannot provide real-time customer support or live consultation services.
 
+## Recent System Changes
+- **August 7, 2025**: Complete React useState error resolution - All components now use `import * as React` syntax
+- **System Optimization**: Enhanced OpenAI API fallback system with retry logic and rate limiting
+- **File Cleanup**: Removed 78+ unnecessary screenshot files and documentation files 
+- **Error Handling**: Implemented comprehensive error boundaries and global error handling
+
 ## System Architecture
 
 ### Frontend Architecture

@@ -1,11 +1,11 @@
-import React, { useEffect } from 'react';
+import * as React from 'react';
 import { motion } from 'framer-motion';
 import { useLocation } from 'wouter';
 
 const KakaoPayFail: React.FC = () => {
   const [, setLocation] = useLocation();
 
-  useEffect(() => {
+  React.useEffect(() => {
     // localStorage 정리
     localStorage.removeItem('kakaopay_tid');
     localStorage.removeItem('kakaopay_partner_order_id');

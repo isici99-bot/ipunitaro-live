@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useEffect } from 'react';
+import * as React from 'react';
 import { useLanguage } from '@/hooks/useLanguage';
 import { TarotCard } from '@shared/schema';
 import { getCardTranslation } from '@shared/tarot-translations';
@@ -16,7 +16,7 @@ interface ImageModalProps {
 
 export default function ImageModal({ isOpen, onClose, imageUrl, card, cardName, cardMeaning }: ImageModalProps) {
   const { language } = useLanguage();
-  useEffect(() => {
+  React.useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
     } else {

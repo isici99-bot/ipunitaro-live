@@ -30,14 +30,14 @@ export async function generateTarotInterpretation({
   console.log(`🌐 언어 설정: ${language}`);
   
   try {
-    // AI interpretation with strong language enforcement
+    // AI interpretation with retry logic and rate limiting
     const systemPrompt = `You are a professional tarot reader with 10 years of experience. 
 
-CRITICAL LANGUAGE INSTRUCTION: You MUST respond EXCLUSIVELY in ${getLanguageName(language)}. Do NOT mix languages. Do NOT use Korean words if the language is not Korean.
+CRITICAL LANGUAGE INSTRUCTION: You MUST respond EXCLUSIVELY in ${getLanguageName(language)}. Do NOT mix languages.
 
 LANGUAGE RULES:
 - If language is 'ko': Use ONLY Korean
-- If language is 'en': Use ONLY English
+- If language is 'en': Use ONLY English  
 - If language is 'ja': Use ONLY Japanese
 - If language is 'zh': Use ONLY Chinese
 
@@ -52,17 +52,42 @@ Use emotional storytelling that creates hope and motivation.`;
 
     const userPrompt = createUserPrompt(cards, userQuestion, situation, language);
     
-    const completion = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userPrompt }
-      ],
-      temperature: 0.8,
-      max_tokens: 1500,
-    });
+    // Try with retry logic for rate limit errors
+    let retries = 2;
+    while (retries > 0) {
+      try {
+        const completion = await openai.chat.completions.create({
+          model: "gpt-4o",
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt }
+          ],
+          temperature: 0.8,
+          max_tokens: 1500,
+        });
 
-    return completion.choices[0]?.message?.content || generateFallbackReading(cards, userQuestion, situation, language);
+        const result = completion.choices[0]?.message?.content;
+        if (result) {
+          return result;
+        }
+      } catch (apiError: any) {
+        console.error(`OpenAI API 시도 ${3 - retries} 실패:`, apiError);
+        
+        if (apiError.status === 429 || apiError.code === 'insufficient_quota') {
+          // Rate limit or quota exceeded - use fallback immediately
+          console.warn('OpenAI API 할당량 초과 또는 요청 제한, 폴백 시스템 사용');
+          break;
+        }
+        
+        retries--;
+        if (retries > 0) {
+          // Wait before retry
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+      }
+    }
+    
+    return generateFallbackReading(cards, userQuestion, situation, language);
   } catch (error) {
     console.error('OpenAI API 오류:', error);
     return generateFallbackReading(cards, userQuestion, situation, language);
@@ -190,8 +215,8 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   // 종합 해석 추가
   interpretation += `${currentLang.comprehensive}\n\n`;
   
-  const situationKey = situation && currentLang.situationAnalysis[situation] ? situation : "default";
-  const situationText = currentLang.situationAnalysis[situationKey];
+  const situationKey = (situation && (currentLang.situationAnalysis as any)[situation]) ? situation : "default";
+  const situationText = (currentLang.situationAnalysis as any)[situationKey];
   
   interpretation += situationText + " ";
   interpretation += currentLang.additionalAnalysis;
@@ -295,7 +320,7 @@ function getPoeticalDescription(card: SelectedCard, position: string, language: 
   };
   
   const langMetaphors = metaphors[language as keyof typeof metaphors] || metaphors.ko;
-  const descriptions = langMetaphors[position as keyof typeof langMetaphors] || langMetaphors['현재'] || langMetaphors['Present'] || langMetaphors['過去'] || langMetaphors['过去'];
+  const descriptions = (langMetaphors as any)[position] || (metaphors.ko as any)['현재'];
   return descriptions && descriptions.length > 0 ? descriptions[Math.floor(Math.random() * descriptions.length)] : `${translation.name}의 에너지가 ${position} 위치에서 작용하고 있습니다.`;
 }
 
