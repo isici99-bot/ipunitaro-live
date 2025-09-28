@@ -146,7 +146,11 @@ export function DailyFortune() {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
-              <div className="ghibli-card w-64 h-96 mx-auto mb-8 p-8 flex flex-col items-center justify-center cursor-pointer bg-gradient-to-br from-amber-100 to-orange-100 border-2 border-amber-200 hover:shadow-xl transition-all duration-300">
+              <div 
+                className="ghibli-card w-64 h-96 mx-auto mb-8 p-8 flex flex-col items-center justify-center cursor-pointer bg-gradient-to-br from-amber-100 to-orange-100 border-2 border-amber-200 hover:shadow-xl transition-all duration-300"
+                onClick={drawCard}
+                data-testid="card-select"
+              >
                 <div className="text-6xl mb-4">🎴</div>
                 <p className="ghibli-text text-amber-700 text-center text-lg">
                   {t('mysticalCardWaiting')}
@@ -162,6 +166,7 @@ export function DailyFortune() {
               <Button
                 onClick={drawCard}
                 className="ghibli-button text-xl px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                data-testid="button-start-reading"
               >
                 ✨ {t('dailyFortuneButton')} ✨
               </Button>
