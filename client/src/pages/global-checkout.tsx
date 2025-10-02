@@ -22,14 +22,6 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
       case 'en': // 미국/영어권
         return [
           {
-            id: 'stripe',
-            name: 'Credit/Debit Card',
-            icon: CreditCard,
-            description: 'Visa, MasterCard, American Express',
-            color: 'from-blue-500 to-purple-600',
-            supportedCountries: ['US', 'CA', 'AU', 'UK']
-          },
-          {
             id: 'paypal',
             name: 'PayPal',
             icon: Globe,
@@ -54,14 +46,6 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
             icon: Building2,
             description: 'セブン-イレブン、ローソン、ファミマ',
             color: 'from-orange-500 to-red-600',
-            supportedCountries: ['JP']
-          },
-          {
-            id: 'stripe_jp',
-            name: 'Credit Card',
-            icon: CreditCard,
-            description: 'Visa, MasterCard, JCB',
-            color: 'from-blue-500 to-purple-600',
             supportedCountries: ['JP']
           }
         ];
@@ -195,13 +179,6 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
                      language === 'zh' ? "未找到套餐信息" : "패키지 정보를 찾을 수 없습니다",
         variant: "destructive",
       });
-      return;
-    }
-
-    // Stripe 결제는 별도 페이지로 이동
-    if (paymentMethod === 'stripe' || paymentMethod === 'stripe_jp') {
-      localStorage.setItem('checkout_package', JSON.stringify(packageInfo));
-      setLocation('/stripe-checkout');
       return;
     }
 
