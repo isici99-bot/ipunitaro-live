@@ -198,6 +198,13 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
       return;
     }
 
+    // Stripe 결제는 별도 페이지로 이동
+    if (paymentMethod === 'stripe' || paymentMethod === 'stripe_jp') {
+      localStorage.setItem('checkout_package', JSON.stringify(packageInfo));
+      setLocation('/stripe-checkout');
+      return;
+    }
+
     setIsLoading(true);
     
     const steps = [

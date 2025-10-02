@@ -1,21 +1,78 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { generateTarotInterpretation } from "./openai-tarot";
+import Stripe from "stripe";
+
+// Stripe 초기화
+if (!process.env.STRIPE_SECRET_KEY) {
+  console.warn('STRIPE_SECRET_KEY not found. Stripe 결제를 사용할 수 없습니다.');
+}
+const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY) : null;
+
+// 제로 소수점 통화 목록 (cents 곱하기 불필요)
+const ZERO_DECIMAL_CURRENCIES = new Set([
+  'bif', 'clp', 'djf', 'gnf', 'jpy', 'kmf', 'krw', 'mga', 'pyg', 'rwf', 'ugx', 'vnd', 'vuv', 'xaf', 'xof', 'xpf'
+]);
+
+// Stripe 금액 변환 (통화에 따라 cents 곱하기 여부 결정)
+function convertToStripeAmount(amount: number, currency: string): number {
+  const currencyLower = currency.toLowerCase();
+  // 제로 소수점 통화는 그대로 사용
+  if (ZERO_DECIMAL_CURRENCIES.has(currencyLower)) {
+    return Math.round(amount);
+  }
+  // 일반 통화는 100배 (cents로 변환)
+  return Math.round(amount * 100);
+}
+
+// Stripe 금액을 원래 단위로 변환
+function convertFromStripeAmount(stripeAmount: number, currency: string): number {
+  const currencyLower = currency.toLowerCase();
+  // 제로 소수점 통화는 그대로 반환
+  if (ZERO_DECIMAL_CURRENCIES.has(currencyLower)) {
+    return stripeAmount;
+  }
+  // 일반 통화는 100으로 나누기
+  return stripeAmount / 100;
+}
 
 // 글로벌 결제 처리 함수들
 async function processStripePayment(params: any) {
-  // Stripe 글로벌 결제 처리 (테스트 모드)
+  // Stripe 실제 결제 처리
   console.log('🔵 Stripe 결제 처리:', params);
   
-  // 실제 구현시 Stripe API 연동
-  return {
-    success: true,
-    transactionId: `stripe_${Date.now()}`,
-    method: 'stripe',
-    amount: params.amount,
-    currency: params.currency,
-    status: 'completed'
-  };
+  if (!stripe) {
+    throw new Error('Stripe가 초기화되지 않았습니다. STRIPE_SECRET_KEY를 확인하세요.');
+  }
+
+  try {
+    // PaymentIntent 생성 (통화별 올바른 금액 변환)
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: convertToStripeAmount(params.amount, params.currency),
+      currency: params.currency,
+      automatic_payment_methods: {
+        enabled: true,
+      },
+      metadata: {
+        packageId: params.packageInfo?.id || 'unknown',
+        packageName: params.packageInfo?.name || 'Tarot Reading',
+        language: params.language || 'ko'
+      }
+    });
+
+    return {
+      success: true,
+      clientSecret: paymentIntent.client_secret,
+      transactionId: paymentIntent.id,
+      method: 'stripe',
+      amount: params.amount,
+      currency: params.currency,
+      status: 'pending'
+    };
+  } catch (error: any) {
+    console.error('Stripe 결제 생성 오류:', error);
+    throw new Error(`Stripe 결제 생성 실패: ${error.message}`);
+  }
 }
 
 async function processPayPalPayment(params: any) {
@@ -117,7 +174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log(`🌍 글로벌 결제 요청: ${paymentMethod}, ${currency} ${amount}, 언어: ${language}`);
       
-      // 통화별 금액 변환
+      // 통화별 금액 변환 (소수점 유지)
       const convertAmount = (krwAmount: number, targetCurrency: string) => {
         const rates = {
           'USD': 1300,  // 1 USD = 1300 KRW
@@ -125,7 +182,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           'CNY': 200,   // 1 CNY = 200 KRW
           'KRW': 1      // 1 KRW = 1 KRW
         };
-        return Math.round(krwAmount / (rates[targetCurrency as keyof typeof rates] || 1));
+        const currencyUpper = targetCurrency.toUpperCase();
+        // 소수점 유지 - convertToStripeAmount에서 처리
+        return krwAmount / (rates[currencyUpper as keyof typeof rates] || 1);
       };
 
       const convertedAmount = convertAmount(amount, currency);
@@ -218,9 +277,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validAmount = Math.max(Math.round(amount), 100);
       
       // 카카오페이 연동을 위해서는 정식 가맹점 승인이 필요합니다
-      // 현재는 테스트 모드로 결제 UI만 시뮬레이션합니다
-      // Secret Key가 있어도 가맹점 승인이 안되어 있으면 401 오류 발생
-      if (true) { // 강제 테스트 모드
+      // Admin Key가 없으면 테스트 모드로 작동합니다
+      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY') {
         // 테스트 모드: 가짜 응답 반환
         const mockResponse = {
           tid: `TEST_TID_${Date.now()}`,
@@ -282,13 +340,76 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Stripe PaymentIntent 생성 엔드포인트
+  app.post("/api/create-payment-intent", async (req, res) => {
+    try {
+      const { amount, currency = 'usd', packageInfo, language } = req.body;
+      
+      if (!stripe) {
+        return res.status(500).json({ 
+          message: 'Stripe가 설정되지 않았습니다.' 
+        });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: convertToStripeAmount(amount, currency),
+        currency: currency.toLowerCase(),
+        automatic_payment_methods: {
+          enabled: true,
+        },
+        metadata: {
+          packageId: packageInfo?.id || 'unknown',
+          packageName: packageInfo?.name || 'Tarot Reading',
+          language: language || 'ko'
+        }
+      });
+
+      res.json({ 
+        clientSecret: paymentIntent.client_secret,
+        paymentIntentId: paymentIntent.id
+      });
+    } catch (error: any) {
+      console.error('PaymentIntent 생성 오류:', error);
+      res.status(500).json({ 
+        message: `결제 준비 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  // Stripe 결제 확인 엔드포인트
+  app.post("/api/confirm-payment", async (req, res) => {
+    try {
+      const { paymentIntentId } = req.body;
+      
+      if (!stripe) {
+        return res.status(500).json({ 
+          message: 'Stripe가 설정되지 않았습니다.' 
+        });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      
+      res.json({ 
+        status: paymentIntent.status,
+        amount: convertFromStripeAmount(paymentIntent.amount, paymentIntent.currency),
+        currency: paymentIntent.currency,
+        metadata: paymentIntent.metadata
+      });
+    } catch (error: any) {
+      console.error('결제 확인 오류:', error);
+      res.status(500).json({ 
+        message: `결제 확인 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
   // 카카오페이 결제 승인
   app.post("/api/kakaopay/approve", async (req, res) => {
     try {
       const { pg_token, tid, partner_order_id, partner_user_id } = req.body;
 
       // 테스트 모드일 경우 가짜 승인 응답
-      if (true || !KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) { // 강제 테스트 모드
+      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) {
         const mockApproval = {
           tid: tid,
           partner_order_id: partner_order_id,

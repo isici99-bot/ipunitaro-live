@@ -9,6 +9,7 @@ import { CardGallery } from "@/pages/CardGallery";
 import { DailyFortune } from "@/pages/DailyFortune";
 import KakaoPayCheckout from "@/pages/kakaopay-checkout";
 import GlobalCheckout from "@/pages/global-checkout";
+import StripeCheckout from "@/pages/stripe-checkout";
 import KakaoPaySuccess from "@/pages/kakaopay-success";
 import KakaoPayCancel from "@/pages/kakaopay-cancel";
 import KakaoPayFail from "@/pages/kakaopay-fail";
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/daily-fortune" component={DailyFortune} />
       <Route path="/kakaopay-checkout" component={KakaoPayCheckout} />
       <Route path="/global-checkout" component={GlobalCheckout} />
+      <Route path="/stripe-checkout" component={StripeCheckout} />
       <Route path="/kakaopay/success" component={KakaoPaySuccess} />
       <Route path="/kakaopay/cancel" component={KakaoPayCancel} />
       <Route path="/kakaopay/fail" component={KakaoPayFail} />
