@@ -12,9 +12,16 @@ const ADYEN_API_URL = ADYEN_ENVIRONMENT === 'live'
   ? 'https://checkout-live.adyen.com/v71' 
   : 'https://checkout-test.adyen.com/v71';
 
+// 앱 도메인 설정 (커스텀 도메인 또는 Replit 도메인)
+const APP_DOMAIN = process.env.APP_DOMAIN || process.env.REPL_SLUG 
+  ? `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`
+  : 'http://localhost:5000';
+
 if (!ADYEN_API_KEY) {
   console.warn('⚠️ ADYEN_API_KEY not found. Adyen 결제를 사용할 수 없습니다.');
 }
+
+console.log('🌐 App Domain:', APP_DOMAIN);
 
 // 글로벌 결제 처리 함수들
 
@@ -57,7 +64,7 @@ async function processJapanPayment(params: any) {
       },
       reference: `JAPAN_ORDER_${Date.now()}`,
       merchantAccount: ADYEN_MERCHANT_ACCOUNT,
-      returnUrl: `${params.returnUrl || 'http://localhost:5000'}/payment-success`,
+      returnUrl: `${APP_DOMAIN}/payment-success`,
       countryCode: 'JP',
       shopperLocale: 'ja-JP'
     };
@@ -131,7 +138,7 @@ async function processChinaPayment(params: any) {
       },
       reference: `CHINA_ORDER_${Date.now()}`,
       merchantAccount: ADYEN_MERCHANT_ACCOUNT,
-      returnUrl: `${params.returnUrl || 'http://localhost:5000'}/payment-success`,
+      returnUrl: `${APP_DOMAIN}/payment-success`,
       countryCode: 'CN',
       shopperLocale: 'zh-CN'
     };
