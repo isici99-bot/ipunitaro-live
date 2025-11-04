@@ -2,6 +2,20 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { generateTarotInterpretation } from "./openai-tarot";
 
+// Adyen API 설정
+const ADYEN_API_KEY = process.env.ADYEN_API_KEY;
+const ADYEN_MERCHANT_ACCOUNT = process.env.ADYEN_MERCHANT_ACCOUNT;
+const ADYEN_ENVIRONMENT = process.env.ADYEN_ENVIRONMENT || 'test'; // 'test' or 'live'
+
+// Adyen API URL
+const ADYEN_API_URL = ADYEN_ENVIRONMENT === 'live' 
+  ? 'https://checkout-live.adyen.com/v71' 
+  : 'https://checkout-test.adyen.com/v71';
+
+if (!ADYEN_API_KEY) {
+  console.warn('⚠️ ADYEN_API_KEY not found. Adyen 결제를 사용할 수 없습니다.');
+}
+
 // 글로벌 결제 처리 함수들
 
 async function processPayPalPayment(params: any) {
@@ -19,31 +33,154 @@ async function processPayPalPayment(params: any) {
 }
 
 async function processJapanPayment(params: any) {
-  // 일본 결제 처리 (엑심베이 API 연동)
-  console.log('🟢 일본 결제 처리:', params);
+  // 일본 결제 처리 (Adyen 통합 플랫폼)
+  console.log('🟢 일본 결제 처리 (Adyen):', params);
   
-  return {
-    success: true,
-    transactionId: `japan_${Date.now()}`,
-    method: params.method,
-    amount: params.amount,
-    currency: 'JPY',
-    status: 'completed'
-  };
+  if (!ADYEN_API_KEY || !ADYEN_MERCHANT_ACCOUNT) {
+    console.warn('Adyen 설정 없음. 테스트 모드로 작동합니다.');
+    return {
+      success: true,
+      transactionId: `japan_test_${Date.now()}`,
+      method: params.method,
+      amount: params.amount,
+      currency: 'JPY',
+      status: 'completed'
+    };
+  }
+
+  try {
+    // Adyen Payment Session 생성
+    const paymentData: any = {
+      amount: {
+        currency: 'JPY',
+        value: Math.round(params.amount) // JPY는 소수점 없음
+      },
+      reference: `JAPAN_ORDER_${Date.now()}`,
+      merchantAccount: ADYEN_MERCHANT_ACCOUNT,
+      returnUrl: `${params.returnUrl || 'http://localhost:5000'}/payment-success`,
+      countryCode: 'JP',
+      shopperLocale: 'ja-JP'
+    };
+
+    // 결제 방법별 설정
+    if (params.method === 'jcb') {
+      paymentData.paymentMethod = {
+        type: 'scheme', // JCB는 일반 카드 스킴
+        brand: 'jcb'
+      };
+    } else if (params.method === 'konbini') {
+      paymentData.paymentMethod = {
+        type: 'econtext_online' // Adyen의 일본 편의점 결제 타입
+      };
+    }
+
+    const response = await fetch(`${ADYEN_API_URL}/paymentLinks`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': ADYEN_API_KEY
+      },
+      body: JSON.stringify(paymentData)
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(`Adyen API 오류: ${JSON.stringify(error)}`);
+    }
+
+    const result = await response.json();
+    
+    return {
+      success: true,
+      paymentLink: result.url,
+      reference: result.reference,
+      expiresAt: result.expiresAt,
+      method: params.method,
+      amount: params.amount,
+      currency: 'JPY',
+      status: 'pending'
+    };
+  } catch (error: any) {
+    console.error('Adyen 일본 결제 오류:', error);
+    throw error;
+  }
 }
 
 async function processChinaPayment(params: any) {
-  // 중국 결제 처리 (엑심베이 API 연동)
-  console.log('🔴 중국 결제 처리:', params);
+  // 중국 결제 처리 (Adyen 통합 플랫폼)
+  console.log('🔴 중국 결제 처리 (Adyen):', params);
   
-  return {
-    success: true,
-    transactionId: `china_${Date.now()}`,
-    method: params.method,
-    amount: params.amount,
-    currency: 'CNY',
-    status: 'completed'
-  };
+  if (!ADYEN_API_KEY || !ADYEN_MERCHANT_ACCOUNT) {
+    console.warn('Adyen 설정 없음. 테스트 모드로 작동합니다.');
+    return {
+      success: true,
+      transactionId: `china_test_${Date.now()}`,
+      method: params.method,
+      amount: params.amount,
+      currency: 'CNY',
+      status: 'completed'
+    };
+  }
+
+  try {
+    // Adyen Payment Session 생성
+    const paymentData: any = {
+      amount: {
+        currency: 'CNY',
+        value: Math.round(params.amount * 100) // CNY는 cents 단위 (100 = 1 CNY)
+      },
+      reference: `CHINA_ORDER_${Date.now()}`,
+      merchantAccount: ADYEN_MERCHANT_ACCOUNT,
+      returnUrl: `${params.returnUrl || 'http://localhost:5000'}/payment-success`,
+      countryCode: 'CN',
+      shopperLocale: 'zh-CN'
+    };
+
+    // 결제 방법별 설정
+    if (params.method === 'wechatpay') {
+      paymentData.paymentMethod = {
+        type: 'wechatpayQR' // WeChat Pay QR 코드
+      };
+    } else if (params.method === 'alipay') {
+      paymentData.paymentMethod = {
+        type: 'alipay' // Alipay
+      };
+    } else if (params.method === 'unionpay') {
+      paymentData.paymentMethod = {
+        type: 'unionpay' // UnionPay
+      };
+    }
+
+    const response = await fetch(`${ADYEN_API_URL}/paymentLinks`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': ADYEN_API_KEY
+      },
+      body: JSON.stringify(paymentData)
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(`Adyen API 오류: ${JSON.stringify(error)}`);
+    }
+
+    const result = await response.json();
+    
+    return {
+      success: true,
+      paymentLink: result.url,
+      reference: result.reference,
+      expiresAt: result.expiresAt,
+      method: params.method,
+      amount: params.amount,
+      currency: 'CNY',
+      status: 'pending'
+    };
+  } catch (error: any) {
+    console.error('Adyen 중국 결제 오류:', error);
+    throw error;
+  }
 }
 
 async function processKoreaPayment(params: any) {

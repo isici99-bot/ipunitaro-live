@@ -222,7 +222,31 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
       if (response.ok) {
         const result = await response.json();
         
-        // 결제 정보를 localStorage에 저장
+        // Adyen 결제 링크가 있으면 리디렉션 (일본/중국 결제)
+        if (result.paymentLink) {
+          // 결제 정보를 localStorage에 임시 저장
+          const creditAmount = packageInfo.id === 'credit-1' ? 1 :
+                              packageInfo.id === 'credit-3' ? 3 :
+                              packageInfo.id === 'credit-9' ? 9 : 1;
+          
+          const pendingPayment = {
+            method: paymentMethod,
+            amount: packageInfo.price,
+            currency: language === 'en' ? 'USD' :
+                      language === 'ja' ? 'JPY' :
+                      language === 'zh' ? 'CNY' : 'KRW',
+            credits: creditAmount,
+            reference: result.reference,
+            status: 'pending'
+          };
+          localStorage.setItem('pending_payment', JSON.stringify(pendingPayment));
+          
+          // Adyen 결제 페이지로 리디렉션
+          window.location.href = result.paymentLink;
+          return;
+        }
+        
+        // 일반 결제 완료 처리 (카카오페이 등)
         const creditAmount = packageInfo.id === 'credit-1' ? 1 :
                             packageInfo.id === 'credit-3' ? 3 :
                             packageInfo.id === 'credit-9' ? 9 : 1;
