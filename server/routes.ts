@@ -13,9 +13,10 @@ const ADYEN_API_URL = ADYEN_ENVIRONMENT === 'live'
   : 'https://checkout-test.adyen.com/v71';
 
 // 앱 도메인 설정 (커스텀 도메인 또는 Replit 도메인)
-const APP_DOMAIN = process.env.APP_DOMAIN || process.env.REPL_SLUG 
-  ? `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`
-  : 'http://localhost:5000';
+const APP_DOMAIN = process.env.APP_DOMAIN || 
+  (process.env.REPL_SLUG 
+    ? `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`
+    : 'http://localhost:5000');
 
 if (!ADYEN_API_KEY) {
   console.warn('⚠️ ADYEN_API_KEY not found. Adyen 결제를 사용할 수 없습니다.');
