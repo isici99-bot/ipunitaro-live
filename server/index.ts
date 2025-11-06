@@ -53,6 +53,28 @@ app.use((req, res, next) => {
   if (app.get("env") === "development") {
     await setupVite(app, server);
   } else {
+    // 캐시 헤더 설정 미들웨어
+    app.use((req, res, next) => {
+      const path = req.path;
+      
+      // HTML 파일: 항상 최신 버전 확인
+      if (path.endsWith('.html') || path === '/') {
+        res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+        res.setHeader('Pragma', 'no-cache');
+        res.setHeader('Expires', '0');
+      }
+      // JS, CSS 파일 (해시 포함): 장기 캐시
+      else if (path.match(/\.(js|css)$/)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      }
+      // 이미지, 폰트: 중기 캐시
+      else if (path.match(/\.(jpg|jpeg|png|gif|webp|svg|woff|woff2|ttf|eot)$/)) {
+        res.setHeader('Cache-Control', 'public, max-age=2592000');
+      }
+      
+      next();
+    });
+    
     serveStatic(app);
   }
 
