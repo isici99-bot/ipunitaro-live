@@ -1,6 +1,6 @@
-import { users, tarotReadings, type User, type UpsertUser, type TarotReading, type InsertTarotReading } from "@shared/schema";
+import { users, tarotReadings, creditTransactions, type User, type UpsertUser, type TarotReading, type InsertTarotReading, type CreditTransaction, type InsertCreditTransaction } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, SQL } from "drizzle-orm";
+import { eq, desc, and, SQL, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations for Replit Auth
@@ -11,6 +11,10 @@ export interface IStorage {
   getTarotReadings(userId?: string): Promise<TarotReading[]>;
   getTarotReadingsByUserAndSituation(userId?: string, situation?: string): Promise<TarotReading[]>;
   clearAllTarotReadings(): Promise<void>;
+  // Credit operations
+  getUserCredits(userId: string): Promise<number>;
+  getCreditTransactions(userId: string): Promise<CreditTransaction[]>;
+  addCreditTransaction(transaction: InsertCreditTransaction): Promise<CreditTransaction>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -77,6 +81,69 @@ export class DatabaseStorage implements IStorage {
 
   async clearAllTarotReadings(): Promise<void> {
     await db.delete(tarotReadings);
+  }
+
+  // Credit operations
+  async getUserCredits(userId: string): Promise<number> {
+    const user = await this.getUser(userId);
+    return user?.credits || 0;
+  }
+
+  async getCreditTransactions(userId: string): Promise<CreditTransaction[]> {
+    return await db.select()
+      .from(creditTransactions)
+      .where(eq(creditTransactions.userId, userId))
+      .orderBy(desc(creditTransactions.createdAt))
+      .limit(100);
+  }
+
+  async addCreditTransaction(transaction: InsertCreditTransaction): Promise<CreditTransaction> {
+    // Validate transaction type
+    if (transaction.type !== 'charge' && transaction.type !== 'usage') {
+      throw new Error("Invalid transaction type. Must be 'charge' or 'usage'");
+    }
+
+    // Validate amount is positive
+    if (transaction.amount <= 0) {
+      throw new Error("Transaction amount must be positive");
+    }
+
+    // Use database transaction to ensure atomicity
+    return await db.transaction(async (tx) => {
+      // Get current user credits
+      const [currentUser] = await tx.select().from(users).where(eq(users.id, transaction.userId));
+      
+      if (!currentUser) {
+        throw new Error("User not found");
+      }
+
+      const currentCredits = currentUser.credits || 0;
+      
+      // Calculate new balance
+      const newBalance = transaction.type === 'charge'
+        ? currentCredits + transaction.amount
+        : currentCredits - transaction.amount;
+
+      // Prevent negative balance
+      if (newBalance < 0) {
+        throw new Error("Insufficient credits");
+      }
+
+      // Update user credits
+      await tx.update(users)
+        .set({ credits: newBalance, updatedAt: new Date() })
+        .where(eq(users.id, transaction.userId));
+
+      // Insert transaction record
+      const [newTransaction] = await tx.insert(creditTransactions)
+        .values({
+          ...transaction,
+          balanceAfter: newBalance,
+        })
+        .returning();
+
+      return newTransaction;
+    });
   }
 }
 

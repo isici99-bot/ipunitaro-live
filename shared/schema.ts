@@ -20,6 +20,7 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  credits: integer("credits").default(0).notNull(), // Current credit balance
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -33,6 +34,37 @@ export const tarotReadings = pgTable("tarot_readings", {
   createdAt: text("created_at").notNull(),
 });
 
+// Credit transaction types
+export const TRANSACTION_TYPES = {
+  CHARGE: "charge",
+  USAGE: "usage",
+} as const;
+
+export type TransactionType = typeof TRANSACTION_TYPES[keyof typeof TRANSACTION_TYPES];
+
+// Credit transactions table
+export const creditTransactions = pgTable(
+  "credit_transactions",
+  {
+    id: serial("id").primaryKey(),
+    userId: varchar("user_id").notNull().references(() => users.id),
+    type: varchar("type").notNull(), // 'charge' or 'usage'
+    amount: integer("amount").notNull(), // Charged or deducted credits (always positive)
+    balanceAfter: integer("balance_after").notNull(), // Balance after transaction
+    description: text("description"), // Transaction description
+    packageCode: varchar("package_code"), // Package identifier (e.g., 'BASIC_10', 'PREMIUM_50')
+    readingId: integer("reading_id").references(() => tarotReadings.id, { onDelete: 'set null' }), // For usage transactions
+    paymentId: varchar("payment_id"), // KakaoPay/Adyen payment ID
+    paymentAmount: integer("payment_amount"), // Payment amount in currency smallest unit
+    paymentCurrency: varchar("payment_currency", { length: 3 }), // KRW, USD, JPY, CNY
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("idx_credit_transactions_user_created").on(table.userId, table.createdAt),
+    index("idx_credit_transactions_payment").on(table.paymentId),
+  ]
+);
+
 export const insertUserSchema = createInsertSchema(users).omit({
   createdAt: true,
   updatedAt: true,
@@ -41,6 +73,21 @@ export const insertUserSchema = createInsertSchema(users).omit({
 export const insertTarotReadingSchema = createInsertSchema(tarotReadings).omit({
   id: true,
 });
+
+export const insertCreditTransactionSchema = createInsertSchema(creditTransactions)
+  .omit({
+    id: true,
+    createdAt: true,
+    balanceAfter: true, // Computed server-side
+  })
+  .refine((data) => data.amount > 0, {
+    message: "Amount must be positive",
+    path: ["amount"],
+  })
+  .refine((data) => data.type === 'charge' || data.type === 'usage', {
+    message: "Type must be 'charge' or 'usage'",
+    path: ["type"],
+  });
 
 // Reading situations enum
 export const READING_SITUATIONS = {
@@ -60,6 +107,8 @@ export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
 export type TarotReading = typeof tarotReadings.$inferSelect;
 export type InsertTarotReading = z.infer<typeof insertTarotReadingSchema>;
+export type CreditTransaction = typeof creditTransactions.$inferSelect;
+export type InsertCreditTransaction = z.infer<typeof insertCreditTransactionSchema>;
 
 // Tarot card types
 export interface TarotCard {

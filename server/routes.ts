@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { generateTarotInterpretation } from "./openai-tarot";
+import { storage } from "./storage";
+import { insertCreditTransactionSchema } from "@shared/schema";
 
 // Adyen API 설정
 const ADYEN_API_KEY = process.env.ADYEN_API_KEY;
@@ -455,6 +457,130 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('카카오페이 결제 승인 오류:', error);
       res.status(500).json({ 
         message: `결제 승인 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  // Credit API endpoints
+  app.get("/api/user/credits", async (req, res) => {
+    try {
+      // TODO: Get userId from authenticated session
+      // For now, use a mock userId and auto-create if not exists
+      const userId = "mock-user-id";
+      
+      let user = await storage.getUser(userId);
+      
+      // Auto-create mock user if not exists (for demo purposes)
+      if (!user) {
+        user = await storage.upsertUser({
+          id: userId,
+          email: "demo@ipunitaro.com",
+          firstName: "Demo",
+          lastName: "User",
+          credits: 0,
+        });
+      }
+
+      res.json(user);
+    } catch (error: any) {
+      console.error('크레딧 조회 오류:', error);
+      res.status(500).json({ 
+        message: `크레딧 조회 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  app.get("/api/credits/history", async (req, res) => {
+    try {
+      // TODO: Get userId from authenticated session
+      const userId = "mock-user-id";
+      
+      // Ensure user exists
+      let user = await storage.getUser(userId);
+      if (!user) {
+        user = await storage.upsertUser({
+          id: userId,
+          email: "demo@ipunitaro.com",
+          firstName: "Demo",
+          lastName: "User",
+          credits: 0,
+        });
+      }
+      
+      const transactions = await storage.getCreditTransactions(userId);
+      res.json(transactions);
+    } catch (error: any) {
+      console.error('크레딧 내역 조회 오류:', error);
+      res.status(500).json({ 
+        message: `크레딧 내역 조회 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  app.post("/api/credits/charge", async (req, res) => {
+    try {
+      // TODO: Get userId from authenticated session
+      const userId = "mock-user-id";
+
+      // Ensure user exists
+      let user = await storage.getUser(userId);
+      if (!user) {
+        user = await storage.upsertUser({
+          id: userId,
+          email: "demo@ipunitaro.com",
+          firstName: "Demo",
+          lastName: "User",
+          credits: 0,
+        });
+      }
+
+      // Validate request body
+      const validatedData = insertCreditTransactionSchema.parse({
+        ...req.body,
+        userId,
+        type: 'charge',
+      });
+
+      const transaction = await storage.addCreditTransaction(validatedData);
+      res.json(transaction);
+    } catch (error: any) {
+      console.error('크레딧 충전 오류:', error);
+      res.status(400).json({ 
+        message: `크레딧 충전 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  app.post("/api/credits/use", async (req, res) => {
+    try {
+      // TODO: Get userId from authenticated session
+      const userId = "mock-user-id";
+
+      // Ensure user exists
+      let user = await storage.getUser(userId);
+      if (!user) {
+        user = await storage.upsertUser({
+          id: userId,
+          email: "demo@ipunitaro.com",
+          firstName: "Demo",
+          lastName: "User",
+          credits: 0,
+        });
+      }
+
+      // Validate request body
+      const validatedData = insertCreditTransactionSchema.parse({
+        ...req.body,
+        userId,
+        type: 'usage',
+      });
+
+      const transaction = await storage.addCreditTransaction(validatedData);
+      res.json(transaction);
+    } catch (error: any) {
+      console.error('크레딧 사용 오류:', error);
+      res.status(400).json({ 
+        message: `크레딧 사용 중 오류가 발생했습니다: ${error.message}` 
       });
     }
   });

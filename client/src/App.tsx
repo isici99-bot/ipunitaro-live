@@ -14,6 +14,7 @@ import KakaoPayCancel from "@/pages/kakaopay-cancel";
 import KakaoPayFail from "@/pages/kakaopay-fail";
 import PaymentSuccess from "@/pages/payment-success";
 import SubscriptionPage from "@/pages/subscription-page";
+import CreditHistory from "@/pages/credit-history";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/kakaopay/fail" component={KakaoPayFail} />
       <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/subscription" component={SubscriptionPage} />
+      <Route path="/credit-history" component={CreditHistory} />
 
       <Route component={NotFound} />
     </Switch>

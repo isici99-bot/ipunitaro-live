@@ -1,0 +1,168 @@
+import * as React from "react";
+import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { CreditTransaction, User } from "@shared/schema";
+import { useLanguage } from "@/hooks/useLanguage";
+import { ArrowUpCircle, ArrowDownCircle, Coins, Calendar } from "lucide-react";
+
+interface CreditHistoryProps {}
+
+const CreditHistory: React.FC<CreditHistoryProps> = () => {
+  const { t, language } = useLanguage();
+
+  // Fetch credit transactions
+  const { data: transactions, isLoading } = useQuery<CreditTransaction[]>({
+    queryKey: ['/api/credits/history'],
+  });
+
+  // Fetch current user credits
+  const { data: userData } = useQuery<User>({
+    queryKey: ['/api/user/credits'],
+  });
+
+  const formatDate = (date: Date) => {
+    return new Intl.DateTimeFormat(language === 'ko' ? 'ko-KR' : language === 'ja' ? 'ja-JP' : language === 'zh' ? 'zh-CN' : 'en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(date));
+  };
+
+  const getTransactionLabel = (type: string) => {
+    if (type === 'charge') {
+      return language === 'en' ? 'Credit Purchase' :
+             language === 'ja' ? 'クレジット購入' :
+             language === 'zh' ? '积分充值' : '크레딧 충전';
+    } else {
+      return language === 'en' ? 'Tarot Reading' :
+             language === 'ja' ? 'タロットリーディング' :
+             language === 'zh' ? '塔罗占卜' : '타로 리딩';
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-50 via-pink-50 to-yellow-50">
+        <div className="animate-spin w-12 h-12 border-4 border-purple-500 border-t-transparent rounded-full"></div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-yellow-50 p-6">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-2xl shadow-lg p-6 mb-6"
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-800 ghibli-title">
+                {language === 'en' ? 'Credit History' :
+                 language === 'ja' ? 'クレジット履歴' :
+                 language === 'zh' ? '积分历史' : '크레딧 사용 내역'}
+              </h1>
+              <p className="text-gray-600 mt-2">
+                {language === 'en' ? 'View your credit transactions and balance' :
+                 language === 'ja' ? 'クレジット取引と残高を表示' :
+                 language === 'zh' ? '查看您的积分交易和余额' : '크레딧 거래 내역 및 잔액 확인'}
+              </p>
+            </div>
+            <div className="text-right">
+              <div className="flex items-center gap-2 text-gray-600 text-sm mb-1">
+                <Coins className="w-4 h-4" />
+                <span>
+                  {language === 'en' ? 'Current Balance' :
+                   language === 'ja' ? '現在の残高' :
+                   language === 'zh' ? '当前余额' : '현재 잔액'}
+                </span>
+              </div>
+              <div className="text-3xl font-bold text-purple-600">
+                {userData?.credits || 0}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Transaction List */}
+        <div className="space-y-4">
+          {transactions && transactions.length > 0 ? (
+            transactions.map((transaction, index) => (
+              <motion.div
+                key={transaction.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.05 }}
+                className="bg-white rounded-xl shadow-md p-5 hover:shadow-lg transition-shadow"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
+                      transaction.type === 'charge' 
+                        ? 'bg-green-100 text-green-600' 
+                        : 'bg-blue-100 text-blue-600'
+                    }`}>
+                      {transaction.type === 'charge' ? (
+                        <ArrowUpCircle className="w-6 h-6" />
+                      ) : (
+                        <ArrowDownCircle className="w-6 h-6" />
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-gray-800">
+                        {getTransactionLabel(transaction.type)}
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        {transaction.description || transaction.packageCode || '-'}
+                      </p>
+                      <div className="flex items-center gap-2 mt-1 text-xs text-gray-400">
+                        <Calendar className="w-3 h-3" />
+                        {transaction.createdAt && formatDate(transaction.createdAt)}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className={`text-xl font-bold ${
+                      transaction.type === 'charge' ? 'text-green-600' : 'text-blue-600'
+                    }`}>
+                      {transaction.type === 'charge' ? '+' : '-'}{transaction.amount}
+                    </div>
+                    <div className="text-sm text-gray-500 mt-1">
+                      {language === 'en' ? 'Balance' :
+                       language === 'ja' ? '残高' :
+                       language === 'zh' ? '余额' : '잔액'}: {transaction.balanceAfter}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))
+          ) : (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="bg-white rounded-xl shadow-md p-12 text-center"
+            >
+              <Coins className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-gray-600 mb-2">
+                {language === 'en' ? 'No transactions yet' :
+                 language === 'ja' ? '取引履歴がありません' :
+                 language === 'zh' ? '暂无交易记录' : '거래 내역이 없습니다'}
+              </h3>
+              <p className="text-gray-500">
+                {language === 'en' ? 'Purchase credits to start using tarot readings' :
+                 language === 'ja' ? 'クレジットを購入してタロットリーディングを始めましょう' :
+                 language === 'zh' ? '购买积分开始使用塔罗占卜' : '크레딧을 구매하고 타로 리딩을 시작해보세요'}
+              </p>
+            </motion.div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CreditHistory;
