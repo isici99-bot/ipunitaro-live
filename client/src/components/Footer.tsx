@@ -15,10 +15,10 @@ export const Footer: React.FC = () => {
             </h3>
             <div className="space-y-1">
               <p data-testid="company-name">
-                <span className="font-medium">상호명:</span> 석우디딤
+                <span className="font-medium">상호명:</span> 석우타로
               </p>
               <p data-testid="ceo-name">
-                <span className="font-medium">대표자명:</span> 김성석
+                <span className="font-medium">대표자명:</span> 김우석
               </p>
               <p data-testid="business-address">
                 <span className="font-medium">사업장주소:</span> 서울시 마포구 월드컵로36길 416
