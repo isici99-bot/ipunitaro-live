@@ -17,6 +17,7 @@ import SubscriptionPage from "@/pages/subscription-page";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
+import { Footer } from "@/components/Footer";
 
 function Router() {
   return (
@@ -41,8 +42,13 @@ function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <Toaster />
-        <Router />
+        <div className="flex flex-col min-h-screen">
+          <Toaster />
+          <div className="flex-1">
+            <Router />
+          </div>
+          <Footer />
+        </div>
       </QueryClientProvider>
     </ErrorBoundary>
   );

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
+import { TermsAndRefund } from "@/components/TermsAndRefund";
 
 interface KakaoPayCheckoutProps {}
 
@@ -211,6 +212,11 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* 이용약관 및 환불규정 */}
+        <div className="mb-6">
+          <TermsAndRefund />
         </div>
 
         {/* 결제 방법 선택 */}

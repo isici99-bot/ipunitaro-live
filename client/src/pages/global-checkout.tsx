@@ -5,6 +5,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { CreditCard, Smartphone, Building2, Globe } from "lucide-react";
+import { TermsAndRefund } from "@/components/TermsAndRefund";
 
 interface GlobalCheckoutProps {}
 
@@ -322,6 +323,11 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
              language === 'zh' ? '选择您偏好的支付方式' : '원하시는 결제 방법을 선택해주세요'}
           </p>
         </motion.div>
+
+        {/* 이용약관 및 환불규정 */}
+        <div className="mb-8">
+          <TermsAndRefund />
+        </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* 주문 정보 */}
