@@ -191,6 +191,13 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                 </p>
                 <div className="mt-2 flex gap-2 justify-center flex-wrap">
                   <button
+                    onClick={() => setLocation('/credit-history')}
+                    className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
+                    data-testid="button-credit-history"
+                  >
+                    💳 크레딧 내역
+                  </button>
+                  <button
                     onClick={() => setShowUpgradeModal(true)}
                     className="px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
                   >
@@ -202,13 +209,6 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                   >
                     {t('subscribeNow')} 💰
                   </button>
-                  <button
-                    onClick={() => setLocation('/credit-history')}
-                    className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
-                    data-testid="button-credit-history"
-                  >
-                    💳 크레딧 내역
-                  </button>
                 </div>
               </>
             ) : (
@@ -217,6 +217,13 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                   💎 {t('premiumActive')}
                 </p>
                 <div className="mt-2 flex gap-2 justify-center flex-wrap">
+                  <button
+                    onClick={() => setLocation('/credit-history')}
+                    className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
+                    data-testid="button-credit-history"
+                  >
+                    💳 크레딧 내역
+                  </button>
                   <button
                     onClick={() => setLocation('/gallery')}
                     className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
@@ -228,13 +235,6 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                     className="px-4 py-2 bg-amber-500 text-white rounded-full text-sm font-bold hover:bg-amber-600 transition-colors"
                   >
                     {t('subscribeNow')} 💰
-                  </button>
-                  <button
-                    onClick={() => setLocation('/credit-history')}
-                    className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
-                    data-testid="button-credit-history"
-                  >
-                    💳 크레딧 내역
                   </button>
                 </div>
               </>
