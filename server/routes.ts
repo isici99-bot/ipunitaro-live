@@ -426,7 +426,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const requestBody = new URLSearchParams({
-        cid: 'TC0ONETIME', // 테스트용 가맹점 코드
+        cid: KAKAO_CID, // 환경변수에서 가맹점 코드 사용
         partner_order_id: `ORDER_${Date.now()}`,
         partner_user_id: `USER_${Date.now()}`,
         item_name: itemName || '타로 리딩 크레딧',
@@ -498,7 +498,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const requestBody = new URLSearchParams({
-        cid: 'TC0ONETIME',
+        cid: KAKAO_CID, // 환경변수에서 가맹점 코드 사용
         tid: tid,
         partner_order_id: partner_order_id,
         partner_user_id: partner_user_id,

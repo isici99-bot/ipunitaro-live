@@ -1,0 +1,11 @@
+# robots.txt for ipunitaro.com
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# 중복 URL 방지 - lang 파라미터가 있는 페이지는 크롤링하지 않음
+Disallow: /*?lang=*
+
+# Sitemap
+Sitemap: https://ipunitaro.com/sitemap.xml

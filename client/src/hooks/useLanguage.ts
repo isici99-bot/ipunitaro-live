@@ -27,6 +27,14 @@ export function useLanguage() {
     const urlLang = getLanguageFromURL();
     if (urlLang) {
       localStorage.setItem('ipunitaro-language', urlLang);
+      
+      // URL에서 lang 파라미터 제거 (SEO 최적화)
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.delete('lang');
+        window.history.replaceState({}, '', url.toString());
+      }
+      
       return urlLang;
     }
     

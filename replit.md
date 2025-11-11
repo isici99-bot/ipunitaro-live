@@ -8,6 +8,9 @@ Preferred communication style: Simple, everyday language.
 Service limitations: Cannot provide real-time customer support or live consultation services.
 
 ## Recent System Changes
+- **November 11, 2025**: SEO optimization implemented - canonical URLs, Open Graph tags, robots.txt, sitemap.xml, and automatic lang parameter removal for single Google search result
+- **November 11, 2025**: Real payment integration complete - KakaoPay (Korea), Adyen (Japan/China) with proper API structure and test mode fallbacks
+- **November 11, 2025**: Language detection improved - URL parameters automatically removed after detection, default to Korean
 - **November 11, 2025**: Updated Footer with real business information: 석우타로 (대표자: 김우석), business number 877-27-02181, Seoul Mapo-gu address, contact: 02-2612-2062, email: isici99@ipuni.com
 - **November 11, 2025**: Integrated TermsAndRefund component into kakaopay-checkout and global-checkout pages with detailed service terms, refund policy, and subscription conditions as required by Korean e-commerce law Article 13
 - **August 7, 2025**: Complete React useState error resolution - All components now use `import * as React` syntax
@@ -42,10 +45,11 @@ Service limitations: Cannot provide real-time customer support or live consultat
 ### Key Features
 - **Comprehensive Tarot Deck**: Features a complete 79-card deck (22 Major Arcana, 14 each of Cups, Pentacles, Swords, Wands, plus 1 special card), all with Ghibli-inspired cat artwork in WebP format.
 - **Interactive Card Selection**: Intuitive 9-card (3x3 grid) selection process with flip animations and visual feedback.
-- **Multi-language Support**: Full UI and AI interpretation support for Korean, English, Japanese, and Chinese.
+- **Multi-language Support**: Full UI and AI interpretation support for Korean, English, Japanese, and Chinese with automatic language detection.
 - **PWA Implementation**: Progressive Web App features for mobile installation, offline functionality, and custom branding with professional icons.
 - **Reading History**: Displays past readings with card thumbnails, questions, and comprehensive interpretations.
 - **Single Card Reading**: A free, unlimited single-card daily fortune feature.
+- **SEO Optimized**: Canonical URLs, Open Graph tags, robots.txt, and sitemap.xml for proper Google indexing.
 
 ## External Dependencies
 
@@ -62,7 +66,11 @@ Service limitations: Cannot provide real-time customer support or live consultat
 - **Session Management**: connect-pg-simple (for PostgreSQL sessions, though authentication is currently removed).
 - **Validation**: Zod with Drizzle-Zod.
 - **AI Integration**: OpenAI API (GPT-4o model).
-- **Payment Processing**: KakaoPay for Korean market, with an architecture designed for future global payment integrations (Stripe, PayPal, regional methods).
+- **Payment Processing**: 
+  - **Korea**: KakaoPay (실제 API 연동 완료, KAKAO_ADMIN_KEY 필요)
+  - **Japan**: Adyen (JCB, Konbini 지원)
+  - **China**: Adyen (WeChat Pay, Alipay, UnionPay 지원)
+  - Test mode fallbacks available when API keys are not configured
 
 ### Development Tools
 - **Build**: Vite, esbuild.
