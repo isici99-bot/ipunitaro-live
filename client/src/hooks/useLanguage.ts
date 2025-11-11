@@ -50,9 +50,8 @@ export function useLanguage() {
     document.documentElement.lang = language;
   }, [language]);
 
-  const t = (key: keyof typeof translations.ko): string => {
-    const value = translations[language]?.[key] || translations.ko[key] || key;
-    return typeof value === 'string' ? value : String(value);
+  const t = (key: keyof typeof translations.ko): any => {
+    return translations[language]?.[key] ?? translations.ko[key] ?? key;
   };
 
   const changeLanguage = (newLang: Language) => {

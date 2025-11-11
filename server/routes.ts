@@ -4,10 +4,12 @@ import { generateTarotInterpretation } from "./openai-tarot";
 import { storage } from "./storage";
 import { insertCreditTransactionSchema } from "@shared/schema";
 
-// Adyen API 설정
+// 결제 API 설정
 const ADYEN_API_KEY = process.env.ADYEN_API_KEY;
 const ADYEN_MERCHANT_ACCOUNT = process.env.ADYEN_MERCHANT_ACCOUNT;
 const ADYEN_ENVIRONMENT = process.env.ADYEN_ENVIRONMENT || 'test'; // 'test' or 'live'
+const KAKAOPAY_ADMIN_KEY = process.env.KAKAOPAY_ADMIN_KEY;
+const KAKAO_CID = process.env.KAKAO_CID || 'TC0ONETIME'; // 기본값은 테스트용 CID
 
 // Adyen API URL
 const ADYEN_API_URL = ADYEN_ENVIRONMENT === 'live' 
@@ -20,8 +22,12 @@ const APP_DOMAIN = process.env.APP_DOMAIN ||
     ? `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`
     : 'http://localhost:5000');
 
+// API 키 상태 로깅
 if (!ADYEN_API_KEY) {
   console.warn('⚠️ ADYEN_API_KEY not found. Adyen 결제를 사용할 수 없습니다.');
+}
+if (!KAKAOPAY_ADMIN_KEY) {
+  console.warn('⚠️ KAKAOPAY_ADMIN_KEY not found. 테스트 모드로 작동합니다.');
 }
 
 console.log('🌐 App Domain:', APP_DOMAIN);
@@ -194,24 +200,85 @@ async function processChinaPayment(params: any) {
 }
 
 async function processKoreaPayment(params: any) {
-  // 한국 결제 처리 (기존 카카오페이 등)
+  // 한국 결제 처리 (카카오페이)
   console.log('🟠 한국 결제 처리:', params);
   
-  return {
-    success: true,
-    transactionId: `korea_${Date.now()}`,
-    method: params.method,
-    amount: params.amount,
-    currency: 'KRW',
-    status: 'completed'
-  };
+  if (params.method !== 'kakaopay') {
+    // 네이버페이, 토스페이 등은 추후 지원
+    console.warn(`${params.method}는 아직 지원되지 않습니다. 테스트 모드로 작동합니다.`);
+    return {
+      success: true,
+      transactionId: `korea_test_${Date.now()}`,
+      method: params.method,
+      amount: params.amount,
+      currency: 'KRW',
+      status: 'completed'
+    };
+  }
+
+  // 카카오페이 결제 처리
+  if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY') {
+    console.warn('KakaoPay Admin Key가 없습니다. 테스트 모드로 작동합니다.');
+    return {
+      success: true,
+      tid: `TEST_TID_${Date.now()}`,
+      next_redirect_pc_url: `${APP_DOMAIN}/kakaopay/success?pg_token=test_token`,
+      next_redirect_mobile_url: `${APP_DOMAIN}/kakaopay/success?pg_token=test_token`,
+      method: params.method,
+      amount: params.amount,
+      currency: 'KRW',
+      status: 'pending'
+    };
+  }
+
+  try {
+    const requestBody = new URLSearchParams({
+      cid: KAKAO_CID,
+      partner_order_id: `ORDER_${Date.now()}`,
+      partner_user_id: `USER_${Date.now()}`,
+      item_name: params.packageInfo?.name || '타로 리딩 크레딧',
+      quantity: '1',
+      total_amount: Math.max(Math.round(params.amount), 100).toString(),
+      vat_amount: '0',
+      tax_free_amount: '0',
+      approval_url: `${APP_DOMAIN}/kakaopay/success`,
+      cancel_url: `${APP_DOMAIN}/kakaopay/cancel`,
+      fail_url: `${APP_DOMAIN}/kakaopay/fail`
+    });
+
+    const response = await fetch('https://kapi.kakao.com/v1/payment/ready', {
+      method: 'POST',
+      headers: {
+        'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY}`,
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: requestBody
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(`KakaoPay API 오류: ${JSON.stringify(error)}`);
+    }
+
+    const data = await response.json();
+    
+    return {
+      success: true,
+      tid: data.tid,
+      next_redirect_pc_url: data.next_redirect_pc_url,
+      next_redirect_mobile_url: data.next_redirect_mobile_url,
+      created_at: data.created_at,
+      method: params.method,
+      amount: params.amount,
+      currency: 'KRW',
+      status: 'pending'
+    };
+  } catch (error: any) {
+    console.error('KakaoPay 결제 오류:', error);
+    throw error;
+  }
 }
 
-// 카카오페이 Admin Key 확인
-const KAKAOPAY_ADMIN_KEY = process.env.KAKAOPAY_ADMIN_KEY;
-if (!KAKAOPAY_ADMIN_KEY) {
-  console.warn('KAKAOPAY_ADMIN_KEY not found. 테스트 모드를 사용합니다.');
-}
 
 export async function registerRoutes(app: Express): Promise<Server> {
 
