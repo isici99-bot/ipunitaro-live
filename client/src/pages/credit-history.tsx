@@ -1,9 +1,10 @@
 import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { CreditTransaction, User } from "@shared/schema";
 import { useLanguage } from "@/hooks/useLanguage";
-import { ArrowUpCircle, ArrowDownCircle, Coins, Calendar } from "lucide-react";
+import { ArrowUpCircle, ArrowDownCircle, Coins, Calendar, Home } from "lucide-react";
 
 interface CreditHistoryProps {}
 
@@ -59,6 +60,21 @@ const CreditHistory: React.FC<CreditHistoryProps> = () => {
           animate={{ opacity: 1, y: 0 }}
           className="bg-white rounded-2xl shadow-lg p-6 mb-6"
         >
+          <div className="flex items-center justify-between mb-4">
+            <Link href="/">
+              <button
+                data-testid="button-home"
+                className="flex items-center gap-2 px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded-lg transition-colors"
+              >
+                <Home className="w-5 h-5" />
+                <span className="font-medium">
+                  {language === 'en' ? 'Home' :
+                   language === 'ja' ? 'ホーム' :
+                   language === 'zh' ? '首页' : '홈으로'}
+                </span>
+              </button>
+            </Link>
+          </div>
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-gray-800 ghibli-title">
