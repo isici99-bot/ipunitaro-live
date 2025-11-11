@@ -66,7 +66,7 @@ export const TermsAndRefund: React.FC = () => {
           <p>• <strong>결제 방식:</strong> 매월 동일한 날짜에 자동 결제</p>
           <p>• <strong>결제 시기:</strong> 구독 시작일 기준, 매월 같은 날짜</p>
           <p>• <strong>취소 절차:</strong> 마이페이지에서 즉시 해지 가능, 별도 위약금 없음</p>
-          <p>• <strong>이의신청:</strong> 고객센터 이메일(contact@ipunitaro.com) 또는 전화</p>
+          <p>• <strong>이의신청:</strong> 고객센터 이메일(isici99@ipuni.com) 또는 전화(02-2612-2062)</p>
           <p>• <strong>결제 실패 시:</strong> 3회 재시도 후 자동 해지, 이메일 안내</p>
         </div>
       </div>
@@ -75,7 +75,7 @@ export const TermsAndRefund: React.FC = () => {
       <div className="pt-4 border-t border-amber-200 dark:border-gray-600">
         <p className="text-xs text-gray-600 dark:text-gray-400">
           전자상거래 등에서의 소비자보호에 관한 법률 제13조에 따라 명시된 이용조건입니다. 
-          문의사항은 고객센터(contact@ipunitaro.com)로 연락 주시기 바랍니다.
+          문의사항은 고객센터(isici99@ipuni.com, 02-2612-2062)로 연락 주시기 바랍니다.
         </p>
       </div>
     </div>

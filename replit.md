@@ -8,6 +8,8 @@ Preferred communication style: Simple, everyday language.
 Service limitations: Cannot provide real-time customer support or live consultation services.
 
 ## Recent System Changes
+- **November 11, 2025**: Updated Footer with real business information: 석우타로 (대표자: 김우석), business number 877-27-02181, Seoul Mapo-gu address, contact: 02-2612-2062, email: isici99@ipuni.com
+- **November 11, 2025**: Integrated TermsAndRefund component into kakaopay-checkout and global-checkout pages with detailed service terms, refund policy, and subscription conditions as required by Korean e-commerce law Article 13
 - **August 7, 2025**: Complete React useState error resolution - All components now use `import * as React` syntax
 - **System Optimization**: Enhanced OpenAI API fallback system with retry logic and rate limiting
 - **File Cleanup**: Removed 78+ unnecessary screenshot files and documentation files 
