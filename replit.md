@@ -11,8 +11,9 @@ Service limitations: Cannot provide real-time customer support or live consultat
 - **November 11, 2025**: SEO optimization implemented - canonical URLs, Open Graph tags, robots.txt, sitemap.xml, and automatic lang parameter removal for single Google search result
 - **November 11, 2025**: Real payment integration complete - KakaoPay (Korea), Adyen (Japan/China) with proper API structure and test mode fallbacks
 - **November 11, 2025**: Language detection improved - URL parameters automatically removed after detection, default to Korean
+- **November 18, 2025**: Updated business number to 877-17-02181
 - **November 18, 2025**: Updated business address to 서울시 마포구 월드컵로36길 14 416호
-- **November 11, 2025**: Updated Footer with real business information: 석우타로 (대표자: 김우석), business number 877-27-02181, Seoul Mapo-gu address, contact: 02-2612-2062, email: isici99@ipuni.com
+- **November 11, 2025**: Updated Footer with real business information: 석우타로 (대표자: 김우석), business number, Seoul Mapo-gu address, contact: 02-2612-2062, email: isici99@ipuni.com
 - **November 11, 2025**: Integrated TermsAndRefund component into kakaopay-checkout and global-checkout pages with detailed service terms, refund policy, and subscription conditions as required by Korean e-commerce law Article 13
 - **August 7, 2025**: Complete React useState error resolution - All components now use `import * as React` syntax
 - **System Optimization**: Enhanced OpenAI API fallback system with retry logic and rate limiting
