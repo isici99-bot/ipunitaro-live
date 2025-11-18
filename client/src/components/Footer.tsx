@@ -52,17 +52,6 @@ export const Footer: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* 전자상거래법 고지 */}
-        <div className="mt-6 pt-6 border-t border-amber-200/30 dark:border-gray-700">
-          <div className="text-xs text-gray-600 dark:text-gray-400">
-            <p>
-              전자상거래 등에서의 소비자보호에 관한 법률 제13조에 따라 
-              서비스 이용약관 및 환불규정을 명시하고 있으며, 
-              관련 문의사항은 고객센터를 통해 안내받으실 수 있습니다.
-            </p>
-          </div>
-        </div>
       </div>
     </footer>
   );
