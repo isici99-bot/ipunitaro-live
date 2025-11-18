@@ -55,12 +55,8 @@ export const Footer: React.FC = () => {
 
         {/* 전자상거래법 고지 */}
         <div className="mt-6 pt-6 border-t border-amber-200/30 dark:border-gray-700">
-          <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+          <div className="text-xs text-gray-600 dark:text-gray-400">
             <p>
-              이푸니타로는 통신판매중개자로서 통신판매의 당사자가 아니며, 
-              상품의 예약, 이용 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.
-            </p>
-            <p className="mt-2">
               전자상거래 등에서의 소비자보호에 관한 법률 제13조에 따라 
               서비스 이용약관 및 환불규정을 명시하고 있으며, 
               관련 문의사항은 고객센터를 통해 안내받으실 수 있습니다.
