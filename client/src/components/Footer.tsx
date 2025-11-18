@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
                 <span className="font-medium">대표자명:</span> 김우석
               </p>
               <p data-testid="business-address">
-                <span className="font-medium">사업장주소:</span> 서울시 마포구 월드컵로36길 416
+                <span className="font-medium">사업장주소:</span> 서울시 마포구 월드컵로36길 14 416호
               </p>
               <p data-testid="business-number">
                 <span className="font-medium">사업자등록번호:</span> 877-27-02181
