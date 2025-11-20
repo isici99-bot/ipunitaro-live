@@ -23,31 +23,44 @@ function getLanguageFromURL(): Language | null {
 
 export function useLanguage() {
   const [language, setLanguage] = React.useState<Language>(() => {
-    // 1순위: URL 파라미터
-    const urlLang = getLanguageFromURL();
-    if (urlLang) {
-      localStorage.setItem('ipunitaro-language', urlLang);
-      
-      // URL에서 lang 파라미터 제거 (SEO 최적화)
-      const url = new URL(window.location.href);
-      if (url.searchParams.has('lang')) {
-        url.searchParams.delete('lang');
-        window.history.replaceState({}, '', url.toString());
+    try {
+      // 1순위: URL 파라미터
+      const urlLang = getLanguageFromURL();
+      if (urlLang) {
+        localStorage.setItem('ipunitaro-language', urlLang);
+        
+        // URL에서 lang 파라미터 제거 (SEO 최적화) - 안전하게 처리
+        try {
+          if (window.location.search.includes('lang=')) {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('lang')) {
+              url.searchParams.delete('lang');
+              window.history.replaceState({}, '', url.pathname + (url.search || ''));
+            }
+          }
+        } catch (e) {
+          // URL 조작 실패 시 무시 (PWA 환경 등)
+          console.log('URL 파라미터 제거 건너뜀');
+        }
+        
+        return urlLang;
       }
       
-      return urlLang;
+      // 2순위: localStorage
+      const saved = localStorage.getItem('ipunitaro-language') as Language;
+      if (saved && ['ko', 'en', 'ja', 'zh'].includes(saved)) {
+        return saved;
+      }
+      
+      // 3순위: 브라우저 언어 감지 (기본값: 한국어)
+      const detected = detectLanguage();
+      localStorage.setItem('ipunitaro-language', detected);
+      return detected;
+    } catch (error) {
+      // 모든 언어 감지 실패 시 기본값 반환
+      console.error('언어 감지 오류:', error);
+      return 'ko';
     }
-    
-    // 2순위: localStorage
-    const saved = localStorage.getItem('ipunitaro-language') as Language;
-    if (saved && ['ko', 'en', 'ja', 'zh'].includes(saved)) {
-      return saved;
-    }
-    
-    // 3순위: 브라우저 언어 감지 (기본값: 한국어)
-    const detected = detectLanguage();
-    localStorage.setItem('ipunitaro-language', detected);
-    return detected;
   });
 
   React.useEffect(() => {
@@ -67,10 +80,16 @@ export function useLanguage() {
     setLanguage(newLang);
     localStorage.setItem('ipunitaro-language', newLang);
     
-    // URL 파라미터 제거하고 페이지 새로고침
-    const url = new URL(window.location.href);
-    url.searchParams.delete('lang');
-    window.history.replaceState({}, '', url.toString());
+    try {
+      // URL 파라미터 제거하고 페이지 새로고침
+      if (window.location.search.includes('lang=')) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('lang');
+        window.history.replaceState({}, '', url.pathname);
+      }
+    } catch (e) {
+      console.log('URL 정리 건너뜀');
+    }
     
     // 페이지 새로고침으로 확실한 적용
     setTimeout(() => window.location.reload(), 100);
