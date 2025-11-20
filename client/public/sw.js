@@ -1,9 +1,7 @@
 // PWA 서비스 워커
-const CACHE_NAME = 'ipunitaro-professional-v1.0.2';
+const CACHE_NAME = 'ipunitaro-professional-v1.1.0';
 const urlsToCache = [
   '/',
-  '/static/css/main.css',
-  '/static/js/main.js',
   '/icon-192.png',
   '/icon-512.png',
   '/manifest.json'
@@ -11,12 +9,15 @@ const urlsToCache = [
 
 // 서비스 워커 설치
 self.addEventListener('install', (event) => {
+  console.log('[SW] Installing new service worker');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => {
+        console.log('[SW] Caching app shell');
         return cache.addAll(urlsToCache);
       })
       .then(() => {
+        console.log('[SW] Skip waiting');
         return self.skipWaiting();
       })
   );
@@ -24,33 +25,42 @@ self.addEventListener('install', (event) => {
 
 // 서비스 워커 활성화
 self.addEventListener('activate', (event) => {
+  console.log('[SW] Activating new service worker');
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
           if (cacheName !== CACHE_NAME) {
+            console.log('[SW] Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
         })
       );
     }).then(() => {
+      console.log('[SW] Claiming clients');
       return self.clients.claim();
     })
   );
 });
 
-// 네트워크 요청 처리
+// 네트워크 우선 전략 (Network First)
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request)
+    fetch(event.request)
       .then((response) => {
-        // 캐시에서 찾으면 반환, 없으면 네트워크에서 가져오기
-        if (response) {
-          return response;
+        // 네트워크 응답을 캐시에 저장
+        if (response && response.status === 200) {
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, responseClone);
+          });
         }
-        return fetch(event.request);
-      }
-    )
+        return response;
+      })
+      .catch(() => {
+        // 네트워크 실패 시 캐시에서 가져오기
+        return caches.match(event.request);
+      })
   );
 });
 
