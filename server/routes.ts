@@ -8,7 +8,7 @@ import { insertCreditTransactionSchema } from "@shared/schema";
 const ADYEN_API_KEY = process.env.ADYEN_API_KEY;
 const ADYEN_MERCHANT_ACCOUNT = process.env.ADYEN_MERCHANT_ACCOUNT;
 const ADYEN_ENVIRONMENT = process.env.ADYEN_ENVIRONMENT || 'test'; // 'test' or 'live'
-const KAKAOPAY_ADMIN_KEY = process.env.KAKAOPAY_ADMIN_KEY;
+const KAKAO_ADMIN_KEY = process.env.KAKAO_ADMIN_KEY;
 const KAKAO_CID = process.env.KAKAO_CID || 'TC0ONETIME'; // 기본값은 테스트용 CID
 
 // Adyen API URL
@@ -26,8 +26,8 @@ const APP_DOMAIN = process.env.APP_DOMAIN ||
 if (!ADYEN_API_KEY) {
   console.warn('⚠️ ADYEN_API_KEY not found. Adyen 결제를 사용할 수 없습니다.');
 }
-if (!KAKAOPAY_ADMIN_KEY) {
-  console.warn('⚠️ KAKAOPAY_ADMIN_KEY not found. 테스트 모드로 작동합니다.');
+if (!KAKAO_ADMIN_KEY) {
+  console.warn('⚠️ KAKAO_ADMIN_KEY not found. 카카오페이 테스트 모드로 작동합니다.');
 }
 
 console.log('🌐 App Domain:', APP_DOMAIN);
@@ -217,7 +217,7 @@ async function processKoreaPayment(params: any) {
   }
 
   // 카카오페이 결제 처리
-  if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY') {
+  if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
     console.warn('KakaoPay Admin Key가 없습니다. 테스트 모드로 작동합니다.');
     return {
       success: true,
@@ -249,7 +249,7 @@ async function processKoreaPayment(params: any) {
     const response = await fetch('https://kapi.kakao.com/v1/payment/ready', {
       method: 'POST',
       headers: {
-        'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY}`,
+        'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
         'Content-Type': 'application/x-www-form-urlencoded'
       },
       body: requestBody
@@ -408,7 +408,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // 카카오페이 연동을 위해서는 정식 가맹점 승인이 필요합니다
       // Admin Key가 없으면 테스트 모드로 작동합니다
-      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY') {
+      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
         // 테스트 모드: 가짜 응답 반환
         const mockResponse = {
           tid: `TEST_TID_${Date.now()}`,
@@ -442,7 +442,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const response = await fetch('https://kapi.kakao.com/v1/payment/ready', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY}`,
+          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
           'Content-Type': 'application/x-www-form-urlencoded'
         },
         body: requestBody
@@ -476,7 +476,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { pg_token, tid, partner_order_id, partner_user_id } = req.body;
 
       // 테스트 모드일 경우 가짜 승인 응답
-      if (!KAKAOPAY_ADMIN_KEY || KAKAOPAY_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) {
+      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) {
         const mockApproval = {
           tid: tid,
           partner_order_id: partner_order_id,
@@ -508,7 +508,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const response = await fetch('https://kapi.kakao.com/v1/payment/approve', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAOPAY_ADMIN_KEY}`,
+          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
           'Content-Type': 'application/x-www-form-urlencoded'
         },
         body: requestBody
