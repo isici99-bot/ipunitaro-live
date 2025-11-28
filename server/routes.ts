@@ -9,7 +9,8 @@ const ADYEN_API_KEY = process.env.ADYEN_API_KEY;
 const ADYEN_MERCHANT_ACCOUNT = process.env.ADYEN_MERCHANT_ACCOUNT;
 const ADYEN_ENVIRONMENT = process.env.ADYEN_ENVIRONMENT || 'test'; // 'test' or 'live'
 const KAKAO_ADMIN_KEY = process.env.KAKAO_ADMIN_KEY;
-const KAKAO_CID = process.env.KAKAO_CID || 'TC0ONETIME'; // 기본값은 테스트용 CID
+const KAKAO_CID = process.env.KAKAO_CID || 'TC0ONETIME'; // 단건 결제용 CID
+const KAKAO_CID_SUBSCRIPTION = process.env.KAKAO_CID_SUBSCRIPTION || 'TCSUBSCRIP'; // 정기결제용 CID
 
 // Adyen API URL
 const ADYEN_API_URL = ADYEN_ENVIRONMENT === 'live' 
@@ -648,6 +649,261 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error('크레딧 사용 오류:', error);
       res.status(400).json({ 
         message: `크레딧 사용 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  // ========================================
+  // 카카오페이 정기결제 API
+  // ========================================
+  
+  // 정기결제 최초 등록 요청
+  app.post("/api/subscription/ready", async (req, res) => {
+    try {
+      const { planCode, userId } = req.body;
+      
+      const plans: Record<string, { name: string; price: number; credits: number }> = {
+        MONTHLY: { name: '월간 구독 (30 크레딧)', price: 9900, credits: 30 },
+        YEARLY: { name: '연간 구독 (400 크레딧)', price: 99000, credits: 400 },
+      };
+      
+      const plan = plans[planCode];
+      if (!plan) {
+        return res.status(400).json({ message: '유효하지 않은 구독 플랜입니다.' });
+      }
+
+      const partnerOrderId = `SUB_${planCode}_${Date.now()}`;
+      const partnerUserId = userId || 'mock-user-id';
+
+      // 테스트 모드
+      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
+        console.log('🧪 정기결제 테스트 모드');
+        return res.json({
+          tid: `TEST_SUB_TID_${Date.now()}`,
+          next_redirect_app_url: `${APP_DOMAIN}/subscription-success?test=true`,
+          next_redirect_mobile_url: `${APP_DOMAIN}/subscription-success?test=true`,
+          next_redirect_pc_url: `${APP_DOMAIN}/subscription-success?test=true`,
+          android_app_scheme: '',
+          ios_app_scheme: '',
+          created_at: new Date().toISOString(),
+          partner_order_id: partnerOrderId,
+          partner_user_id: partnerUserId,
+          plan_code: planCode,
+        });
+      }
+
+      // 실제 카카오페이 정기결제 요청
+      const requestBody = new URLSearchParams({
+        cid: KAKAO_CID_SUBSCRIPTION,
+        partner_order_id: partnerOrderId,
+        partner_user_id: partnerUserId,
+        item_name: plan.name,
+        quantity: '1',
+        total_amount: plan.price.toString(),
+        tax_free_amount: '0',
+        approval_url: `${APP_DOMAIN}/subscription-success?partner_order_id=${partnerOrderId}`,
+        cancel_url: `${APP_DOMAIN}/subscription-cancel`,
+        fail_url: `${APP_DOMAIN}/subscription-fail`,
+      });
+
+      console.log('📝 카카오페이 정기결제 요청:', {
+        cid: KAKAO_CID_SUBSCRIPTION,
+        partner_order_id: partnerOrderId,
+        item_name: plan.name,
+        total_amount: plan.price,
+      });
+
+      const response = await fetch('https://kapi.kakao.com/v1/payment/subscription', {
+        method: 'POST',
+        headers: {
+          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: requestBody
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('카카오페이 정기결제 요청 오류:', errorText);
+        throw new Error(`카카오페이 정기결제 요청 오류: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log('✅ 카카오페이 정기결제 준비 완료:', data);
+      
+      res.json({
+        ...data,
+        partner_order_id: partnerOrderId,
+        partner_user_id: partnerUserId,
+        plan_code: planCode,
+      });
+    } catch (error: any) {
+      console.error('정기결제 준비 오류:', error);
+      res.status(500).json({ 
+        message: `정기결제 준비 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  // 정기결제 최초 승인 (SID 발급)
+  app.post("/api/subscription/approve", async (req, res) => {
+    try {
+      const { pg_token, tid, partner_order_id, partner_user_id, plan_code } = req.body;
+      
+      // 테스트 모드
+      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_SUB_TID_')) {
+        console.log('🧪 정기결제 승인 테스트 모드');
+        const mockSid = `TEST_SID_${Date.now()}`;
+        
+        return res.json({
+          aid: `TEST_AID_${Date.now()}`,
+          tid: tid,
+          sid: mockSid,
+          cid: KAKAO_CID_SUBSCRIPTION,
+          partner_order_id: partner_order_id,
+          partner_user_id: partner_user_id,
+          item_name: '구독 플랜',
+          quantity: 1,
+          amount: {
+            total: 9900,
+            tax_free: 0,
+            vat: 900,
+          },
+          approved_at: new Date().toISOString(),
+          next_billing_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+        });
+      }
+
+      // 실제 카카오페이 정기결제 승인
+      const requestBody = new URLSearchParams({
+        cid: KAKAO_CID_SUBSCRIPTION,
+        tid: tid,
+        partner_order_id: partner_order_id,
+        partner_user_id: partner_user_id,
+        pg_token: pg_token,
+      });
+
+      console.log('📝 카카오페이 정기결제 승인 요청');
+
+      const response = await fetch('https://kapi.kakao.com/v1/payment/approve', {
+        method: 'POST',
+        headers: {
+          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: requestBody
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('카카오페이 정기결제 승인 오류:', errorText);
+        throw new Error(`카카오페이 정기결제 승인 오류: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log('✅ 카카오페이 정기결제 승인 완료:', data);
+      
+      // SID 저장하고 구독 활성화
+      // TODO: 실제 구독 데이터 저장
+      
+      res.json(data);
+    } catch (error: any) {
+      console.error('정기결제 승인 오류:', error);
+      res.status(500).json({ 
+        message: `정기결제 승인 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  // 정기결제 해지
+  app.post("/api/subscription/cancel", async (req, res) => {
+    try {
+      const { sid } = req.body;
+      
+      // 테스트 모드
+      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY' || sid.startsWith('TEST_SID_')) {
+        console.log('🧪 정기결제 해지 테스트 모드');
+        return res.json({
+          sid: sid,
+          status: 'INACTIVE',
+          inactivated_at: new Date().toISOString(),
+        });
+      }
+
+      // 실제 카카오페이 정기결제 비활성화
+      const requestBody = new URLSearchParams({
+        cid: KAKAO_CID_SUBSCRIPTION,
+        sid: sid,
+      });
+
+      const response = await fetch('https://kapi.kakao.com/v1/payment/manage/subscription/inactive', {
+        method: 'POST',
+        headers: {
+          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: requestBody
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('카카오페이 정기결제 해지 오류:', errorText);
+        throw new Error(`카카오페이 정기결제 해지 오류: ${response.status}`);
+      }
+
+      const data = await response.json();
+      console.log('✅ 카카오페이 정기결제 해지 완료:', data);
+      
+      res.json(data);
+    } catch (error: any) {
+      console.error('정기결제 해지 오류:', error);
+      res.status(500).json({ 
+        message: `정기결제 해지 중 오류가 발생했습니다: ${error.message}` 
+      });
+    }
+  });
+
+  // 정기결제 상태 조회
+  app.post("/api/subscription/status", async (req, res) => {
+    try {
+      const { sid } = req.body;
+      
+      // 테스트 모드
+      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY' || sid.startsWith('TEST_SID_')) {
+        return res.json({
+          sid: sid,
+          status: 'ACTIVE',
+          next_payment_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+        });
+      }
+
+      // 실제 카카오페이 정기결제 상태 조회
+      const requestBody = new URLSearchParams({
+        cid: KAKAO_CID_SUBSCRIPTION,
+        sid: sid,
+      });
+
+      const response = await fetch('https://kapi.kakao.com/v1/payment/manage/subscription/status', {
+        method: 'POST',
+        headers: {
+          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: requestBody
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('카카오페이 정기결제 상태 조회 오류:', errorText);
+        throw new Error(`카카오페이 정기결제 상태 조회 오류: ${response.status}`);
+      }
+
+      const data = await response.json();
+      res.json(data);
+    } catch (error: any) {
+      console.error('정기결제 상태 조회 오류:', error);
+      res.status(500).json({ 
+        message: `정기결제 상태 조회 중 오류가 발생했습니다: ${error.message}` 
       });
     }
   });

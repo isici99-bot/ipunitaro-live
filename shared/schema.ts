@@ -89,6 +89,70 @@ export const insertCreditTransactionSchema = createInsertSchema(creditTransactio
     path: ["type"],
   });
 
+// Subscription plans
+export const SUBSCRIPTION_PLANS = {
+  MONTHLY: {
+    code: 'MONTHLY',
+    name: '월간 구독',
+    nameEn: 'Monthly Subscription',
+    credits: 30,
+    price: 9900,
+    currency: 'KRW',
+    description: '매월 30 크레딧 자동 충전',
+  },
+  YEARLY: {
+    code: 'YEARLY', 
+    name: '연간 구독',
+    nameEn: 'Yearly Subscription',
+    credits: 400,
+    price: 99000,
+    currency: 'KRW',
+    description: '연 400 크레딧 (33% 할인)',
+  },
+} as const;
+
+export type SubscriptionPlanCode = keyof typeof SUBSCRIPTION_PLANS;
+
+// Subscription status
+export const SUBSCRIPTION_STATUS = {
+  ACTIVE: 'active',
+  CANCELLED: 'cancelled',
+  EXPIRED: 'expired',
+  PENDING: 'pending',
+} as const;
+
+export type SubscriptionStatus = typeof SUBSCRIPTION_STATUS[keyof typeof SUBSCRIPTION_STATUS];
+
+// Subscriptions table
+export const subscriptions = pgTable(
+  "subscriptions",
+  {
+    id: serial("id").primaryKey(),
+    userId: varchar("user_id").notNull().references(() => users.id),
+    planCode: varchar("plan_code").notNull(), // MONTHLY, YEARLY
+    status: varchar("status").notNull().default('pending'), // active, cancelled, expired, pending
+    sid: varchar("sid"), // 카카오페이 정기결제 SID
+    nextBillingDate: timestamp("next_billing_date"),
+    lastBillingDate: timestamp("last_billing_date"),
+    cancelledAt: timestamp("cancelled_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("idx_subscriptions_user").on(table.userId),
+    index("idx_subscriptions_status").on(table.status),
+  ]
+);
+
+export const insertSubscriptionSchema = createInsertSchema(subscriptions).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type Subscription = typeof subscriptions.$inferSelect;
+export type InsertSubscription = z.infer<typeof insertSubscriptionSchema>;
+
 // Reading situations enum
 export const READING_SITUATIONS = {
   LOVE: "연애",
