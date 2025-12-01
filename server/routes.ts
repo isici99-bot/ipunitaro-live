@@ -399,78 +399,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // 카카오페이 결제 준비 (기존 유지)
+  // 카카오페이 결제 준비 (신규 API)
   app.post("/api/kakaopay/ready", async (req, res) => {
     try {
       const { amount, tier, type = 'credit', itemName } = req.body;
       
       // 금액 유효성 검사
       const validAmount = Math.max(Math.round(amount), 100);
+      const orderId = `ORDER_${Date.now()}`;
       
-      // 카카오페이 연동을 위해서는 정식 가맹점 승인이 필요합니다
-      // Admin Key가 없으면 테스트 모드로 작동합니다
+      // 테스트 모드: 카카오페이 신규 API는 리다이렉트 없이 JSON 응답
       if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
-        // 테스트 모드: 가짜 응답 반환
         const mockResponse = {
           tid: `TEST_TID_${Date.now()}`,
-          next_redirect_pc_url: `/kakaopay/success?pg_token=test_token`,
-          next_redirect_mobile_url: `/kakaopay/success?pg_token=test_token`,
+          next_redirect_url: `/kakaopay/success?pg_token=test_token`,
           created_at: new Date().toISOString()
         };
         
-        res.json({
-          ...mockResponse,
-          partner_order_id: `ORDER_${Date.now()}`,
-          partner_user_id: `USER_${Date.now()}`
-        });
+        res.json(mockResponse);
         return;
       }
 
-      const requestBody = new URLSearchParams({
-        cid: KAKAO_CID, // 환경변수에서 가맹점 코드 사용
-        partner_order_id: `ORDER_${Date.now()}`,
+      // 신규 API 요청 본문 (JSON 형식)
+      const requestBody = {
+        cid: KAKAO_CID,
+        partner_order_id: orderId,
         partner_user_id: `USER_${Date.now()}`,
         item_name: itemName || '타로 리딩 크레딧',
-        quantity: '1',
-        total_amount: validAmount.toString(),
-        vat_amount: '0',
-        tax_free_amount: '0',
-        approval_url: `${req.protocol}://${req.get('host')}/kakaopay/success`,
-        cancel_url: `${req.protocol}://${req.get('host')}/kakaopay/cancel`,
-        fail_url: `${req.protocol}://${req.get('host')}/kakaopay/fail`
-      });
+        quantity: 1,
+        total_amount: validAmount,
+        tax_free_amount: 0,
+        approval_url: `https://ipunitaro.com/kakaopay/success`,
+        cancel_url: `https://ipunitaro.com/kakaopay/cancel`,
+        fail_url: `https://ipunitaro.com/kakaopay/fail`
+      };
 
-      console.log('카카오페이 결제 준비 요청:', {
+      console.log('카카오페이 신규 API 결제 준비 요청:', {
         cid: KAKAO_CID,
         amount: validAmount,
-        itemName: itemName || '타로 리딩 크레딧'
+        orderId
       });
       
-      const response = await fetch('https://kapi.kakao.com/v1/payment/ready', {
+      // 신규 API 엔드포인트
+      const response = await fetch('https://api.kakaopay.com/online/v2/payment/ready', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/json'
         },
-        body: requestBody
+        body: JSON.stringify(requestBody)
       });
 
       const data = await response.json();
       
       if (!response.ok) {
-        console.error('카카오페이 API 오류 응답:', data);
-        throw new Error(`카카오페이 API 오류: ${response.status} - ${data.msg || JSON.stringify(data)}`);
+        console.error('카카오페이 신규 API 오류 응답:', data);
+        throw new Error(`카카오페이 API 오류: ${response.status} - ${data.error_description || data.msg || JSON.stringify(data)}`);
       }
       
       console.log('카카오페이 결제 준비 성공:', data.tid);
       
       res.json({
         tid: data.tid,
-        next_redirect_pc_url: data.next_redirect_pc_url,
-        next_redirect_mobile_url: data.next_redirect_mobile_url,
-        created_at: data.created_at,
-        partner_order_id: `ORDER_${Date.now()}`,
-        partner_user_id: `USER_${Date.now()}`
+        next_redirect_url: data.next_redirect_url,
+        created_at: data.created_at
       });
     } catch (error: any) {
       console.error('카카오페이 결제 준비 오류:', error);
@@ -480,55 +472,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // 카카오페이 결제 승인
+  // 카카오페이 결제 승인 (신규 API)
   app.post("/api/kakaopay/approve", async (req, res) => {
     try {
-      const { pg_token, tid, partner_order_id, partner_user_id } = req.body;
+      const { pg_token, tid } = req.body;
 
       // 테스트 모드일 경우 가짜 승인 응답
       if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) {
         const mockApproval = {
           tid: tid,
-          partner_order_id: partner_order_id,
-          partner_user_id: partner_user_id,
-          item_name: '타로 리딩 크레딧',
+          status: 'SUCCESS',
+          approved_at: new Date().toISOString(),
           amount: {
             total: 900,
             tax_free: 0,
-            vat: 0,
-            point: 0,
-            discount: 0
-          },
-          approved_at: new Date().toISOString(),
-          payment_method_type: 'MONEY'
+            vat: 0
+          }
         };
         
         res.json(mockApproval);
         return;
       }
 
-      const requestBody = new URLSearchParams({
-        cid: KAKAO_CID, // 환경변수에서 가맹점 코드 사용
+      // 신규 API 요청 본문 (JSON 형식)
+      const requestBody = {
+        cid: KAKAO_CID,
         tid: tid,
-        partner_order_id: partner_order_id,
-        partner_user_id: partner_user_id,
         pg_token: pg_token
-      });
+      };
 
-      const response = await fetch('https://kapi.kakao.com/v1/payment/approve', {
+      console.log('카카오페이 신규 API 결제 승인 요청:', { tid, cid: KAKAO_CID });
+
+      // 신규 API 엔드포인트
+      const response = await fetch('https://api.kakaopay.com/online/v2/payment/approve', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/json'
         },
-        body: requestBody
+        body: JSON.stringify(requestBody)
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        throw new Error(`카카오페이 승인 오류: ${response.status}`);
+        console.error('카카오페이 신규 API 오류 응답:', data);
+        throw new Error(`카카오페이 승인 오류: ${response.status} - ${data.error_description || data.msg || JSON.stringify(data)}`);
       }
 
-      const data = await response.json();
+      console.log('카카오페이 결제 승인 성공:', data.tid);
       res.json(data);
     } catch (error: any) {
       console.error('카카오페이 결제 승인 오류:', error);
@@ -701,34 +693,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // 실제 카카오페이 정기결제 요청
-      const requestBody = new URLSearchParams({
+      // 신규 API 정기결제 요청 (JSON 형식)
+      const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
         partner_order_id: partnerOrderId,
         partner_user_id: partnerUserId,
         item_name: plan.name,
-        quantity: '1',
-        total_amount: plan.price.toString(),
-        tax_free_amount: '0',
-        approval_url: `${APP_DOMAIN}/subscription-success?partner_order_id=${partnerOrderId}`,
-        cancel_url: `${APP_DOMAIN}/subscription-cancel`,
-        fail_url: `${APP_DOMAIN}/subscription-fail`,
-      });
+        quantity: 1,
+        total_amount: plan.price,
+        tax_free_amount: 0,
+        approval_url: `https://ipunitaro.com/subscription-success?partner_order_id=${partnerOrderId}`,
+        cancel_url: `https://ipunitaro.com/subscription-cancel`,
+        fail_url: `https://ipunitaro.com/subscription-fail`,
+      };
 
-      console.log('📝 카카오페이 정기결제 요청:', {
+      console.log('📝 카카오페이 신규 API 정기결제 요청:', {
         cid: KAKAO_CID_SUBSCRIPTION,
         partner_order_id: partnerOrderId,
         item_name: plan.name,
         total_amount: plan.price,
       });
 
-      const response = await fetch('https://kapi.kakao.com/v1/payment/subscription', {
+      const response = await fetch('https://api.kakaopay.com/online/v2/payment/subscription', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/json'
         },
-        body: requestBody
+        body: JSON.stringify(requestBody)
       });
 
       if (!response.ok) {
@@ -783,24 +775,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // 실제 카카오페이 정기결제 승인
-      const requestBody = new URLSearchParams({
+      // 신규 API 정기결제 승인 (JSON 형식)
+      const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
         tid: tid,
         partner_order_id: partner_order_id,
         partner_user_id: partner_user_id,
         pg_token: pg_token,
-      });
+      };
 
-      console.log('📝 카카오페이 정기결제 승인 요청');
+      console.log('📝 카카오페이 신규 API 정기결제 승인 요청');
 
-      const response = await fetch('https://kapi.kakao.com/v1/payment/approve', {
+      const response = await fetch('https://api.kakaopay.com/online/v2/payment/approve', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/json'
         },
-        body: requestBody
+        body: JSON.stringify(requestBody)
       });
 
       if (!response.ok) {
@@ -839,19 +831,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // 실제 카카오페이 정기결제 비활성화
-      const requestBody = new URLSearchParams({
+      // 신규 API 정기결제 비활성화 (JSON 형식)
+      const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
         sid: sid,
-      });
+      };
 
-      const response = await fetch('https://kapi.kakao.com/v1/payment/manage/subscription/inactive', {
+      const response = await fetch('https://api.kakaopay.com/online/v2/payment/manage/inactive', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/json'
         },
-        body: requestBody
+        body: JSON.stringify(requestBody)
       });
 
       if (!response.ok) {
@@ -886,19 +878,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // 실제 카카오페이 정기결제 상태 조회
-      const requestBody = new URLSearchParams({
+      // 신규 API 정기결제 상태 조회 (JSON 형식)
+      const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
         sid: sid,
-      });
+      };
 
-      const response = await fetch('https://kapi.kakao.com/v1/payment/manage/subscription/status', {
+      const response = await fetch('https://api.kakaopay.com/online/v2/payment/manage/status', {
         method: 'POST',
         headers: {
-          'Authorization': `KakaoAK ${KAKAO_ADMIN_KEY}`,
-          'Content-Type': 'application/x-www-form-urlencoded'
+          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Content-Type': 'application/json'
         },
-        body: requestBody
+        body: JSON.stringify(requestBody)
       });
 
       if (!response.ok) {
