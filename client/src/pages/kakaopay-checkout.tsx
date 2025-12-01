@@ -233,12 +233,10 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         {/* 결제 방법 선택 */}
         <div className="space-y-3">
           {/* 카카오페이 */}
-          <motion.button
+          <button
             onClick={handleKakaoPayment}
             disabled={isLoading}
-            className="w-full py-4 bg-yellow-400 hover:bg-yellow-500 text-black font-bold rounded-2xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="w-full py-4 bg-yellow-400 hover:bg-yellow-500 text-black font-bold rounded-2xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed transition-transform hover:scale-102 active:scale-98"
           >
             {isLoading ? (
               <>
@@ -251,54 +249,46 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
                 {t('kakaoPayButton')}
               </>
             )}
-          </motion.button>
+          </button>
 
           {/* 네이버페이 */}
-          <motion.button
+          <button
             onClick={() => handlePaymentMethod('naverpay')}
             disabled={isLoading}
-            className="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
           >
             <div className="text-2xl">📱</div>
             {t('naverPayButton')}
-          </motion.button>
+          </button>
 
           {/* 토스페이 */}
-          <motion.button
+          <button
             onClick={() => handlePaymentMethod('tosspay')}
             disabled={isLoading}
-            className="w-full py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="w-full py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
           >
             <div className="text-2xl">💎</div>
             {t('tossPayButton')}
-          </motion.button>
+          </button>
 
           {/* 신용카드 */}
-          <motion.button
+          <button
             onClick={() => handlePaymentMethod('card')}
             disabled={isLoading}
-            className="w-full py-4 bg-gray-700 hover:bg-gray-800 text-white font-bold rounded-2xl flex items-center justify-center gap-3"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            className="w-full py-4 bg-gray-700 hover:bg-gray-800 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
           >
             <div className="text-2xl">💳</div>
             신용카드로 결제하기
-          </motion.button>
+          </button>
         </div>
 
         {/* 취소 버튼 */}
-        <motion.button
+        <button
           onClick={() => setLocation('/')}
-          className="w-full mt-4 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-2xl"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          className="w-full mt-4 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-2xl transition-transform hover:scale-102 active:scale-98"
         >
           취소
-        </motion.button>
+        </button>
 
         {/* 안내 문구 */}
         <div className="mt-6 text-center">
