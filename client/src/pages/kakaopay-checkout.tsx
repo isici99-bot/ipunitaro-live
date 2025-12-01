@@ -64,11 +64,19 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         });
       }
     } else {
-      // 패키지 정보가 없으면 홈으로 리다이렉트
-      console.log('No package data found, redirecting to home');
-      setLocation("/");
+      // 패키지 정보가 없으면 기본 패키지 설정
+      const fallbackPackage = {
+        id: 'fallback',
+        type: 'credit',
+        name: '1회 리딩',
+        price: 900,
+        value: '1크레딧',
+        features: ['타로 리딩 1회'],
+        color: 'from-green-100 to-emerald-100'
+      };
+      setPackageInfo(fallbackPackage);
     }
-  }, [setLocation, toast]);
+  }, [toast]);
 
   // 통합 결제 처리 함수
   const handlePaymentMethod = async (method: 'kakaopay' | 'naverpay' | 'tosspay' | 'card') => {
