@@ -440,6 +440,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         fail_url: `${req.protocol}://${req.get('host')}/kakaopay/fail`
       });
 
+      console.log('카카오페이 결제 준비 요청:', {
+        cid: KAKAO_CID,
+        amount: validAmount,
+        itemName: itemName || '타로 리딩 크레딧'
+      });
+      
       const response = await fetch('https://kapi.kakao.com/v1/payment/ready', {
         method: 'POST',
         headers: {
@@ -449,11 +455,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         body: requestBody
       });
 
-      if (!response.ok) {
-        throw new Error(`카카오페이 API 오류: ${response.status}`);
-      }
-
       const data = await response.json();
+      
+      if (!response.ok) {
+        console.error('카카오페이 API 오류 응답:', data);
+        throw new Error(`카카오페이 API 오류: ${response.status} - ${data.msg || JSON.stringify(data)}`);
+      }
+      
+      console.log('카카오페이 결제 준비 성공:', data.tid);
       
       res.json({
         tid: data.tid,
