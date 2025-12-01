@@ -416,7 +416,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
         const mockResponse = {
           tid: `TEST_TID_${Date.now()}`,
-          next_redirect_url: `/kakaopay/success?pg_token=test_token`,
+          next_redirect_pc_url: `/kakaopay/success?pg_token=test_token`,
+          next_redirect_mobile_url: `/kakaopay/success?pg_token=test_token`,
+          next_redirect_app_url: `/kakaopay/success?pg_token=test_token`,
           created_at: new Date().toISOString()
         };
         

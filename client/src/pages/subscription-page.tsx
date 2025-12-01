@@ -67,8 +67,6 @@ export default function SubscriptionPage() {
       }
 
       localStorage.setItem('subscription_tid', data.tid);
-      localStorage.setItem('subscription_partner_order_id', data.partner_order_id);
-      localStorage.setItem('subscription_partner_user_id', data.partner_user_id);
       localStorage.setItem('subscription_plan_code', planCode);
 
       const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);

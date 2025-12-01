@@ -113,8 +113,6 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     
     // 중요한 정보를 localStorage에 저장
     localStorage.setItem('kakaopay_tid', data.tid);
-    localStorage.setItem('kakaopay_partner_order_id', data.partner_order_id);
-    localStorage.setItem('kakaopay_partner_user_id', data.partner_user_id);
     
     // 모바일인지 확인하여 적절한 URL로 리다이렉트
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
