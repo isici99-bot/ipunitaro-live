@@ -9,8 +9,12 @@ const ADYEN_API_KEY = process.env.ADYEN_API_KEY;
 const ADYEN_MERCHANT_ACCOUNT = process.env.ADYEN_MERCHANT_ACCOUNT;
 const ADYEN_ENVIRONMENT = process.env.ADYEN_ENVIRONMENT || 'test'; // 'test' or 'live'
 const KAKAO_ADMIN_KEY = process.env.KAKAO_ADMIN_KEY;
+const KAKAO_SECRET_KEY = process.env.KAKAO_SECRET_KEY; // 신규 API용 Secret Key
 const KAKAO_CID = process.env.KAKAO_CID || 'TC0ONETIME'; // 단건 결제용 CID
 const KAKAO_CID_SUBSCRIPTION = process.env.KAKAO_CID_SUBSCRIPTION || 'TCSUBSCRIP'; // 정기결제용 CID
+
+// 카카오페이 API 설정
+const KAKAOPAY_API_URL = 'https://open-api.kakaopay.com';
 
 // Adyen API URL
 const ADYEN_API_URL = ADYEN_ENVIRONMENT === 'live' 
@@ -420,6 +424,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
 
+      // Secret Key 확인 (신규 API 필수)
+      const secretKey = KAKAO_SECRET_KEY || KAKAO_ADMIN_KEY;
+      if (!secretKey) {
+        throw new Error('KAKAO_SECRET_KEY가 설정되지 않았습니다.');
+      }
+
       // 신규 API 요청 본문 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID,
@@ -440,11 +450,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         orderId
       });
       
-      // 신규 API 엔드포인트
-      const response = await fetch('https://api.kakaopay.com/online/v2/payment/ready', {
+      // 신규 API 엔드포인트: https://open-api.kakaopay.com/online/v1/payment/ready
+      const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/ready`, {
         method: 'POST',
         headers: {
-          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Authorization': `SECRET_KEY ${secretKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
@@ -494,6 +504,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return;
       }
 
+      // Secret Key 확인
+      const secretKey = KAKAO_SECRET_KEY || KAKAO_ADMIN_KEY;
+      if (!secretKey) {
+        throw new Error('KAKAO_SECRET_KEY가 설정되지 않았습니다.');
+      }
+
       // 신규 API 요청 본문 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID,
@@ -503,11 +519,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('카카오페이 신규 API 결제 승인 요청:', { tid, cid: KAKAO_CID });
 
-      // 신규 API 엔드포인트
-      const response = await fetch('https://api.kakaopay.com/online/v2/payment/approve', {
+      // 신규 API 엔드포인트: https://open-api.kakaopay.com/online/v1/payment/approve
+      const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/approve`, {
         method: 'POST',
         headers: {
-          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Authorization': `SECRET_KEY ${secretKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
@@ -693,6 +709,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Secret Key 확인
+      const secretKey = KAKAO_SECRET_KEY || KAKAO_ADMIN_KEY;
+      if (!secretKey) {
+        return res.status(500).json({ message: 'KAKAO_SECRET_KEY가 설정되지 않았습니다.' });
+      }
+
       // 신규 API 정기결제 요청 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
@@ -714,10 +736,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         total_amount: plan.price,
       });
 
-      const response = await fetch('https://api.kakaopay.com/online/v2/payment/subscription', {
+      // 신규 API 정기결제: https://open-api.kakaopay.com/online/v1/payment/subscription
+      const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/subscription`, {
         method: 'POST',
         headers: {
-          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Authorization': `SECRET_KEY ${secretKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
@@ -775,6 +798,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Secret Key 확인
+      const secretKey = KAKAO_SECRET_KEY || KAKAO_ADMIN_KEY;
+      if (!secretKey) {
+        return res.status(500).json({ message: 'KAKAO_SECRET_KEY가 설정되지 않았습니다.' });
+      }
+
       // 신규 API 정기결제 승인 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
@@ -786,10 +815,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('📝 카카오페이 신규 API 정기결제 승인 요청');
 
-      const response = await fetch('https://api.kakaopay.com/online/v2/payment/approve', {
+      const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/approve`, {
         method: 'POST',
         headers: {
-          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Authorization': `SECRET_KEY ${secretKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
@@ -831,16 +860,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Secret Key 확인
+      const secretKey = KAKAO_SECRET_KEY || KAKAO_ADMIN_KEY;
+      if (!secretKey) {
+        return res.status(500).json({ message: 'KAKAO_SECRET_KEY가 설정되지 않았습니다.' });
+      }
+
       // 신규 API 정기결제 비활성화 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
         sid: sid,
       };
 
-      const response = await fetch('https://api.kakaopay.com/online/v2/payment/manage/inactive', {
+      const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/manage/subscription/inactive`, {
         method: 'POST',
         headers: {
-          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Authorization': `SECRET_KEY ${secretKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
@@ -878,16 +913,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Secret Key 확인
+      const secretKey = KAKAO_SECRET_KEY || KAKAO_ADMIN_KEY;
+      if (!secretKey) {
+        return res.status(500).json({ message: 'KAKAO_SECRET_KEY가 설정되지 않았습니다.' });
+      }
+
       // 신규 API 정기결제 상태 조회 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID_SUBSCRIPTION,
         sid: sid,
       };
 
-      const response = await fetch('https://api.kakaopay.com/online/v2/payment/manage/status', {
+      const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/manage/subscription/status`, {
         method: 'POST',
         headers: {
-          'Authorization': `DEV_SECRET_KEY ${KAKAO_ADMIN_KEY}`,
+          'Authorization': `SECRET_KEY ${secretKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(requestBody)
