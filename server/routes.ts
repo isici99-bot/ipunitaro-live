@@ -467,11 +467,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         throw new Error(`카카오페이 API 오류: ${response.status} - ${data.error_description || data.msg || JSON.stringify(data)}`);
       }
       
-      console.log('카카오페이 결제 준비 성공:', data.tid);
+      console.log('카카오페이 결제 준비 성공 - 전체 응답:', JSON.stringify(data, null, 2));
       
       res.json({
         tid: data.tid,
-        next_redirect_url: data.next_redirect_url,
+        next_redirect_pc_url: data.next_redirect_pc_url,
+        next_redirect_mobile_url: data.next_redirect_mobile_url,
+        next_redirect_app_url: data.next_redirect_app_url,
         created_at: data.created_at
       });
     } catch (error: any) {

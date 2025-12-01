@@ -8,6 +8,8 @@ Preferred communication style: Simple, everyday language.
 Service limitations: Cannot provide real-time customer support or live consultation services.
 
 ## Recent System Changes
+- **December 1, 2025**: KakaoPay 신규 API(v1) 완전 통합 완료 - Secret Key 인증, JSON 요청 방식, ipunitaro.com 도메인 등록 완료
+- **December 1, 2025**: 카카오페이 구독 시스템 구현 - 월간 ₩9,900(30크레딧), 연간 ₩99,000(400크레딧, 33% 할인)
 - **November 11, 2025**: SEO optimization implemented - canonical URLs, Open Graph tags, robots.txt, sitemap.xml, and automatic lang parameter removal for single Google search result
 - **November 11, 2025**: Real payment integration complete - KakaoPay (Korea), Adyen (Japan/China) with proper API structure and test mode fallbacks
 - **November 11, 2025**: Language detection improved - URL parameters automatically removed after detection, default to Korean
@@ -69,7 +71,10 @@ Service limitations: Cannot provide real-time customer support or live consultat
 - **Validation**: Zod with Drizzle-Zod.
 - **AI Integration**: OpenAI API (GPT-4o model).
 - **Payment Processing**: 
-  - **Korea**: KakaoPay (실제 API 연동 완료, KAKAO_ADMIN_KEY 필요)
+  - **Korea**: KakaoPay 신규 API v1 (KAKAO_SECRET_KEY 인증)
+    - 단건결제: CID CT54307690
+    - 정기결제: CID CT19510422
+    - 도메인: ipunitaro.com 등록 완료
   - **Japan**: Adyen (JCB, Konbini 지원)
   - **China**: Adyen (WeChat Pay, Alipay, UnionPay 지원)
   - Test mode fallbacks available when API keys are not configured
