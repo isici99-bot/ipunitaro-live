@@ -60,7 +60,7 @@ export default function SubscriptionPage() {
         userId: 'mock-user-id',
       });
 
-      const data = await response.json();
+      const data = await response.clone().json();
 
       if (!data.tid) {
         throw new Error('정기결제 준비 실패');

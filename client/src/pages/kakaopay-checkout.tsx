@@ -112,43 +112,57 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
 
   // 카카오페이 전용 처리
   const processKakaoPayment = async () => {
-    console.log('📤 카카오페이 준비 요청:', packageInfo);
-    
-    const response = await apiRequest('POST', '/api/kakaopay/ready', packageInfo);
-    const data = await response.json();
-    
-    console.log('📥 카카오페이 준비 응답:', data);
-    
-    if (!data.tid) {
-      console.error('❌ tid가 없습니다:', data);
-      throw new Error('카카오페이 응답에 tid가 없습니다');
-    }
-    
-    // 중요한 정보를 localStorage에 저장
-    localStorage.setItem('kakaopay_tid', data.tid);
-    
-    // 모바일인지 확인하여 적절한 URL로 리다이렉트
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    const redirectUrl = isMobile ? data.next_redirect_mobile_url : data.next_redirect_pc_url;
-    
-    // 테스트 모드인지 확인 (URL이 상대경로로 시작하면 테스트 모드)
-    if (redirectUrl.startsWith('/')) {
-      // 테스트 모드: 단계별 진행 시뮬레이션
-      setProcessingStep('카카오페이 연결 중...');
-      setTimeout(() => {
-        setProcessingStep('결제 정보 확인 중...');
+    try {
+      console.log('✅ 1. 카카오페이 준비 시작, packageInfo:', packageInfo);
+      
+      console.log('✅ 2. API 요청 시작...');
+      const response = await apiRequest('POST', '/api/kakaopay/ready', packageInfo);
+      console.log('✅ 3. API 응답 받음, response.ok:', response.ok);
+      
+      const data = await response.clone().json();
+      console.log('✅ 4. JSON 파싱 완료, data:', data);
+      
+      if (!data.tid) {
+        console.error('❌ 5. tid가 없습니다:', data);
+        throw new Error('카카오페이 응답에 tid가 없습니다');
+      }
+      
+      console.log('✅ 5. tid 확인됨:', data.tid);
+      
+      // 중요한 정보를 localStorage에 저장
+      localStorage.setItem('kakaopay_tid', data.tid);
+      console.log('✅ 6. localStorage에 tid 저장');
+      
+      // 모바일인지 확인하여 적절한 URL로 리다이렉트
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      const redirectUrl = isMobile ? data.next_redirect_mobile_url : data.next_redirect_pc_url;
+      console.log('✅ 7. 리다이렉트 URL:', redirectUrl, '(모바일:', isMobile, ')');
+      
+      // 테스트 모드인지 확인 (URL이 상대경로로 시작하면 테스트 모드)
+      if (redirectUrl.startsWith('/')) {
+        console.log('✅ 8. 테스트 모드 감지, 단계별 진행');
+        // 테스트 모드: 단계별 진행 시뮬레이션
+        setProcessingStep('카카오페이 연결 중...');
         setTimeout(() => {
-          setProcessingStep('결제 승인 처리 중...');
+          setProcessingStep('결제 정보 확인 중...');
           setTimeout(() => {
-            window.location.href = redirectUrl;
+            setProcessingStep('결제 승인 처리 중...');
+            setTimeout(() => {
+              console.log('✅ 9. 리다이렉트 실행:', redirectUrl);
+              window.location.href = redirectUrl;
+            }, 800);
           }, 800);
         }, 800);
-      }, 800);
-      return;
+        return;
+      }
+      
+      console.log('✅ 8. 실제 카카오페이로 리다이렉트:', redirectUrl);
+      // 실제 카카오페이 결제 페이지로 리다이렉트
+      window.location.href = redirectUrl;
+    } catch (error: any) {
+      console.error('❌ 카카오페이 결제 실패:', error);
+      throw error;
     }
-    
-    // 실제 카카오페이 결제 페이지로 리다이렉트
-    window.location.href = redirectUrl;
   };
 
   // 기타 결제 수단 처리
