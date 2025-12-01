@@ -406,10 +406,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 카카오페이 결제 준비 (신규 API)
   app.post("/api/kakaopay/ready", async (req, res) => {
     try {
-      const { amount, tier, type = 'credit', itemName } = req.body;
+      // 프론트엔드에서 보내는 필드 이름 매핑
+      const { amount, price, tier, type = 'credit', itemName, name } = req.body;
       
-      // 금액 유효성 검사
-      const validAmount = Math.max(Math.round(amount), 100);
+      // 금액 유효성 검사 (amount 또는 price 필드 사용)
+      const finalAmount = amount || price || 900;
+      const validAmount = Math.max(Math.round(finalAmount), 100);
+      const finalItemName = itemName || name || '타로 리딩 크레딧';
       const orderId = `ORDER_${Date.now()}`;
       
       // 테스트 모드: 카카오페이 신규 API는 리다이렉트 없이 JSON 응답
@@ -437,7 +440,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         cid: KAKAO_CID,
         partner_order_id: orderId,
         partner_user_id: `USER_${Date.now()}`,
-        item_name: itemName || '타로 리딩 크레딧',
+        item_name: finalItemName,
         quantity: 1,
         total_amount: validAmount,
         tax_free_amount: 0,

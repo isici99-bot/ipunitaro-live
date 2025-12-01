@@ -104,10 +104,15 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
 
   // 카카오페이 전용 처리
   const processKakaoPayment = async () => {
+    console.log('📤 카카오페이 준비 요청:', packageInfo);
+    
     const response = await apiRequest('POST', '/api/kakaopay/ready', packageInfo);
     const data = await response.json();
     
+    console.log('📥 카카오페이 준비 응답:', data);
+    
     if (!data.tid) {
+      console.error('❌ tid가 없습니다:', data);
       throw new Error('카카오페이 응답에 tid가 없습니다');
     }
     
