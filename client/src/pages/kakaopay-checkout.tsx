@@ -115,11 +115,23 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     try {
       console.log('✅ 1. 카카오페이 준비 시작, packageInfo:', packageInfo);
       
+      // apiRequest 대신 직접 fetch 사용 (response body 중복 읽기 문제 해결)
       console.log('✅ 2. API 요청 시작...');
-      const response = await apiRequest('POST', '/api/kakaopay/ready', packageInfo);
+      const response = await fetch('/api/kakaopay/ready', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(packageInfo),
+        credentials: 'include'
+      });
       console.log('✅ 3. API 응답 받음, response.ok:', response.ok);
       
-      const data = await response.clone().json();
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('❌ API 오류:', response.status, errorText);
+        throw new Error(`API 오류: ${response.status}`);
+      }
+      
+      const data = await response.json();
       console.log('✅ 4. JSON 파싱 완료, data:', data);
       
       if (!data.tid) {

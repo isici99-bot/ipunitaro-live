@@ -55,12 +55,22 @@ export default function SubscriptionPage() {
     setSelectedPlan(planCode);
 
     try {
-      const response = await apiRequest('POST', '/api/subscription/ready', {
-        planCode,
-        userId: 'mock-user-id',
+      // apiRequest 대신 직접 fetch 사용 (response body 중복 읽기 문제 해결)
+      const response = await fetch('/api/subscription/ready', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          planCode,
+          userId: 'mock-user-id',
+        }),
+        credentials: 'include'
       });
 
-      const data = await response.clone().json();
+      if (!response.ok) {
+        throw new Error(`구독 준비 실패: ${response.status}`);
+      }
+
+      const data = await response.json();
 
       if (!data.tid) {
         throw new Error('정기결제 준비 실패');
