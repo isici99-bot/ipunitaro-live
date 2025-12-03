@@ -38,7 +38,7 @@ const KakaoPaySuccess: React.FC = () => {
         const partnerOrderId = localStorage.getItem('kakaopay_partner_order_id');
         const partnerUserId = localStorage.getItem('kakaopay_partner_user_id');
 
-        if (!tid || !partnerOrderId || !partnerUserId) {
+        if (!tid) {
           throw new Error('결제 정보가 없습니다.');
         }
 
@@ -53,9 +53,7 @@ const KakaoPaySuccess: React.FC = () => {
           },
           body: JSON.stringify({
             pg_token: pgToken,
-            tid: tid,
-            partner_order_id: partnerOrderId,
-            partner_user_id: partnerUserId
+            tid: tid
           }),
         });
 
