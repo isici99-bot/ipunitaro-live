@@ -444,9 +444,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quantity: 1,
         total_amount: validAmount,
         tax_free_amount: 0,
-        approval_url: `https://ipunitaro.com/kakaopay/success`,
-        cancel_url: `https://ipunitaro.com/kakaopay/cancel`,
-        fail_url: `https://ipunitaro.com/kakaopay/fail`
+        approval_url: `${APP_DOMAIN}/kakaopay/success`,
+        cancel_url: `${APP_DOMAIN}/kakaopay/cancel`,
+        fail_url: `${APP_DOMAIN}/kakaopay/fail`
       };
 
       console.log('카카오페이 신규 API 결제 준비 요청:', {
@@ -731,9 +731,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quantity: 1,
         total_amount: plan.price,
         tax_free_amount: 0,
-        approval_url: `https://ipunitaro.com/subscription-success?partner_order_id=${partnerOrderId}`,
-        cancel_url: `https://ipunitaro.com/subscription-cancel`,
-        fail_url: `https://ipunitaro.com/subscription-fail`,
+        approval_url: `${APP_DOMAIN}/subscription-success?partner_order_id=${partnerOrderId}`,
+        cancel_url: `${APP_DOMAIN}/subscription-cancel`,
+        fail_url: `${APP_DOMAIN}/subscription-fail`,
       };
 
       console.log('📝 카카오페이 신규 API 정기결제 요청:', {
