@@ -152,26 +152,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       const redirectUrl = isMobile ? data.next_redirect_mobile_url : data.next_redirect_pc_url;
       console.log('✅ 7. 리다이렉트 URL:', redirectUrl, '(모바일:', isMobile, ')');
       
-      // 테스트 모드인지 확인 (URL이 상대경로로 시작하면 테스트 모드)
-      if (redirectUrl.startsWith('/')) {
-        console.log('✅ 8. 테스트 모드 감지, 단계별 진행');
-        // 테스트 모드: 단계별 진행 시뮬레이션
-        setProcessingStep('카카오페이 연결 중...');
-        setTimeout(() => {
-          setProcessingStep('결제 정보 확인 중...');
-          setTimeout(() => {
-            setProcessingStep('결제 승인 처리 중...');
-            setTimeout(() => {
-              console.log('✅ 9. 리다이렉트 실행:', redirectUrl);
-              window.location.href = redirectUrl;
-            }, 800);
-          }, 800);
-        }, 800);
-        return;
-      }
-      
       console.log('✅ 8. 실제 카카오페이로 리다이렉트:', redirectUrl);
-      // 실제 카카오페이 결제 페이지로 리다이렉트
+      // 카카오페이 결제 페이지로 리다이렉트
       window.location.href = redirectUrl;
     } catch (error: any) {
       console.error('❌ 카카오페이 결제 실패:', error);
@@ -179,7 +161,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     }
   };
 
-  // 기타 결제 수단 처리
+  // 기타 결제 수단 처리 (현재 미지원)
   const processOtherPayment = async (method: 'naverpay' | 'tosspay' | 'card') => {
     const methodNames: Record<string, string> = {
       naverpay: '네이버페이',
@@ -187,22 +169,11 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       card: '신용카드'
     };
 
-    // 결제 정보를 localStorage에 저장
-    localStorage.setItem('payment_item_name', packageInfo.name);
-    localStorage.setItem('payment_amount', packageInfo.price.toString());
-
-    // 단계별 진행 시뮬레이션
-    setProcessingStep(`${methodNames[method]} 연결 중...`);
-    setTimeout(() => {
-      setProcessingStep('결제 정보 확인 중...');
-      setTimeout(() => {
-        setProcessingStep('결제 승인 처리 중...');
-        setTimeout(() => {
-          // 성공 페이지로 이동 (테스트 모드)
-          window.location.href = `/kakaopay/success?pg_token=test_token&method=${method}`;
-        }, 800);
-      }, 800);
-    }, 800);
+    toast({
+      title: "준비 중",
+      description: `${methodNames[method]}는 현재 준비 중입니다.`,
+      variant: "default"
+    });
   };
 
   // 카카오페이 호환성을 위한 래퍼 함수
