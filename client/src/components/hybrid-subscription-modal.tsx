@@ -47,49 +47,6 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
     }
   };
   
-  // 테스트용 즉시 구매 처리 (개발/테스트 환경)
-  const handleTestPurchase = (option: PricingOption) => {
-    if (option.type === 'credit') {
-      // 크레딧 구매 처리
-      const creditAmount = parseInt(option.value.replace('크레딧', ''));
-      addCredits(creditAmount, {
-        type: 'credit',
-        name: option.name,
-        price: option.price,
-        expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString() // 1년 만료
-      });
-      
-      toast({
-        title: "구매 완료!",
-        description: `${option.name}이 추가되었습니다. (테스트)`,
-      });
-      
-    } else if (option.type === 'subscription') {
-      // 구독 활성화 처리
-      let days = 7; // 기본값
-      if (option.period === '7일') days = 7;
-      else if (option.period === '30일') days = 30;
-      else if (option.period === '90일') days = 90;
-      else if (option.period === '180일') days = 180;
-      else if (option.period === '365일') days = 365;
-      
-      activateSubscription(days);
-      addCredits(0, {
-        type: 'subscription',
-        name: option.name,
-        price: option.price,
-        expiryDate: new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString()
-      });
-      
-      toast({
-        title: "구독 활성화!",
-        description: `${option.name} 구독이 시작되었습니다. (테스트)`,
-      });
-    }
-    
-    onClose();
-    setTimeout(() => window.location.reload(), 1000);
-  };
   
   // 하이브리드 모델 - 3가지 구매 옵션
   // 업데이트된 가격 - 2025.07.24
@@ -360,22 +317,13 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                         ))}
                       </ul>
                       
-                      {/* 구매 버튼들 */}
-                      <div className="space-y-2">
-                        <Button
-                          onClick={() => handlePurchase(option)}
-                          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg"
-                        >
-                          실제 결제하기
-                        </Button>
-                        <Button
-                          onClick={() => handleTestPurchase(option)}
-                          variant="outline"
-                          className="w-full border-gray-300 text-gray-700 hover:bg-gray-50 font-medium py-2 px-4 rounded-lg"
-                        >
-                          테스트 구매
-                        </Button>
-                      </div>
+                      {/* 구매 버튼 */}
+                      <Button
+                        onClick={() => handlePurchase(option)}
+                        className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg"
+                      >
+                        지금 결제하기
+                      </Button>
                     </div>
                   </motion.div>
                 ))}
