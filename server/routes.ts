@@ -21,11 +21,19 @@ const ADYEN_API_URL = ADYEN_ENVIRONMENT === 'live'
   ? 'https://checkout-live.adyen.com/v71' 
   : 'https://checkout-test.adyen.com/v71';
 
-// 앱 도메인 설정 (커스텀 도메인 또는 Replit 도메인)
-const APP_DOMAIN = process.env.APP_DOMAIN || 
-  (process.env.REPL_SLUG 
-    ? `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`
-    : 'http://localhost:5000');
+// 앱 도메인 설정 (개발/프로덕션 환경 분리)
+let APP_DOMAIN = 'http://localhost:5000'; // 기본값: 개발 환경
+
+if (process.env.NODE_ENV === 'production') {
+  // 프로덕션: 실제 도메인 사용
+  APP_DOMAIN = process.env.APP_DOMAIN || 'https://ipunitaro.com';
+} else if (process.env.NODE_ENV === 'development') {
+  // 개발: 로컬 호스트 사용
+  APP_DOMAIN = 'http://localhost:5000';
+} else if (process.env.REPL_SLUG && process.env.REPL_OWNER) {
+  // Replit 배포 환경
+  APP_DOMAIN = `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
+}
 
 // API 키 상태 로깅
 if (!ADYEN_API_KEY) {
