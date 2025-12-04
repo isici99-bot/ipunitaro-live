@@ -35,6 +35,10 @@ if (process.env.NODE_ENV === 'production') {
   APP_DOMAIN = `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
 }
 
+// KakaoPay 콜백 도메인 (항상 등록된 도메인 사용)
+// KakaoPay는 등록된 도메인만 허용하므로, 개발/프로덕션 환경 모두 ipunitaro.com 사용
+const KAKAOPAY_CALLBACK_DOMAIN = 'https://ipunitaro.com';
+
 // API 키 상태 로깅
 if (!ADYEN_API_KEY) {
   console.warn('⚠️ ADYEN_API_KEY not found. Adyen 결제를 사용할 수 없습니다.');
@@ -235,8 +239,8 @@ async function processKoreaPayment(params: any) {
     return {
       success: true,
       tid: `TEST_TID_${Date.now()}`,
-      next_redirect_pc_url: `${APP_DOMAIN}/kakaopay/success?pg_token=test_token`,
-      next_redirect_mobile_url: `${APP_DOMAIN}/kakaopay/success?pg_token=test_token`,
+      next_redirect_pc_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/success?pg_token=test_token`,
+      next_redirect_mobile_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/success?pg_token=test_token`,
       method: params.method,
       amount: params.amount,
       currency: 'KRW',
@@ -254,9 +258,9 @@ async function processKoreaPayment(params: any) {
       total_amount: Math.max(Math.round(params.amount), 100).toString(),
       vat_amount: '0',
       tax_free_amount: '0',
-      approval_url: `${APP_DOMAIN}/kakaopay/success`,
-      cancel_url: `${APP_DOMAIN}/kakaopay/cancel`,
-      fail_url: `${APP_DOMAIN}/kakaopay/fail`
+      approval_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/success`,
+      cancel_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/cancel`,
+      fail_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/fail`
     });
 
     const response = await fetch('https://kapi.kakao.com/v1/payment/ready', {
@@ -452,9 +456,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quantity: 1,
         total_amount: validAmount,
         tax_free_amount: 0,
-        approval_url: `${APP_DOMAIN}/kakaopay/success`,
-        cancel_url: `${APP_DOMAIN}/kakaopay/cancel`,
-        fail_url: `${APP_DOMAIN}/kakaopay/fail`
+        approval_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/success`,
+        cancel_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/cancel`,
+        fail_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/fail`
       };
 
       console.log('카카오페이 신규 API 결제 준비 요청:', {
@@ -712,9 +716,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log('🧪 정기결제 테스트 모드');
         return res.json({
           tid: `TEST_SUB_TID_${Date.now()}`,
-          next_redirect_app_url: `${APP_DOMAIN}/subscription-success?test=true`,
-          next_redirect_mobile_url: `${APP_DOMAIN}/subscription-success?test=true`,
-          next_redirect_pc_url: `${APP_DOMAIN}/subscription-success?test=true`,
+          next_redirect_app_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?test=true`,
+          next_redirect_mobile_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?test=true`,
+          next_redirect_pc_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?test=true`,
           android_app_scheme: '',
           ios_app_scheme: '',
           created_at: new Date().toISOString(),
@@ -739,9 +743,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quantity: 1,
         total_amount: plan.price,
         tax_free_amount: 0,
-        approval_url: `${APP_DOMAIN}/subscription-success?partner_order_id=${partnerOrderId}`,
-        cancel_url: `${APP_DOMAIN}/subscription-cancel`,
-        fail_url: `${APP_DOMAIN}/subscription-fail`,
+        approval_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?partner_order_id=${partnerOrderId}`,
+        cancel_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-cancel`,
+        fail_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-fail`,
       };
 
       console.log('📝 카카오페이 신규 API 정기결제 요청:', {
