@@ -35,9 +35,11 @@ if (process.env.NODE_ENV === 'production') {
   APP_DOMAIN = `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
 }
 
-// KakaoPay 콜백 도메인 (항상 등록된 도메인 사용)
-// KakaoPay는 등록된 도메인만 허용하므로, 개발/프로덕션 환경 모두 ipunitaro.com 사용
-const KAKAOPAY_CALLBACK_DOMAIN = 'https://ipunitaro.com';
+// KakaoPay 콜백 도메인 (개발/프로덕션 환경 분리)
+// development: localhost (개발 테스트용), production: ipunitaro.com (KakaoPay 등록 도메인)
+const KAKAOPAY_CALLBACK_DOMAIN = process.env.NODE_ENV === 'production' 
+  ? 'https://ipunitaro.com'
+  : 'http://localhost:5000';
 
 // API 키 상태 로깅
 if (!ADYEN_API_KEY) {
