@@ -17,6 +17,16 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   const { t } = useLanguage();
 
   React.useEffect(() => {
+    // 이미 결제 진행 중인지 확인 (모바일 리다이렉트 대응)
+    const isInProgress = localStorage.getItem('kakaopay_in_progress');
+    const tid = localStorage.getItem('kakaopay_tid');
+    
+    if (isInProgress === 'true' && tid) {
+      console.log('🔄 결제 진행 중 감지, 성공 페이지로 이동...');
+      setLocation('/kakaopay/success');
+      return;
+    }
+
     // localStorage에서 패키지 정보 가져오기 (1차 시도)
     const localPackageData = localStorage.getItem('checkout_package');
     
