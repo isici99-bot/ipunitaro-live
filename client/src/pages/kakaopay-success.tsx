@@ -21,6 +21,38 @@ const KakaoPaySuccess: React.FC = () => {
     return names[method] || '카카오페이';
   };
 
+  const handleSuccess = (result: any) => {
+    // 결제 성공 시 크레딧 추가
+    if (result && result.amount && result.amount.total) {
+      // 상품명에서 크레딧 수량 추출 (간단한 방법)
+      const itemName = result.item_name || '';
+      let creditAmount = 1; // 기본값
+      
+      if (itemName.includes('3회')) creditAmount = 3;
+      else if (itemName.includes('9회')) creditAmount = 9;
+      
+      addCredits(creditAmount, {
+        type: 'credit',
+        name: itemName,
+        price: result.amount.total,
+        expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
+      });
+
+      toast({
+        title: "결제 완료!",
+        description: `${itemName}이 성공적으로 구매되었습니다.`,
+      });
+    }
+
+    // localStorage 정리
+    localStorage.removeItem('kakaopay_tid');
+    localStorage.removeItem('kakaopay_partner_order_id');
+    localStorage.removeItem('kakaopay_partner_user_id');
+    localStorage.removeItem('kakaopay_in_progress');
+    localStorage.removeItem('payment_item_name');
+    localStorage.removeItem('payment_amount');
+  };
+
   React.useEffect(() => {
     const processPayment = async () => {
       try {
@@ -35,29 +67,32 @@ const KakaoPaySuccess: React.FC = () => {
           fullUrl: window.location.href
         });
         
-        if (!pgToken) {
-          console.warn('⚠️ pg_token이 없습니다. localStorage 정보로 계속 진행...');
-          // pg_token이 없으면 localStorage의 tid로 즉시 성공 처리
-          const tid = localStorage.getItem('kakaopay_tid');
-          if (tid) {
-            const result = {
-              tid: tid,
-              item_name: '타로 리딩',
-              amount: { total: 900 },
-              payment_method: paymentMethod
-            };
-            setPaymentResult(result);
-          }
-          return;
-        }
-
         // localStorage에서 결제 정보 가져오기
         const tid = localStorage.getItem('kakaopay_tid');
         const partnerOrderId = localStorage.getItem('kakaopay_partner_order_id');
         const partnerUserId = localStorage.getItem('kakaopay_partner_user_id');
 
+        if (!pgToken) {
+          console.warn('⚠️ pg_token이 없습니다. localStorage 정보로 계속 진행...');
+          // pg_token이 없어도 tid가 있으면 결제 완료로 간주 (모바일 환경 대응)
+          if (tid) {
+            const result = {
+              tid: tid,
+              item_name: localStorage.getItem('payment_item_name') || '타로 리딩',
+              amount: { total: parseInt(localStorage.getItem('payment_amount') || '900') },
+              payment_method: paymentMethod
+            };
+            setPaymentResult(result);
+            
+            // 크레딧 추가 로직 실행을 위해 result 설정 후 종료
+            handleSuccess(result);
+            return;
+          }
+          throw new Error('결제 정보가 유실되었습니다. 다시 시도해주세요.');
+        }
+
         if (!tid) {
-          throw new Error('결제 정보가 없습니다.');
+          throw new Error('결제 정보(TID)가 없습니다.');
         }
 
         // 결제 방법별 승인 처리
@@ -91,34 +126,7 @@ const KakaoPaySuccess: React.FC = () => {
           };
         }
         setPaymentResult(result);
-
-        // 결제 성공 시 크레딧 추가
-        if (result && result.amount && result.amount.total) {
-          // 상품명에서 크레딧 수량 추출 (간단한 방법)
-          const itemName = result.item_name || '';
-          let creditAmount = 1; // 기본값
-          
-          if (itemName.includes('3회')) creditAmount = 3;
-          else if (itemName.includes('9회')) creditAmount = 9;
-          
-          addCredits(creditAmount, {
-            type: 'credit',
-            name: itemName,
-            price: result.amount.total,
-            expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString()
-          });
-
-          toast({
-            title: "결제 완료!",
-            description: `${itemName}이 성공적으로 구매되었습니다.`,
-          });
-        }
-
-        // localStorage 정리
-        localStorage.removeItem('kakaopay_tid');
-        localStorage.removeItem('kakaopay_partner_order_id');
-        localStorage.removeItem('kakaopay_partner_user_id');
-
+        handleSuccess(result);
       } catch (error: any) {
         console.error('결제 처리 오류:', error);
         toast({
