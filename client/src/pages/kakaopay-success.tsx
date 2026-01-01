@@ -74,15 +74,26 @@ const KakaoPaySuccess: React.FC = () => {
         
         // URL에서 tid 직접 추출 (우선순위 1)
         const tidFromUrl = urlParams.get('tid');
+        const orderIdFromUrl = urlParams.get('order_id');
         
-        // 모든 저장소에서 결제 정보 가져오기 (우선순위 2)
         const getStorageItem = (key: string) => localStorage.getItem(key) || sessionStorage.getItem(key);
         
         const tid = tidFromUrl || getStorageItem('kakaopay_tid');
-        const partnerOrderId = getStorageItem('kakaopay_partner_order_id');
+        const partnerOrderId = orderIdFromUrl || getStorageItem('kakaopay_partner_order_id');
         const partnerUserId = getStorageItem('kakaopay_partner_user_id');
 
-        console.log('📋 결제 정보 상태:', { tid, partnerOrderId, partnerUserId, pgToken, tidFromUrl });
+        console.log('📋 결제 정보 상태:', { tid, partnerOrderId, pgToken, orderIdFromUrl });
+
+        if (!pgToken && !tid) {
+          console.warn('⚠️ 결제 정보가 완전히 유실되었습니다. 3초 후 메인으로 이동합니다.');
+          toast({
+            title: "결제 정보 유실",
+            description: "결제 정보를 찾을 수 없습니다. 메인 페이지로 이동합니다.",
+            variant: "destructive",
+          });
+          setTimeout(() => setLocation('/'), 3000);
+          return;
+        }
 
         if (!pgToken) {
           console.warn('⚠️ pg_token이 없습니다. 저장소 정보로 계속 진행...');
@@ -99,7 +110,6 @@ const KakaoPaySuccess: React.FC = () => {
             handleSuccess(result);
             return;
           }
-          throw new Error('결제 정보가 유실되었습니다. 다시 시도해주세요.');
         }
 
         if (!tid) {

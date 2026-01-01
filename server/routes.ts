@@ -457,7 +457,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quantity: 1,
         total_amount: validAmount,
         tax_free_amount: 0,
-        approval_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/success?tid={tid}`,
+        approval_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/success?order_id=${orderId}`,
         cancel_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/cancel`,
         fail_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/fail`
       };
