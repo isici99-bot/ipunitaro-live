@@ -151,13 +151,26 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       
       console.log('✅ 5. tid 확인됨:', data.tid);
       
-      // 중요한 정보를 localStorage에 저장
-      localStorage.setItem('kakaopay_tid', data.tid);
-      localStorage.setItem('kakaopay_partner_order_id', `ORDER_${Date.now()}`);
-      localStorage.setItem('kakaopay_partner_user_id', `USER_${Date.now()}`);
-      localStorage.setItem('payment_item_name', packageInfo.name);
-      localStorage.setItem('payment_amount', packageInfo.price.toString());
-      console.log('✅ 6. localStorage에 tid 저장');
+      // 중요한 정보를 localStorage와 sessionStorage 모두에 저장
+      const tid = data.tid;
+      const partnerOrderId = `ORDER_${Date.now()}`;
+      const partnerUserId = `USER_${Date.now()}`;
+      
+      const storageItems = {
+        'kakaopay_tid': tid,
+        'kakaopay_partner_order_id': partnerOrderId,
+        'kakaopay_partner_user_id': partnerUserId,
+        'payment_item_name': packageInfo.name,
+        'payment_amount': packageInfo.price.toString(),
+        'kakaopay_in_progress': 'true'
+      };
+
+      Object.entries(storageItems).forEach(([key, value]) => {
+        localStorage.setItem(key, value);
+        sessionStorage.setItem(key, value);
+      });
+      
+      console.log('✅ 6. 모든 저장소에 결제 정보 저장 완료');
       
       // 모바일인지 확인하여 적절한 URL로 리다이렉트
       const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
@@ -165,10 +178,6 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       console.log('✅ 7. 리다이렉트 URL:', redirectUrl, '(모바일:', isMobile, ')');
       
       console.log('✅ 8. 실제 카카오페이로 리다이렉트:', redirectUrl);
-      
-      // 모바일에서 카카오페이 앱 결제 후 브라우저로 돌아왔을 때 세션 유지를 위해
-      // 현재 상태를 명시적으로 저장
-      localStorage.setItem('kakaopay_in_progress', 'true');
       
       // 카카오페이 결제 페이지로 리다이렉트
       window.location.href = redirectUrl;

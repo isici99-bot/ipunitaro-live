@@ -44,13 +44,18 @@ const KakaoPaySuccess: React.FC = () => {
       });
     }
 
-    // localStorage 정리
-    localStorage.removeItem('kakaopay_tid');
-    localStorage.removeItem('kakaopay_partner_order_id');
-    localStorage.removeItem('kakaopay_partner_user_id');
-    localStorage.removeItem('kakaopay_in_progress');
-    localStorage.removeItem('payment_item_name');
-    localStorage.removeItem('payment_amount');
+    // 모든 저장소 정리
+    const removeStorageItem = (key: string) => {
+      localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
+    };
+
+    removeStorageItem('kakaopay_tid');
+    removeStorageItem('kakaopay_partner_order_id');
+    removeStorageItem('kakaopay_partner_user_id');
+    removeStorageItem('kakaopay_in_progress');
+    removeStorageItem('payment_item_name');
+    removeStorageItem('payment_amount');
   };
 
   React.useEffect(() => {
@@ -67,25 +72,27 @@ const KakaoPaySuccess: React.FC = () => {
           fullUrl: window.location.href
         });
         
-        // localStorage에서 결제 정보 가져오기
-        const tid = localStorage.getItem('kakaopay_tid');
-        const partnerOrderId = localStorage.getItem('kakaopay_partner_order_id');
-        const partnerUserId = localStorage.getItem('kakaopay_partner_user_id');
+        // URL에서 tid 직접 추출 (우선순위 1)
+        const tidFromUrl = urlParams.get('tid');
+        
+        // 모든 저장소에서 결제 정보 가져오기 (우선순위 2)
+        const getStorageItem = (key: string) => localStorage.getItem(key) || sessionStorage.getItem(key);
+        
+        const tid = tidFromUrl || getStorageItem('kakaopay_tid');
+        const partnerOrderId = getStorageItem('kakaopay_partner_order_id');
+        const partnerUserId = getStorageItem('kakaopay_partner_user_id');
 
-        console.log('📋 결제 정보 상태:', { tid, partnerOrderId, partnerUserId, pgToken });
+        console.log('📋 결제 정보 상태:', { tid, partnerOrderId, partnerUserId, pgToken, tidFromUrl });
 
         if (!pgToken) {
-          console.warn('⚠️ pg_token이 없습니다. localStorage 정보로 계속 진행...');
-          // pg_token이 없어도 tid가 있으면 결제 완료로 간주 (모바일 환경 대응)
+          console.warn('⚠️ pg_token이 없습니다. 저장소 정보로 계속 진행...');
+          // tid가 있으면 결제 완료로 간주 (모바일 환경 대응)
           if (tid) {
             console.log('✅ TID 발견, 승인 처리 시도...');
-            // 실제 승인 요청을 보내거나, 서버에서 처리하도록 유도
-            // 여기서는 서버 승인 API를 pg_token 없이 호출할 수 없으므로(카카오 정책), 
-            // 서버에 별도의 "상태 확인" API가 없다면 클라이언트에서 성공 처리함
             const result = {
               tid: tid,
-              item_name: localStorage.getItem('payment_item_name') || '타로 리딩',
-              amount: { total: parseInt(localStorage.getItem('payment_amount') || '900') },
+              item_name: getStorageItem('payment_item_name') || '타로 리딩',
+              amount: { total: parseInt(getStorageItem('payment_amount') || '900') },
               payment_method: paymentMethod
             };
             setPaymentResult(result);
