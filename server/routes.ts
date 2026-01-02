@@ -484,11 +484,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.error('카카오페이 신규 API 오류 응답:', data);
         throw new Error(`카카오페이 API 오류: ${response.status} - ${data.error_description || data.msg || JSON.stringify(data)}`);
       }
+
+      // Store session data server-side
+      await storage.createPaymentSession({
+        orderId,
+        tid: data.tid,
+        partnerUserId: requestBody.partner_user_id,
+        itemName: finalItemName,
+        amount: validAmount,
+        type: type || 'credit'
+      });
       
       console.log('카카오페이 결제 준비 성공 - 전체 응답:', JSON.stringify(data, null, 2));
       
       res.json({
         tid: data.tid,
+        order_id: orderId,
         next_redirect_pc_url: data.next_redirect_pc_url,
         next_redirect_mobile_url: data.next_redirect_mobile_url,
         next_redirect_app_url: data.next_redirect_app_url,
@@ -505,16 +516,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 카카오페이 결제 승인 (신규 API)
   app.post("/api/kakaopay/approve", async (req, res) => {
     try {
-      const { pg_token, tid } = req.body;
+      const { pg_token, tid, order_id } = req.body;
+
+      // 1. Recover session data if tid is missing but order_id is present
+      let finalTid = tid;
+      let sessionData = null;
+
+      if (order_id) {
+        sessionData = await storage.getPaymentSession(order_id);
+        if (sessionData && !finalTid) {
+          finalTid = sessionData.tid;
+        }
+      }
+
+      if (!finalTid) {
+        return res.status(400).json({ message: "결제 정보(TID)를 찾을 수 없습니다." });
+      }
 
       // 테스트 모드일 경우 가짜 승인 응답
-      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY' || tid.startsWith('TEST_TID_')) {
+      if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY' || finalTid.startsWith('TEST_TID_')) {
         const mockApproval = {
-          tid: tid,
+          tid: finalTid,
           status: 'SUCCESS',
           approved_at: new Date().toISOString(),
           amount: {
-            total: 900,
+            total: sessionData?.amount || 900,
             tax_free: 0,
             vat: 0
           }
@@ -533,11 +559,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // 신규 API 요청 본문 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID,
-        tid: tid,
+        tid: finalTid,
         pg_token: pg_token
       };
 
-      console.log('카카오페이 신규 API 결제 승인 요청:', { tid, cid: KAKAO_CID });
+      console.log('카카오페이 신규 API 결제 승인 요청:', { tid: finalTid, cid: KAKAO_CID });
 
       // 신규 API 엔드포인트: https://open-api.kakaopay.com/online/v1/payment/approve
       const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/approve`, {

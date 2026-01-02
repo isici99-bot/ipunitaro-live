@@ -65,6 +65,19 @@ export const creditTransactions = pgTable(
   ]
 );
 
+// Payment session persistence for mobile redirects
+export const paymentSessions = pgTable("payment_sessions", {
+  id: serial("id").primaryKey(),
+  orderId: varchar("order_id").notNull().unique(),
+  tid: varchar("tid").notNull(),
+  partnerUserId: varchar("partner_user_id").notNull(),
+  itemName: varchar("item_name").notNull(),
+  amount: integer("amount").notNull(),
+  type: varchar("type").notNull(), // 'credit' or 'subscription'
+  planCode: varchar("plan_code"), // for subscriptions
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const insertUserSchema = createInsertSchema(users).omit({
   createdAt: true,
   updatedAt: true,
