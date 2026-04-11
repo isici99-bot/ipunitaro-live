@@ -211,9 +211,13 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
 
   const currentLang = langConfig[language as keyof typeof langConfig] || langConfig.ko;
   const randomOpening = currentLang.openings[Math.floor(Math.random() * currentLang.openings.length)];
+  const elementAnalysis = getElementAnalysis(cards, language);
+  const title = getReadingTitle(cards, language);
+  const spreadFlow = getSpreadFlow(cards, language);
+  const conclusionImage = getConclusionImage(cards, language);
   
   // 카드별 해석 생성
-  let interpretation = `🐾 이푸니의 신비로운 통찰\n${randomOpening}\n${getElementAnalysis(cards, language)}\n\n`;
+  let interpretation = `🐾 이푸니의 신비로운 통찰: "${title}"\n${spreadFlow}\n${randomOpening}\n${elementAnalysis}\n\n`;
   
   cards.forEach((card, index) => {
     const translation = getCardTranslation(card.name, language);
@@ -224,13 +228,14 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   });
   
   // 종합 해석 추가
-  interpretation += `\n🔮 마스터의 핵심 조언\n${currentLang.comprehensive}\n\n`;
+  interpretation += `\n🔮 마스터의 핵심 조언\n${currentLang.comprehensive}\n${buildMasterAdvice(language)}\n\n`;
   
   const situationKey = (situation && (currentLang.situationAnalysis as any)[situation]) ? situation : "default";
   const situationText = (currentLang.situationAnalysis as any)[situationKey];
   
   interpretation += situationText + " ";
-  interpretation += currentLang.additionalAnalysis + "\n\n";
+  interpretation += currentLang.additionalAnalysis + "\n";
+  interpretation += `${conclusionImage}\n\n`;
   interpretation += `📍 행운을 부르는 집사의 행동\n${getActionItems(language)}`;
   
   return interpretation;
@@ -355,6 +360,59 @@ function getElementAnalysis(cards: SelectedCard[], language: string): string {
     zh: `元素流动：${dominant === 'fire' ? '火元素很强，行动与勇气会打开道路。' : dominant === 'water' ? '水元素很强，情感与直觉最关键。' : dominant === 'air' ? '风元素很强，整理思路就能看见方向。' : dominant === 'earth' ? '土元素很强，现实的一步最重要。' : '灵性能量很强，相信安静的流向。'}`,
   };
   return texts[language as keyof typeof texts] || texts.ko;
+}
+
+function getReadingTitle(cards: SelectedCard[], language: string): string {
+  const primary = cards[0];
+  const secondary = cards[1];
+  const tertiary = cards[2];
+  const primaryText = getCardTranslation(primary.name, language).meaning;
+  const secondaryText = getCardTranslation(secondary.name, language).meaning;
+  const tertiaryText = getCardTranslation(tertiary.name, language).meaning;
+
+  const titles = {
+    ko: `"${primaryText}에서 시작해 ${secondaryText}를 지나 ${tertiaryText}로 향하는 길"`,
+    en: `"From ${primaryText} through ${secondaryText} toward ${tertiaryText}"`,
+    ja: `"${primaryText}から${secondaryText}を越えて${tertiaryText}へ向かう道"`,
+    zh: `"从${primaryText}走向${secondaryText}再到${tertiaryText}的路"`,
+  };
+  return titles[language as keyof typeof titles] || titles.ko;
+}
+
+function getSpreadFlow(cards: SelectedCard[], language: string): string {
+  const first = getCardTranslation(cards[0].name, language).name;
+  const second = getCardTranslation(cards[1].name, language).name;
+  const third = getCardTranslation(cards[2].name, language).name;
+  const fourth = getCardTranslation(cards[3].name, language).name;
+
+  const flows = {
+    ko: `[흐름 분석: ${first} → ${second} → ${third} → ${fourth}]`,
+    en: `[Flow analysis: ${first} → ${second} → ${third} → ${fourth}]`,
+    ja: `[流れの分析: ${first} → ${second} → ${third} → ${fourth}]`,
+    zh: `[流向分析: ${first} → ${second} → ${third} → ${fourth}]`,
+  };
+  return flows[language as keyof typeof flows] || flows.ko;
+}
+
+function getConclusionImage(cards: SelectedCard[], language: string): string {
+  const last = getCardTranslation(cards[3].name, language).meaning;
+  const endings = {
+    ko: `[최종 결론: ${last} 속에 숨은 마지막 반짝임]`,
+    en: `[Final conclusion: the last shimmer hidden in ${last}]`,
+    ja: `[最終結論: ${last}の中に隠れた最後のきらめき]`,
+    zh: `[最终结论：藏在${last}里的最后微光]`,
+  };
+  return endings[language as keyof typeof endings] || endings.ko;
+}
+
+function buildMasterAdvice(language: string): string {
+  const advice = {
+    ko: `지금은 감정보다 구조가 먼저입니다. 카드가 보여준 흐름을 따라가되, 마지막 결정은 아주 차갑게 한 번 더 확인하세요.`,
+    en: `Structure comes before emotion now. Follow the spread's flow, but check the final decision one more time with a cool head.`,
+    ja: `今は感情よりも構造が先です。カードの流れに乗りつつ、最後の判断はもう一度冷静に確認してください。`,
+    zh: `现在结构比情绪更重要。顺着牌面的流动前进，但最后的决定要再冷静确认一次。`,
+  };
+  return advice[language as keyof typeof advice] || advice.ko;
 }
 
 function getActionItems(language: string): string {
