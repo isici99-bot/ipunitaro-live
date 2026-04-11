@@ -207,7 +207,7 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   const randomOpening = currentLang.openings[Math.floor(Math.random() * currentLang.openings.length)];
   
   // 카드별 해석 생성
-  let interpretation = `🐾 이푸니의 신비로운 통찰\n${randomOpening}\n\n`;
+  let interpretation = `🐾 이푸니의 신비로운 통찰\n${randomOpening}\n${getElementAnalysis(cards, language)}\n\n`;
   
   cards.forEach((card, index) => {
     const translation = getCardTranslation(card.name, language);
@@ -225,14 +225,7 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   
   interpretation += situationText + " ";
   interpretation += currentLang.additionalAnalysis + "\n\n";
-  interpretation += `📍 행운을 부르는 집사의 행동\n`;
-  interpretation += language === 'ko'
-    ? "1. 오늘 가장 마음이 끌리는 한 가지를 바로 실행해 보세요.\n2. 카드가 말한 기운에 맞춰 작은 습관 하나를 3일만 이어가 보세요."
-    : language === 'en'
-      ? "1. Act on the one thing that feels most alive today.\n2. Follow the card's energy with one small habit for the next 3 days."
-      : language === 'ja'
-        ? "1. 今日いちばん心が動くことをひとつ、すぐに実行してください。\n2. カードの気配に合わせた小さな習慣を3日続けてみてください。"
-        : "1. 今天就先做一件最让你心动的事。\n2. 顺着卡牌的能量，坚持一个小习惯3天。";
+  interpretation += `📍 행운을 부르는 집사의 행동\n${getActionItems(language)}`;
   
   return interpretation;
 }
@@ -335,6 +328,40 @@ function getPoeticalDescription(card: SelectedCard, position: string, language: 
   const langMetaphors = metaphors[language as keyof typeof metaphors] || metaphors.ko;
   const descriptions = (langMetaphors as any)[position] || (metaphors.ko as any)['현재'];
   return descriptions && descriptions.length > 0 ? descriptions[Math.floor(Math.random() * descriptions.length)] : `${translation.name}의 에너지가 ${position} 위치에서 작용하고 있습니다.`;
+}
+
+function getElementAnalysis(cards: SelectedCard[], language: string): string {
+  const counts = cards.reduce((acc, card) => {
+    const suit = (card as any).suit || '';
+    if (/cup/i.test(suit)) acc.water += 1;
+    else if (/pentacle|coin/i.test(suit)) acc.earth += 1;
+    else if (/sword/i.test(suit)) acc.air += 1;
+    else if (/wand|staff/i.test(suit)) acc.fire += 1;
+    else acc.spirit += 1;
+    return acc;
+  }, { fire: 0, water: 0, air: 0, earth: 0, spirit: 0 });
+
+  const dominant = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'spirit';
+  const texts = {
+    ko: `원소 흐름: ${dominant === 'fire' ? '불의 기운이 강해요. 결단과 행동이 운을 엽니다.' : dominant === 'water' ? '물의 기운이 강해요. 감정과 직감이 핵심입니다.' : dominant === 'air' ? '바람의 기운이 강해요. 생각을 정리하면 길이 보입니다.' : dominant === 'earth' ? '땅의 기운이 강해요. 현실적인 한 걸음이 가장 중요합니다.' : '별의 기운이 강해요. 흐름을 믿고 조용히 따라가면 됩니다.'}`,
+    en: `Elemental flow: ${dominant === 'fire' ? 'Fire is strong, so action and courage open the way.' : dominant === 'water' ? 'Water is strong, so emotion and intuition matter most.' : dominant === 'air' ? 'Air is strong, so clarity and perspective will help you.' : dominant === 'earth' ? 'Earth is strong, so practical steps matter most.' : 'Spirit is strong, so trust the quiet flow.'}`,
+    ja: `エレメントの流れ: ${dominant === 'fire' ? '火の気が強く、決断と行動が道を開きます。' : dominant === 'water' ? '水の気が強く、感情と直感が鍵になります。' : dominant === 'air' ? '風の気が強く、考えを整理すると道が見えます。' : dominant === 'earth' ? '土の気が強く、現実的な一歩が大切です。' : '星の気が強く、静かな流れを信じるとよいでしょう。'}`,
+    zh: `元素流动：${dominant === 'fire' ? '火元素很强，行动与勇气会打开道路。' : dominant === 'water' ? '水元素很强，情感与直觉最关键。' : dominant === 'air' ? '风元素很强，整理思路就能看见方向。' : dominant === 'earth' ? '土元素很强，现实的一步最重要。' : '灵性能量很强，相信安静的流向。'}`,
+  };
+  return texts[language as keyof typeof texts] || texts.ko;
+}
+
+function getActionItems(language: string): string {
+  switch (language) {
+    case "en":
+      return "1. Write one fear and one hope on paper tonight.\n2. Take one small action within 24 hours that matches the strongest card message.";
+    case "ja":
+      return "1. 今夜、不安をひとつと希望をひとつ書き出してください。\n2. 24時間以内に、最も強いメッセージに合う小さな行動をひとつしてください。";
+    case "zh":
+      return "1. 今晚写下一个担心和一个希望。\n2. 在24小时内做一个和最强牌意一致的小行动。";
+    default:
+      return "1. 오늘 밤 걱정 하나와 기대 하나를 적어보세요.\n2. 24시간 안에 가장 강하게 느껴진 카드 메시지에 맞는 작은 행동을 하나 해보세요.";
+  }
 }
 
 // Card translation function
