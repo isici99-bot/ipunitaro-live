@@ -429,9 +429,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const orderId = `ORDER_${Date.now()}`;
       
       // 테스트 모드: 카카오페이 신규 API는 리다이렉트 없이 JSON 응답
+      const sessionPayload = {
+        orderId,
+        tid: `TEST_TID_${Date.now()}`,
+        partnerUserId: `USER_${Date.now()}`,
+        itemName: finalItemName,
+        amount: validAmount,
+        type: type || 'credit'
+      };
+
       if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
+        await storage.createPaymentSession(sessionPayload);
         const mockResponse = {
-          tid: `TEST_TID_${Date.now()}`,
+          tid: sessionPayload.tid,
+          order_id: orderId,
           next_redirect_pc_url: `/kakaopay/success?pg_token=test_token`,
           next_redirect_mobile_url: `/kakaopay/success?pg_token=test_token`,
           next_redirect_app_url: `/kakaopay/success?pg_token=test_token`,

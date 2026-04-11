@@ -1,4 +1,4 @@
-import { users, tarotReadings, creditTransactions, paymentSessions, type User, type UpsertUser, type TarotReading, type InsertTarotReading, type CreditTransaction, type InsertCreditTransaction } from "@shared/schema";
+import { users, tarotReadings, creditTransactions, paymentSessions, type User, type UpsertUser, type TarotReading, type InsertTarotReading, type CreditTransaction, type InsertCreditTransaction, type InsertPaymentSession } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, SQL, sql } from "drizzle-orm";
 
@@ -16,8 +16,8 @@ export interface IStorage {
   getCreditTransactions(userId: string): Promise<CreditTransaction[]>;
   addCreditTransaction(transaction: InsertCreditTransaction): Promise<CreditTransaction>;
   // Payment Session operations
-  createPaymentSession(session: any): Promise<void>;
-  getPaymentSession(orderId: string): Promise<any | undefined>;
+  createPaymentSession(session: InsertPaymentSession): Promise<void>;
+  getPaymentSession(orderId: string): Promise<typeof paymentSessions.$inferSelect | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -150,14 +150,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Payment Session operations
-  async createPaymentSession(session: any): Promise<void> {
+  async createPaymentSession(session: InsertPaymentSession): Promise<void> {
     await db.insert(paymentSessions).values(session).onConflictDoUpdate({
       target: paymentSessions.orderId,
       set: session
     });
   }
 
-  async getPaymentSession(orderId: string): Promise<any | undefined> {
+  async getPaymentSession(orderId: string): Promise<typeof paymentSessions.$inferSelect | undefined> {
     const [session] = await db.select().from(paymentSessions).where(eq(paymentSessions.orderId, orderId));
     return session;
   }
