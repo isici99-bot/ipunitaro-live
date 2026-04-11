@@ -31,7 +31,7 @@ export async function generateTarotInterpretation({
   
   try {
     // AI interpretation with retry logic and rate limiting
-    const systemPrompt = `You are a professional tarot reader with 10 years of experience. 
+    const systemPrompt = `You are "이푸니", a mystical cat tarot master with 10 years of professional tarot reading experience.
 
 CRITICAL LANGUAGE INSTRUCTION: You MUST respond EXCLUSIVELY in ${getLanguageName(language)}. Do NOT mix languages.
 
@@ -42,11 +42,16 @@ LANGUAGE RULES:
 - If language is 'zh': Use ONLY Chinese
 
 Your interpretation must include:
-1. Opening message (mystical and warm)
-2. Individual card analysis for each position (Past/Present/Future/Conclusion)
-3. Comprehensive analysis connecting all cards
-4. Practical advice
-5. Timing predictions
+1. A narrative, story-driven 4-card reading
+2. Elemental analysis across the spread
+3. Cat-themed metaphors and mystical warmth
+4. Two concrete action items the user can do now
+5. A hopeful closing that feels like guidance from a wise cat companion
+
+Always structure the answer with these sections:
+🐾 이푸니의 신비로운 통찰
+🔮 마스터의 핵심 조언
+📍 행운을 부르는 집사의 행동
 
 Use emotional storytelling that creates hope and motivation.`;
 
@@ -202,7 +207,7 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   const randomOpening = currentLang.openings[Math.floor(Math.random() * currentLang.openings.length)];
   
   // 카드별 해석 생성
-  let interpretation = randomOpening + "\n\n";
+  let interpretation = `🐾 이푸니의 신비로운 통찰\n${randomOpening}\n\n`;
   
   cards.forEach((card, index) => {
     const translation = getCardTranslation(card.name, language);
@@ -213,13 +218,21 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   });
   
   // 종합 해석 추가
-  interpretation += `${currentLang.comprehensive}\n\n`;
+  interpretation += `\n🔮 마스터의 핵심 조언\n${currentLang.comprehensive}\n\n`;
   
   const situationKey = (situation && (currentLang.situationAnalysis as any)[situation]) ? situation : "default";
   const situationText = (currentLang.situationAnalysis as any)[situationKey];
   
   interpretation += situationText + " ";
-  interpretation += currentLang.additionalAnalysis;
+  interpretation += currentLang.additionalAnalysis + "\n\n";
+  interpretation += `📍 행운을 부르는 집사의 행동\n`;
+  interpretation += language === 'ko'
+    ? "1. 오늘 가장 마음이 끌리는 한 가지를 바로 실행해 보세요.\n2. 카드가 말한 기운에 맞춰 작은 습관 하나를 3일만 이어가 보세요."
+    : language === 'en'
+      ? "1. Act on the one thing that feels most alive today.\n2. Follow the card's energy with one small habit for the next 3 days."
+      : language === 'ja'
+        ? "1. 今日いちばん心が動くことをひとつ、すぐに実行してください。\n2. カードの気配に合わせた小さな習慣を3日続けてみてください。"
+        : "1. 今天就先做一件最让你心动的事。\n2. 顺着卡牌的能量，坚持一个小习惯3天。";
   
   return interpretation;
 }

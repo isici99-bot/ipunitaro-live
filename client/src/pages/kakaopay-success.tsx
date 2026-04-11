@@ -127,7 +127,8 @@ const KakaoPaySuccess: React.FC = () => {
           },
           body: JSON.stringify({
             pg_token: pgToken,
-            tid: tid
+            tid: tid,
+            order_id: partnerOrderId
           }),
         });
 
