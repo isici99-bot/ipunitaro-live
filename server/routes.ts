@@ -593,6 +593,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         throw new Error(`카카오페이 승인 오류: ${response.status} - ${data.error_description || data.msg || JSON.stringify(data)}`);
       }
 
+      if (order_id) {
+        await storage.deletePaymentSession(order_id);
+      }
+
       console.log('카카오페이 결제 승인 성공:', data.tid);
       res.json(data);
     } catch (error: any) {

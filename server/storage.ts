@@ -18,6 +18,7 @@ export interface IStorage {
   // Payment Session operations
   createPaymentSession(session: InsertPaymentSession): Promise<void>;
   getPaymentSession(orderId: string): Promise<typeof paymentSessions.$inferSelect | undefined>;
+  deletePaymentSession(orderId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -151,15 +152,32 @@ export class DatabaseStorage implements IStorage {
 
   // Payment Session operations
   async createPaymentSession(session: InsertPaymentSession): Promise<void> {
-    await db.insert(paymentSessions).values(session).onConflictDoUpdate({
-      target: paymentSessions.orderId,
-      set: session
-    });
+    try {
+      await db.insert(paymentSessions).values(session).onConflictDoUpdate({
+        target: paymentSessions.orderId,
+        set: session
+      });
+    } catch (error) {
+      console.warn("Payment session persistence skipped:", error);
+    }
   }
 
   async getPaymentSession(orderId: string): Promise<typeof paymentSessions.$inferSelect | undefined> {
-    const [session] = await db.select().from(paymentSessions).where(eq(paymentSessions.orderId, orderId));
-    return session;
+    try {
+      const [session] = await db.select().from(paymentSessions).where(eq(paymentSessions.orderId, orderId));
+      return session;
+    } catch (error) {
+      console.warn("Payment session lookup skipped:", error);
+      return undefined;
+    }
+  }
+
+  async deletePaymentSession(orderId: string): Promise<void> {
+    try {
+      await db.delete(paymentSessions).where(eq(paymentSessions.orderId, orderId));
+    } catch (error) {
+      console.warn("Payment session delete skipped:", error);
+    }
   }
 }
 
