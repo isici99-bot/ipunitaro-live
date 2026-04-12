@@ -31,7 +31,7 @@ export async function generateTarotInterpretation({
   
   try {
     // AI interpretation with retry logic and rate limiting
-    const systemPrompt = `You are "이푸니", a mystical cat tarot master with 10 years of professional tarot reading experience.
+    const systemPrompt = `You are "이푸니", a professional tarot reader with 10 years of experience.
 
 CRITICAL LANGUAGE INSTRUCTION: You MUST respond EXCLUSIVELY in ${getLanguageName(language)}. Do NOT mix languages.
 
@@ -43,21 +43,21 @@ LANGUAGE RULES:
 
 Your interpretation must include:
 1. A narrative, story-driven 4-card reading
-2. Elemental analysis across the spread
-3. Cat-themed metaphors and mystical warmth
+2. Card meanings grounded in tarot symbolism
+3. Subtle mystical warmth without exaggeration
 4. Two concrete action items the user can do now
-5. A hopeful closing that feels like guidance from a wise cat companion
+5. A calm, professional closing
 
 Always structure the answer with these sections and use this style:
 🐾 이푸니의 신비로운 통찰: "한 줄 제목"
-[흐름 분석: 원소의 이동]
-story-driven interpretation with card names and vivid imagery
+[흐름 분석: 카드 흐름]
+각 카드의 상징을 자연스럽게 연결한 이야기형 해석
 
 🔮 마스터의 핵심 조언
-clear, practical insight in a confident mystical tone
+과장 없이 핵심만 짚는 전문적인 조언
 
 📍 행운을 부르는 집사의 행동
-two concrete action items, each on its own line
+두 가지 구체적인 행동 지침, 각 항목은 한 줄씩
 
 Use emotional storytelling that creates hope and motivation.`;
 
@@ -211,13 +211,12 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
 
   const currentLang = langConfig[language as keyof typeof langConfig] || langConfig.ko;
   const randomOpening = currentLang.openings[Math.floor(Math.random() * currentLang.openings.length)];
-  const elementAnalysis = getElementAnalysis(cards, language);
   const title = getReadingTitle(cards, language);
   const spreadFlow = getSpreadFlow(cards, language);
   const conclusionImage = getConclusionImage(cards, language);
   
   // 카드별 해석 생성
-  let interpretation = `🐾 이푸니의 신비로운 통찰: "${title}"\n${spreadFlow}\n${randomOpening}\n${elementAnalysis}\n\n`;
+  let interpretation = `🐾 이푸니의 신비로운 통찰: "${title}"\n${spreadFlow}\n${randomOpening}\n\n`;
   
   cards.forEach((card, index) => {
     const translation = getCardTranslation(card.name, language);
@@ -341,27 +340,6 @@ function getPoeticalDescription(card: SelectedCard, position: string, language: 
   return descriptions && descriptions.length > 0 ? descriptions[Math.floor(Math.random() * descriptions.length)] : `${translation.name}의 에너지가 ${position} 위치에서 작용하고 있습니다.`;
 }
 
-function getElementAnalysis(cards: SelectedCard[], language: string): string {
-  const counts = cards.reduce((acc, card) => {
-    const suit = (card as any).suit || '';
-    if (/cup/i.test(suit)) acc.water += 1;
-    else if (/pentacle|coin/i.test(suit)) acc.earth += 1;
-    else if (/sword/i.test(suit)) acc.air += 1;
-    else if (/wand|staff/i.test(suit)) acc.fire += 1;
-    else acc.spirit += 1;
-    return acc;
-  }, { fire: 0, water: 0, air: 0, earth: 0, spirit: 0 });
-
-  const dominant = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'spirit';
-  const texts = {
-    ko: `원소 흐름: ${dominant === 'fire' ? '불의 기운이 강해요. 결단과 행동이 운을 엽니다.' : dominant === 'water' ? '물의 기운이 강해요. 감정과 직감이 핵심입니다.' : dominant === 'air' ? '바람의 기운이 강해요. 생각을 정리하면 길이 보입니다.' : dominant === 'earth' ? '땅의 기운이 강해요. 현실적인 한 걸음이 가장 중요합니다.' : '별의 기운이 강해요. 흐름을 믿고 조용히 따라가면 됩니다.'}`,
-    en: `Elemental flow: ${dominant === 'fire' ? 'Fire is strong, so action and courage open the way.' : dominant === 'water' ? 'Water is strong, so emotion and intuition matter most.' : dominant === 'air' ? 'Air is strong, so clarity and perspective will help you.' : dominant === 'earth' ? 'Earth is strong, so practical steps matter most.' : 'Spirit is strong, so trust the quiet flow.'}`,
-    ja: `エレメントの流れ: ${dominant === 'fire' ? '火の気が強く、決断と行動が道を開きます。' : dominant === 'water' ? '水の気が強く、感情と直感が鍵になります。' : dominant === 'air' ? '風の気が強く、考えを整理すると道が見えます。' : dominant === 'earth' ? '土の気が強く、現実的な一歩が大切です。' : '星の気が強く、静かな流れを信じるとよいでしょう。'}`,
-    zh: `元素流动：${dominant === 'fire' ? '火元素很强，行动与勇气会打开道路。' : dominant === 'water' ? '水元素很强，情感与直觉最关键。' : dominant === 'air' ? '风元素很强，整理思路就能看见方向。' : dominant === 'earth' ? '土元素很强，现实的一步最重要。' : '灵性能量很强，相信安静的流向。'}`,
-  };
-  return texts[language as keyof typeof texts] || texts.ko;
-}
-
 function getReadingTitle(cards: SelectedCard[], language: string): string {
   const primary = cards[0];
   const secondary = cards[1];
@@ -371,10 +349,10 @@ function getReadingTitle(cards: SelectedCard[], language: string): string {
   const tertiaryText = getCardTranslation(tertiary.name, language).meaning;
 
   const titles = {
-    ko: `"${primaryText}에서 시작해 ${secondaryText}를 지나 ${tertiaryText}로 향하는 길"`,
-    en: `"From ${primaryText} through ${secondaryText} toward ${tertiaryText}"`,
-    ja: `"${primaryText}から${secondaryText}を越えて${tertiaryText}へ向かう道"`,
-    zh: `"从${primaryText}走向${secondaryText}再到${tertiaryText}的路"`,
+    ko: `"${primaryText}의 흐름에서 ${secondaryText}를 거쳐 ${tertiaryText}로 이어지는 국면"`,
+    en: `"A phase moving from ${primaryText} through ${secondaryText} toward ${tertiaryText}"`,
+    ja: `"${primaryText}から${secondaryText}を経て${tertiaryText}へつながる局面"`,
+    zh: `"从${primaryText}经过${secondaryText}延伸到${tertiaryText}的阶段"`,
   };
   return titles[language as keyof typeof titles] || titles.ko;
 }
@@ -397,20 +375,20 @@ function getSpreadFlow(cards: SelectedCard[], language: string): string {
 function getConclusionImage(cards: SelectedCard[], language: string): string {
   const last = getCardTranslation(cards[3].name, language).meaning;
   const endings = {
-    ko: `[최종 결론: ${last} 속에 숨은 마지막 반짝임]`,
-    en: `[Final conclusion: the last shimmer hidden in ${last}]`,
-    ja: `[最終結論: ${last}の中に隠れた最後のきらめき]`,
-    zh: `[最终结论：藏在${last}里的最后微光]`,
+    ko: `[최종 결론: ${last}의 의미가 마무리되는 지점]`,
+    en: `[Final conclusion: where the meaning of ${last} settles]`,
+    ja: `[最終結論: ${last}の意味が落ち着く地点]`,
+    zh: `[最终结论：${last}的意义落定之处]`,
   };
   return endings[language as keyof typeof endings] || endings.ko;
 }
 
 function buildMasterAdvice(language: string): string {
   const advice = {
-    ko: `지금은 감정보다 구조가 먼저입니다. 카드가 보여준 흐름을 따라가되, 마지막 결정은 아주 차갑게 한 번 더 확인하세요.`,
-    en: `Structure comes before emotion now. Follow the spread's flow, but check the final decision one more time with a cool head.`,
-    ja: `今は感情よりも構造が先です。カードの流れに乗りつつ、最後の判断はもう一度冷静に確認してください。`,
-    zh: `现在结构比情绪更重要。顺着牌面的流动前进，但最后的决定要再冷静确认一次。`,
+    ko: `지금은 감정의 속도보다 카드가 드러내는 순서를 따르는 편이 좋습니다. 핵심은 흘러가는 에너지를 읽고, 중요한 지점에서 한 번 더 점검하는 데 있습니다.`,
+    en: `It is better now to follow the order revealed by the cards rather than the speed of emotion. The key is to read the moving energy and review the important point once more.`,
+    ja: `今は感情の速さより、カードが示す順序に従うほうがよさそうです。流れるエネルギーを読み取り、要所をもう一度確認することが鍵です。`,
+    zh: `现在比起情绪的速度，更适合顺着牌面显现的次序前进。关键在于读懂流动的能量，并在要点处再确认一次。`,
   };
   return advice[language as keyof typeof advice] || advice.ko;
 }
@@ -418,13 +396,13 @@ function buildMasterAdvice(language: string): string {
 function getActionItems(language: string): string {
   switch (language) {
     case "en":
-      return "1. Write one fear and one hope on paper tonight.\n2. Take one small action within 24 hours that matches the strongest card message.";
+      return "1. Write down the main question you want answered and keep it visible for one day.\n2. Take one practical step that matches the strongest card energy within 24 hours.";
     case "ja":
-      return "1. 今夜、不安をひとつと希望をひとつ書き出してください。\n2. 24時間以内に、最も強いメッセージに合う小さな行動をひとつしてください。";
+      return "1. 今夜、知りたいことをひとつ書き出して、一日見える場所に置いてください。\n2. 24時間以内に、最も強いカードの流れに合う現実的な一歩をひとつ踏み出してください。";
     case "zh":
-      return "1. 今晚写下一个担心和一个希望。\n2. 在24小时内做一个和最强牌意一致的小行动。";
+      return "1. 今晚写下你最想确认的问题，并放在醒目的地方一天。\n2. 在24小时内做一个与最强牌意一致的现实行动。";
     default:
-      return "1. 오늘 밤 걱정 하나와 기대 하나를 적어보세요.\n2. 24시간 안에 가장 강하게 느껴진 카드 메시지에 맞는 작은 행동을 하나 해보세요.";
+      return "1. 오늘 가장 궁금한 질문을 적어 두고 하루 동안 눈에 보이는 곳에 두세요.\n2. 24시간 안에 가장 강하게 느껴진 카드의 흐름에 맞는 현실적인 행동 하나를 해보세요.";
   }
 }
 
