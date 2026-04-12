@@ -35,10 +35,18 @@ if (process.env.NODE_ENV === 'production') {
   APP_DOMAIN = `https://${process.env.REPL_SLUG}.${process.env.REPL_OWNER}.repl.co`;
 }
 
+const normalizeDomain = (domain: string) => {
+  const trimmed = domain.trim().replace(/\/+$/, '');
+  const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  return withProtocol.replace(/^https:\/\/www\./i, 'https://');
+};
+
+const getPublicDomain = () => normalizeDomain(process.env.APP_DOMAIN || 'https://ipunitaro.com');
+
 // KakaoPay 콜백 도메인 (항상 등록된 도메인 사용)
 // KakaoPay는 등록된 도메인만 approval_url에 허용
 // 개발 환경에서는 pg_token이 없어도 localStorage로 처리됨
-const KAKAOPAY_CALLBACK_DOMAIN = 'https://ipunitaro.com';
+const KAKAOPAY_CALLBACK_DOMAIN = getPublicDomain();
 
 // API 키 상태 로깅
 if (!ADYEN_API_KEY) {
