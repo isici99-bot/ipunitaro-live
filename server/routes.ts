@@ -42,17 +42,17 @@ const normalizeDomain = (domain: string) => {
 };
 
 const getPublicDomain = () => {
-  // Replit 환경에서는 REPLIT_DOMAINS가 실제 작동하는 URL이므로 APP_DOMAIN보다 우선
-  const replitDomain = process.env.REPLIT_DOMAINS?.split(",")[0];
   const appDomain = process.env.APP_DOMAIN;
+  const replitDomain = process.env.REPLIT_DOMAINS?.split(",")[0];
 
-  // Replit 환경인 경우 Replit 도메인 우선 사용
+  if (process.env.NODE_ENV === 'production' && appDomain) {
+    return normalizeDomain(appDomain);
+  }
+
   if (replitDomain) {
-    console.log('🔗 Replit 도메인 사용 (KakaoPay 콜백):', replitDomain);
     return normalizeDomain(replitDomain);
   }
 
-  // Replit 도메인 없으면 APP_DOMAIN 또는 기본값
   return normalizeDomain(appDomain || 'https://ipunitaro.com');
 };
 
