@@ -41,12 +41,20 @@ const normalizeDomain = (domain: string) => {
   return withProtocol.replace(/^https:\/\/www\./i, 'https://');
 };
 
-const getPublicDomain = () => normalizeDomain(
-  process.env.APP_DOMAIN ||
-  process.env.PUBLIC_URL ||
-  process.env.REPLIT_DOMAINS?.split(",")[0] ||
-  'https://ipunitaro.com'
-);
+const getPublicDomain = () => {
+  // Replit 환경에서는 REPLIT_DOMAINS가 실제 작동하는 URL이므로 APP_DOMAIN보다 우선
+  const replitDomain = process.env.REPLIT_DOMAINS?.split(",")[0];
+  const appDomain = process.env.APP_DOMAIN;
+
+  // Replit 환경인 경우 Replit 도메인 우선 사용
+  if (replitDomain) {
+    console.log('🔗 Replit 도메인 사용 (KakaoPay 콜백):', replitDomain);
+    return normalizeDomain(replitDomain);
+  }
+
+  // Replit 도메인 없으면 APP_DOMAIN 또는 기본값
+  return normalizeDomain(appDomain || 'https://ipunitaro.com');
+};
 
 // KakaoPay 콜백 도메인 (항상 등록된 도메인 사용)
 // KakaoPay는 등록된 도메인만 approval_url에 허용
@@ -62,6 +70,9 @@ if (!KAKAO_ADMIN_KEY) {
 }
 
 console.log('🌐 App Domain:', APP_DOMAIN);
+console.log('🔗 KakaoPay Callback Domain:', KAKAOPAY_CALLBACK_DOMAIN);
+console.log('🌍 REPLIT_DOMAINS env:', process.env.REPLIT_DOMAINS || '(없음)');
+console.log('🌍 APP_DOMAIN env:', process.env.APP_DOMAIN || '(없음)');
 
 // 글로벌 결제 처리 함수들
 

@@ -151,32 +151,56 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Payment Session operations
+  // In-memory fallback for when DB is unavailable (e.g. Neon endpoint disabled)
+  private memSessions = new Map<string, typeof paymentSessions.$inferSelect>();
+
   async createPaymentSession(session: InsertPaymentSession): Promise<void> {
+    // Always store in memory as primary fast-path (survives DB outages)
+    const memRecord = {
+      id: Date.now(),
+      createdAt: new Date(),
+      ...session,
+    } as typeof paymentSessions.$inferSelect;
+    this.memSessions.set(session.orderId, memRecord);
+    console.log(`✅ Payment session cached in memory: ${session.orderId} tid=${session.tid}`);
+
+    // Also try to persist to DB (non-blocking, best-effort)
     try {
       await db.insert(paymentSessions).values(session).onConflictDoUpdate({
         target: paymentSessions.orderId,
         set: session
       });
+      console.log(`✅ Payment session persisted to DB: ${session.orderId}`);
     } catch (error) {
-      console.warn("Payment session persistence skipped:", error);
+      console.warn("Payment session DB persistence skipped (using memory fallback):", (error as any)?.message?.split('\n')[0]);
     }
   }
 
   async getPaymentSession(orderId: string): Promise<typeof paymentSessions.$inferSelect | undefined> {
+    // Check memory first (fastest, works even when DB is down)
+    const memSession = this.memSessions.get(orderId);
+    if (memSession) {
+      console.log(`✅ Payment session found in memory: ${orderId}`);
+      return memSession;
+    }
+
+    // Fallback to DB
     try {
       const [session] = await db.select().from(paymentSessions).where(eq(paymentSessions.orderId, orderId));
+      if (session) console.log(`✅ Payment session found in DB: ${orderId}`);
       return session;
     } catch (error) {
-      console.warn("Payment session lookup skipped:", error);
+      console.warn("Payment session DB lookup skipped:", (error as any)?.message?.split('\n')[0]);
       return undefined;
     }
   }
 
   async deletePaymentSession(orderId: string): Promise<void> {
+    this.memSessions.delete(orderId);
     try {
       await db.delete(paymentSessions).where(eq(paymentSessions.orderId, orderId));
     } catch (error) {
-      console.warn("Payment session delete skipped:", error);
+      console.warn("Payment session DB delete skipped:", (error as any)?.message?.split('\n')[0]);
     }
   }
 }
