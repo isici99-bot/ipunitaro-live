@@ -41,7 +41,12 @@ const normalizeDomain = (domain: string) => {
   return withProtocol.replace(/^https:\/\/www\./i, 'https://');
 };
 
-const getPublicDomain = () => normalizeDomain(process.env.APP_DOMAIN || 'https://ipunitaro.com');
+const getPublicDomain = () => normalizeDomain(
+  process.env.APP_DOMAIN ||
+  process.env.PUBLIC_URL ||
+  process.env.REPLIT_DOMAINS?.split(",")[0] ||
+  'https://ipunitaro.com'
+);
 
 // KakaoPay 콜백 도메인 (항상 등록된 도메인 사용)
 // KakaoPay는 등록된 도메인만 approval_url에 허용
