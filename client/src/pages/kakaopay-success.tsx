@@ -84,7 +84,12 @@ const KakaoPaySuccess: React.FC = () => {
 
         console.log('📋 결제 정보 상태:', { tid, partnerOrderId, pgToken, orderIdFromUrl });
 
+        const storedError = localStorage.getItem('kakaopay_error') || sessionStorage.getItem('kakaopay_error');
+
         if (!pgToken && !tid) {
+          if (storedError) {
+            throw new Error(storedError);
+          }
           console.warn('⚠️ 결제 정보가 완전히 유실되었습니다. 3초 후 메인으로 이동합니다.');
           toast({
             title: "결제 정보 유실",
@@ -121,16 +126,16 @@ const KakaoPaySuccess: React.FC = () => {
         if (paymentMethod === 'kakaopay') {
           // 카카오페이 결제 승인 요청
           const response = await fetch('/api/kakaopay/approve', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            pg_token: pgToken,
-            tid: tid,
-            order_id: partnerOrderId
-          }),
-        });
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              pg_token: pgToken,
+              tid: tid,
+              order_id: partnerOrderId
+            }),
+          });
 
           if (!response.ok) {
             throw new Error('결제 승인 실패');
@@ -156,6 +161,8 @@ const KakaoPaySuccess: React.FC = () => {
           description: error.message || "결제 처리 중 문제가 발생했습니다.",
           variant: "destructive",
         });
+        localStorage.removeItem('kakaopay_error');
+        sessionStorage.removeItem('kakaopay_error');
       } finally {
         setIsProcessing(false);
       }

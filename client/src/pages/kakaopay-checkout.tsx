@@ -101,6 +101,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     }
 
     setIsLoading(true);
+    setProcessingStep('결제 준비 중...');
     
     try {
       // 결제 방법별 처리
@@ -169,6 +170,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         localStorage.setItem(key, value);
         sessionStorage.setItem(key, value);
       });
+      localStorage.removeItem('kakaopay_error');
+      sessionStorage.removeItem('kakaopay_error');
       
       console.log('✅ 6. 모든 저장소에 결제 정보 저장 완료');
       
@@ -183,6 +186,9 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       window.location.href = redirectUrl;
     } catch (error: any) {
       console.error('❌ 카카오페이 결제 실패:', error);
+      const message = error?.message || '결제 준비 중 문제가 발생했습니다.';
+      localStorage.setItem('kakaopay_error', message);
+      sessionStorage.setItem('kakaopay_error', message);
       throw error;
     }
   };
@@ -208,7 +214,10 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   if (!packageInfo) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
-        <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full"></div>
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full mx-auto"></div>
+          <p className="mt-4 text-amber-700">결제 페이지를 불러오는 중입니다...</p>
+        </div>
       </div>
     );
   }
