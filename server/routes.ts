@@ -322,6 +322,15 @@ async function processKoreaPayment(params: any) {
 }
 
 
+const getCallbackDomain = (req: any) => {
+  const host = req.get('host') || req.get('x-forwarded-host');
+  const proto = req.get('x-forwarded-proto') || req.protocol || 'https';
+  if (host) {
+    return normalizeDomain(`${proto}://${host}`);
+  }
+  return KAKAOPAY_CALLBACK_DOMAIN;
+};
+
 export async function registerRoutes(app: Express): Promise<Server> {
 
   // Generate enhanced AI tarot interpretation
@@ -443,6 +452,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 카카오페이 결제 준비 (신규 API)
   app.post("/api/kakaopay/ready", async (req, res) => {
     try {
+      const callbackDomain = getCallbackDomain(req);
+      console.log('🔗 결제 콜백 도메인:', callbackDomain);
+
       // 프론트엔드에서 보내는 필드 이름 매핑
       const { amount, price, tier, type = 'credit', itemName, name } = req.body;
       
@@ -492,9 +504,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quantity: 1,
         total_amount: validAmount,
         tax_free_amount: 0,
-        approval_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/success?order_id=${orderId}`,
-        cancel_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/cancel`,
-        fail_url: `${KAKAOPAY_CALLBACK_DOMAIN}/kakaopay/fail`
+        approval_url: `${callbackDomain}/kakaopay/success?order_id=${orderId}`,
+        cancel_url: `${callbackDomain}/kakaopay/cancel`,
+        fail_url: `${callbackDomain}/kakaopay/fail`
       };
 
       console.log('카카오페이 신규 API 결제 준비 요청:', {
@@ -762,6 +774,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 정기결제 최초 등록 요청
   app.post("/api/subscription/ready", async (req, res) => {
     try {
+      const callbackDomain = getCallbackDomain(req);
       const { planCode, userId } = req.body;
       
       const plans: Record<string, { name: string; price: number; credits: number }> = {
@@ -780,11 +793,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // 테스트 모드
       if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
         console.log('🧪 정기결제 테스트 모드');
+        const callbackDomain = getCallbackDomain(req);
         return res.json({
           tid: `TEST_SUB_TID_${Date.now()}`,
-          next_redirect_app_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?test=true`,
-          next_redirect_mobile_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?test=true`,
-          next_redirect_pc_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?test=true`,
+          next_redirect_app_url: `${callbackDomain}/subscription-success?test=true`,
+          next_redirect_mobile_url: `${callbackDomain}/subscription-success?test=true`,
+          next_redirect_pc_url: `${callbackDomain}/subscription-success?test=true`,
           android_app_scheme: '',
           ios_app_scheme: '',
           created_at: new Date().toISOString(),
@@ -809,9 +823,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         quantity: 1,
         total_amount: plan.price,
         tax_free_amount: 0,
-        approval_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-success?partner_order_id=${partnerOrderId}`,
-        cancel_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-cancel`,
-        fail_url: `${KAKAOPAY_CALLBACK_DOMAIN}/subscription-fail`,
+        approval_url: `${callbackDomain}/subscription-success?partner_order_id=${partnerOrderId}`,
+        cancel_url: `${callbackDomain}/subscription-cancel`,
+        fail_url: `${callbackDomain}/subscription-fail`,
       };
 
       console.log('📝 카카오페이 신규 API 정기결제 요청:', {
