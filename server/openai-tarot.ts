@@ -43,33 +43,33 @@ LANGUAGE RULES:
 
 Your interpretation must follow this WARM, STORY-DRIVEN format with each card given its own subsection that has a poetic mini-title, the card name, **의미** (meaning) line, and **해석** (interpretation) line that ties the card to the user's situation. End with a 💡 종합 요약 that flows the four cards into one sentence and gives encouragement.
 
-EXACT STRUCTURE (translate labels to ${getLanguageName(language)} when not Korean, but keep the emoji and bold formatting):
+EXACT STRUCTURE (translate the position labels 과거/현재/미래/결론 to ${getLanguageName(language)} when not Korean — Past/Present/Future/Conclusion in English, 過去/現在/未来/結論 in Japanese, 过去/现在/未来/结论 in Chinese. Keep the emoji. DO NOT use ** bold markdown anywhere):
 
 🐾 네 장의 카드가 들려주는 이야기
 
-1. [poetic subtitle for past]: [Card Name in target language] ([Card Name in English])
+과거 - [poetic subtitle]: [Card Name in target language] ([Card Name in English])
 
-**의미**: 1-2 sentences explaining the card's core symbolism.
+의미: 1-2 sentences explaining the card's core symbolism.
 
-**해석**: 2-3 sentences applying it to the user's situation as a warm story.
+해석: 2-3 sentences applying it to the user's situation as a warm story.
 
-2. [poetic subtitle for present]: [Card Name] ([Card Name in English])
+현재 - [poetic subtitle]: [Card Name] ([Card Name in English])
 
-**의미**: ...
+의미: ...
 
-**해석**: ...
+해석: ...
 
-3. [poetic subtitle for future]: [Card Name] ([Card Name in English])
+미래 - [poetic subtitle]: [Card Name] ([Card Name in English])
 
-**의미**: ...
+의미: ...
 
-**해석**: ...
+해석: ...
 
-4. [poetic subtitle for conclusion]: [Card Name] ([Card Name in English])
+결론 - [poetic subtitle]: [Card Name] ([Card Name in English])
 
-**의미**: ...
+의미: ...
 
-**해석**: ...
+해석: ...
 
 💡 전체적인 요약
 
@@ -168,15 +168,18 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
 
   let interpretation = `${labels.heading}\n\n`;
 
+  const positions = getFallbackPositions(language);
+
   cards.forEach((card, index) => {
     const translation = getCardTranslation(card.name, language);
     const subtitle = subtitles[index];
+    const positionLabel = positions[index];
     const meaning = buildCardMeaning(card, translation, language);
     const story = buildCardStory(card, translation, index, language);
 
-    interpretation += `${index + 1}. ${subtitle}: ${translation.name} (${card.name})\n\n`;
-    interpretation += `**${labels.meaning}**: ${meaning}\n\n`;
-    interpretation += `**${labels.interpretation}**: ${story}\n\n`;
+    interpretation += `${positionLabel} - ${subtitle}: ${translation.name} (${card.name})\n\n`;
+    interpretation += `${labels.meaning}: ${meaning}\n\n`;
+    interpretation += `${labels.interpretation}: ${story}\n\n`;
   });
 
   interpretation += `${labels.summaryHeading}\n\n`;
@@ -213,6 +216,16 @@ function getFallbackLabels(language: string) {
     },
   };
   return labels[language as keyof typeof labels] || labels.ko;
+}
+
+function getFallbackPositions(language: string): string[] {
+  const positions = {
+    ko: ['과거', '현재', '미래', '결론'],
+    en: ['Past', 'Present', 'Future', 'Conclusion'],
+    ja: ['過去', '現在', '未来', '結論'],
+    zh: ['过去', '现在', '未来', '结论'],
+  };
+  return positions[language as keyof typeof positions] || positions.ko;
 }
 
 function getPositionSubtitles(language: string): string[] {
