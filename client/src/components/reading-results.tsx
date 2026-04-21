@@ -7,6 +7,7 @@ import ImageModal from "./image-modal";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
+import ipuniSummaryImage from "@assets/ipuni_1776779451136.webp";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -214,15 +215,20 @@ export default function ReadingResults({
       }
     }
 
-    // Render the 💡 전체적인 요약 section as a beautiful card
+    // Render the 💡 전체적인 요약 section as a beautiful card with Ipuni image
     if (summaryLines.length > 0) {
-      const headingLine = summaryLines[0].trim();
+      const headingLine = summaryLines[0].trim().replace(/^💡\s*/, '');
       const bodyText = summaryLines.slice(1).map(l => l.trim()).filter(Boolean).join(' ');
 
       result.push(
         <div key="summary-section" className="text-center mt-16 mb-8 px-4">
           <div className="ghibli-card max-w-3xl mx-auto rounded-3xl bg-gradient-to-br from-yellow-50 via-amber-50 to-orange-50 border-2 border-amber-300 shadow-2xl overflow-hidden">
-            <div className="bg-gradient-to-r from-amber-200 to-orange-200 py-5 px-8 border-b-2 border-amber-300">
+            <div className="bg-gradient-to-r from-amber-200 to-orange-200 py-5 px-8 border-b-2 border-amber-300 flex items-center justify-center gap-4">
+              <img
+                src={ipuniSummaryImage}
+                alt="Ipuni"
+                className="w-14 h-14 md:w-16 md:h-16 object-cover rounded-full border-2 border-amber-400 shadow-md flex-shrink-0"
+              />
               <h3 className="ghibli-title text-2xl md:text-3xl font-extrabold text-amber-800 tracking-wide">
                 {headingLine}
               </h3>
