@@ -28,20 +28,20 @@ import wheelOfFortuneImage from "@assets/wheel of fortune_1752571831264.webp";
 import worldImage from "@assets/world_1752571831264.webp";
 
 // Cups Suit - 14 cards
-import aceOfCupsImage from "@assets/ace of cups_1752572919615.webp";
-import twoOfCupsImage from "@assets/two of cups_1752572919623.webp";
-import threeOfCupsImage from "@assets/three of cups_1752572919623.webp";
-import fourOfCupsImage from "@assets/four of cups_1752572919618.webp";
-import fiveOfCupsImage from "@assets/five of cups_1752572919617.webp";
-import sixOfCupsImage from "@assets/six of cups_1752572919623.webp";
-import sevenOfCupsImage from "@assets/seven of cups_1752572919622.webp";
-import eightOfCupsImage from "@assets/eight of cups_1752572919616.webp";
-import nineOfCupsImage from "@assets/nine of cups_1752572919620.webp";
-import tenOfCupsImage from "@assets/ten of cups_1752572919623.webp";
-import pageOfCupsImage from "@assets/page of cups_1752572919621.webp";
-import knightOfCupsImage from "@assets/knight of cups_1752572919620.webp";
-import queenOfCupsImage from "@assets/queen of cups_1752572919622.webp";
-import kingOfCupsImage from "@assets/king of cups_1752572919619.webp";
+import aceOfCupsImage from "@assets/ace_of_cups_1776780046498.webp";
+import twoOfCupsImage from "@assets/two_of_cups_1776780046510.webp";
+import threeOfCupsImage from "@assets/three_of_cups_1776780046510.webp";
+import fourOfCupsImage from "@assets/four_of_cups_1776780046501.webp";
+import fiveOfCupsImage from "@assets/five_of_cups_1776780046499.webp";
+import sixOfCupsImage from "@assets/six_of_cups_1776780046507.webp";
+import sevenOfCupsImage from "@assets/seven_of_cups_1776780046506.webp";
+import eightOfCupsImage from "@assets/eight_of_cups_1776780046499.webp";
+import nineOfCupsImage from "@assets/nine_of_cups_1776780046503.webp";
+import tenOfCupsImage from "@assets/ten_of_cups_1776780046508.webp";
+import pageOfCupsImage from "@assets/page_of_cups_1776780046504.webp";
+import knightOfCupsImage from "@assets/knight_of_cups_1776780046503.webp";
+import queenOfCupsImage from "@assets/queen_of_cups_1776780046504.webp";
+import kingOfCupsImage from "@assets/king_of_cups_1776780046502.webp";
 
 // Pentacles Suit - 14 cards
 import aceOfPentaclesImage from "@assets/ace of pentacles_1752574548404.webp";
