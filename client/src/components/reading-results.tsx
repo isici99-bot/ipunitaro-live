@@ -75,9 +75,15 @@ export default function ReadingResults({
     
     // If the section exists, only process lines from that section onwards
     const linesToProcess = messageStartIndex >= 0 ? lines.slice(messageStartIndex) : lines;
+
+    // Detect the 💡 전체적인 요약 (Overall Summary) heading and render the rest as a special card
+    const summaryHeadingRegex = /^💡\s*(전체적인 요약|Overall Summary|全体のまとめ|整体总结)/i;
+    const summaryStart = linesToProcess.findIndex(l => summaryHeadingRegex.test(l.trim()));
+    const mainLines = summaryStart >= 0 ? linesToProcess.slice(0, summaryStart) : linesToProcess;
+    const summaryLines = summaryStart >= 0 ? linesToProcess.slice(summaryStart) : [];
     
-    for (let i = 0; i < linesToProcess.length; i++) {
-      const line = linesToProcess[i];
+    for (let i = 0; i < mainLines.length; i++) {
+      const line = mainLines[i];
       
       // Check if this line is the "마음으로 전하는 메시지" header
       if (line.trim() === '마음으로 전하는 메시지') {
@@ -206,6 +212,29 @@ export default function ReadingResults({
       else {
         result.push(<div key={i} className="mb-2"></div>);
       }
+    }
+
+    // Render the 💡 전체적인 요약 section as a beautiful card
+    if (summaryLines.length > 0) {
+      const headingLine = summaryLines[0].trim();
+      const bodyText = summaryLines.slice(1).map(l => l.trim()).filter(Boolean).join(' ');
+
+      result.push(
+        <div key="summary-section" className="text-center mt-16 mb-8 px-4">
+          <div className="ghibli-card max-w-3xl mx-auto rounded-3xl bg-gradient-to-br from-yellow-50 via-amber-50 to-orange-50 border-2 border-amber-300 shadow-2xl overflow-hidden">
+            <div className="bg-gradient-to-r from-amber-200 to-orange-200 py-5 px-8 border-b-2 border-amber-300">
+              <h3 className="ghibli-title text-2xl md:text-3xl font-extrabold text-amber-800 tracking-wide">
+                {headingLine}
+              </h3>
+            </div>
+            <div className="p-8 md:p-10">
+              <p className="ghibli-text text-amber-900 text-lg md:text-xl leading-loose text-left">
+                {bodyText}
+              </p>
+            </div>
+          </div>
+        </div>
+      );
     }
     
     return <>{result}</>;
