@@ -161,104 +161,125 @@ function getPositions(language: string): string[] {
   return [positions.past, positions.present, positions.future, positions.conclusion];
 }
 
-// Multi-language fallback system
+// Multi-language fallback system - 새 이야기형 포맷
 function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, situation?: string, language: string = 'ko'): string {
-  const langConfig = {
-    ko: {
-      positions: ['과거', '현재', '미래', '결론'],
-      openings: [
-        "신비로운 카드들이 당신의 현재와 미래를 보여주고 있습니다.",
-        "타로의 지혜가 마치 나침반처럼 당신의 길을 안내하고 있어요.", 
-        "카드 속에서 당신만의 특별한 이야기가 펼쳐지고 있습니다.",
-        "운명의 실이 어떻게 엮여있는지 함께 살펴보겠습니다.",
-        "마법 같은 순간, 카드들이 속삭이는 메시지를 들어보세요."
-      ],
-      comprehensive: "종합 해석",
-      situationAnalysis: {
-        "연애": "연애 상황에서 과거 자리의 카드는 이전 관계나 감정적 경험이 현재 상황에 영향을 주고 있음을 의미합니다.",
-        "default": "현재 상황을 이해하기 위해 과거의 경험과 현재의 에너지를 살펴보겠습니다."
-      },
-      additionalAnalysis: "현재 카드는 당신의 마음 상태를 보여주며, 미래에는 긍정적인 변화가 예상됩니다. 최종적으로 만족스러운 결과에 도달하게 될 것입니다."
-    },
-    en: {
-      positions: ['Past', 'Present', 'Future', 'Conclusion'],
-      openings: [
-        "The mystical cards are revealing your present and future.",
-        "The wisdom of tarot guides your path like a compass.",
-        "Your unique story unfolds within these cards.",
-        "Let's explore how the threads of destiny are woven together.",
-        "Listen to the magical whispers of the cards' messages."
-      ],
-      comprehensive: "Comprehensive Reading",
-      situationAnalysis: {
-        "연애": "In romantic situations, the past position card indicates how previous relationships or emotional experiences are influencing your current situation.",
-        "default": "To understand your current situation, let's examine the energies from your past experiences and present state."
-      },
-      additionalAnalysis: "The present card shows your current state of mind, and positive changes are expected in the future. You will ultimately reach a satisfying outcome."
-    },
-    ja: {
-      positions: ['過去', '現在', '未来', '結論'],
-      openings: [
-        "神秘的なカードがあなたの現在と未来を示しています。",
-        "タロットの知恵がコンパスのようにあなたの道を導いています。",
-        "カードの中であなただけの特別な物語が展開されています。",
-        "運命の糸がどのように織り込まれているかを一緒に見てみましょう。",
-        "魔法のような瞬間、カードがささやくメッセージを聞いてください。"
-      ],
-      comprehensive: "総合解釈",
-      situationAnalysis: {
-        "연애": "恋愛状況において、過去の位置のカードは以前の関係や感情的経験が現在の状況に影響を与えていることを意味します。",
-        "default": "現在の状況を理解するために、過去の経験と現在のエネルギーを見てみましょう。"
-      },
-      additionalAnalysis: "現在のカードはあなたの心の状態を示しており、未来には前向きな変化が期待されます。最終的に満足のいく結果に到達するでしょう。"
-    },
-    zh: {
-      positions: ['过去', '现在', '未来', '结论'],
-      openings: [
-        "神秘的卡片正在展示您的现在和未来。",
-        "塔罗的智慧像指南针一样指引着您的道路。",
-        "您独特的故事在这些卡片中展开。",
-        "让我们一起探索命运之线是如何编织在一起的。",
-        "在这魔法般的时刻，聆听卡片传递的信息。"
-      ],
-      comprehensive: "综合解读",
-      situationAnalysis: {
-        "연애": "在恋爱情况下，过去位置的卡片表示以前的关系或情感经历正在影响您当前的情况。",
-        "default": "为了理解您当前的情况，让我们看看过去的经验和现在的能量。"
-      },
-      additionalAnalysis: "现在的卡片显示了您当前的心理状态，未来预期会有积极的变化。您最终将达到令人满意的结果。"
-    }
-  };
+  const labels = getFallbackLabels(language);
+  const subtitles = getPositionSubtitles(language);
 
-  const currentLang = langConfig[language as keyof typeof langConfig] || langConfig.ko;
-  const randomOpening = currentLang.openings[Math.floor(Math.random() * currentLang.openings.length)];
-  const title = getReadingTitle(cards, language);
-  const spreadFlow = getSpreadFlow(cards, language);
-  const conclusionImage = getConclusionImage(cards, language);
-  
-  // 카드별 해석 생성
-  let interpretation = `🐾 이푸니의 신비로운 통찰: "${title}"\n${spreadFlow}\n${randomOpening}\n\n`;
-  
+  let interpretation = `${labels.heading}\n\n`;
+
   cards.forEach((card, index) => {
     const translation = getCardTranslation(card.name, language);
-    const positionName = currentLang.positions[index];
-    const description = getPoeticalDescription(card, positionName, language);
-    
-    interpretation += `${positionName}\n${translation.name}\n${description}\n\n`;
+    const subtitle = subtitles[index];
+    const meaning = buildCardMeaning(card, translation, language);
+    const story = buildCardStory(card, translation, index, language);
+
+    interpretation += `${index + 1}. ${subtitle}: ${translation.name} (${card.name})\n\n`;
+    interpretation += `**${labels.meaning}**: ${meaning}\n\n`;
+    interpretation += `**${labels.interpretation}**: ${story}\n\n`;
   });
-  
-  // 종합 해석 추가
-  interpretation += `\n🔮 마스터의 핵심 조언\n${currentLang.comprehensive}\n${buildMasterAdvice(language)}\n\n`;
-  
-  const situationKey = (situation && (currentLang.situationAnalysis as any)[situation]) ? situation : "default";
-  const situationText = (currentLang.situationAnalysis as any)[situationKey];
-  
-  interpretation += situationText + " ";
-  interpretation += currentLang.additionalAnalysis + "\n";
-  interpretation += `${conclusionImage}\n\n`;
-  interpretation += `📍 행운을 부르는 집사의 행동\n${getActionItems(language)}`;
-  
+
+  interpretation += `${labels.summaryHeading}\n\n`;
+  interpretation += buildSummary(cards, language);
+
   return interpretation;
+}
+
+function getFallbackLabels(language: string) {
+  const labels = {
+    ko: {
+      heading: '🐾 네 장의 카드가 들려주는 이야기',
+      meaning: '의미',
+      interpretation: '해석',
+      summaryHeading: '💡 전체적인 요약',
+    },
+    en: {
+      heading: '🐾 The Story of Your Four Cards',
+      meaning: 'Meaning',
+      interpretation: 'Interpretation',
+      summaryHeading: '💡 Overall Summary',
+    },
+    ja: {
+      heading: '🐾 四枚のカードが語る物語',
+      meaning: '意味',
+      interpretation: '解釈',
+      summaryHeading: '💡 全体のまとめ',
+    },
+    zh: {
+      heading: '🐾 四张卡片诉说的故事',
+      meaning: '含义',
+      interpretation: '解读',
+      summaryHeading: '💡 整体总结',
+    },
+  };
+  return labels[language as keyof typeof labels] || labels.ko;
+}
+
+function getPositionSubtitles(language: string): string[] {
+  const subtitles = {
+    ko: ['시작의 설렘', '안개 속의 탐색', '새로운 불꽃', '결실을 위한 점검'],
+    en: ['The Spark of Beginning', 'Searching Through the Mist', 'A New Flame', 'Checking In Before the Harvest'],
+    ja: ['始まりのときめき', '霧の中の探索', '新しい灯火', '収穫前の見直し'],
+    zh: ['开始的悸动', '迷雾中的探索', '新的火花', '收获前的省视'],
+  };
+  return subtitles[language as keyof typeof subtitles] || subtitles.ko;
+}
+
+function buildCardMeaning(card: SelectedCard, translation: any, language: string): string {
+  const keywords = (translation.keywords && translation.keywords.length > 0)
+    ? translation.keywords.slice(0, 3).join(', ')
+    : translation.meaning;
+
+  const templates = {
+    ko: `${keywords}을(를) 상징하는 카드로, ${translation.meaning}의 에너지를 담고 있습니다.`,
+    en: `A card symbolizing ${keywords}, carrying the energy of ${translation.meaning}.`,
+    ja: `${keywords}を象徴するカードで、${translation.meaning}のエネルギーを宿しています。`,
+    zh: `这是一张象征${keywords}的卡，蕴含着${translation.meaning}的能量。`,
+  };
+  return templates[language as keyof typeof templates] || templates.ko;
+}
+
+function buildCardStory(card: SelectedCard, translation: any, index: number, language: string): string {
+  const stories = {
+    ko: [
+      `지금의 흐름은 ${translation.meaning}이라는 따뜻한 출발점에서 시작되고 있어요. 마음이 맞는 무언가, 혹은 내 안의 작은 확신이 처음 불꽃을 일으키는 단계입니다.`,
+      `중간 과정에서는 ${translation.meaning}이라는 안개를 만나기도 합니다. 명확하지 않아 답답할 수 있지만, 지금은 논리보다 직관을 믿고 한 발씩 걸어가는 시기예요.`,
+      `여기서 ${translation.meaning}의 새로운 가능성이 피어나기 시작합니다. 아직 작은 불씨일 수 있지만, "한번 해볼까?"라는 호기심이 다음 장면을 열어줄 거예요.`,
+      `마지막에는 ${translation.meaning}의 자리에서 잠시 멈춰 점검하게 됩니다. 그동안 쌓아온 것을 차분히 돌아보며, 마지막 한 걸음을 정성스럽게 마무리하는 시점입니다.`,
+    ],
+    en: [
+      `Your journey begins with the warm spark of ${translation.meaning}. Something — or someone — clicks, and the first flame of certainty quietly lights up.`,
+      `Along the way you may walk through the mist of ${translation.meaning}. It can feel uncertain, but right now intuition speaks louder than logic; trust each small step.`,
+      `Here a fresh possibility of ${translation.meaning} starts to bloom. Even if it's a small ember, the simple "let's try" will open the next scene.`,
+      `Finally, you pause at the place of ${translation.meaning} to check in. It's a moment to look back at what you've grown, and to put gentle, patient care into the last step.`,
+    ],
+    ja: [
+      `今の流れは${translation.meaning}という温かな始まりから動き出しています。気の合う何か、あるいは心の中の小さな確信が、最初の火を灯す段階です。`,
+      `途中で${translation.meaning}という霧に出会うこともあります。もどかしく感じても、今は論理より直感を信じて、一歩ずつ進む時期です。`,
+      `ここから${translation.meaning}の新しい可能性が芽吹き始めます。小さな火種かもしれませんが、「やってみようかな」という好奇心が次の場面を開いてくれます。`,
+      `最後は${translation.meaning}の場所で立ち止まり、見直す時間です。これまで積み上げてきたものを静かに振り返り、最後の一歩を丁寧に仕上げる時期です。`,
+    ],
+    zh: [
+      `当下的流向从${translation.meaning}这份温暖的起点开始。某个契合的契机，或心中的一点笃定，正悄悄点起最初的火苗。`,
+      `途中你可能会走过${translation.meaning}的迷雾。看不清会有些焦急，但此刻直觉比逻辑更可靠，一步步慢慢走就好。`,
+      `这里有${translation.meaning}的新可能正在萌芽。哪怕只是一点星火，"试试看"的好奇心会带你打开下一幕。`,
+      `最后会在${translation.meaning}的位置停下来检视。静静回看一路的积累，把最后一步用心收尾，就是此刻的功课。`,
+    ],
+  };
+  const list = stories[language as keyof typeof stories] || stories.ko;
+  return list[index] || list[0];
+}
+
+function buildSummary(cards: SelectedCard[], language: string): string {
+  const m = cards.map(c => getCardTranslation(c.name, language).meaning);
+
+  const summaries = {
+    ko: `이번 흐름은 "${m[0]}으로 시작해서 → ${m[1]}을 견뎌내고 → ${m[2]}을 거쳐 → ${m[3]}에 다다르는" 건강한 사이클을 보여줍니다. 지금 무언가를 만들고 다듬으며 반복하고 계신다면, 이 카드들은 "불안해하지 말고 작은 시도를 계속하면 곧 만족스러운 결과를 보게 될 것"이라는 따뜻한 응원을 보내고 있어요.`,
+    en: `This reading shows a healthy cycle of "starting with ${m[0]} → enduring ${m[1]} → passing through ${m[2]} → arriving at ${m[3]}." If you're building, refining, and iterating on something right now, the cards are gently telling you: "Don't be anxious — keep taking small steps, and a satisfying outcome is closer than you think."`,
+    ja: `今回の流れは「${m[0]}から始まり → ${m[1]}を乗り越え → ${m[2]}を経て → ${m[3]}に至る」健やかな循環を示しています。今、何かを作り、磨き、繰り返している最中なら、カードたちは「不安にならず小さな試みを続ければ、もうすぐ満足のいく結果に出会える」と温かく応援してくれています。`,
+    zh: `这次的流向呈现出"从${m[0]}出发 → 承受${m[1]} → 经过${m[2]} → 抵达${m[3]}"的健康循环。如果你正在创造、打磨并反复尝试某件事，这些牌正在温柔地告诉你："别焦虑，持续做小小的尝试，令你满意的结果就在不远处。"`,
+  };
+  return summaries[language as keyof typeof summaries] || summaries.ko;
 }
 
 // Multi-language card description generator
