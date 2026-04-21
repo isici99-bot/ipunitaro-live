@@ -115,6 +115,38 @@ export default function ReadingResults({
           </div>
         );
       }
+      // Check if line starts with a position label followed by " - " (e.g. "과거 - 시작의 설렘: 펜타클의 2 (Two of Pentacles)")
+      else if (positions.some(p => line.trim().startsWith(p + ' -') || line.trim().startsWith(p + '-') || line.trim().startsWith(p + ' :') || line.trim().startsWith(p + ':'))) {
+        const trimmed = line.trim();
+        const matchedPos = positions.find(p => trimmed.startsWith(p))!;
+        const rest = trimmed.slice(matchedPos.length).replace(/^[\s\-:]+/, '');
+        result.push(
+          <div key={i} className="text-center mt-12 mb-6">
+            <div className="ghibli-card inline-block px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-300 shadow-lg">
+              <div className="ghibli-title text-2xl font-extrabold text-amber-800 tracking-wide mb-1">
+                {matchedPos}
+              </div>
+              {rest && (
+                <div className="ghibli-text text-base text-amber-700">
+                  {rest}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      }
+      // 의미: / 해석: prefixed lines — render with subtle label
+      else if (/^(의미|해석|Meaning|Interpretation|意味|解釈|含义|解读)\s*[:：]/i.test(line.trim())) {
+        const match = line.trim().match(/^(의미|해석|Meaning|Interpretation|意味|解釈|含义|解读)\s*[:：]\s*(.*)$/i)!;
+        const label = match[1];
+        const body = match[2];
+        result.push(
+          <div key={i} className="mb-3 px-6 max-w-3xl mx-auto leading-relaxed text-amber-800 text-lg ghibli-text">
+            <span className="font-bold text-amber-900 mr-2">{label}:</span>
+            {body}
+          </div>
+        );
+      }
       // Check if this line is a card name (check both Korean and translated names)
       else if (cards.find(card => 
         card.nameKo === line.trim() || 
