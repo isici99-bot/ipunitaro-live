@@ -120,17 +120,29 @@ export default function ReadingResults({
         const trimmed = line.trim();
         const matchedPos = positions.find(p => trimmed.startsWith(p))!;
         const rest = trimmed.slice(matchedPos.length).replace(/^[\s\-:]+/, '');
+        const posIndex = positions.indexOf(matchedPos);
+        const cardForPos = cards[posIndex];
         result.push(
           <div key={i} className="text-center mt-12 mb-6">
-            <div className="ghibli-card inline-block px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-300 shadow-lg">
-              <div className="ghibli-title text-2xl font-extrabold text-amber-800 tracking-wide mb-1">
-                {matchedPos}
-              </div>
-              {rest && (
-                <div className="ghibli-text text-base text-amber-700">
-                  {rest}
-                </div>
+            <div className="ghibli-card inline-flex items-center gap-4 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-100 to-orange-100 border-2 border-amber-300 shadow-lg">
+              {cardForPos && (
+                <img
+                  src={cardForPos.imageUrl}
+                  alt={getCardTranslation(cardForPos.name, language).name}
+                  className="w-12 h-16 object-cover rounded-md shadow-md border border-amber-200 cursor-pointer hover:scale-110 transition-transform duration-200 flex-shrink-0"
+                  onClick={() => handleImageClick(cardForPos)}
+                />
               )}
+              <div className="text-left">
+                <div className="ghibli-title text-2xl font-extrabold text-amber-800 tracking-wide leading-tight">
+                  {matchedPos}
+                </div>
+                {rest && (
+                  <div className="ghibli-text text-sm text-amber-700 mt-1">
+                    {rest}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         );
