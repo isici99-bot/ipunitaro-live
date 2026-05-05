@@ -57,58 +57,48 @@
   <body>
     <div id="root"></div>
     <script>
-      // PWA 캐시 강제 업데이트
-      async function forceCacheUpdate() {
-        if ('serviceWorker' in navigator) {
-          const registrations = await navigator.serviceWorker.getRegistrations();
-          for (let registration of registrations) {
-            await registration.unregister();
-          }
-          
-          if ('caches' in window) {
-            const cacheNames = await caches.keys();
-            await Promise.all(
-              cacheNames.map(cacheName => caches.delete(cacheName))
-            );
-          }
-          
-          // 새 서비스 워커 등록
-          navigator.serviceWorker.register('/sw.js')
-            .then((registration) => {
-              console.log('SW registered: ', registration);
-              registration.update();
-            })
-            .catch((registrationError) => {
-              console.log('SW registration failed: ', registrationError);
-            });
-        }
+      // iOS Safari 안전 wrapper (Private Browsing에서 localStorage 예외 방지)
+      function safeStorageGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
       }
-      
-      // 항상 캐시 클리어 실행 (가격 업데이트를 위해)
-      const urlParams = new URLSearchParams(window.location.search);
-      const shouldForceUpdate = urlParams.get('force-update') === '2025-0724' || 
-                               urlParams.get('v') === '2025-pricing-update' || 
-                               window.location.search.includes('clear-cache') ||
-                               !localStorage.getItem('pricing-updated-0724');
-      
-      if (shouldForceUpdate) {
-        // localStorage도 클리어
-        localStorage.clear();
-        localStorage.setItem('pricing-updated-0724', 'true');
-        forceCacheUpdate();
-      } else {
-        // 일반 서비스 워커 등록
+      function safeStorageSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) { /* iOS Private mode */ }
+      }
+      function safeStorageClear() {
+        try { localStorage.clear(); } catch (e) { /* iOS Private mode */ }
+      }
+
+      // 캐시 클리어는 명시적 URL 파라미터가 있을 때만 실행 (iOS 호환)
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const shouldForceUpdate = urlParams.get('force-update') === '2025-0724' ||
+                                 urlParams.get('v') === '2025-pricing-update' ||
+                                 urlParams.has('clear-cache');
+
+        if (shouldForceUpdate) {
+          safeStorageClear();
+          safeStorageSet('pricing-updated-0724', 'true');
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function(regs) {
+              regs.forEach(function(r) { r.unregister(); });
+            }).catch(function() {});
+            if ('caches' in window) {
+              caches.keys().then(function(names) {
+                names.forEach(function(n) { caches.delete(n); });
+              }).catch(function() {});
+            }
+          }
+        }
+
+        // 일반 서비스 워커 등록 (모든 환경)
         if ('serviceWorker' in navigator) {
-          window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js')
-              .then((registration) => {
-                console.log('SW registered: ', registration);
-              })
-              .catch((registrationError) => {
-                console.log('SW registration failed: ', registrationError);
-              });
+          window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js').catch(function() {});
           });
         }
+      } catch (err) {
+        // 어떤 에러가 나도 React 앱 로드는 막지 않음
+        console.warn('PWA setup warning:', err);
       }
     </script>
     <script type="module" src="/src/main.tsx"></script>
