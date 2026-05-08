@@ -15,6 +15,7 @@ export interface IStorage {
   getUserCredits(userId: string): Promise<number>;
   getCreditTransactions(userId: string): Promise<CreditTransaction[]>;
   addCreditTransaction(transaction: InsertCreditTransaction): Promise<CreditTransaction>;
+  getCreditTransactionByPaymentId(paymentId: string): Promise<CreditTransaction | undefined>;
   // Payment Session operations
   createPaymentSession(session: InsertPaymentSession): Promise<void>;
   getPaymentSession(orderId: string): Promise<typeof paymentSessions.$inferSelect | undefined>;
@@ -148,6 +149,14 @@ export class DatabaseStorage implements IStorage {
 
       return newTransaction;
     });
+  }
+
+  async getCreditTransactionByPaymentId(paymentId: string): Promise<CreditTransaction | undefined> {
+    const [tx] = await db.select()
+      .from(creditTransactions)
+      .where(eq(creditTransactions.paymentId, paymentId))
+      .limit(1);
+    return tx;
   }
 
   // Payment Session operations

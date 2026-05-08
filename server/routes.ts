@@ -699,6 +699,144 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // 서버측 신뢰 가능한 패키지 정의 (가격↔크레딧 매핑)
+  const TOSS_PACKAGES: Record<string, { price: number; credits: number; name: string }> = {
+    BASIC_30:    { price: 9900,  credits: 30,  name: "월간 30 크레딧" },
+    PACK_60:     { price: 19900, credits: 60,  name: "60 크레딧 팩" },
+    PACK_120:    { price: 39900, credits: 120, name: "120 크레딧 팩" },
+    PACK_180:    { price: 59900, credits: 180, name: "180 크레딧 팩" },
+    YEARLY_400:  { price: 99000, credits: 400, name: "연간 400 크레딧" },
+    PACK_300:    { price: 99900, credits: 300, name: "300 크레딧 대용량" },
+  };
+
+  // Toss Payments 결제 승인 (PG 승인 후 활성화)
+  app.post("/api/toss/confirm", async (req, res) => {
+    try {
+      const { paymentKey, orderId, amount, userId: bodyUserId, packageCode } = req.body;
+      const userId = bodyUserId || "mock-user-id";
+
+      // 1) 입력 검증
+      if (!paymentKey || !orderId || typeof amount !== "number" || amount <= 0) {
+        return res.status(400).json({ success: false, message: "결제 정보가 누락되었습니다." });
+      }
+      if (amount > 100000) {
+        return res.status(400).json({ success: false, message: "충전 1회 한도(10만원)를 초과했습니다." });
+      }
+
+      // 2) 서버측 패키지 검증 (클라이언트 신뢰 안 함)
+      const pkg = TOSS_PACKAGES[packageCode];
+      if (!pkg) {
+        return res.status(400).json({ success: false, message: "유효하지 않은 패키지입니다." });
+      }
+      if (pkg.price !== amount) {
+        return res.status(400).json({
+          success: false,
+          message: `결제 금액 불일치: 패키지(${pkg.price}) ≠ 요청(${amount})`,
+        });
+      }
+
+      // 3) Idempotency: 이미 처리된 paymentKey면 기존 결과 반환 (재크레딧 방지)
+      try {
+        const existing = await storage.getCreditTransactionByPaymentId(paymentKey);
+        if (existing) {
+          return res.json({
+            success: true,
+            creditsAdded: existing.amount,
+            balance: existing.balanceAfter,
+            paymentKey,
+            orderId,
+            idempotent: true,
+            message: "이미 승인된 결제입니다.",
+          });
+        }
+      } catch (e) {
+        console.warn("Idempotency lookup failed (continuing):", e);
+      }
+
+      // 4) Toss Secret Key 정책: 환경변수 필수 (auto-approve 차단)
+      const TOSS_SECRET_KEY = process.env.TOSS_SECRET_KEY;
+      const allowMockApprove =
+        process.env.NODE_ENV !== "production" && process.env.TOSS_ALLOW_MOCK === "1";
+
+      if (!TOSS_SECRET_KEY && !allowMockApprove) {
+        return res.status(503).json({
+          success: false,
+          message: "결제 승인 키가 설정되지 않았습니다. 관리자에게 문의해 주세요.",
+        });
+      }
+
+      let confirmResult: any;
+
+      if (!TOSS_SECRET_KEY && allowMockApprove) {
+        // 개발 환경 전용 mock (TOSS_ALLOW_MOCK=1 명시 필요)
+        console.warn("[DEV MOCK] Toss confirm bypassed - this must NEVER run in production");
+        confirmResult = {
+          paymentKey, orderId, totalAmount: amount,
+          status: "DONE", method: "MOCK",
+          approvedAt: new Date().toISOString(),
+        };
+      } else {
+        // 실제 Toss API 호출
+        const auth = Buffer.from(`${TOSS_SECRET_KEY}:`).toString("base64");
+        const tossRes = await fetch("https://api.tosspayments.com/v1/payments/confirm", {
+          method: "POST",
+          headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ paymentKey, orderId, amount }),
+        });
+        confirmResult = await tossRes.json();
+        if (!tossRes.ok || confirmResult.status !== "DONE") {
+          return res.status(400).json({
+            success: false,
+            message: confirmResult.message || "Toss 결제 승인 실패",
+            tossError: confirmResult,
+          });
+        }
+        // Toss가 보고한 금액 vs 우리가 기대한 금액 재검증
+        if (Number(confirmResult.totalAmount) !== amount) {
+          return res.status(400).json({
+            success: false,
+            message: "결제 승인 금액이 요청 금액과 일치하지 않습니다.",
+          });
+        }
+      }
+
+      // 5) 사용자 생성/조회
+      let user = await storage.getUser(userId);
+      if (!user) {
+        user = await storage.upsertUser({
+          id: userId, email: "demo@ipunitaro.com",
+          firstName: "Demo", lastName: "User", credits: 0,
+        });
+      }
+
+      // 6) 서버측 패키지 기반 크레딧 적립 (클라이언트 credits 무시)
+      const creditsToAdd = pkg.credits;
+      const transaction = await storage.addCreditTransaction({
+        userId,
+        type: "charge",
+        amount: creditsToAdd,
+        balanceAfter: (user.credits || 0) + creditsToAdd,
+        description: `Toss 결제 - ${pkg.name}`,
+        packageCode,
+        readingId: null,
+        paymentId: paymentKey,
+        paymentAmount: amount,
+        paymentCurrency: "KRW",
+      } as any);
+
+      res.json({
+        success: true,
+        creditsAdded: creditsToAdd,
+        balance: transaction.balanceAfter,
+        paymentKey,
+        orderId,
+      });
+    } catch (error: any) {
+      console.error("Toss confirm error:", error);
+      res.status(500).json({ success: false, message: error?.message || "결제 승인 중 오류" });
+    }
+  });
+
   app.post("/api/credits/charge", async (req, res) => {
     try {
       // TODO: Get userId from authenticated session

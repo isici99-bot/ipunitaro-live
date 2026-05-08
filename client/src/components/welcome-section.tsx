@@ -159,6 +159,9 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             >
               <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
             </Button>
+            <p className="ghibli-text text-amber-700/80 text-sm mt-3" data-testid="text-credit-usage-notice">
+              🪙 4카드 리딩 1회당 <strong>크레딧 4개</strong> 사용 · 일일 단일카드는 무료
+            </p>
           </motion.div>
           
           <motion.div

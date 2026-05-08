@@ -12,6 +12,9 @@ import GlobalCheckout from "@/pages/global-checkout";
 import KakaoPaySuccess from "@/pages/kakaopay-success";
 import KakaoPayCancel from "@/pages/kakaopay-cancel";
 import KakaoPayFail from "@/pages/kakaopay-fail";
+import TossCheckout from "@/pages/toss-checkout";
+import TossSuccess from "@/pages/toss-success";
+import TossFail from "@/pages/toss-fail";
 import PaymentSuccess from "@/pages/payment-success";
 import SubscriptionPage from "@/pages/subscription-page";
 import SubscriptionSuccess from "@/pages/subscription-success";
@@ -34,6 +37,9 @@ function Router() {
       <Route path="/kakaopay/success" component={KakaoPaySuccess} />
       <Route path="/kakaopay/cancel" component={KakaoPayCancel} />
       <Route path="/kakaopay/fail" component={KakaoPayFail} />
+      <Route path="/toss-checkout" component={TossCheckout} />
+      <Route path="/toss/success" component={TossSuccess} />
+      <Route path="/toss/fail" component={TossFail} />
       <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/subscription" component={SubscriptionPage} />
       <Route path="/subscription-success" component={SubscriptionSuccess} />

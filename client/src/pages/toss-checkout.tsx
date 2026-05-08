@@ -1,0 +1,181 @@
+import * as React from "react";
+import { useLocation } from "wouter";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { CreditCard, Smartphone, Building2, Wallet } from "lucide-react";
+import { TermsAndRefund } from "@/components/TermsAndRefund";
+
+declare global {
+  interface Window {
+    TossPayments?: (clientKey: string) => {
+      requestPayment: (method: string, options: any) => Promise<void>;
+    };
+  }
+}
+
+const TOSS_CLIENT_KEY = (import.meta as any).env?.VITE_TOSS_CLIENT_KEY || "test_ck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
+
+const PAYMENT_METHODS = [
+  { id: "카드", label: "신용/체크카드", icon: CreditCard, desc: "모든 국내 카드사 지원", color: "from-blue-500 to-indigo-600" },
+  { id: "토스페이", label: "토스페이", icon: Wallet, desc: "토스 앱으로 간편결제", color: "from-blue-400 to-cyan-500" },
+  { id: "카카오페이", label: "카카오페이", icon: Smartphone, desc: "카카오톡으로 결제", color: "from-yellow-400 to-yellow-500" },
+  { id: "네이버페이", label: "네이버페이", icon: Smartphone, desc: "네이버 아이디로 결제", color: "from-green-500 to-emerald-600" },
+  { id: "계좌이체", label: "실시간 계좌이체", icon: Building2, desc: "은행 계좌에서 바로 결제", color: "from-gray-500 to-slate-600" },
+];
+
+export default function TossCheckout() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const [pkg, setPkg] = React.useState<any>(null);
+  const [selectedMethod, setSelectedMethod] = React.useState<string>("카드");
+  const [isLoading, setIsLoading] = React.useState(false);
+  const [agreed, setAgreed] = React.useState(false);
+
+  React.useEffect(() => {
+    const stored = localStorage.getItem("checkout_package");
+    if (stored) {
+      setPkg(JSON.parse(stored));
+    } else {
+      setPkg({ code: "BASIC_30", name: "30 크레딧", price: 9900, credits: 30 });
+    }
+  }, []);
+
+  const handlePay = async () => {
+    if (!agreed) {
+      toast({ title: "약관 동의 필요", description: "결제 진행을 위해 약관에 동의해 주세요.", variant: "destructive" });
+      return;
+    }
+    if (!window.TossPayments) {
+      toast({ title: "결제 모듈 로드 실패", description: "페이지를 새로고침 해주세요.", variant: "destructive" });
+      return;
+    }
+    if (pkg.price > 100000) {
+      toast({ title: "결제 한도 초과", description: "충전 1회 한도는 10만원입니다.", variant: "destructive" });
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const orderId = `order_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+      localStorage.setItem("toss_order_id", orderId);
+      localStorage.setItem("toss_package", JSON.stringify(pkg));
+
+      const tossPayments = window.TossPayments(TOSS_CLIENT_KEY);
+      await tossPayments.requestPayment(selectedMethod, {
+        amount: pkg.price,
+        orderId,
+        orderName: `이푸니타로 ${pkg.name}`,
+        customerName: "이푸니타로 고객",
+        successUrl: `${window.location.origin}/toss/success`,
+        failUrl: `${window.location.origin}/toss/fail`,
+      });
+    } catch (err: any) {
+      console.error("Toss payment error:", err);
+      toast({
+        title: "결제 요청 실패",
+        description: err?.message || "다시 시도해 주세요.",
+        variant: "destructive",
+      });
+      setIsLoading(false);
+    }
+  };
+
+  if (!pkg) {
+    return <div className="min-h-screen flex items-center justify-center">로딩 중…</div>;
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 py-8 px-4">
+      <div className="max-w-2xl mx-auto">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+          <h1 className="text-2xl font-bold text-amber-900 mb-2">💳 토스페이먼츠 결제</h1>
+          <p className="text-gray-600 text-sm mb-6">안전한 PG 결제로 크레딧을 충전합니다.</p>
+
+          <div className="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-200">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-gray-700">상품</span>
+              <span className="font-medium" data-testid="text-package-name">{pkg.name}</span>
+            </div>
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-gray-700">충전 크레딧</span>
+              <span className="font-medium" data-testid="text-package-credits">🪙 {pkg.credits}개</span>
+            </div>
+            <div className="flex justify-between items-center pt-3 border-t border-amber-300">
+              <span className="text-gray-900 font-bold">결제 금액</span>
+              <span className="text-2xl font-bold text-amber-700" data-testid="text-package-price">
+                ₩{pkg.price.toLocaleString()}
+              </span>
+            </div>
+            <p className="text-xs text-gray-500 mt-2">※ 충전 1회 한도: 100,000원</p>
+          </div>
+
+          <h2 className="font-bold text-gray-900 mb-3">결제수단 선택</h2>
+          <div className="grid grid-cols-1 gap-2 mb-6">
+            {PAYMENT_METHODS.map((m) => {
+              const Icon = m.icon;
+              const isSelected = selectedMethod === m.id;
+              return (
+                <button
+                  key={m.id}
+                  onClick={() => setSelectedMethod(m.id)}
+                  data-testid={`button-method-${m.id}`}
+                  className={`flex items-center gap-3 p-4 rounded-xl border-2 transition-all ${
+                    isSelected ? "border-amber-500 bg-amber-50" : "border-gray-200 bg-white hover:border-amber-300"
+                  }`}
+                >
+                  <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${m.color} flex items-center justify-center`}>
+                    <Icon className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="text-left flex-1">
+                    <div className="font-medium text-gray-900">{m.label}</div>
+                    <div className="text-xs text-gray-500">{m.desc}</div>
+                  </div>
+                  {isSelected && <span className="text-amber-600 font-bold">✓</span>}
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+          <h2 className="font-bold text-gray-900 mb-3">📋 약관 및 환불 정책</h2>
+          <div className="max-h-64 overflow-y-auto mb-4">
+            <TermsAndRefund />
+          </div>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              data-testid="checkbox-terms-agreed"
+              className="w-5 h-5 rounded accent-amber-600"
+            />
+            <span className="text-sm text-gray-700">
+              위 서비스 약관 및 환불 규정에 동의합니다 (필수)
+            </span>
+          </label>
+        </motion.div>
+
+        <div className="flex gap-3">
+          <Button
+            onClick={() => setLocation("/")}
+            variant="outline"
+            data-testid="button-cancel"
+            className="flex-1"
+          >
+            취소
+          </Button>
+          <Button
+            onClick={handlePay}
+            disabled={isLoading || !agreed}
+            data-testid="button-pay"
+            className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white"
+          >
+            {isLoading ? "결제 진행 중…" : `₩${pkg.price.toLocaleString()} 결제하기`}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
