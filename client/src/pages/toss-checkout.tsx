@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { CreditCard, Smartphone, Building2, Wallet } from "lucide-react";
+import { CreditCard, Smartphone, Wallet } from "lucide-react";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
 
 declare global {
@@ -21,7 +21,6 @@ const PAYMENT_METHODS = [
   { id: "토스페이", label: "토스페이", icon: Wallet, desc: "토스 앱으로 간편결제", color: "from-blue-400 to-cyan-500" },
   { id: "카카오페이", label: "카카오페이", icon: Smartphone, desc: "카카오톡으로 결제", color: "from-yellow-400 to-yellow-500" },
   { id: "네이버페이", label: "네이버페이", icon: Smartphone, desc: "네이버 아이디로 결제", color: "from-green-500 to-emerald-600" },
-  { id: "계좌이체", label: "실시간 계좌이체", icon: Building2, desc: "은행 계좌에서 바로 결제", color: "from-gray-500 to-slate-600" },
 ];
 
 export default function TossCheckout() {
