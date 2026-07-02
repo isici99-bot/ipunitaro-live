@@ -153,14 +153,13 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       console.log('✅ 5. tid 확인됨:', data.tid);
       
       // 중요한 정보를 localStorage와 sessionStorage 모두에 저장
+      // 반드시 서버가 발급한 order_id를 사용해야 승인 시 세션 조회가 가능함
       const tid = data.tid;
-      const partnerOrderId = `ORDER_${Date.now()}`;
-      const partnerUserId = `USER_${Date.now()}`;
+      const partnerOrderId = data.order_id;
       
       const storageItems = {
         'kakaopay_tid': tid,
         'kakaopay_partner_order_id': partnerOrderId,
-        'kakaopay_partner_user_id': partnerUserId,
         'payment_item_name': packageInfo.name,
         'payment_amount': packageInfo.price.toString(),
         'kakaopay_in_progress': 'true'

@@ -80,7 +80,6 @@ const KakaoPaySuccess: React.FC = () => {
         
         const tid = tidFromUrl || getStorageItem('kakaopay_tid');
         const partnerOrderId = orderIdFromUrl || getStorageItem('kakaopay_partner_order_id');
-        const partnerUserId = getStorageItem('kakaopay_partner_user_id');
 
         console.log('📋 결제 정보 상태:', { tid, partnerOrderId, pgToken, orderIdFromUrl });
 

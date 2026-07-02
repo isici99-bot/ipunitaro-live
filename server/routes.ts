@@ -603,14 +603,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         throw new Error('KAKAO_SECRET_KEY가 설정되지 않았습니다.');
       }
 
+      // 승인에는 ready 때 사용한 partner_order_id / partner_user_id가 반드시 필요
+      if (!sessionData) {
+        return res.status(400).json({ message: "결제 세션 정보를 찾을 수 없습니다. 다시 결제를 시도해 주세요." });
+      }
+
       // 신규 API 요청 본문 (JSON 형식)
       const requestBody = {
         cid: KAKAO_CID,
         tid: finalTid,
+        partner_order_id: sessionData.orderId,
+        partner_user_id: sessionData.partnerUserId,
         pg_token: pg_token
       };
 
-      console.log('카카오페이 신규 API 결제 승인 요청:', { tid: finalTid, cid: KAKAO_CID });
+      console.log('카카오페이 신규 API 결제 승인 요청:', { tid: finalTid, cid: KAKAO_CID, orderId: sessionData.orderId });
 
       // 신규 API 엔드포인트: https://open-api.kakaopay.com/online/v1/payment/approve
       const response = await fetch(`${KAKAOPAY_API_URL}/online/v1/payment/approve`, {
