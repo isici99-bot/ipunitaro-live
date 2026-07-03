@@ -38,7 +38,13 @@ export const useSubscription = () => {
     if (lastReset !== today) {
       // 새로운 날이므로 구독 상태 확인 후 초기화
       const savedSubscription = localStorage.getItem('subscription_status');
-      let parsedSubscription = savedSubscription ? JSON.parse(savedSubscription) : null;
+      let parsedSubscription = null;
+      try {
+        parsedSubscription = savedSubscription ? JSON.parse(savedSubscription) : null;
+      } catch (e) {
+        console.warn('subscription_status 데이터 손상 감지, 초기화합니다.');
+        localStorage.removeItem('subscription_status');
+      }
       
       // 구독 만료 확인
       if (parsedSubscription?.subscriptionExpiryDate) {
@@ -72,13 +78,18 @@ export const useSubscription = () => {
       // 저장된 구독 정보 로드
       const savedSubscription = localStorage.getItem('subscription_status');
       if (savedSubscription) {
-        const parsed = JSON.parse(savedSubscription);
-        // 최대 읽기 횟수가 1이 아닌 경우 수정
-        if (parsed.maxDailyReadings !== 1) {
-          parsed.maxDailyReadings = 1;
-          localStorage.setItem('subscription_status', JSON.stringify(parsed));
+        try {
+          const parsed = JSON.parse(savedSubscription);
+          // 최대 읽기 횟수가 1이 아닌 경우 수정
+          if (parsed.maxDailyReadings !== 1) {
+            parsed.maxDailyReadings = 1;
+            localStorage.setItem('subscription_status', JSON.stringify(parsed));
+          }
+          setSubscription(parsed);
+        } catch (e) {
+          console.warn('subscription_status 데이터 손상 감지, 초기화합니다.');
+          localStorage.removeItem('subscription_status');
         }
-        setSubscription(parsed);
       }
     }
   }, []);

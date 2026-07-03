@@ -56,6 +56,45 @@ const getPublicDomain = () => {
   return normalizeDomain(appDomain || 'https://ipunitaro.com');
 };
 
+// 클라이언트 오류 자동 보고 수신 (프로덕션 디버깅용)
+// 간단한 IP 기반 속도 제한 (분당 5회)
+const clientErrorRateLimit = new Map<string, { count: number; resetAt: number }>();
+
+export function registerClientErrorRoute(app: Express) {
+  app.post("/api/client-error", (req, res) => {
+    const ip = (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() || req.ip || 'unknown';
+    const now = Date.now();
+    const entry = clientErrorRateLimit.get(ip);
+    if (entry && now < entry.resetAt) {
+      if (entry.count >= 5) {
+        return res.status(429).json({ ok: false });
+      }
+      entry.count++;
+    } else {
+      clientErrorRateLimit.set(ip, { count: 1, resetAt: now + 60_000 });
+      // 메모리 누수 방지: 맵이 커지면 만료된 항목 정리
+      if (clientErrorRateLimit.size > 1000) {
+        clientErrorRateLimit.forEach((v, k) => {
+          if (now >= v.resetAt) clientErrorRateLimit.delete(k);
+        });
+      }
+    }
+    try {
+      const { message, stack, componentStack, url, userAgent } = req.body || {};
+      console.error("🔴 [클라이언트 오류 보고]", JSON.stringify({
+        message: String(message || '').slice(0, 500),
+        url: String(url || '').slice(0, 300),
+        userAgent: String(userAgent || '').slice(0, 200),
+        stack: String(stack || '').slice(0, 1500),
+        componentStack: String(componentStack || '').slice(0, 1000),
+      }));
+    } catch (e) {
+      // 무시
+    }
+    res.json({ ok: true });
+  });
+}
+
 // KakaoPay 콜백 도메인 (항상 등록된 도메인 사용)
 // KakaoPay는 등록된 도메인만 approval_url에 허용
 // 개발 환경에서는 pg_token이 없어도 localStorage로 처리됨
@@ -332,6 +371,9 @@ const getCallbackDomain = (req: any) => {
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
+
+  // 클라이언트 오류 자동 보고 라우트 등록
+  registerClientErrorRoute(app);
 
   // Generate enhanced AI tarot interpretation
   app.post("/api/tarot/ai-interpretation", async (req, res) => {

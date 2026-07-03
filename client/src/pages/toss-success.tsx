@@ -22,8 +22,13 @@ export default function TossSuccess() {
       return;
     }
 
-    const pkgRaw = localStorage.getItem("toss_package");
-    const pkg = pkgRaw ? JSON.parse(pkgRaw) : null;
+    let pkg = null;
+    try {
+      const pkgRaw = localStorage.getItem("toss_package");
+      pkg = pkgRaw ? JSON.parse(pkgRaw) : null;
+    } catch (e) {
+      console.warn("toss_package 데이터 손상, 무시하고 진행");
+    }
 
     fetch("/api/toss/confirm", {
       method: "POST",

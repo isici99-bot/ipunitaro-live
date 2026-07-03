@@ -37,6 +37,23 @@ class ErrorBoundary extends Component<Props, State> {
     }
     
     console.error("ErrorBoundary에서 오류 감지:", error, errorInfo);
+
+    // 서버에 오류 자동 보고 (프로덕션 디버깅용)
+    try {
+      fetch('/api/client-error', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: error.message,
+          stack: (error.stack || '').slice(0, 2000),
+          componentStack: (errorInfo.componentStack || '').slice(0, 2000),
+          url: window.location.href,
+          userAgent: navigator.userAgent,
+        }),
+      }).catch(() => {});
+    } catch (e) {
+      // 보고 실패는 무시
+    }
   }
 
   public render() {

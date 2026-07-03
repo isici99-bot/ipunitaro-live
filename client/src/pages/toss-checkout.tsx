@@ -33,11 +33,15 @@ export default function TossCheckout() {
 
   React.useEffect(() => {
     const stored = localStorage.getItem("checkout_package");
+    let parsed = null;
     if (stored) {
-      setPkg(JSON.parse(stored));
-    } else {
-      setPkg({ code: "BASIC_30", name: "30 크레딧", price: 9900, credits: 30 });
+      try {
+        parsed = JSON.parse(stored);
+      } catch (e) {
+        console.warn("checkout_package 데이터 손상, 기본 패키지 사용");
+      }
     }
+    setPkg(parsed || { code: "BASIC_30", name: "30 크레딧", price: 9900, credits: 30 });
   }, []);
 
   const handlePay = async () => {
