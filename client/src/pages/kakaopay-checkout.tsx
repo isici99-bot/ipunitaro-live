@@ -60,9 +60,9 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         const fallbackPackage = {
           id: 'fallback',
           type: 'credit',
-          name: '1회 리딩',
-          price: 900,
-          value: '1크레딧',
+          name: '타로 리딩 1회',
+          price: 1900,
+          value: '리딩 1회 이용',
           features: ['타로 리딩 1회'],
           color: 'from-green-100 to-emerald-100'
         };
@@ -78,9 +78,9 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       const fallbackPackage = {
         id: 'fallback',
         type: 'credit',
-        name: '1회 리딩',
-        price: 900,
-        value: '1크레딧',
+        name: '타로 리딩 1회',
+        price: 1900,
+        value: '리딩 1회 이용',
         features: ['타로 리딩 1회'],
         color: 'from-green-100 to-emerald-100'
       };

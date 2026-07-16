@@ -41,7 +41,11 @@ export default function TossCheckout() {
         console.warn("checkout_package 데이터 손상, 기본 패키지 사용");
       }
     }
-    setPkg(parsed || { code: "BASIC_30", name: "30 크레딧", price: 9900, credits: 30 });
+    // 일회성 상품으로 정규화 (서버 검증 코드 SINGLE_1)
+    if (parsed && !parsed.code) {
+      parsed = { code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 };
+    }
+    setPkg(parsed || { code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 });
   }, []);
 
   const handlePay = async () => {
@@ -54,7 +58,7 @@ export default function TossCheckout() {
       return;
     }
     if (pkg.price > 100000) {
-      toast({ title: "결제 한도 초과", description: "충전 1회 한도는 10만원입니다.", variant: "destructive" });
+      toast({ title: "결제 한도 초과", description: "1회 결제 한도는 10만원입니다.", variant: "destructive" });
       return;
     }
 
@@ -93,7 +97,7 @@ export default function TossCheckout() {
       <div className="max-w-2xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <h1 className="text-2xl font-bold text-amber-900 mb-2">💳 토스페이먼츠 결제</h1>
-          <p className="text-gray-600 text-sm mb-6">안전한 PG 결제로 크레딧을 충전합니다.</p>
+          <p className="text-gray-600 text-sm mb-6">안전한 PG 결제로 타로 리딩을 이용하세요.</p>
 
           <div className="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-200">
             <div className="flex justify-between items-center mb-2">
@@ -101,7 +105,7 @@ export default function TossCheckout() {
               <span className="font-medium" data-testid="text-package-name">{pkg.name}</span>
             </div>
             <div className="flex justify-between items-center mb-2">
-              <span className="text-gray-700">충전 크레딧</span>
+              <span className="text-gray-700">이용 횟수</span>
               <span className="font-medium" data-testid="text-package-credits">🪙 {pkg.credits}개</span>
             </div>
             <div className="flex justify-between items-center pt-3 border-t border-amber-300">
@@ -110,7 +114,7 @@ export default function TossCheckout() {
                 ₩{pkg.price.toLocaleString()}
               </span>
             </div>
-            <p className="text-xs text-gray-500 mt-2">※ 충전 1회 한도: 100,000원</p>
+            <p className="text-xs text-gray-500 mt-2">※ 1회 결제 한도: 100,000원</p>
           </div>
 
           <h2 className="font-bold text-gray-900 mb-3">결제수단 선택</h2>

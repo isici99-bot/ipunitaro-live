@@ -11,9 +11,9 @@ export const TermsAndRefund: React.FC = () => {
           서비스 제공 기간
         </h3>
         <div className="text-gray-700 dark:text-gray-300 space-y-1 ml-6">
-          <p>• 결제 즉시 크레딧이 충전되며, 충전된 크레딧은 <strong>구매일로부터 1년간 사용</strong> 가능합니다.</p>
-          <p>• 정기결제의 경우, 매월 결제일에 자동으로 크레딧이 충전됩니다.</p>
-          <p>• 구독 해지 시에도 잔여 크레딧은 유효기간까지 사용 가능합니다.</p>
+          <p>• <strong>1회 결제 상품:</strong> 결제 즉시 타로 리딩 1회 서비스가 제공되며, 미이용 시 <strong>구매일로부터 1년 이내</strong> 이용 가능합니다.</p>
+          <p>• <strong>정기 구독:</strong> 구독 기간 동안 무제한으로 리딩 서비스를 이용할 수 있습니다.</p>
+          <p>• 구독은 매 결제일에 자동 갱신되며, 해지 시 남은 기간까지 이용 가능합니다.</p>
         </div>
       </div>
 
@@ -25,11 +25,11 @@ export const TermsAndRefund: React.FC = () => {
         </h3>
         <div className="text-gray-700 dark:text-gray-300 space-y-2 ml-6">
           <div>
-            <p className="font-medium">1. 단건 구매 (크레딧)</p>
+            <p className="font-medium">1. 1회 결제 상품</p>
             <ul className="ml-4 mt-1 space-y-1">
-              <li>• 결제 후 크레딧 미사용 시: <strong>7일 이내 전액 환불</strong> 가능</li>
-              <li>• 크레딧 일부 사용 시: 사용한 크레딧 차감 후 잔액 환불</li>
-              <li>• 환불 계산: (전체 금액 - 사용 크레딧 비용) 환불</li>
+              <li>• 결제 후 리딩 서비스 <strong>미이용 시: 7일 이내 전액 환불</strong> 가능</li>
+              <li>• 리딩 서비스 이용(제공 개시) 후에는 환불이 불가합니다</li>
+              <li>• 환불은 반드시 <strong>결제했던 수단으로</strong> 처리됩니다</li>
               <li>• 환불 처리: 영업일 기준 3~5일 소요</li>
             </ul>
           </div>
@@ -39,7 +39,7 @@ export const TermsAndRefund: React.FC = () => {
             <ul className="ml-4 mt-1 space-y-1">
               <li>• 언제든지 <strong>구독 해지 가능</strong> (다음 결제일부터 미청구)</li>
               <li>• 해지 즉시 처리되며, 다음 결제가 발생하지 않습니다</li>
-              <li>• 당월 이미 충전된 크레딧은 유효기간까지 사용 가능</li>
+              <li>• 해지 후에도 이미 결제한 기간까지는 이용 가능</li>
               <li>• 해지 방법: 마이페이지 &gt; 구독 관리 &gt; 해지하기</li>
               <li>• 부분 월 환불은 제공되지 않습니다</li>
             </ul>
@@ -48,8 +48,8 @@ export const TermsAndRefund: React.FC = () => {
           <div>
             <p className="font-medium">3. 환불 불가 사항</p>
             <ul className="ml-4 mt-1 space-y-1">
-              <li>• 크레딧을 모두 사용한 경우</li>
-              <li>• 결제 후 7일 경과 시 (미사용 크레딧 제외)</li>
+              <li>• 리딩 서비스 제공이 완료된 경우 (디지털 콘텐츠 제공 개시)</li>
+              <li>• 결제 후 7일 경과 시 (미이용 상품 제외)</li>
               <li>• 부당한 방법으로 서비스를 이용한 경우</li>
             </ul>
           </div>

@@ -145,8 +145,8 @@ export default function SubscriptionSuccess() {
               <span className="ghibli-title text-amber-800">{subscriptionInfo.planName}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="ghibli-text text-amber-700">충전된 크레딧</span>
-              <span className="ghibli-title text-amber-800">{subscriptionInfo.credits} 크레딧</span>
+              <span className="ghibli-text text-amber-700">이용 가능 혜택</span>
+              <span className="ghibli-title text-amber-800">구독 기간 중 무제한 리딩</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="ghibli-text text-amber-700">다음 결제일</span>
@@ -170,7 +170,7 @@ export default function SubscriptionSuccess() {
             className="w-full py-3 rounded-2xl"
             data-testid="button-view-credits"
           >
-            💰 크레딧 확인하기
+            💰 구매 내역 확인하기
           </Button>
         </div>
       </motion.div>

@@ -89,45 +89,16 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
         {
           id: 'credit-1',
           type: 'credit',
-          name: language === 'en' ? '1 Reading' :
-                language === 'ja' ? '1回リーディング' :
-                language === 'zh' ? '1次占卜' : '1회 리딩',
-          price: 900,
-          value: language === 'en' ? '1 Credit' :
-                 language === 'ja' ? '1クレジット' :
-                 language === 'zh' ? '1积分' : '1크레딧',
+          name: language === 'en' ? 'Single Tarot Reading' :
+                language === 'ja' ? 'タロットリーディング1回' :
+                language === 'zh' ? '塔罗占卜1次' : '타로 리딩 1회',
+          price: 1900,
+          value: language === 'en' ? '1 Full Reading' :
+                 language === 'ja' ? 'リーディング1回分' :
+                 language === 'zh' ? '完整占卜1次' : '리딩 1회 이용',
           features: getTranslatedFeatures(['4카드 스프레드', '기본 해석', '갤러리 접근']),
-          color: 'from-green-100 to-emerald-100'
-        },
-        {
-          id: 'credit-3',
-          type: 'credit',
-          name: language === 'en' ? '3-Reading Package' :
-                language === 'ja' ? '3回パッケージ' :
-                language === 'zh' ? '3次套餐' : '3회 패키지',
-          price: 2100,
-          originalPrice: 2700,
-          value: language === 'en' ? '3 Credits' :
-                 language === 'ja' ? '3クレジット' :
-                 language === 'zh' ? '3积分' : '3크레딧',
-          features: getTranslatedFeatures(['4카드 스프레드', '기본 해석', '갤러리 접근', '22% 할인']),
-          color: 'from-blue-100 to-cyan-100',
+          color: 'from-green-100 to-emerald-100',
           popular: true
-        },
-        {
-          id: 'credit-9',
-          type: 'credit',
-          name: language === 'en' ? '9-Reading Package' :
-                language === 'ja' ? '9回パッケージ' :
-                language === 'zh' ? '9次套餐' : '9회 패키지',
-          price: 5900,
-          originalPrice: 8100,
-          value: language === 'en' ? '9 Credits' :
-                 language === 'ja' ? '9クレジット' :
-                 language === 'zh' ? '9积分' : '9크레딧',
-          features: getTranslatedFeatures(['4카드 스프레드', '기본 해석', '갤러리 접근', '33% 할인']),
-          color: 'from-purple-100 to-pink-100',
-          bestValue: true
         }
       ],
       subscription: [
@@ -188,10 +159,18 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
 
   const pricingOptions = getPricingOptions();
 
+  // 언어별 현지 통화 표시 (서버 환율과 동일: 1 USD=1300, 1 JPY=10, 1 CNY=200)
+  const formatPrice = (krw: number): string => {
+    if (language === 'en') return `$${(krw / 1300).toFixed(2)}`;
+    if (language === 'ja') return `¥${Math.round(krw / 10).toLocaleString()}`;
+    if (language === 'zh') return `¥${(krw / 200).toFixed(1)}`;
+    return `₩${krw.toLocaleString()}`;
+  };
+
   const tabNames = {
-    credit: language === 'en' ? 'Credit Purchase' :
-            language === 'ja' ? 'クレジット購入' :
-            language === 'zh' ? '积分购买' : '개별 구매',
+    credit: language === 'en' ? 'One-Time Purchase' :
+            language === 'ja' ? '1回購入' :
+            language === 'zh' ? '单次购买' : '1회 결제',
     subscription: language === 'en' ? 'Subscription' :
                   language === 'ja' ? 'サブスクリプション' :
                   language === 'zh' ? '订阅' : '정기 구독'
@@ -301,11 +280,11 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                       <div className="mb-2">
                         {option.originalPrice && (
                           <span className="text-sm text-gray-500 line-through">
-                            ₩{option.originalPrice.toLocaleString()}
+                            {formatPrice(option.originalPrice)}
                           </span>
                         )}
                         <div className="text-2xl font-bold text-blue-600">
-                          ₩{option.price.toLocaleString()}
+                          {formatPrice(option.price)}
                         </div>
                       </div>
                       <div className="text-sm text-purple-600 font-medium mb-4">
@@ -322,7 +301,9 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                         onClick={() => handlePurchase(option)}
                         className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg"
                       >
-                        지금 결제하기
+                        {language === 'en' ? 'Pay Now' :
+                         language === 'ja' ? '今すぐ決済' :
+                         language === 'zh' ? '立即支付' : '지금 결제하기'}
                       </Button>
                     </div>
                   </motion.div>
@@ -332,8 +313,16 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
               {/* Bottom CTA */}
               <div className="text-center">
                 <div className="text-sm text-gray-600 mb-4">
-                  {selectedTab === 'credit' && '필요할 때마다 개별 구매'}
-                  {selectedTab === 'subscription' && '무제한으로 자유롭게 이용'}
+                  {selectedTab === 'credit' && (
+                    language === 'en' ? 'Pay only when you need a reading' :
+                    language === 'ja' ? '必要なときだけ1回ずつ決済' :
+                    language === 'zh' ? '需要时单次付费' : '필요할 때마다 1회씩 결제'
+                  )}
+                  {selectedTab === 'subscription' && (
+                    language === 'en' ? 'Unlimited readings during your plan period' :
+                    language === 'ja' ? '期間中は無制限で利用可能' :
+                    language === 'zh' ? '订阅期内无限使用' : '이용 기간 동안 무제한으로 자유롭게 이용'
+                  )}
                 </div>
                 
                 <motion.button

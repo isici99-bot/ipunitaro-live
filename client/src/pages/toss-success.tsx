@@ -76,15 +76,15 @@ export default function TossSuccess() {
           <>
             <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" data-testid="icon-success" />
             <h1 className="text-2xl font-bold text-gray-900 mb-2">결제 완료!</h1>
-            <p className="text-gray-600 mb-6">크레딧이 정상적으로 충전되었습니다.</p>
+            <p className="text-gray-600 mb-6">결제가 정상적으로 완료되었습니다. 지금 바로 리딩을 이용하실 수 있어요.</p>
             {result?.creditsAdded && (
               <div className="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-200">
                 <p className="text-amber-700 font-bold text-lg" data-testid="text-credits-added">
-                  🪙 +{result.creditsAdded} 크레딧
+                  🪙 타로 리딩 {result.creditsAdded}회 이용권
                 </p>
                 {result.balance != null && (
                   <p className="text-gray-700 text-sm mt-1">
-                    현재 잔액: <strong>{result.balance}</strong> 크레딧
+                    남은 이용권: <strong>{result.balance}</strong>회
                   </p>
                 )}
               </div>

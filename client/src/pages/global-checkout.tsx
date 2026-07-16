@@ -147,13 +147,13 @@ const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
         const fallbackPackage = {
           id: 'fallback',
           type: 'credit',
-          name: language === 'en' ? '1 Reading' : 
-                language === 'ja' ? '1回リーディング' :
-                language === 'zh' ? '1次占卜' : '1회 리딩',
-          price: 900,
-          value: language === 'en' ? '1 Credit' :
-                 language === 'ja' ? '1クレジット' :
-                 language === 'zh' ? '1积分' : '1크레딧',
+          name: language === 'en' ? 'Single Tarot Reading' : 
+                language === 'ja' ? 'タロットリーディング1回' :
+                language === 'zh' ? '塔罗占卜1次' : '타로 리딩 1회',
+          price: 1900,
+          value: language === 'en' ? '1 Full Reading' :
+                 language === 'ja' ? 'リーディング1回分' :
+                 language === 'zh' ? '完整占卜1次' : '리딩 1회 이용',
           features: [
             language === 'en' ? 'Tarot Reading x1' :
             language === 'ja' ? 'タロット占い1回' :

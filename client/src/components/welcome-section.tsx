@@ -160,7 +160,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
             </Button>
             <p className="ghibli-text text-amber-700/80 text-sm mt-3" data-testid="text-credit-usage-notice">
-              🪙 4카드 리딩 1회당 <strong>크레딧 4개</strong> 사용 · 일일 단일카드는 무료
+              🪙 4카드 리딩 <strong>1회권 1개</strong> 사용 · 일일 단일카드는 무료
             </p>
           </motion.div>
           
@@ -198,7 +198,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                     className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
                     data-testid="button-credit-history"
                   >
-                    💳 크레딧 내역
+                    💳 구매 내역
                   </button>
                   <button
                     onClick={() => setShowUpgradeModal(true)}
@@ -225,7 +225,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                     className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
                     data-testid="button-credit-history"
                   >
-                    💳 크레딧 내역
+                    💳 구매 내역
                   </button>
                   <button
                     onClick={() => setLocation('/gallery')}

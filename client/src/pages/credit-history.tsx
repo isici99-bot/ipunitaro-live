@@ -33,9 +33,9 @@ const CreditHistory: React.FC<CreditHistoryProps> = () => {
 
   const getTransactionLabel = (type: string) => {
     if (type === 'charge') {
-      return language === 'en' ? 'Credit Purchase' :
-             language === 'ja' ? 'クレジット購入' :
-             language === 'zh' ? '积分充值' : '크레딧 충전';
+      return language === 'en' ? 'Reading Purchase' :
+             language === 'ja' ? 'リーディング購入' :
+             language === 'zh' ? '购买' : '리딩 구매';
     } else {
       return language === 'en' ? 'Tarot Reading' :
              language === 'ja' ? 'タロットリーディング' :
@@ -78,14 +78,14 @@ const CreditHistory: React.FC<CreditHistoryProps> = () => {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-gray-800 ghibli-title">
-                {language === 'en' ? 'Credit History' :
-                 language === 'ja' ? 'クレジット履歴' :
-                 language === 'zh' ? '积分历史' : '크레딧 사용 내역'}
+                {language === 'en' ? 'Purchase History' :
+                 language === 'ja' ? '購入履歴' :
+                 language === 'zh' ? '购买记录' : '구매 내역'}
               </h1>
               <p className="text-gray-600 mt-2">
-                {language === 'en' ? 'View your credit transactions and balance' :
-                 language === 'ja' ? 'クレジット取引と残高を表示' :
-                 language === 'zh' ? '查看您的积分交易和余额' : '크레딧 거래 내역 및 잔액 확인'}
+                {language === 'en' ? 'View your purchases and remaining readings' :
+                 language === 'ja' ? '購入履歴と残り利用回数を表示' :
+                 language === 'zh' ? '查看购买记录和剩余次数' : '구매 내역 및 남은 이용 횟수 확인'}
               </p>
             </div>
             <div className="text-right">
@@ -169,9 +169,9 @@ const CreditHistory: React.FC<CreditHistoryProps> = () => {
                  language === 'zh' ? '暂无交易记录' : '거래 내역이 없습니다'}
               </h3>
               <p className="text-gray-500">
-                {language === 'en' ? 'Purchase credits to start using tarot readings' :
-                 language === 'ja' ? 'クレジットを購入してタロットリーディングを始めましょう' :
-                 language === 'zh' ? '购买积分开始使用塔罗占卜' : '크레딧을 구매하고 타로 리딩을 시작해보세요'}
+                {language === 'en' ? 'Purchase a reading to get started' :
+                 language === 'ja' ? 'リーディングを購入して始めましょう' :
+                 language === 'zh' ? '购买占卜次数，开始塔罗之旅' : '리딩 이용권을 구매하고 타로 리딩을 시작해보세요'}
               </p>
             </motion.div>
           )}

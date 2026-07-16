@@ -12,12 +12,12 @@ const SUBSCRIPTION_PLANS = [
     name: '월간 구독',
     price: 9900,
     credits: 30,
-    description: '매월 30 크레딧 자동 충전',
+    description: '구독 기간 동안 무제한 리딩 이용',
     features: [
-      '매월 30 크레딧 제공',
-      '4카드 리딩 7회 가능',
+      '구독 기간 중 무제한 리딩',
+      '4카드 리딩 자유 이용',
       '언제든 해지 가능',
-      '다음 결제일에 자동 충전',
+      '다음 결제일에 자동 갱신',
     ],
     popular: false,
     color: 'from-blue-100 to-indigo-100',
@@ -30,10 +30,10 @@ const SUBSCRIPTION_PLANS = [
     price: 99000,
     credits: 400,
     originalPrice: 118800,
-    description: '연 400 크레딧 (33% 할인)',
+    description: '연간 무제한 리딩 (33% 할인)',
     features: [
-      '연 400 크레딧 제공',
-      '4카드 리딩 100회 가능',
+      '구독 기간 중 무제한 리딩',
+      '4카드 리딩 자유 이용',
       '33% 할인 혜택',
       '언제든 해지 가능',
     ],
@@ -123,7 +123,7 @@ export default function SubscriptionPage() {
           transition={{ delay: 0.2 }}
           className="ghibli-text text-xl text-amber-700"
         >
-          매월 자동으로 크레딧이 충전됩니다
+          매월 자동으로 구독이 갱신됩니다
         </motion.p>
       </header>
 
@@ -171,10 +171,10 @@ export default function SubscriptionPage() {
               <div className="bg-white/50 rounded-2xl p-4 mb-6">
                 <div className="text-center mb-4">
                   <span className="ghibli-title text-3xl text-amber-800">
-                    {plan.credits}
+                    무제한
                   </span>
                   <span className="ghibli-text text-amber-700 ml-2">
-                    크레딧
+                    리딩
                   </span>
                 </div>
                 

@@ -499,11 +499,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // 프론트엔드에서 보내는 필드 이름 매핑
       const { amount, price, tier, type = 'credit', itemName, name } = req.body;
-      
-      // 금액 유효성 검사 (amount 또는 price 필드 사용)
-      const finalAmount = amount || price || 900;
-      const validAmount = Math.max(Math.round(finalAmount), 100);
-      const finalItemName = itemName || name || '타로 리딩 크레딧';
+
+      // 서버측 상품 화이트리스트 (클라이언트 금액을 신뢰하지 않음)
+      const ONE_TIME_PRODUCT = { amount: 1900, name: '타로 리딩 1회' };
+      const SUBSCRIPTION_AMOUNTS = new Set([3300, 9900, 19900, 99000]);
+
+      let validAmount: number;
+      let finalItemName: string;
+      if (type === 'subscription') {
+        const requested = Math.round(amount || price || 0);
+        if (!SUBSCRIPTION_AMOUNTS.has(requested)) {
+          return res.status(400).json({ message: '유효하지 않은 구독 상품입니다.' });
+        }
+        validAmount = requested;
+        finalItemName = itemName || name || '타로 정기 구독';
+      } else {
+        // 일회성 결제: 금액/상품명을 서버 정의 값으로 강제
+        validAmount = ONE_TIME_PRODUCT.amount;
+        finalItemName = ONE_TIME_PRODUCT.name;
+      }
       const orderId = `ORDER_${Date.now()}`;
       
       // 테스트 모드: 카카오페이 신규 API는 리다이렉트 없이 JSON 응답
@@ -748,14 +762,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // 서버측 신뢰 가능한 패키지 정의 (가격↔크레딧 매핑)
+  // 서버측 신뢰 가능한 상품 정의 (일회성 결제 상품)
+  // 충전형(포인트) 상품 없음 - 결제 즉시 서비스가 확정되는 일회성 상품만 판매
   const TOSS_PACKAGES: Record<string, { price: number; credits: number; name: string }> = {
-    BASIC_30:    { price: 9900,  credits: 30,  name: "월간 30 크레딧" },
-    PACK_60:     { price: 19900, credits: 60,  name: "60 크레딧 팩" },
-    PACK_120:    { price: 39900, credits: 120, name: "120 크레딧 팩" },
-    PACK_180:    { price: 59900, credits: 180, name: "180 크레딧 팩" },
-    YEARLY_400:  { price: 99000, credits: 400, name: "연간 400 크레딧" },
-    PACK_300:    { price: 99900, credits: 300, name: "300 크레딧 대용량" },
+    SINGLE_1: { price: 1900, credits: 1, name: "타로 리딩 1회" },
   };
 
   // Toss Payments 결제 승인 (PG 승인 후 활성화)
@@ -769,7 +779,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ success: false, message: "결제 정보가 누락되었습니다." });
       }
       if (amount > 100000) {
-        return res.status(400).json({ success: false, message: "충전 1회 한도(10만원)를 초과했습니다." });
+        return res.status(400).json({ success: false, message: "1회 결제 한도(10만원)를 초과했습니다." });
       }
 
       // 2) 서버측 패키지 검증 (클라이언트 신뢰 안 함)
