@@ -30,7 +30,7 @@ export const tarotReadings = pgTable("tarot_readings", {
   userId: varchar("user_id"), // Changed to varchar to match users.id
   cards: jsonb("cards").notNull(), // Array of selected card data
   interpretation: text("interpretation").notNull(),
-  situation: text("situation").notNull(), // 연애, 직장, 건강, 일반 등
+  situation: text("situation").default("기타"), // 연애, 직장, 건강, 일반 등 (과거 데이터 호환을 위해 nullable + 기본값)
   createdAt: text("created_at").notNull(),
 });
 
