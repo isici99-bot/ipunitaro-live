@@ -1,0 +1,3 @@
+- [One-time payment model](payments-model.md) — sells one-time readings, not rechargeable credits (Toss 충전업종 회피); server whitelists all prices.
+- Dev workflow (tsx) does not hot-reload server code — restart the workflow after editing server files.
+- server/openai-tarot-broken.ts has a pre-existing, ignorable tsc error; filter it out when type-checking.
