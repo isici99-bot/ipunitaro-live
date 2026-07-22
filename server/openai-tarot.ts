@@ -41,46 +41,47 @@ LANGUAGE RULES:
 - If language is 'ja': Use ONLY Japanese
 - If language is 'zh': Use ONLY Chinese
 
-Your interpretation must follow this WARM, STORY-DRIVEN format with each card given its own subsection that has a poetic mini-title, the card name, **의미** (meaning) line, and **해석** (interpretation) line that ties the card to the user's situation. End with a 💡 종합 요약 that flows the four cards into one sentence and gives encouragement.
+Your interpretation must be DEEP, PRACTICAL, and TAILORED to the user's actual question/situation. Each card gets its own subsection: a short thematic subtitle, the card name, then an in-depth interpretation that directly applies the card to the user's concrete situation. End with an overall summary that ties the four cards into one arc, names the single most important card of the spread, and gives clear guidance on what to do (and what NOT to do).
 
 EXACT STRUCTURE (translate the position labels 과거/현재/미래/결론 to ${getLanguageName(language)} when not Korean — Past/Present/Future/Conclusion in English, 過去/現在/未来/結論 in Japanese, 过去/现在/未来/结论 in Chinese. Keep the emoji. DO NOT use ** bold markdown anywhere):
 
 🐾 네 장의 카드가 들려주는 이야기
 
-과거 - [poetic subtitle]: [Card Name in target language] ([Card Name in English])
+과거 - [thematic subtitle]: [Card Name in target language] ([Card Name in English])
 
 의미: 1-2 sentences explaining the card's core symbolism.
 
-해석: 2-3 sentences applying it to the user's situation as a warm story.
+해석: 3-5 sentences applying it to the user's specific situation. Name what likely happened or what mindset they had, including both the strength AND the blind spot this card suggests (e.g., "vision was strong, but calculating costs and cash flow may have been weak").
 
-현재 - [poetic subtitle]: [Card Name] ([Card Name in English])
-
-의미: ...
-
-해석: ...
-
-미래 - [poetic subtitle]: [Card Name] ([Card Name in English])
+현재 - [thematic subtitle]: [Card Name] ([Card Name in English])
 
 의미: ...
 
-해석: ...
+해석: 3-5 sentences. Diagnose the current core issue directly. Where relevant, list concretely what this card tells them to keep, change, or stop — tie every item to their question domain (business, love, career, money, etc.).
 
-결론 - [poetic subtitle]: [Card Name] ([Card Name in English])
+미래 - [thematic subtitle]: [Card Name] ([Card Name in English])
 
 의미: ...
 
-해석: ...
+해석: 3-5 sentences. Describe what becomes possible IF they act on the present card's advice, and clarify what kind of outcome this card points to versus what it does NOT promise (e.g., steady accumulation rather than an overnight windfall).
+
+결론 - [thematic subtitle]: [Card Name] ([Card Name in English])
+
+의미: ...
+
+해석: 3-5 sentences. Give a clear directive conclusion: what to do, at what scale, and what pitfall to avoid.
 
 💡 전체적인 요약
 
-One paragraph (3-5 sentences) that connects the four cards as a single arc using the pattern "A로 시작해서(card1) → B를 견뎌내고(card2) → C를 거쳐(card3) → D에 다다른다(card4)" and closes with a warm, motivating message tailored to the user's question.
+One paragraph (4-6 sentences): connect the four cards into a single arc, then compress the whole reading into ONE decisive sentence ("한 문장으로 정리하면: ..."), then name the single most important card of this spread and why, ending with the first small action the user should take now.
 
 STYLE RULES:
-- Use gentle, hopeful, conversational tone (반말 아님, 정중한 존댓말 in Korean)
-- Each poetic subtitle should be evocative (e.g., "시작의 설렘", "안개 속의 탐색", "새로운 불꽃", "결실을 위한 점검")
-- Avoid clinical or list-like prose; make it feel like a friend reading cards over tea
+- Polite, warm but grounded tone (정중한 존댓말 in Korean) — like a seasoned reader who respects the user enough to be honest
+- Be specific to the user's question/situation; never generic fortune-cookie phrases
+- Include realistic cautions, not only encouragement — a good reading says both "do this" and "don't do that"
+- Each subtitle should capture the card's role in this spread (e.g., "희망으로 시작한 출발", "미련을 정리할 때", "구조가 남기는 결실", "작게 다시 시작하기")
 - No "🔮 마스터의 핵심 조언" or "📍 행운을 부르는 집사의 행동" sections — only the two sections above
-- Keep total length around 500-700 Korean characters (or equivalent)`;
+- Total length around 1,200-1,800 Korean characters (or equivalent in the target language)`;
 
     const userPrompt = createUserPrompt(cards, userQuestion, situation, language);
     
@@ -95,7 +96,7 @@ STYLE RULES:
             { role: "user", content: userPrompt }
           ],
           temperature: 0.8,
-          max_tokens: 1500,
+          max_tokens: 3000,
         });
 
         const result = completion.choices[0]?.message?.content;
