@@ -27,7 +27,7 @@ export const Footer: React.FC = () => {
                 <span className="font-medium">사업자등록번호:</span> 877-17-02181
               </p>
               <p data-testid="ecommerce-registration-number">
-                <span className="font-medium">통신판매업신고번호:</span> 신고번호 기재 예정
+                <span className="font-medium">통신판매업신고번호:</span> 2025-서울마포-2128
               </p>
               <p data-testid="phone-number">
                 <span className="font-medium">대표전화번호:</span> 02-2612-2062
