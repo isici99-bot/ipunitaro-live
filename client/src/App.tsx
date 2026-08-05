@@ -21,6 +21,7 @@ import SubscriptionSuccess from "@/pages/subscription-success";
 import SubscriptionCancel from "@/pages/subscription-cancel";
 import SubscriptionFail from "@/pages/subscription-fail";
 import CreditHistory from "@/pages/credit-history";
+import RefundPolicy from "@/pages/refund-policy";
 
 import ErrorBoundary from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
@@ -46,6 +47,7 @@ function Router() {
       <Route path="/subscription-cancel" component={SubscriptionCancel} />
       <Route path="/subscription-fail" component={SubscriptionFail} />
       <Route path="/credit-history" component={CreditHistory} />
+      <Route path="/refund-policy" component={RefundPolicy} />
 
       <Route component={NotFound} />
     </Switch>
