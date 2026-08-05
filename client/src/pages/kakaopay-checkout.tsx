@@ -192,19 +192,19 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     }
   };
 
-  // 기타 결제 수단 처리 (현재 미지원)
+  // 기타 결제 수단: 토스페이먼츠 결제 페이지로 연결
   const processOtherPayment = async (method: 'naverpay' | 'tosspay' | 'card') => {
-    const methodNames: Record<string, string> = {
+    // 토스 결제 페이지에서 읽을 수 있도록 패키지 정보 복원
+    localStorage.setItem('checkout_package', JSON.stringify(packageInfo));
+    // 선택한 결제수단을 토스 결제 페이지에 전달
+    const methodMap: Record<string, string> = {
       naverpay: '네이버페이',
-      tosspay: '토스페이', 
-      card: '신용카드'
+      tosspay: '토스페이',
+      card: '카드',
     };
-
-    toast({
-      title: "준비 중",
-      description: `${methodNames[method]}는 현재 준비 중입니다.`,
-      variant: "default"
-    });
+    localStorage.setItem('toss_preferred_method', methodMap[method]);
+    setIsLoading(false);
+    setLocation('/toss-checkout');
   };
 
   // 카카오페이 호환성을 위한 래퍼 함수

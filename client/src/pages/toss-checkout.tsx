@@ -46,6 +46,13 @@ export default function TossCheckout() {
       parsed = { code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 };
     }
     setPkg(parsed || { code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 });
+
+    // 이전 페이지에서 선택한 결제수단이 있으면 미리 선택
+    const preferred = localStorage.getItem("toss_preferred_method");
+    if (preferred && PAYMENT_METHODS.some((m) => m.id === preferred)) {
+      setSelectedMethod(preferred);
+      localStorage.removeItem("toss_preferred_method");
+    }
   }, []);
 
   const handlePay = async () => {
