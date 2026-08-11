@@ -105,7 +105,7 @@ export default function TossSuccess() {
             <h1 className="text-2xl font-bold text-gray-900 mb-2">결제 승인 실패</h1>
             <p className="text-gray-600 mb-6" data-testid="text-error-message">{errorMsg}</p>
             <Button
-              onClick={() => setLocation("/subscription")}
+              onClick={() => setLocation("/")}
               data-testid="button-retry"
               className="w-full"
               variant="outline"

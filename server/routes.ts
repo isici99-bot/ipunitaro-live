@@ -406,9 +406,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 글로벌 결제 처리 (엑심베이, 페이레터 등 통합)
   app.post("/api/global-payment/process", async (req, res) => {
     try {
-      const { paymentMethod, packageInfo, language, amount, currency } = req.body;
-      
-      console.log(`🌍 글로벌 결제 요청: ${paymentMethod}, ${currency} ${amount}, 언어: ${language}`);
+      const { paymentMethod, language, currency } = req.body;
+
+      // 서버측 상품 강제: 단건 상품(₩1,900)만 판매 (클라이언트 금액/상품 정보 신뢰하지 않음)
+      if (req.body?.packageInfo?.type === 'subscription' || req.body?.type === 'subscription') {
+        return res.status(410).json({ message: '구독 서비스가 종료되었습니다. 단건 결제만 이용 가능합니다.' });
+      }
+      const amount = 1900; // KRW 고정
+      const packageInfo = { id: 'credit-1', type: 'credit', name: '타로 리딩 1회', price: amount };
+
+      console.log(`🌍 글로벌 결제 요청: ${paymentMethod}, ${currency} (서버 고정 ₩${amount}), 언어: ${language}`);
       
       // 통화별 금액 변환
       const convertAmount = (krwAmount: number, targetCurrency: string) => {
@@ -501,23 +508,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { amount, price, tier, type = 'credit', itemName, name } = req.body;
 
       // 서버측 상품 화이트리스트 (클라이언트 금액을 신뢰하지 않음)
+      // 구독 서비스 종료: 단건 결제(₩1,900)만 허용
       const ONE_TIME_PRODUCT = { amount: 1900, name: '타로 리딩 1회' };
-      const SUBSCRIPTION_AMOUNTS = new Set([3300, 9900, 19900, 99000]);
 
-      let validAmount: number;
-      let finalItemName: string;
       if (type === 'subscription') {
-        const requested = Math.round(amount || price || 0);
-        if (!SUBSCRIPTION_AMOUNTS.has(requested)) {
-          return res.status(400).json({ message: '유효하지 않은 구독 상품입니다.' });
-        }
-        validAmount = requested;
-        finalItemName = itemName || name || '타로 정기 구독';
-      } else {
-        // 일회성 결제: 금액/상품명을 서버 정의 값으로 강제
-        validAmount = ONE_TIME_PRODUCT.amount;
-        finalItemName = ONE_TIME_PRODUCT.name;
+        return res.status(410).json({ message: '구독 서비스가 종료되었습니다. 단건 결제만 이용 가능합니다.' });
       }
+      // 일회성 결제: 금액/상품명을 서버 정의 값으로 강제
+      const validAmount: number = ONE_TIME_PRODUCT.amount;
+      const finalItemName: string = ONE_TIME_PRODUCT.name;
       const orderId = `ORDER_${Date.now()}`;
       
       // 테스트 모드: 카카오페이 신규 API는 리다이렉트 없이 JSON 응답
@@ -965,10 +964,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ========================================
-  // 카카오페이 정기결제 API
+  // 카카오페이 정기결제 API — 서비스 종료로 비활성화 (2026-08)
+  // 아래 가드가 모든 /api/subscription/* 요청을 차단합니다.
+  // 추후 재개하려면 이 가드를 제거하세요.
   // ========================================
-  
-  // 정기결제 최초 등록 요청
+  app.all(/^\/api\/subscription(?:\/.*)?$/, (_req, res) => {
+    res.status(410).json({ message: '구독 서비스가 종료되었습니다. 단건 결제만 이용 가능합니다.' });
+  });
+
+  // 정기결제 최초 등록 요청 (위 가드로 인해 도달 불가)
   app.post("/api/subscription/ready", async (req, res) => {
     try {
       const callbackDomain = getCallbackDomain(req);

@@ -66,7 +66,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           const result = await response.json();
           
           if (result.success) {
-            alert(`결제가 성공적으로 완료되었습니다! 구독 서비스를 이용해보세요.`);
+            alert(`결제가 성공적으로 완료되었습니다! 타로 리딩을 이용해보세요.`);
           } else {
             alert('결제 확인 중 오류가 발생했습니다.');
           }
@@ -206,12 +206,6 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                   >
                     {t('unlimitedMagicalFeatures')}
                   </button>
-                  <button
-                    onClick={() => setLocation('/subscription')}
-                    className="px-4 py-2 bg-gray-500 text-white rounded-full text-sm font-bold hover:bg-gray-600 transition-colors"
-                  >
-                    {t('subscribeNow')} 💰
-                  </button>
                 </div>
               </>
             ) : (
@@ -232,12 +226,6 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                     className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
                   >
                     {t('viewGallery')} 🎨
-                  </button>
-                  <button
-                    onClick={() => setLocation('/subscription')}
-                    className="px-4 py-2 bg-amber-500 text-white rounded-full text-sm font-bold hover:bg-amber-600 transition-colors"
-                  >
-                    {t('subscribeNow')} 💰
                   </button>
                 </div>
               </>

@@ -26,7 +26,7 @@ export default function TossFail() {
             홈으로
           </Button>
           <Button
-            onClick={() => setLocation("/subscription")}
+            onClick={() => setLocation("/")}
             className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white"
             data-testid="button-retry"
           >

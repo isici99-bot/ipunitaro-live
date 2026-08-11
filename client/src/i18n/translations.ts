@@ -107,9 +107,9 @@ export const translations = {
     
     // 무료 제한 관련
     freeLimit: "무료 체험: 오늘 0회 남음",
-    unlimitedMagicalFeatures: "구독하고 모든 기능 이용하기 ✨",
+    unlimitedMagicalFeatures: "리딩 이용권 구매하기 ✨",
     subscribeNow: "구독 관리",
-    premiumActive: "구독 이용중 • 무제한 리딩 • 갤러리 접근 가능",
+    premiumActive: "이용권 보유중 • 리딩 이용 가능 • 갤러리 접근 가능",
     viewGallery: "카드 갤러리 보기",
     
     // Daily Fortune 페이지
@@ -236,9 +236,9 @@ export const translations = {
     
     // Free limit related
     freeLimit: "Free trial: 0 readings left today",
-    unlimitedMagicalFeatures: "Subscribe for unlimited magical features ✨",
+    unlimitedMagicalFeatures: "Buy a tarot reading ✨",
     subscribeNow: "Manage Subscription",
-    premiumActive: "Premium active • Unlimited readings • Gallery access",
+    premiumActive: "Reading available • Gallery access",
     viewGallery: "View Card Gallery",
     
     // Daily Fortune page
@@ -365,9 +365,9 @@ export const translations = {
     
     // 無料制限関連
     freeLimit: "無料体験：今日残り0回",
-    unlimitedMagicalFeatures: "購読してすべての機能を利用 ✨",
+    unlimitedMagicalFeatures: "リーディングを購入 ✨",
     subscribeNow: "購読管理",
-    premiumActive: "プレミアム利用中 • 無制限リーディング • ギャラリーアクセス",
+    premiumActive: "リーディング利用可能 • ギャラリーアクセス",
     viewGallery: "カードギャラリーを見る",
     
     // Daily Fortune ページ
@@ -494,9 +494,9 @@ export const translations = {
     
     // 免费限制相关
     freeLimit: "免费体验：今日剩余0次",
-    unlimitedMagicalFeatures: "订阅使用所有功能 ✨",
+    unlimitedMagicalFeatures: "购买塔罗占卜 ✨",
     subscribeNow: "管理订阅",
-    premiumActive: "高级会员激活 • 无限占卜 • 画廊访问",
+    premiumActive: "可用占卜 • 画廊访问",
     viewGallery: "查看卡牌画廊",
     
     // Daily Fortune 页面

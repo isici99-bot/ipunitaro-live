@@ -45,6 +45,17 @@ export const useSubscription = () => {
         console.warn('subscription_status 데이터 손상 감지, 초기화합니다.');
         localStorage.removeItem('subscription_status');
       }
+
+      // 구독 서비스 종료: 남아있는 구독 상태는 무효화 (크레딧/구매내역은 유지)
+      if (parsedSubscription?.isSubscribed || parsedSubscription?.subscriptionType === 'subscribed') {
+        parsedSubscription = {
+          ...parsedSubscription,
+          isSubscribed: false,
+          subscriptionType: 'free',
+          subscriptionExpiryDate: undefined,
+          maxDailyReadings: 1,
+        };
+      }
       
       // 구독 만료 확인
       if (parsedSubscription?.subscriptionExpiryDate) {
@@ -80,6 +91,14 @@ export const useSubscription = () => {
       if (savedSubscription) {
         try {
           const parsed = JSON.parse(savedSubscription);
+          // 구독 서비스 종료: 남아있는 구독 상태는 무효화 (크레딧/구매내역은 유지)
+          if (parsed.isSubscribed || parsed.subscriptionType === 'subscribed') {
+            parsed.isSubscribed = false;
+            parsed.subscriptionType = 'free';
+            parsed.subscriptionExpiryDate = undefined;
+            parsed.maxDailyReadings = 1;
+            localStorage.setItem('subscription_status', JSON.stringify(parsed));
+          }
           // 최대 읽기 횟수가 1이 아닌 경우 수정
           if (parsed.maxDailyReadings !== 1) {
             parsed.maxDailyReadings = 1;

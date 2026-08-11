@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Switch, Route } from "wouter";
+import { Switch, Route, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -16,10 +16,6 @@ import TossCheckout from "@/pages/toss-checkout";
 import TossSuccess from "@/pages/toss-success";
 import TossFail from "@/pages/toss-fail";
 import PaymentSuccess from "@/pages/payment-success";
-import SubscriptionPage from "@/pages/subscription-page";
-import SubscriptionSuccess from "@/pages/subscription-success";
-import SubscriptionCancel from "@/pages/subscription-cancel";
-import SubscriptionFail from "@/pages/subscription-fail";
 import CreditHistory from "@/pages/credit-history";
 import RefundPolicy from "@/pages/refund-policy";
 
@@ -42,10 +38,11 @@ function Router() {
       <Route path="/toss/success" component={TossSuccess} />
       <Route path="/toss/fail" component={TossFail} />
       <Route path="/payment-success" component={PaymentSuccess} />
-      <Route path="/subscription" component={SubscriptionPage} />
-      <Route path="/subscription-success" component={SubscriptionSuccess} />
-      <Route path="/subscription-cancel" component={SubscriptionCancel} />
-      <Route path="/subscription-fail" component={SubscriptionFail} />
+      {/* 구독 서비스 종료: 기존 구독 URL은 모두 홈으로 리다이렉트 */}
+      <Route path="/subscription">{() => <Redirect to="/" />}</Route>
+      <Route path="/subscription-success">{() => <Redirect to="/" />}</Route>
+      <Route path="/subscription-cancel">{() => <Redirect to="/" />}</Route>
+      <Route path="/subscription-fail">{() => <Redirect to="/" />}</Route>
       <Route path="/credit-history" component={CreditHistory} />
       <Route path="/refund-policy" component={RefundPolicy} />
 
