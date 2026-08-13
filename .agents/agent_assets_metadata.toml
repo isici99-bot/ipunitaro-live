@@ -7,3 +7,10 @@ uri = "file://attached_assets/payment_path/%EC%9D%B4%ED%91%B8%EB%8B%88%ED%83%80%
 type = "slides"
 title = "이푸니타로 결제경로 파일 (최종 수정본)"
 description = "클릭해서 다운로드하세요 — 사업자등록번호 877-17-02181 반영된 토스 심사 제출용 PPT"
+
+[[outputs]]
+id = "rjOERSy2ugnz7nd-E0z8v"
+uri = "file://attached_assets/payment_path/ipunitaro_payment_path.pptx"
+type = "slides"
+title = "결제경로 파일 (영문 파일명)"
+description = "같은 내용의 PPT — 파일명만 영문으로 바꾼 버전. 한글 파일명 문제일 경우 이걸로 열어보세요."
