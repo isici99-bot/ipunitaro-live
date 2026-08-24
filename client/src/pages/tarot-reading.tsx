@@ -26,8 +26,16 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const { subscription, canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
   const { t, language } = useLanguage();
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('startReading') !== '1' || !canUseService()) return;
+
+    setCurrentStep('question');
+    window.history.replaceState({}, '', window.location.pathname);
+  }, [subscription.credits, subscription.dailyReadingsUsed]);
 
   const startReading = () => {
     if (!canUseService()) {

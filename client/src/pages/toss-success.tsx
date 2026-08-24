@@ -4,6 +4,53 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 
+function syncTossReadingCredit(paymentKey: string, creditsAdded: number) {
+  const storageKey = "subscription_status";
+  const transactionId = `toss:${paymentKey}`;
+
+  let current: any = {
+    dailyReadingsUsed: 0,
+    maxDailyReadings: 1,
+    isSubscribed: false,
+    subscriptionType: "free",
+    credits: 0,
+    purchaseHistory: [],
+  };
+
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) current = { ...current, ...JSON.parse(saved) };
+  } catch {
+    console.warn("subscription_status 데이터 손상, 새 이용권 정보로 복구합니다.");
+  }
+
+  const purchaseHistory = Array.isArray(current.purchaseHistory)
+    ? current.purchaseHistory
+    : [];
+
+  // React 개발 모드의 중복 실행이나 성공 페이지 새로고침으로 이용권이
+  // 두 번 더해지지 않도록 결제키 기준으로 한 번만 반영합니다.
+  if (!purchaseHistory.some((purchase: any) => purchase.id === transactionId)) {
+    current.credits = Math.max(0, Number(current.credits) || 0) + creditsAdded;
+    current.purchaseHistory = [
+      ...purchaseHistory,
+      {
+        id: transactionId,
+        type: "credit",
+        name: "타로 리딩 1회",
+        price: 1900,
+        purchaseDate: new Date().toISOString(),
+      },
+    ];
+  }
+
+  current.isSubscribed = false;
+  current.subscriptionType = "free";
+  current.maxDailyReadings = 1;
+  delete current.subscriptionExpiryDate;
+  localStorage.setItem(storageKey, JSON.stringify(current));
+}
+
 export default function TossSuccess() {
   const [, setLocation] = useLocation();
   const [status, setStatus] = React.useState<"loading" | "success" | "error">("loading");
@@ -46,6 +93,7 @@ export default function TossSuccess() {
         if (!r.ok || !data.success) {
           throw new Error(data.message || "결제 승인에 실패했습니다.");
         }
+        syncTossReadingCredit(paymentKey, Number(data.creditsAdded) || 1);
         setResult(data);
         setStatus("success");
         localStorage.removeItem("toss_order_id");
@@ -90,8 +138,8 @@ export default function TossSuccess() {
               </div>
             )}
             <Button
-              onClick={() => setLocation("/")}
-              data-testid="button-home"
+              onClick={() => setLocation("/?startReading=1")}
+              data-testid="button-start-paid-reading"
               className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white"
             >
               🐾 타로 보러 가기
