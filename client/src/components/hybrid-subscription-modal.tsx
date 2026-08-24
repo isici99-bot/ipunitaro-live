@@ -150,12 +150,13 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
 
                   <Button
                     onClick={() => handlePurchase(creditOption)}
+                    disabled={language !== 'ko'}
                     className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg"
                     data-testid="button-purchase"
                   >
-                    {language === 'en' ? 'Pay Now' :
-                     language === 'ja' ? '今すぐ決済' :
-                     language === 'zh' ? '立即支付' : '지금 결제하기'}
+                    {language === 'en' ? 'International payments coming soon' :
+                     language === 'ja' ? '海外決済は準備中です' :
+                     language === 'zh' ? '海外支付即将推出' : '지금 결제하기'}
                   </Button>
                 </div>
               </motion.div>

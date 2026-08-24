@@ -27,6 +27,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={TarotReading} />
+      {/* 기존 해외 결제 완료 화면이 사용하던 주소도 리딩 시작 단계로 연결 */}
+      <Route path="/tarot-reading">{() => <Redirect to="/?startReading=1" />}</Route>
       <Route path="/gallery" component={CardGallery} />
       <Route path="/daily-fortune" component={DailyFortune} />
       <Route path="/kakaopay-checkout" component={KakaoPayCheckout} />

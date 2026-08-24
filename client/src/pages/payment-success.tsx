@@ -57,7 +57,7 @@ const PaymentSuccess = () => {
         return {
           title: "Payment Successful! 🎉",
           subtitle: "Your purchase has been completed successfully",
-          description: "You can now enjoy unlimited tarot readings with your new credits.",
+          description: "Your one-time tarot reading is ready to use.",
           button: "Start Reading Tarot",
           thankYou: "Thank you for choosing our service!"
         };
@@ -65,7 +65,7 @@ const PaymentSuccess = () => {
         return {
           title: "決済完了！🎉",
           subtitle: "ご購入が正常に完了しました",
-          description: "新しいクレジットで無制限のタロット占いをお楽しみいただけます。",
+          description: "タロットリーディング1回をご利用いただけます。",
           button: "タロット占いを始める",
           thankYou: "サービスをご利用いただきありがとうございます！"
         };
@@ -73,7 +73,7 @@ const PaymentSuccess = () => {
         return {
           title: "支付成功！🎉",
           subtitle: "您的购买已成功完成",
-          description: "您现在可以使用新积分享受无限塔罗占卜。",
+          description: "您现在可以使用一次塔罗占卜。",
           button: "开始塔罗占卜",
           thankYou: "感谢您选择我们的服务！"
         };
@@ -81,7 +81,7 @@ const PaymentSuccess = () => {
         return {
           title: "결제 완료! 🎉",
           subtitle: "구매가 성공적으로 완료되었습니다",
-          description: "이제 새로운 크레딧으로 무제한 타로 리딩을 즐기실 수 있습니다.",
+          description: "타로 리딩 1회를 이용하실 수 있습니다.",
           button: "타로 리딩 시작하기",
           thankYou: "저희 서비스를 선택해 주셔서 감사합니다!"
         };
@@ -176,7 +176,7 @@ const PaymentSuccess = () => {
           transition={{ delay: 0.8 }}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => setLocation("/tarot-reading")}
+          onClick={() => setLocation("/?startReading=1")}
           className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-4 px-6 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
         >
           <span className="mr-2">{messages.button}</span>

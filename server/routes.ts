@@ -406,6 +406,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 글로벌 결제 처리 (엑심베이, 페이레터 등 통합)
   app.post("/api/global-payment/process", async (req, res) => {
     try {
+      // 해외 결제는 아직 출시 전입니다. 기존 개발용 결제 성공 처리가
+      // 실제 결제 없이 이용권을 발급하지 않도록 서버에서도 차단합니다.
+      return res.status(503).json({
+        success: false,
+        message: "International payments are not available yet.",
+      });
+
       const { paymentMethod, language, currency } = req.body;
 
       // 서버측 상품 강제: 단건 상품(₩1,900)만 판매 (클라이언트 금액/상품 정보 신뢰하지 않음)
