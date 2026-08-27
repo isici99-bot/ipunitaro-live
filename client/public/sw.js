@@ -1,5 +1,5 @@
 // PWA 서비스 워커
-const CACHE_NAME = 'ipunitaro-professional-v1.1.0';
+const CACHE_NAME = 'ipunitaro-professional-v1.2.0';
 const urlsToCache = [
   '/',
   '/icon-192.png',
@@ -45,11 +45,23 @@ self.addEventListener('activate', (event) => {
 
 // 네트워크 우선 전략 (Network First)
 self.addEventListener('fetch', (event) => {
+  const requestUrl = new URL(event.request.url);
+
+  // 토스페이먼츠 등 외부 결제 SDK/iframe 요청은 서비스 워커가 가로채지 않습니다.
+  // 브라우저가 외부 제공자와 직접 통신해야 결제창이 안정적으로 로드됩니다.
+  if (
+    event.request.method !== 'GET' ||
+    requestUrl.origin !== self.location.origin ||
+    requestUrl.pathname.startsWith('/api/')
+  ) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {
         // 네트워크 응답을 캐시에 저장
-        if (response && response.status === 200) {
+        if (response && response.status === 200 && response.type === 'basic') {
           const responseClone = response.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, responseClone);
