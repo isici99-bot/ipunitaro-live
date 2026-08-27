@@ -1,9 +1,11 @@
 import OpenAI from "openai";
 import { CARD_TRANSLATIONS, POSITION_TRANSLATIONS } from "../shared/tarot-translations";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+// OPENAI_API_KEY가 없는 환경에서도 앱 자체는 정상적으로 시작해야 합니다.
+// 키가 없을 때는 아래 generateTarotInterpretation에서 기본 해석을 사용합니다.
+const openai = process.env.OPENAI_API_KEY
+  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  : null;
 
 export interface SelectedCard {
   name: string;
@@ -84,6 +86,11 @@ STYLE RULES:
 - Total length around 1,200-1,800 Korean characters (or equivalent in the target language)`;
 
     const userPrompt = createUserPrompt(cards, userQuestion, situation, language);
+
+    if (!openai) {
+      console.warn('OPENAI_API_KEY 없음: 기본 타로 해석을 사용합니다.');
+      return generateFallbackReading(cards, userQuestion, situation, language);
+    }
     
     // Try with retry logic for rate limit errors
     let retries = 2;
