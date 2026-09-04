@@ -119,7 +119,7 @@ export const translations = {
     
     // Reading Results 페이지
     comprehensiveInterpretation: "종합 해석",
-    aiInterpreting: "타로 마스터가 해석을 준비하고 있어요...",
+    aiInterpreting: "타로 마스터가 종합 해석을 준비하고 있어요...",
     experienceFullMeaning: "은 의미를 온전히 체험하게 될 것입니다.",
     yourQuestion: "당신의 질문",
     selectedSituation: "선택하신 상황",
@@ -248,7 +248,7 @@ export const translations = {
     
     // Reading Results page
     comprehensiveInterpretation: "Comprehensive Interpretation",
-    aiInterpreting: "Tarot master is preparing your interpretation...",
+    aiInterpreting: "The tarot master is preparing your overall interpretation...",
     experienceFullMeaning: " will allow you to experience the full meaning.",
     yourQuestion: "Your Question",
     selectedSituation: "Selected Situation",
@@ -377,7 +377,7 @@ export const translations = {
     
     // Reading Results ページ
     comprehensiveInterpretation: "総合解釈",
-    aiInterpreting: "タロットマスターが解釈を準備しています...",
+    aiInterpreting: "タロットマスターが総合解釈を準備しています...",
     experienceFullMeaning: "の意味を完全に体験することになるでしょう。",
     yourQuestion: "あなたの質問",
     selectedSituation: "選択した状況",
@@ -506,7 +506,7 @@ export const translations = {
     
     // Reading Results 页面
     comprehensiveInterpretation: "综合解读",
-    aiInterpreting: "塔罗大师正在准备您的解读...",
+    aiInterpreting: "塔罗大师正在准备您的综合解读...",
     experienceFullMeaning: "将让您完全体验其含义。",
     yourQuestion: "您的问题",
     selectedSituation: "选择的情况",
