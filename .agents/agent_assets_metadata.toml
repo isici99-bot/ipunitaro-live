@@ -21,14 +21,14 @@ logical_id = "bcb0ad12-6199-4dac-819d-0f14c4ff76a3"
 id = "z0EC8ejsNAJVCRBAdpT-m"
 uri = "file://attached_assets/toss_submission/contract_reply.txt"
 type = "text"
-title = "토스페이먼츠 회신 문구"
-description = "받는 사람·제목·필수질문 답변·보완사항 포함. 본문에 복사해서 사용하세요."
+title = "토스 회신 문구 — BC 인증 오류 반영"
+description = "필수질문 답변과 인증 실패 상황, 대체 심사자료 문의를 포함한 수정본입니다."
 logical_id = "dfd839a0-5289-4b68-a86a-a7f2ee32ada6"
-content_hash = "sha256:77f84e53b44c08580cb86c55e182f9670a8c23ef11aabf1c6effd687c3b77f8d"
-size = 3898
-mtime_ms = 1789182387833
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/dfd839a0-5289-4b68-a86a-a7f2ee32ada6/a7b89c81-378e-447b-a378-b975bde38e08"
-storage_version_token = "1789182408207431"
+content_hash = "sha256:e13f20dee1550915a08703a69d3436c3405afbe093ee1a29e8e0c05a63d9122c"
+size = 4609
+mtime_ms = 1789182524137
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/dfd839a0-5289-4b68-a86a-a7f2ee32ada6/4f09b1af-0b65-4276-a46e-c2fb4cf813cd"
+storage_version_token = "1789182530536802"
 content_type = "text/plain"
 
 [[outputs]]
