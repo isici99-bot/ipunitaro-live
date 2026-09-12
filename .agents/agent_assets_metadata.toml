@@ -100,3 +100,17 @@ mtime_ms = 1789181312682
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/c51d0cf7-8d05-4564-9796-7afb4577a531/dae5370e-833e-4a02-a213-92c1aaa88570"
 storage_version_token = "1789181323430757"
 content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "pzveET1y4aNPz6iWqJ9ev"
+uri = "file://attached_assets/toss_submission/ipunitaro_payment_path_bc_selected.pptx"
+type = "slides"
+title = "결제경로 PPT — 비씨카드 선택 화면 추가"
+description = "13장. 비씨(페이북) 선택 및 약관 동의 전 원본 화면 반영. 카드사 인증 화면은 추가 필요."
+logical_id = "01115f3c-d7dc-4026-859c-562d8675cc97"
+content_hash = "sha256:697b0b678aa70ad020c7cf2f4d0d8801f03a3fdd68234557e1c64b7c8082ba98"
+size = 24086570
+mtime_ms = 1789181361982
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/01115f3c-d7dc-4026-859c-562d8675cc97/30504ef2-32a3-41ed-821f-2569db9a074a"
+storage_version_token = "1789181372634331"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
