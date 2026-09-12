@@ -58,3 +58,31 @@ mtime_ms = 1789178264766
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/95e866d5-af8e-494b-9006-421ff68a4556/d1fa34ad-06c8-4939-8018-b2b92ec65b31"
 storage_version_token = "1789178304145142"
 content_type = "text/plain"
+
+[[outputs]]
+id = "EW6XVTH8kJZYfvE4XajX1"
+uri = "file://attached_assets/toss_submission/ipunitaro_payment_path_original_captures.pptx"
+type = "slides"
+title = "결제경로 PPT — 원본 캡처 반영본"
+description = "11슬라이드. 주소창·PC 시각을 보존한 사용자 캡처 10장으로 교체. BC 인증 화면은 추가 필요."
+logical_id = "a125b3bf-025e-48bc-ae7d-b28a2a0fa571"
+content_hash = "sha256:be084e788412fe13fac84b18e02d2a32d22499053e590cabec5548a8ff114114"
+size = 20852738
+mtime_ms = 1789181183606
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/a125b3bf-025e-48bc-ae7d-b28a2a0fa571/01a4f854-0588-40cb-9157-334571a79a73"
+storage_version_token = "1789181195257421"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "oo8cfQUQgsOVv0oyN46hf"
+uri = "file://attached_assets/toss_submission/original_capture_checklist.txt"
+type = "text"
+title = "원본 반영 후 남은 확인사항"
+description = "BC 인증 화면, 사업자 주소 대조 및 제외 이미지 안내."
+logical_id = "151b20ff-a51f-40c7-a62e-be00a01847ff"
+content_hash = "sha256:deee74dba0f13e7848748954e6e34204bfbbd99d85520d0d0a74b973a3e852d9"
+size = 1795
+mtime_ms = 1789181176198
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/151b20ff-a51f-40c7-a62e-be00a01847ff/ec3aaae2-787d-4755-9754-f9b2a4c94433"
+storage_version_token = "1789181196573761"
+content_type = "text/plain"
