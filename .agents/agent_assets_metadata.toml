@@ -86,3 +86,17 @@ mtime_ms = 1789181176198
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/151b20ff-a51f-40c7-a62e-be00a01847ff/ec3aaae2-787d-4755-9754-f9b2a4c94433"
 storage_version_token = "1789181196573761"
 content_type = "text/plain"
+
+[[outputs]]
+id = "UW6Y3HykURSJyLRbnw_cY"
+uri = "file://attached_assets/toss_submission/ipunitaro_payment_path_hana_added.pptx"
+type = "slides"
+title = "결제경로 PPT — 하나카드 인증 화면 추가"
+description = "총 12장. 원본 주소창과 PC 시각 보존. 비씨카드 인증 화면은 아직 미포함."
+logical_id = "c51d0cf7-8d05-4564-9796-7afb4577a531"
+content_hash = "sha256:87e9ceac091380c2e7b3f5445982f0974f620549c88997f2b0c766e45a6930b1"
+size = 22510978
+mtime_ms = 1789181312682
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/c51d0cf7-8d05-4564-9796-7afb4577a531/dae5370e-833e-4a02-a213-92c1aaa88570"
+storage_version_token = "1789181323430757"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"

@@ -53,6 +53,7 @@ items = [
 ("08. 토스페이 간편결제 입력 화면", "1789179106505", "간편결제 참고 경로 · 카드사 인증 화면과 구분 · 원본 화면 유지"),
 ("09. 토스 앱 알림 대기 화면", "1789179145927", "간편결제 참고 경로 · 앱에서 진행하도록 안내하는 단계이며 승인 완료 증빙 아님"),
 ("10. 카드사 선택 화면", "1789179260361", "토스 테스트 결제창 · 상품명/1,900원/비씨(페이북) 선택 항목 확인 · BC 인증 화면은 별도 보완 필요"),
+("11. 하나카드 인증 진입 화면", "1789181245246", "하나카드 인증 안내 원본 · 실제 결제 완료 증빙 아님 · 비씨(페이북) 인증 화면은 별도 보완 필요"),
 ]
 for title, stamp, note in items:
     s = slide(title)
@@ -63,11 +64,11 @@ for title, stamp, note in items:
         f"사용자 제공 원본: image_{stamp}.png. 크롭·합성 없이 전체 화면 삽입. "
         "시각은 원본 작업표시줄 참조. 승인·계약 완료를 증명하는 자료가 아님."
     )
-dest = out / "ipunitaro_payment_path_original_captures.pptx"
+dest = out / "ipunitaro_payment_path_hana_added.pptx"
 p.save(dest)
 with zipfile.ZipFile(dest) as z:
     assert z.testzip() is None
 check = Presentation(dest)
-assert len(check.slides) == 11
-assert sum(sh.shape_type == 13 for s in check.slides for sh in s.shapes) == 10
-print(f"Verified: {dest}, 11 slides, 10 complete original screenshots")
+assert len(check.slides) == 12
+assert sum(sh.shape_type == 13 for s in check.slides for sh in s.shapes) == 11
+print(f"Verified: {dest}, 12 slides, 11 complete original screenshots")
