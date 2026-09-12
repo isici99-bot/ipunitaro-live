@@ -1,0 +1,15 @@
+{
+  "file": "/home/runner/workspace/.agents/outputs/ipunitaro_captures/04-toss-checkout-before-submit.png",
+  "url": "https://ipunitaro.com/toss-checkout",
+  "title": "이푸니타로 - 신비로운 고양이 타로 리딩 | ipunitaro.com",
+  "capturedAtUtc": "2026-09-12T01:51:48.388Z",
+  "note": "토스 결제 페이지 진입 후 주문·결제수단·약관동의 영역을 확인하는 제출 전 캡처",
+  "browserChromeIncluded": false,
+  "pcClockIncluded": false,
+  "viewport": {
+    "width": 1440,
+    "height": 1000,
+    "deviceScaleFactor": 1,
+    "mobile": false
+  }
+}

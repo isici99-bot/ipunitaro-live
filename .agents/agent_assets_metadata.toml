@@ -7,6 +7,7 @@ uri = "file://attached_assets/payment_path/%EC%9D%B4%ED%91%B8%EB%8B%88%ED%83%80%
 type = "slides"
 title = "이푸니타로 결제경로 파일 (최종 수정본)"
 description = "클릭해서 다운로드하세요 — 사업자등록번호 877-17-02181 반영된 토스 심사 제출용 PPT"
+logical_id = "fe99c98a-a671-48b5-9051-7925b2643631"
 
 [[outputs]]
 id = "rjOERSy2ugnz7nd-E0z8v"
@@ -14,3 +15,46 @@ uri = "file://attached_assets/payment_path/ipunitaro_payment_path.pptx"
 type = "slides"
 title = "결제경로 파일 (영문 파일명)"
 description = "같은 내용의 PPT — 파일명만 영문으로 바꾼 버전. 한글 파일명 문제일 경우 이걸로 열어보세요."
+logical_id = "bcb0ad12-6199-4dac-819d-0f14c4ff76a3"
+
+[[outputs]]
+id = "z0EC8ejsNAJVCRBAdpT-m"
+uri = "file://attached_assets/toss_submission/contract_reply.txt"
+type = "text"
+title = "토스 계약심사 회신 초안"
+description = "필수질문 답변과 홈페이지 준비사항을 정리한 이메일 본문. PPT 보완 후 받은 메일에 회신하세요."
+logical_id = "dfd839a0-5289-4b68-a86a-a7f2ee32ada6"
+content_hash = "sha256:dd3bac1079f4398a093d9e060d18c371d709e8c474048b8f6c8d7eed7794cda9"
+size = 3198
+mtime_ms = 1789177956571
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/dfd839a0-5289-4b68-a86a-a7f2ee32ada6/c7d7efa1-c7c1-4f89-9212-22f935bf8efd"
+storage_version_token = "1789178298158909"
+content_type = "text/plain"
+
+[[outputs]]
+id = "TYKWuZICVVc7tUCBSCjFb"
+uri = "file://attached_assets/toss_submission/ipunitaro_payment_path_review.pptx"
+type = "slides"
+title = "이푸니타로 결제경로 PPT — 보완용"
+description = "10장 구성. 공개 화면과 단건 상품 정보를 반영했습니다. 주소창·PC 시계 원본 캡처와 BC 인증 화면 보완 필요."
+logical_id = "1b34a34e-6277-450c-b1dd-5cf7e3651270"
+content_hash = "sha256:fa6580000f567e2f1d7cd0073e583ad7988180c7359b341ec417dc227c422187"
+size = 6897705
+mtime_ms = 1789178264764
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/1b34a34e-6277-450c-b1dd-5cf7e3651270/df3a5093-c825-41f5-add0-738d95e7ca7a"
+storage_version_token = "1789178302914046"
+content_type = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+[[outputs]]
+id = "ht1JaY20R6xgmtAk8xbt_"
+uri = "file://attached_assets/toss_submission/ipunitaro_payment_path_review_checklist.txt"
+type = "text"
+title = "심사 제출 전 보완 체크리스트"
+description = "원본 캡처 요건, 기존 카드창 교체, BC 인증 화면 등 미충족 항목 안내."
+logical_id = "95e866d5-af8e-494b-9006-421ff68a4556"
+content_hash = "sha256:d37a1e73803fd7ea9854020500ca81cd35c63a2a0de197126951a447d227d8ee"
+size = 2552
+mtime_ms = 1789178264766
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:c52249ca-c47d-47df-b25a-b6318c3e7441/95e866d5-af8e-494b-9006-421ff68a4556/d1fa34ad-06c8-4939-8018-b2b92ec65b31"
+storage_version_token = "1789178304145142"
+content_type = "text/plain"

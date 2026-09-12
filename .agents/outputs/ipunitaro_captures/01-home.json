@@ -1,0 +1,15 @@
+{
+  "file": "/home/runner/workspace/.agents/outputs/ipunitaro_captures/01-home.png",
+  "url": "https://ipunitaro.com/",
+  "title": "이푸니타로 - 신비로운 고양이 타로 리딩 | ipunitaro.com",
+  "capturedAtUtc": "2026-09-12T01:51:34.936Z",
+  "note": "실제 공개 URL의 초기 화면과 하단 사업자 정보가 포함된 전체 페이지 캡처",
+  "browserChromeIncluded": false,
+  "pcClockIncluded": false,
+  "viewport": {
+    "width": 1440,
+    "height": 1000,
+    "deviceScaleFactor": 1,
+    "mobile": false
+  }
+}
