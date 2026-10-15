@@ -26,7 +26,31 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { subscription, canUseService, useReading, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const { subscription, canUseService, refreshAccount, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const requestId = React.useRef(crypto.randomUUID());
+  const inFlight = React.useRef(false);
+  React.useEffect(() => {
+    try {
+      const pending = JSON.parse(sessionStorage.getItem("pending-reading") || "null");
+      if (pending) {
+        requestId.current = pending.requestId;
+        setSelectedCards(pending.cards);
+        setQuestion(pending.question);
+        setSituation(pending.situation);
+        setShuffledDeck(pending.cards);
+        setCurrentStep("selection");
+      } else {
+        const saved = JSON.parse(sessionStorage.getItem("completed-reading") || "null");
+        if (saved) {
+          setSelectedCards(saved.cards);
+          setQuestion(saved.question);
+          setSituation(saved.situation);
+          setAiInterpretation(saved.interpretation);
+          setCurrentStep("results");
+        }
+      }
+    } catch { sessionStorage.removeItem("pending-reading"); }
+  }, []);
   const { t, language } = useLanguage();
 
   React.useEffect(() => {
@@ -93,6 +117,7 @@ export default function TarotReading() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ 
+          requestId: requestId.current,
           cards, 
           situation: situation || 'general',
           userQuestion: question,
@@ -108,11 +133,9 @@ export default function TarotReading() {
   });
 
   const revealCards = async () => {
-    // 사용량 차감 처리
-    if (!useReading()) {
-      // 사용권이 부족할 때 모달 표시
-      return;
-    }
+    if (inFlight.current) return;
+    inFlight.current = true;
+    sessionStorage.setItem("pending-reading", JSON.stringify({ requestId: requestId.current, cards: selectedCards, question, situation }));
     
     setCurrentStep('results');
     
@@ -137,21 +160,28 @@ export default function TarotReading() {
       
       // Set AI interpretation for display
       setAiInterpretation(aiResult.interpretation);
+      sessionStorage.setItem("completed-reading", JSON.stringify({ cards: selectedCards, question, situation, interpretation: aiResult.interpretation }));
+      sessionStorage.removeItem("pending-reading");
+      await refreshAccount();
+      window.dispatchEvent(new Event("reading-account-updated"));
     } catch (error) {
       // AI 해석 생성 실패 시 기본 해석 사용
       toast({
         title: "해석 생성 실패",
-        description: "기본 해석을 사용합니다.",
+        description: "같은 카드로 다시 시도하면 저장된 결과를 복구하거나 해석을 다시 생성합니다. 중복 차감하지 않습니다.",
         variant: "destructive",
       });
       
       // Fallback to basic interpretation
-      const interpretation = generateOverallReading(selectedCards);
-      setAiInterpretation(interpretation);
+      setCurrentStep('selection');
+    } finally {
+      inFlight.current = false;
     }
   };
 
   const resetReading = () => {
+    sessionStorage.removeItem("completed-reading");
+    requestId.current = crypto.randomUUID();
     setCurrentStep('welcome');
     setSelectedCards([]);
     setShuffledDeck([]);

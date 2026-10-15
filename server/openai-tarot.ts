@@ -20,6 +20,7 @@ interface TarotInterpretationRequest {
   situation?: string;
   isSubscribed: boolean;
   language: string;
+  requireAI?: boolean;
 }
 
 export async function generateTarotInterpretation({
@@ -27,7 +28,8 @@ export async function generateTarotInterpretation({
   userQuestion,
   situation,
   isSubscribed,
-  language = 'ko'
+  language = 'ko',
+  requireAI = false
 }: TarotInterpretationRequest): Promise<string> {
   console.log(`🌐 언어 설정: ${language}`);
   
@@ -86,8 +88,26 @@ STYLE RULES:
 - Total length around 1,200-1,800 Korean characters (or equivalent in the target language)`;
 
     const userPrompt = createUserPrompt(cards, userQuestion, situation, language);
+    if (!openai && process.env.GEMINI_API_KEY) {
+      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+          generationConfig: { maxOutputTokens: 5000 },
+        }),
+        signal: AbortSignal.timeout(60000),
+      });
+      if (!response.ok) throw new Error("AI service unavailable");
+      const data = await response.json();
+      const text = data.candidates?.[0]?.content?.parts?.map((p: any) => p.text || "").join("");
+      if (!text || data.candidates?.[0]?.finishReason !== "STOP") throw new Error("AI response incomplete");
+      return text;
+    }
 
     if (!openai) {
+      if (requireAI) throw new Error("AI service not configured");
       console.warn('OPENAI_API_KEY 없음: 기본 타로 해석을 사용합니다.');
       return generateFallbackReading(cards, userQuestion, situation, language);
     }
@@ -104,12 +124,13 @@ STYLE RULES:
           ],
           temperature: 0.8,
           max_tokens: 3000,
-        });
+        }, { timeout: 60000, maxRetries: 0 });
 
         const result = completion.choices[0]?.message?.content;
         if (result) {
           return result;
         }
+        retries--;
       } catch (apiError: any) {
         console.error(`OpenAI API 시도 ${3 - retries} 실패:`, apiError);
         
@@ -127,8 +148,10 @@ STYLE RULES:
       }
     }
     
+    if (requireAI) throw new Error("AI service unavailable");
     return generateFallbackReading(cards, userQuestion, situation, language);
   } catch (error) {
+    if (requireAI) throw error;
     console.error('OpenAI API 오류:', error);
     return generateFallbackReading(cards, userQuestion, situation, language);
   }

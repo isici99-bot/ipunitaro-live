@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { generateTarotInterpretation } from "./openai-tarot";
 import { storage } from "./storage";
 import { insertCreditTransactionSchema } from "@shared/schema";
+import { registerPaidReading } from "./paid-reading";
 
 // 결제 API 설정
 const ADYEN_API_KEY = process.env.ADYEN_API_KEY;
@@ -371,6 +372,7 @@ const getCallbackDomain = (req: any) => {
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  registerPaidReading(app);
 
   // 클라이언트 오류 자동 보고 라우트 등록
   registerClientErrorRoute(app);

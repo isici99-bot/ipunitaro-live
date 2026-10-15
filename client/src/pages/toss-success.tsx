@@ -84,8 +84,7 @@ export default function TossSuccess() {
         paymentKey,
         orderId,
         amount: Number(amount),
-        userId: "mock-user-id",
-        packageCode: pkg?.code,
+        packageCode: "SINGLE_1",
       }),
     })
       .then(async (r) => {
@@ -93,7 +92,7 @@ export default function TossSuccess() {
         if (!r.ok || !data.success) {
           throw new Error(data.message || "결제 승인에 실패했습니다.");
         }
-        syncTossReadingCredit(paymentKey, Number(data.creditsAdded) || 1);
+        window.dispatchEvent(new Event("reading-account-updated"));
         setResult(data);
         setStatus("success");
         localStorage.removeItem("toss_order_id");
@@ -153,12 +152,12 @@ export default function TossSuccess() {
             <h1 className="text-2xl font-bold text-gray-900 mb-2">결제 승인 실패</h1>
             <p className="text-gray-600 mb-6" data-testid="text-error-message">{errorMsg}</p>
             <Button
-              onClick={() => setLocation("/")}
+              onClick={() => window.location.reload()}
               data-testid="button-retry"
               className="w-full"
               variant="outline"
             >
-              다시 시도
+              같은 주문 승인 다시 확인
             </Button>
           </>
         )}

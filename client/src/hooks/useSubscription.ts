@@ -30,6 +30,27 @@ export const useSubscription = () => {
   });
 
   const [showUpgradeModal, setShowUpgradeModal] = React.useState(false);
+  const [accountReady, setAccountReady] = React.useState(false);
+  const refreshAccount = React.useCallback(async () => {
+    try {
+      const r = await fetch("/api/reading/account");
+      if (!r.ok) throw new Error("account unavailable");
+      const data = await r.json();
+      setSubscription(prev => ({ ...prev, credits: data.credits, dailyReadingsUsed: data.dailyReadingsUsed,
+        isSubscribed: false, subscriptionType: "free", maxDailyReadings: 1 }));
+      setAccountReady(true);
+    } catch { setAccountReady(false); }
+  }, []);
+  React.useEffect(() => {
+    void refreshAccount();
+    const refresh = () => { void refreshAccount(); };
+    window.addEventListener("reading-account-updated", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.removeEventListener("reading-account-updated", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [refreshAccount]);
 
   React.useEffect(() => {
     // 일일 사용량 초기화 (매일 자정)
@@ -114,6 +135,7 @@ export const useSubscription = () => {
   }, []);
 
   const canUseService = () => {
+    if (!accountReady) return false;
     // 구독 사용자는 무제한
     if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') {
       return true;
@@ -268,6 +290,7 @@ export const useSubscription = () => {
 
   return {
     subscription,
+    refreshAccount,
     canUseService,
     useReading,
     activateSubscription,

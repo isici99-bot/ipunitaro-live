@@ -14,7 +14,6 @@ declare global {
   }
 }
 
-const TOSS_CLIENT_KEY = (import.meta as any).env?.VITE_TOSS_CLIENT_KEY || "test_ck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
 
 const PAYMENT_METHODS = [
   { id: "카드", label: "신용/체크카드", icon: CreditCard, desc: "모든 국내 카드사 지원", color: "from-blue-500 to-indigo-600" },
@@ -45,7 +44,7 @@ export default function TossCheckout() {
     if (parsed && !parsed.code) {
       parsed = { code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 };
     }
-    setPkg(parsed || { code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 });
+    setPkg({ code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 });
 
     // 이전 페이지에서 선택한 결제수단이 있으면 미리 선택
     const preferred = localStorage.getItem("toss_preferred_method");
@@ -71,15 +70,20 @@ export default function TossCheckout() {
 
     setIsLoading(true);
     try {
-      const orderId = `order_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+      const response = await fetch("/api/toss/order", { method: "POST" });
+      const order = await response.json();
+      if (!response.ok) throw new Error(order.message);
+      const orderId = order.orderId;
       localStorage.setItem("toss_order_id", orderId);
       localStorage.setItem("toss_package", JSON.stringify(pkg));
 
-      const tossPayments = window.TossPayments(TOSS_CLIENT_KEY);
-      await tossPayments.requestPayment(selectedMethod, {
-        amount: pkg.price,
+      const tossPayments = window.TossPayments(order.clientKey);
+      await tossPayments.requestPayment("카드", {
+        ...(selectedMethod !== "카드" ? { easyPay: selectedMethod, flowMode: "DIRECT" } : {}),
+        windowTarget: "self",
+        amount: order.amount,
         orderId,
-        orderName: `이푸니타로 ${pkg.name}`,
+        orderName: order.orderName,
         customerName: "이푸니타로 고객",
         successUrl: `${window.location.origin}/toss/success`,
         failUrl: `${window.location.origin}/toss/fail`,
@@ -105,6 +109,10 @@ export default function TossCheckout() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl shadow-lg p-6 mb-6">
           <h1 className="text-2xl font-bold text-amber-900 mb-2">💳 토스페이먼츠 결제</h1>
           <p className="text-gray-600 text-sm mb-6">안전한 PG 결제로 타로 리딩을 이용하세요.</p>
+          <p className="text-sm text-gray-700 mb-4">
+            비회원 이용권은 구매한 기기·브라우저에서 이용합니다. 쿠키 삭제나 시크릿 모드 사용을 피해주세요.
+            결제 후 문제가 생기면 재결제하지 말고 영수증의 주문번호로 고객센터에 문의해 주세요.
+          </p>
 
           <div className="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-200">
             <div className="flex justify-between items-center mb-2">

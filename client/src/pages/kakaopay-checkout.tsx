@@ -105,11 +105,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     
     try {
       // 결제 방법별 처리
-      if (method === 'kakaopay') {
-        await processKakaoPayment();
-      } else {
-        await processOtherPayment(method);
-      }
+      localStorage.setItem("toss_preferred_method", { kakaopay: "카카오페이", naverpay: "네이버페이", tosspay: "토스페이", card: "카드" }[method]);
+      setLocation("/toss-checkout");
     } catch (error: any) {
       console.error(`${method} 결제 오류:`, error);
       toast({
