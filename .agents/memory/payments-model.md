@@ -12,4 +12,6 @@ The domestic product is only a single one-time reading (타로 리딩 1회, ₩1
 
 **Subscriptions fully removed (2026-08-11):** Toss review rejected due to visible subscription plans. All subscription UI/routes redirect home, server blocks `/api/subscription*` and `type:'subscription'` with 410, global-payment endpoint now forces the server-defined ₩1,900 product (never trust client amount), legacy localStorage `subscribed` state is invalidated on load. Do not reintroduce subscription exposure while under card review.
 
-**Overseas direction (decided 2026-08-11, not yet built):** Toss requires ≥₩10,000/transaction for overseas cards. User chose a premium single reading (~₩12,900–14,900) over bundles — multi-use bundles risk 충전업종 reclassification. Launch deferred until domestic review passes.
+**Overseas PayPal scope:** The user finalized USD $1.99 for the same single tarot reading, through Toss Payments with PayPal MID `ipunit6rik` and UI variantKey `ipuni-paypal`. Preserve domestic ₩1,900 payments. No separate premium product or subscription.
+**Why:** The user's explicit current decision supersedes the previous deferred overseas premium-product direction.
+**How to apply:** Use Toss's official SDK and server approval/amount verification, keep credentials in Secrets, and do not deploy until the user confirms.
