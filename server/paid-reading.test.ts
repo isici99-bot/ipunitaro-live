@@ -18,15 +18,26 @@ const port = (server.address() as any).port;
 const local = `http://127.0.0.1:${port}`;
 const originalFetch = globalThis.fetch;
 let confirms = 0, aiCalls = 0, aiFail = false, paymentFail = false;
+let paypal = false, override: Record<string, unknown> = {}, recover = false;
+// Isolated process only: never use real PayPal credentials for mocked approvals.
+process.env.TOSS_PAYPAL_CLIENT_KEY = "test_gck_mock";
+process.env.TOSS_PAYPAL_SECRET_KEY = "test_gsk_mock";
+let lastPayment: any;
 const users: string[] = [];
 globalThis.fetch = async (input: any, init?: any) => {
   const url = String(input);
   if (url.startsWith("https://api.tosspayments.com/")) {
+    if (recover && init?.method !== "POST") {
+      return new Response(JSON.stringify(lastPayment), { status: 200 });
+    }
     assert.equal(url, "https://api.tosspayments.com/v1/payments/confirm");
     confirms++;
     if (paymentFail) throw new Error("network failure");
     const body = JSON.parse(init.body);
-    return new Response(JSON.stringify({ ...body, totalAmount: body.amount, status: "DONE" }), { status: 200 });
+    lastPayment = { ...body, totalAmount: body.amount, status: "DONE",
+      ...(paypal ? { currency: "USD", mId: "ipunit6rik", easyPay: { provider: "PAYPAL" } } : {}), ...override };
+    if (recover) return new Response("{}", { status: 409 });
+    return new Response(JSON.stringify(lastPayment), { status: 200 });
   }
   if (url.startsWith("https://generativelanguage.googleapis.com/")) {
     aiCalls++;
@@ -77,6 +88,52 @@ try {
   assert.equal((await post(b, "/api/tarot/ai-interpretation", { ...reading, requestId: crypto.randomUUID() })).status, 200);
   assert.equal((await post(b, "/api/tarot/ai-interpretation", { ...reading, requestId: crypto.randomUUID() })).status, 402);
   console.log("PASS: buyer isolation, tampering rejection, duplicate approval, payment retry, AI rollback, duplicate reading, free daily limit");
+  paypal = true;
+  const foreignOrder = await (await post(a, "/api/paypal/order", { amount: 0.01, currency: "KRW" })).json();
+  assert.equal(foreignOrder.amount, 1.99);
+  assert.equal(foreignOrder.currency, "USD");
+  assert.equal(foreignOrder.variantKey, "ipuni-paypal");
+  assert.equal(foreignOrder.secretKey, undefined);
+  const foreignPayment = { paymentKey: `test_paypal_${Date.now()}`, orderId: foreignOrder.orderId, amount: 1.99 };
+  for (const bad of [0, 1, 199, 1900, "1.99"]) {
+    assert.equal((await post(a, "/api/paypal/confirm", { ...foreignPayment, amount: bad })).status, 400);
+  }
+  assert.equal((await post(b, "/api/paypal/confirm", foreignPayment)).status, 400);
+  assert.equal((await post(a, "/api/toss/confirm", { ...foreignPayment, amount: 1900 })).status, 400);
+  assert.equal((await post(a, "/api/paypal/confirm", { ...payment, amount: 1.99 })).status, 400);
+  for (const invalid of [
+    { totalAmount: 1 }, { currency: "KRW" }, { mId: "wrong" },
+    { status: "IN_PROGRESS" }, { easyPay: { provider: "ALIPAY" } },
+    { paymentKey: "wrong" }, { orderId: "wrong" },
+  ]) {
+    override = invalid;
+    assert.equal((await post(a, "/api/paypal/confirm", foreignPayment)).status, 503);
+    assert.equal((await getAccount(a)).credits, 0);
+  }
+  override = {};
+  paymentFail = true;
+  assert.equal((await post(a, "/api/paypal/confirm", foreignPayment)).status, 503);
+  paymentFail = false;
+  recover = true;
+  const foreignReplies = await Promise.all([
+    post(a, "/api/paypal/confirm", foreignPayment), post(a, "/api/paypal/confirm", foreignPayment),
+  ]);
+  assert.deepEqual(foreignReplies.map(r => r.status), [200, 200]);
+  assert.equal((await getAccount(a)).credits, 1);
+  const ledger = await pool.query("SELECT payment_amount,payment_currency FROM credit_transactions WHERE payment_id=$1", [foreignPayment.paymentKey]);
+  assert.equal(ledger.rowCount, 1);
+  assert.deepEqual(ledger.rows[0], { payment_amount: 199, payment_currency: "USD" });
+  const another = await (await post(a, "/api/paypal/order")).json();
+  assert.equal((await post(a, "/api/paypal/confirm", { ...foreignPayment, orderId: another.orderId })).status, 503);
+  aiFail = true;
+  const foreignReading = { ...reading, requestId: crypto.randomUUID() };
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", foreignReading)).status, 503);
+  assert.equal((await getAccount(a)).credits, 1);
+  aiFail = false;
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", foreignReading)).status, 200);
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", foreignReading)).status, 200);
+  assert.equal((await getAccount(a)).credits, 0);
+  console.log("PASS: PayPal fixed USD price, domestic separation, ownership, amount/currency/MID/provider/status validation, recovery, concurrent idempotency, USD cents storage, same reading fulfillment and AI rollback");
 } finally {
   globalThis.fetch = originalFetch;
   for (const user of users) {

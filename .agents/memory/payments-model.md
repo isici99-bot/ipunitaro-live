@@ -15,3 +15,10 @@ The domestic product is only a single one-time reading (타로 리딩 1회, ₩1
 **Overseas PayPal scope:** The user finalized USD $1.99 for the same single tarot reading, through Toss Payments with PayPal MID `ipunit6rik` and UI variantKey `ipuni-paypal`. Preserve domestic ₩1,900 payments. No separate premium product or subscription.
 **Why:** The user's explicit current decision supersedes the previous deferred overseas premium-product direction.
 **How to apply:** Use Toss's official SDK and server approval/amount verification, keep credentials in Secrets, and do not deploy until the user confirms.
+
+**Toss SDK coexistence:** Domestic checkout uses v1 and overseas PayPal uses v2. When both scripts are loaded, Toss's unversioned global factory deliberately throws; use the versioned factories. V2 agreements expose events, not the v1 agreement-status getter.
+**Why:** Both differences caused real browser checkout failures despite successful builds and mocked backend tests.
+**How to apply:** Consult the exact v2 SDK reference and verify real widget initialization and terms changes, not just TypeScript declarations or test doubles.
+
+V2's agreement change subscription did not deliver the initially pre-checked status in the live widget. Keep unknown distinct from explicitly unchecked and let the SDK enforce its required terms on submission; otherwise a checked checkbox traps the buyer behind a disabled button.
+**Why:** Confirmed in browser testing against the configured PayPal widget.

@@ -8,6 +8,9 @@ import { TermsAndRefund } from "@/components/TermsAndRefund";
 
 declare global {
   interface Window {
+    TossPaymentsV1?: (clientKey: string) => {
+      requestPayment: (method: string, options: any) => Promise<void>;
+    };
     TossPayments?: (clientKey: string) => {
       requestPayment: (method: string, options: any) => Promise<void>;
     };
@@ -59,7 +62,8 @@ export default function TossCheckout() {
       toast({ title: "약관 동의 필요", description: "결제 진행을 위해 약관에 동의해 주세요.", variant: "destructive" });
       return;
     }
-    if (!window.TossPayments) {
+    const domesticToss = window.TossPaymentsV1 || window.TossPayments;
+    if (!domesticToss) {
       toast({ title: "결제 모듈 로드 실패", description: "페이지를 새로고침 해주세요.", variant: "destructive" });
       return;
     }
@@ -77,7 +81,7 @@ export default function TossCheckout() {
       localStorage.setItem("toss_order_id", orderId);
       localStorage.setItem("toss_package", JSON.stringify(pkg));
 
-      const tossPayments = window.TossPayments(order.clientKey);
+      const tossPayments = domesticToss(order.clientKey);
       await tossPayments.requestPayment("카드", {
         ...(selectedMethod !== "카드" ? { easyPay: selectedMethod, flowMode: "DIRECT" } : {}),
         windowTarget: "self",

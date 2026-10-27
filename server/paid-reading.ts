@@ -2,6 +2,7 @@ import type { Express, Request, Response } from "express";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { pool } from "./db";
 import { generateTarotInterpretation } from "./openai-tarot";
+import { registerPaypalReading } from "./paypal-reading";
 
 const sign = (value: string) => {
   if (!process.env.SESSION_SECRET) throw new Error("구매 세션 설정이 필요합니다.");
@@ -62,10 +63,11 @@ async function account(user: string) {
 }
 
 export function registerPaidReading(app: Express, generate = generateTarotInterpretation) {
+  registerPaypalReading(app, { buyer, sign, orderValid, wrapped, ensureUser, balance });
   app.get("/api/reading/account", wrapped(async (req, res) => res.json(await account(buyer(req, res)))));
   app.get("/api/user/credits", wrapped(async (req, res) => res.json(await account(buyer(req, res)))));
   app.get("/api/credits/history", wrapped(async (req, res) => {
-    const r = await pool.query("SELECT type, amount, payment_amount, created_at FROM credit_transactions WHERE user_id=$1 ORDER BY created_at DESC LIMIT 100", [buyer(req, res)]);
+    const r = await pool.query("SELECT type, amount, payment_amount, payment_currency, created_at FROM credit_transactions WHERE user_id=$1 ORDER BY created_at DESC LIMIT 100", [buyer(req, res)]);
     res.json(r.rows);
   }));
   // Neither balance nor purchases can be created by a browser request.

@@ -1,440 +1,157 @@
 import * as React from "react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import { useLanguage } from "@/hooks/useLanguage";
-import { CreditCard, Smartphone, Building2, Globe } from "lucide-react";
+import { Globe } from "lucide-react";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
+import { Button } from "@/components/ui/button";
+import { createPayPalOrder, loadPayPalSdk, paymentError, type PayPalOrder, type PayPalWidgets, type AgreementWidget } from "@/lib/paypal";
 
-interface GlobalCheckoutProps {}
+// ISO-3166 country choices: the buyer supplies their actual location, never
+// inferred from language or replaced with a fabricated shipping address.
+const countryCodes = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+const regionNames = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+const countries = countryCodes.map(code => ({ code, name: regionNames?.of(code) || code })).sort((a, b) => a.name.localeCompare(b.name));
 
-const GlobalCheckout: React.FC<GlobalCheckoutProps> = () => {
-  const [, setLocation] = useLocation();
-  const [isLoading, setIsLoading] = React.useState(false);
-  const [processingStep, setProcessingStep] = React.useState<string>('');
-  const { toast } = useToast();
-  const [packageInfo, setPackageInfo] = React.useState<any>(null);
-  const { t, language } = useLanguage();
-
-  // 국가별 결제 방법 정의
-  const getPaymentMethods = () => {
-    switch (language) {
-      case 'en': // 미국/영어권
-        return [
-          {
-            id: 'paypal',
-            name: 'PayPal',
-            icon: Globe,
-            description: 'Secure payments worldwide',
-            color: 'from-blue-600 to-indigo-700',
-            supportedCountries: ['Global']
-          }
-        ];
-      case 'ja': // 일본
-        return [
-          {
-            id: 'jcb',
-            name: 'JCB Card',
-            icon: CreditCard,
-            description: 'JCB クレジットカード',
-            color: 'from-green-500 to-teal-600',
-            supportedCountries: ['JP']
-          },
-          {
-            id: 'konbini',
-            name: 'Convenience Store',
-            icon: Building2,
-            description: 'セブン-イレブン、ローソン、ファミマ',
-            color: 'from-orange-500 to-red-600',
-            supportedCountries: ['JP']
-          }
-        ];
-      case 'zh': // 중국
-        return [
-          {
-            id: 'wechatpay',
-            name: 'WeChat Pay',
-            icon: Smartphone,
-            description: '微信支付',
-            color: 'from-green-400 to-emerald-600',
-            supportedCountries: ['CN']
-          },
-          {
-            id: 'alipay',
-            name: 'Alipay',
-            icon: Smartphone,
-            description: '支付宝',
-            color: 'from-blue-400 to-cyan-600',
-            supportedCountries: ['CN']
-          },
-          {
-            id: 'unionpay',
-            name: 'UnionPay',
-            icon: CreditCard,
-            description: '银联卡',
-            color: 'from-red-500 to-pink-600',
-            supportedCountries: ['CN']
-          }
-        ];
-      default: // 한국 (기본값)
-        return [
-          {
-            id: 'kakaopay',
-            name: '카카오페이',
-            icon: Smartphone,
-            description: '간편하고 안전한 결제',
-            color: 'from-yellow-400 to-orange-500',
-            supportedCountries: ['KR']
-          },
-          {
-            id: 'naverpay',
-            name: '네이버페이',
-            icon: Smartphone,
-            description: '네이버 간편결제',
-            color: 'from-green-500 to-emerald-600',
-            supportedCountries: ['KR']
-          },
-          {
-            id: 'tosspay',
-            name: '토스페이',
-            icon: Smartphone,
-            description: '토스 간편결제',
-            color: 'from-blue-500 to-indigo-600',
-            supportedCountries: ['KR']
-          },
-          {
-            id: 'card_kr',
-            name: '신용/체크카드',
-            icon: CreditCard,
-            description: 'Visa, MasterCard, 국내카드',
-            color: 'from-gray-600 to-gray-800',
-            supportedCountries: ['KR']
-          }
-        ];
-    }
-  };
-
-  const paymentMethods = getPaymentMethods();
+export default function GlobalCheckout() {
+  const [ready, setReady] = React.useState(false);
+  // V2 emits changes only, not the initially rendered agreement status.
+  // Until a change arrives, let requestPayment validate the widget's own
+  // required terms. Treating "unknown" as false traps pre-checked widgets.
+  const [agreed, setAgreed] = React.useState<boolean | null>(null);
+  const [country, setCountry] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState("");
+  const [setupFailed, setSetupFailed] = React.useState(false);
+  const instance = React.useRef<{ widgets: PayPalWidgets; agreement: AgreementWidget; order: PayPalOrder } | null>(null);
+  const orderRequest = React.useRef<Promise<PayPalOrder> | null>(null);
+  const teardown = React.useRef<Promise<void>>(Promise.resolve());
+  const paying = React.useRef(false);
+  const mounted = React.useRef(false);
+  const uniqueId = React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const methodsId = `paypal-methods-${uniqueId}`;
+  const agreementId = `paypal-agreement-${uniqueId}`;
 
   React.useEffect(() => {
-    // localStorage에서 패키지 정보 가져오기
-    const localPackageData = localStorage.getItem('checkout_package');
-    
-    if (localPackageData) {
-      try {
-        const parsed = JSON.parse(localPackageData);
-        setPackageInfo(parsed);
-        localStorage.removeItem('checkout_package');
-        return;
-      } catch (error) {
-        console.error('패키지 파싱 오류:', error);
-      }
-    }
-
-    // URL에서 패키지 정보 파싱
-    const urlParams = new URLSearchParams(window.location.search);
-    const packageData = urlParams.get('package');
-    
-    if (packageData) {
-      try {
-        const decoded = decodeURIComponent(packageData);
-        const parsed = JSON.parse(decoded);
-        setPackageInfo(parsed);
-      } catch (error) {
-        console.error('URL 패키지 정보 파싱 오류:', error);
-        
-        const fallbackPackage = {
-          id: 'fallback',
-          type: 'credit',
-          name: language === 'en' ? 'Single Tarot Reading' : 
-                language === 'ja' ? 'タロットリーディング1回' :
-                language === 'zh' ? '塔罗占卜1次' : '타로 리딩 1회',
-          price: 1900,
-          value: language === 'en' ? '1 Full Reading' :
-                 language === 'ja' ? 'リーディング1回分' :
-                 language === 'zh' ? '完整占卜1次' : '리딩 1회 이용',
-          features: [
-            language === 'en' ? 'Tarot Reading x1' :
-            language === 'ja' ? 'タロット占い1回' :
-            language === 'zh' ? '塔罗占卜1次' : '타로 리딩 1회'
-          ],
-          color: 'from-green-100 to-emerald-100'
-        };
-        setPackageInfo(fallbackPackage);
-      }
-    } else {
-      setLocation("/");
-    }
-  }, [setLocation, toast, language]);
-
-  // 글로벌 결제 처리 함수
-  const handleGlobalPayment = async (paymentMethod: string) => {
-    if (!packageInfo) {
-      toast({
-        title: language === 'en' ? "Error" : 
-               language === 'ja' ? "エラー" :
-               language === 'zh' ? "错误" : "오류",
-        description: language === 'en' ? "Package information not found" :
-                     language === 'ja' ? "パッケージ情報が見つかりません" :
-                     language === 'zh' ? "未找到套餐信息" : "패키지 정보를 찾을 수 없습니다",
-        variant: "destructive",
+    mounted.current = true;
+    let cancelled = false;
+    let methods: { destroy(): Promise<void> } | undefined;
+    let agreement: AgreementWidget | undefined;
+    const previousTeardown = teardown.current;
+    const setup = (async () => {
+      await previousTeardown;
+      if (cancelled) return;
+      orderRequest.current ??= createPayPalOrder();
+      const [order, factory] = await Promise.all([orderRequest.current, loadPayPalSdk()]);
+      if (cancelled) return;
+      const widgets = factory(order.clientKey).widgets({ customerKey: order.customerKey });
+      await widgets.setAmount({ currency: "USD", value: 1.99 });
+      if (cancelled) return;
+      methods = await widgets.renderPaymentMethods({ selector: `#${methodsId}`, variantKey: order.variantKey });
+      if (cancelled) return;
+      agreement = await widgets.renderAgreement({ selector: `#${agreementId}`, variantKey: "AGREEMENT" });
+      if (cancelled) return;
+      agreement.on("agreementStatusChange", status => {
+        if (!cancelled) setAgreed(status.agreedRequiredTerms);
       });
-      return;
-    }
+      instance.current = { widgets, agreement, order };
+      setReady(true);
+    })().catch(err => {
+      if (!cancelled) {
+        instance.current = null;
+        setReady(false);
+        setSetupFailed(true);
+        setError(paymentError(err, "Unable to prepare PayPal checkout."));
+      }
+    });
+    return () => {
+      cancelled = true;
+      mounted.current = false;
+      instance.current = null;
+      // Wait for pending renders before destruction; a replay waits for this
+      // teardown before rendering, avoiding overlapping SDK widget instances.
+      teardown.current = setup.then(async () => {
+        await Promise.allSettled([methods?.destroy(), agreement?.destroy()]);
+      });
+    };
+  }, [methodsId, agreementId]);
 
-    setIsLoading(true);
-    
-    const steps = [
-      language === 'en' ? "Initializing payment..." : 
-      language === 'ja' ? "決済を開始しています..." :
-      language === 'zh' ? "正在初始化支付..." : "결제를 시작하고 있습니다...",
-      
-      language === 'en' ? "Connecting to payment gateway..." :
-      language === 'ja' ? "決済ゲートウェイに接続しています..." :
-      language === 'zh' ? "正在连接支付网关..." : "결제 게이트웨이에 연결 중...",
-      
-      language === 'en' ? "Processing payment..." :
-      language === 'ja' ? "決済を処理しています..." :
-      language === 'zh' ? "正在处理支付..." : "결제를 처리하고 있습니다...",
-      
-      language === 'en' ? "Finalizing transaction..." :
-      language === 'ja' ? "取引を完了しています..." :
-      language === 'zh' ? "正在完成交易..." : "거래를 완료하고 있습니다..."
-    ];
-
+  const pay = async () => {
+    if (paying.current || !ready || agreed === false || !country || !instance.current) return;
+    paying.current = true;
+    setBusy(true);
+    setError("");
     try {
-      for (let i = 0; i < steps.length; i++) {
-        setProcessingStep(steps[i]);
-        await new Promise(resolve => setTimeout(resolve, 1500));
-      }
-
-      // 글로벌 결제 API 호출 (엑심베이, 페이레터 등 통합)
-      const response = await apiRequest("POST", "/api/global-payment/process", {
-        paymentMethod,
-        packageInfo,
-        language,
-        amount: packageInfo.price,
-        currency: language === 'en' ? 'USD' :
-                  language === 'ja' ? 'JPY' :
-                  language === 'zh' ? 'CNY' : 'KRW'
+      const { widgets, order } = instance.current;
+      await widgets.requestPayment({
+        orderId: order.orderId,
+        orderName: order.orderName,
+        successUrl: `${window.location.origin}/paypal-success`,
+        failUrl: `${window.location.origin}/paypal-fail`,
+        foreignEasyPay: {
+          country,
+          products: [{ name: order.orderName, quantity: 1, unitAmount: 1.99, currency: "USD", description: "One four-card digital tarot reading" }],
+          // PayPal STC Gaming/Digital Goods pack exempts sender profile fields
+          // for guest checkout. No account identity or shipping is invented.
+        },
       });
-
-      if (response.ok) {
-        const result = await response.json();
-        
-        // Adyen 결제 링크가 있으면 리디렉션 (일본/중국 결제)
-        if (result.paymentLink) {
-          // 결제 정보를 localStorage에 임시 저장
-          const creditAmount = packageInfo.id === 'credit-1' ? 1 :
-                              packageInfo.id === 'credit-3' ? 3 :
-                              packageInfo.id === 'credit-9' ? 9 : 1;
-          
-          const pendingPayment = {
-            method: paymentMethod,
-            amount: packageInfo.price,
-            currency: language === 'en' ? 'USD' :
-                      language === 'ja' ? 'JPY' :
-                      language === 'zh' ? 'CNY' : 'KRW',
-            credits: creditAmount,
-            reference: result.reference,
-            status: 'pending'
-          };
-          localStorage.setItem('pending_payment', JSON.stringify(pendingPayment));
-          
-          // Adyen 결제 페이지로 리디렉션
-          window.location.href = result.paymentLink;
-          return;
-        }
-        
-        // 일반 결제 완료 처리 (카카오페이 등)
-        const creditAmount = packageInfo.id === 'credit-1' ? 1 :
-                            packageInfo.id === 'credit-3' ? 3 :
-                            packageInfo.id === 'credit-9' ? 9 : 1;
-        
-        const paymentInfo = {
-          method: paymentMethod,
-          amount: packageInfo.price,
-          currency: language === 'en' ? 'USD' :
-                    language === 'ja' ? 'JPY' :
-                    language === 'zh' ? 'CNY' : 'KRW',
-          credits: creditAmount,
-          transactionId: result.transactionId
-        };
-        localStorage.setItem('completed_payment', JSON.stringify(paymentInfo));
-        
-        toast({
-          title: language === 'en' ? "Payment Successful!" :
-                 language === 'ja' ? "決済完了！" :
-                 language === 'zh' ? "支付成功！" : "결제 완료!",
-          description: language === 'en' ? "Your purchase has been processed successfully." :
-                       language === 'ja' ? "ご購入が正常に処理されました。" :
-                       language === 'zh' ? "您的购买已成功处理。" : "구매가 성공적으로 처리되었습니다.",
-        });
-
-        // 결제 완료 페이지로 이동
-        setLocation("/payment-success");
-      } else {
-        throw new Error("Payment processing failed");
+      // A resolved redirect request is NOT a confirmed purchase. Keep locked
+      // until navigation; never award credits or synthesize a success.
+    } catch (err) {
+      paying.current = false;
+      if (mounted.current) {
+        setBusy(false);
+        setError(paymentError(err, "PayPal could not open. Please try again."));
       }
-    } catch (error: any) {
-      console.error('글로벌 결제 오류:', error);
-      
-      toast({
-        title: language === 'en' ? "Payment Failed" :
-               language === 'ja' ? "決済失敗" :
-               language === 'zh' ? "支付失败" : "결제 실패",
-        description: language === 'en' ? "Please try again or choose a different payment method." :
-                     language === 'ja' ? "再試行するか、別の決済方法を選択してください。" :
-                     language === 'zh' ? "请重试或选择其他支付方式。" : "다시 시도하거나 다른 결제 방법을 선택해주세요.",
-        variant: "destructive",
-      });
     } finally {
-      setIsLoading(false);
-      setProcessingStep('');
+      if (!paying.current && mounted.current) setBusy(false);
     }
   };
 
-  if (!packageInfo) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-100 flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full"></div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-100 p-4">
+    <main className="min-h-[100dvh] bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-100 p-4 pb-12">
       <div className="max-w-4xl mx-auto pt-8">
-        {/* 헤더 */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
-        >
-          <h1 className="text-3xl font-bold text-gray-800 mb-2 ghibli-title">
-            {language === 'en' ? 'Complete Your Purchase' :
-             language === 'ja' ? 'ご購入の完了' :
-             language === 'zh' ? '完成购买' : '결제 완료하기'}
-          </h1>
-          <p className="text-gray-600 ghibli-text">
-            {language === 'en' ? 'Choose your preferred payment method' :
-             language === 'ja' ? 'お好みの決済方法を選択してください' :
-             language === 'zh' ? '选择您偏好的支付方式' : '원하시는 결제 방법을 선택해주세요'}
-          </p>
-        </motion.div>
-
-        {/* 이용약관 및 환불규정 */}
-        <div className="mb-8">
-          <TermsAndRefund />
+        <motion.header initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-800 mb-2 ghibli-title">Complete Your Purchase</h1>
+          <p className="text-gray-600 ghibli-text">One little reading, just for you. Pay securely with PayPal.</p>
+        </motion.header>
+        <div className="mb-8"><TermsAndRefund /></div>
+        <div className="grid md:grid-cols-2 gap-8 items-start">
+          <section className="bg-white rounded-2xl shadow-lg p-6">
+            <h2 className="text-xl font-semibold text-gray-800 mb-4 ghibli-title">Order Summary</h2>
+            <div className="p-4 rounded-xl bg-gradient-to-r from-green-100 to-emerald-100 mb-4">
+              <h3 className="font-semibold text-gray-800 ghibli-text">Ipuni Tarot - One Reading</h3>
+              <p className="text-sm text-gray-600 mt-1">One four-card digital tarot reading</p>
+              <p className="text-2xl font-bold text-gray-800 mt-2" data-testid="paypal-price">USD $1.99</p>
+            </div>
+            <ul className="space-y-2 text-sm text-gray-600">
+              <li>Four cards and your personal interpretation</li>
+              <li>The same Ipuni reading — no premium tier</li>
+              <li>One payment, one reading. No subscription.</li>
+              <li>No membership required. Delivered on this site.</li>
+            </ul>
+            <p className="text-xs text-gray-600 mt-4">Use your reading in the same browser and device used for purchase. Do not clear cookies or use private browsing. If access is lost, contact support with your order number instead of paying again.</p>
+          </section>
+          <section className="bg-white rounded-2xl shadow-lg p-6" aria-busy={!ready && !setupFailed}>
+            <h2 className="text-xl font-semibold text-gray-800 mb-4 ghibli-title flex items-center gap-2"><Globe className="w-5 h-5" />PayPal Checkout</h2>
+            <label htmlFor="paypal-country" className="block text-sm font-medium text-gray-700 mb-2">Your current country or region</label>
+            <select id="paypal-country" value={country} onChange={event => setCountry(event.target.value)} disabled={busy} className="w-full border border-amber-200 rounded-lg p-3 bg-amber-50 text-gray-800 mb-3">
+              <option value="">Choose your country or region</option>
+              {countries.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
+            </select>
+            {!ready && !setupFailed && <div role="status" className="space-y-3 py-4"><div className="h-16 rounded-xl bg-amber-100 animate-pulse" /><div className="h-8 rounded-lg bg-amber-50 animate-pulse" /><p className="text-sm text-gray-600">Preparing secure checkout…</p></div>}
+            <div id={methodsId} />
+            <div id={agreementId} />
+            {error && <div role="alert" className="my-4 rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-800 break-words">{error}</div>}
+            {setupFailed ? <Button onClick={() => window.location.reload()} variant="outline" className="w-full">Reload checkout</Button> : <>
+              <Button onClick={pay} disabled={!ready || agreed === false || !country || busy} className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white mt-4" data-testid="button-paypal-pay">
+                {busy ? "Opening PayPal…" : "Pay USD $1.99 with PayPal"}
+              </Button>
+              <p className="text-xs text-gray-500 mt-3">Choose your country and accept the required terms to continue. Your reading is available after payment is confirmed.</p>
+            </>}
+          </section>
         </div>
-
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* 주문 정보 */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-white rounded-2xl shadow-lg p-6"
-          >
-            <h2 className="text-xl font-semibold text-gray-800 mb-4 ghibli-title">
-              {language === 'en' ? 'Order Summary' :
-               language === 'ja' ? 'ご注文内容' :
-               language === 'zh' ? '订单摘要' : '주문 정보'}
-            </h2>
-            
-            <div className={`p-4 rounded-xl bg-gradient-to-r ${packageInfo.color} mb-4`}>
-              <h3 className="font-semibold text-gray-800 ghibli-text">{packageInfo.name}</h3>
-              <p className="text-sm text-gray-600 mt-1">{packageInfo.value}</p>
-              <div className="text-2xl font-bold text-gray-800 mt-2">
-                {language === 'en' ? `$${(packageInfo.price / 1300).toFixed(2)}` :
-                 language === 'ja' ? `¥${Math.round(packageInfo.price * 0.1)}` :
-                 language === 'zh' ? `¥${(packageInfo.price / 200).toFixed(0)}` :
-                 `₩${packageInfo.price.toLocaleString()}`}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              {packageInfo.features?.map((feature: string, index: number) => (
-                <div key={index} className="flex items-center text-sm text-gray-600">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  {feature}
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* 결제 방법 선택 */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="bg-white rounded-2xl shadow-lg p-6"
-          >
-            <h2 className="text-xl font-semibold text-gray-800 mb-4 ghibli-title">
-              {language === 'en' ? 'Payment Methods' :
-               language === 'ja' ? '決済方法' :
-               language === 'zh' ? '支付方式' : '결제 방법'}
-            </h2>
-
-            <div className="space-y-3">
-              {paymentMethods.map((method) => (
-                <motion.button
-                  key={method.id}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleGlobalPayment(method.id)}
-                  disabled={isLoading}
-                  className={`w-full p-4 rounded-xl bg-gradient-to-r ${method.color} text-white shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center">
-                      <method.icon className="w-6 h-6 mr-3" />
-                      <div className="text-left">
-                        <div className="font-semibold">{method.name}</div>
-                        <div className="text-sm opacity-90">{method.description}</div>
-                      </div>
-                    </div>
-                    <div className="text-xs opacity-75">
-                      {method.supportedCountries.join(', ')}
-                    </div>
-                  </div>
-                </motion.button>
-              ))}
-            </div>
-
-            {/* 처리 중 상태 */}
-            {isLoading && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="mt-6 p-4 bg-blue-50 rounded-xl text-center"
-              >
-                <div className="animate-spin w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full mx-auto mb-2"></div>
-                <p className="text-blue-700 font-medium">{processingStep}</p>
-              </motion.div>
-            )}
-          </motion.div>
-        </div>
-
-        {/* 취소 버튼 */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-center mt-8"
-        >
-          <button
-            onClick={() => setLocation("/")}
-            disabled={isLoading}
-            className="text-gray-500 hover:text-gray-700 transition-colors disabled:opacity-50"
-          >
-            {language === 'en' ? 'Cancel and return to home' :
-             language === 'ja' ? 'キャンセルしてホームに戻る' :
-             language === 'zh' ? '取消并返回首页' : '취소하고 홈으로 돌아가기'}
-          </button>
-        </motion.div>
+        {!busy && <div className="text-center mt-8"><Link href="/" className="text-gray-600 hover:text-gray-800">Cancel and return to home</Link></div>}
       </div>
-    </div>
+    </main>
   );
-};
-
-export default GlobalCheckout;
+}

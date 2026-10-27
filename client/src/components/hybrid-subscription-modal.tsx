@@ -25,6 +25,10 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
 
   // 글로벌 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
+    if (language !== 'ko') {
+      window.location.href = "/global-checkout";
+      return;
+    }
     // localStorage에 패키지 정보 저장 (URL 길이 제한 방지)
     localStorage.setItem('checkout_package', JSON.stringify(option));
 
@@ -72,11 +76,9 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
     popular: true,
   };
 
-  // 언어별 현지 통화 표시 (서버 환율과 동일: 1 USD=1300, 1 JPY=10, 1 CNY=200)
+  // International single-reading price is fixed in USD, not converted.
   const formatPrice = (krw: number): string => {
-    if (language === 'en') return `$${(krw / 1300).toFixed(2)}`;
-    if (language === 'ja') return `¥${Math.round(krw / 10).toLocaleString()}`;
-    if (language === 'zh') return `¥${(krw / 200).toFixed(1)}`;
+    if (language !== 'ko') return 'USD $1.99';
     return `₩${krw.toLocaleString()}`;
   };
 
@@ -150,13 +152,12 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
 
                   <Button
                     onClick={() => handlePurchase(creditOption)}
-                    disabled={language !== 'ko'}
                     className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg"
                     data-testid="button-purchase"
                   >
-                    {language === 'en' ? 'International payments coming soon' :
-                     language === 'ja' ? '海外決済は準備中です' :
-                     language === 'zh' ? '海外支付即将推出' : '지금 결제하기'}
+                    {language === 'en' ? 'Continue with PayPal' :
+                     language === 'ja' ? 'PayPalで支払う' :
+                     language === 'zh' ? '使用 PayPal 付款' : '지금 결제하기'}
                   </Button>
                 </div>
               </motion.div>
