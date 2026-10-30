@@ -1112,11 +1112,13 @@ export const COMPLETE_TAROT_DECK: TarotCard[] = [
   }
 ];
 
-export const TAROT_CARDS = COMPLETE_TAROT_DECK;
+// Keep Ipuni available to the gallery/brand assets, but never in a reading.
+export const TAROT_CARDS = COMPLETE_TAROT_DECK.filter(card => card.id >= 0 && card.id < 78);
 
 // Helper functions
-export function generateRandomPosition(): 'upright' | 'reversed' {
-  return Math.random() > 0.5 ? 'upright' : 'reversed';
+export function generateRandomPosition(): 'upright' {
+  // Retain the shared interface; readings are upright-only.
+  return 'upright';
 }
 
 export function getCardInterpretation(card: TarotCard, position: 'upright' | 'reversed'): string {

@@ -497,6 +497,9 @@ export const CARD_TRANSLATIONS: Record<string, CardTranslation> = {
 };
 
 // 언어별 카드 정보 가져오기 함수
+// Preserve the legacy lookup while supporting the canonical deck name.
+CARD_TRANSLATIONS["The High Priestess"] = CARD_TRANSLATIONS["High Priestess"];
+
 export function getCardTranslation(cardName: string, language: string): CardTranslation[keyof CardTranslation] {
   const lang = language as keyof CardTranslation;
   const translation = CARD_TRANSLATIONS[cardName];
