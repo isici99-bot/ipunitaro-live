@@ -4,10 +4,11 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { TAROT_CARDS, generateRandomPosition } from "@/lib/tarot-cards";
 import { TarotCard } from "@shared/schema";
-import { useToast } from "@/hooks/use-toast";
 import ImageModal from "@/components/image-modal";
 import { useLanguage } from "@/hooks/useLanguage";
-import { generateDailyFortuneMessage } from "@/lib/daily-fortune-message";
+import { getDailyCardContent } from "@/lib/daily-fortune-message";
+import { DAILY_COPY, dailyLanguage } from "@/lib/daily-fortune-copy";
+import "./daily-fortune.css";
 
 export function DailyFortune() {
   const [selectedCard, setSelectedCard] = React.useState<TarotCard | null>(null);
@@ -15,8 +16,10 @@ export function DailyFortune() {
   const [isRevealed, setIsRevealed] = React.useState(false);
   const [showImageModal, setShowImageModal] = React.useState(false);
   const [, setLocation] = useLocation();
-  const { toast } = useToast();
   const { t, language } = useLanguage();
+  const lang = dailyLanguage(language);
+  const copy = DAILY_COPY[lang];
+  const reading = selectedCard ? getDailyCardContent(selectedCard, lang) : null;
 
   const drawCard = () => {
     // 오늘의 운세는 무료로 제공 - 구독 체크 없이 바로 실행
@@ -38,7 +41,7 @@ export function DailyFortune() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
+    <div lang={lang === "zh" ? "zh-Hans" : lang} className="daily-fortune-page min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 py-8">
       <div className="max-w-4xl mx-auto px-4">
         {/* 헤더 */}
         <motion.div
@@ -50,7 +53,7 @@ export function DailyFortune() {
             🌟 {t('singleCardReading')} 🌟
           </h1>
           <p className="ghibli-text text-xl text-amber-700 mb-6">
-            {t('dailyFortuneMessage')}
+            {copy.intro}
           </p>
         </motion.div>
 
@@ -114,7 +117,7 @@ export function DailyFortune() {
                 >
                   <img
                     src={selectedCard?.imageUrl}
-                    alt={selectedCard?.nameKo}
+                    alt={reading?.name}
                     className="w-full h-full object-cover rounded-xl"
                   />
                 </div>
@@ -124,31 +127,34 @@ export function DailyFortune() {
                   transition={{ delay: 0.3 }}
                   className="ghibli-title text-2xl text-amber-800 mt-4"
                 >
-                  {selectedCard ? (language === 'ko' ? selectedCard.nameKo : selectedCard.name) : ''}
+                  {reading?.name}
                 </motion.p>
               </motion.div>
             </div>
 
             {/* 해석 */}
-            {selectedCard && cardPosition && (
+            {selectedCard && cardPosition && reading && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
-                className="ghibli-card p-8 bg-white/90 backdrop-blur-sm"
+                className="daily-reading ghibli-card p-8 bg-white/90 backdrop-blur-sm"
+                data-testid="daily-reading-result"
               >
                 <h3 className="ghibli-title text-2xl text-amber-800 mb-4 text-center">
                   🌸 {t('todaysMessage')} 🌸
                 </h3>
-                <div className="ghibli-text text-amber-700 text-lg leading-relaxed space-y-4">
+                <div className="daily-reading-body ghibli-text text-amber-700 text-lg leading-relaxed space-y-4">
+                  <h4 className="text-center font-semibold">{copy.core}</h4>
                   <p className="ghibli-title text-center text-xl font-semibold mb-4">
-                    {language === 'ko' ? selectedCard.uprightMeaning : selectedCard.keywords.join(', ')}
+                    {reading.keywords}
                   </p>
-                  <div className="space-y-3">
-                    {generateDailyFortuneMessage(selectedCard, language).split('\n').map((line, index) => (
-                      <p key={index} className="ghibli-text text-center leading-relaxed">
-                        {line}
-                      </p>
+                  <div className="space-y-6">
+                    {(["meaning", "advice", "caution"] as const).map((section) => (
+                      <section key={section}>
+                        <h4 className="font-semibold mb-2">{copy[section]}</h4>
+                        <p className="ghibli-text leading-relaxed">{reading[section]}</p>
+                      </section>
                     ))}
                   </div>
                 </div>
@@ -166,7 +172,7 @@ export function DailyFortune() {
                 onClick={() => setLocation('/')}
                 className="ghibli-button text-xl px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               >
-                🌟 {t('startJourney')} 🌟
+                🌟 {copy.home} 🌟
               </Button>
             </motion.div>
           </motion.div>
@@ -178,8 +184,8 @@ export function DailyFortune() {
             isOpen={showImageModal}
             onClose={() => setShowImageModal(false)}
             imageUrl={selectedCard.imageUrl}
-            cardName={language === 'ko' ? selectedCard.nameKo : selectedCard.name}
-            cardMeaning={language === 'ko' ? selectedCard.uprightMeaning : selectedCard.keywords.join(', ')}
+            cardName={reading?.name}
+            cardMeaning={reading?.keywords}
           />
         )}
         

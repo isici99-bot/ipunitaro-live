@@ -1,0 +1,101 @@
+/* Readability only: retain the page's existing artwork, surfaces and layout. */
+.daily-fortune-page {
+  --daily-body-font: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --daily-title-font: "Gowun Batang", "Noto Serif KR", serif;
+  font-family: var(--daily-body-font);
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-break: auto;
+}
+
+.daily-fortune-page:lang(en) {
+  --daily-body-font: Georgia, "Times New Roman", serif;
+  --daily-title-font: Georgia, "Times New Roman", serif;
+}
+
+.daily-fortune-page:lang(ja) {
+  --daily-body-font: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --daily-title-font: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  line-break: strict;
+}
+
+.daily-fortune-page:lang(zh) {
+  --daily-body-font: "PingFang SC", "PingFang TC", "Microsoft YaHei",
+    "Microsoft JhengHei", sans-serif;
+  --daily-title-font: "Songti SC", "Songti TC", SimSun, serif;
+  line-break: strict;
+}
+
+.daily-fortune-page :is(.ghibli-text, .ghibli-serif, button, [role="dialog"]) {
+  font-family: var(--daily-body-font);
+}
+
+.daily-fortune-page .ghibli-title {
+  font-family: var(--daily-title-font);
+}
+
+.daily-fortune-page :is(p, h1, h2, h3, h4, button, [role="dialog"]) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.daily-fortune-page :is(.ghibli-text, .ghibli-serif) {
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.daily-fortune-page .daily-reading {
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  color: #513725;
+}
+
+.daily-fortune-page .daily-reading .ghibli-title {
+  color: #654022;
+  text-shadow: none;
+  filter: none;
+}
+
+/* Explicit descendants override the global .ghibli-text size and line-height. */
+.daily-fortune-page .daily-reading-body,
+.daily-fortune-page .daily-reading-body :is(p, .ghibli-text, .ghibli-serif) {
+  font-family: var(--daily-body-font);
+  font-size: 1.1875rem;
+  line-height: 1.85;
+  color: #513725;
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.daily-fortune-page .daily-reading-body .ghibli-title {
+  font-family: var(--daily-title-font);
+}
+
+.daily-fortune-page button {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 2.75rem;
+  white-space: normal;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.daily-fortune-page button > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .daily-fortune-page .daily-reading-body,
+  .daily-fortune-page .daily-reading-body :is(p, .ghibli-text, .ghibli-serif) {
+    font-size: 1.25rem;
+  }
+}
