@@ -7,4 +7,8 @@ IPUNI TARO uses the standard 78 tarot cards upright only. There is no plan to ad
 **How to apply:** Preserve upright core meanings; discuss risks as contextual cautions rather than substituting reversed meanings. Do not introduce reversed draws or delete character assets.
 
 Free one-card content should be tied to the selected upright card, stable on re-render, and must not introduce AI API calls without new authorization.
-**Why:** The user requested a bounded quality improvement while protecting paid four-card payments, entitlements, AI settings and the existing System Prompt.
+**Why:** The user requested static free content without recurring AI costs.
+
+The user considers the free one-card upright, 78-card, four-language work complete and explicitly says not to modify it during paid four-card quality improvements.
+**Why:** The user wants subsequent work focused on the paid reading (including the same four-card free trial), not further free-page changes.
+**How to apply:** Keep free UI/data untouched unless separately authorized. Paid prompt improvements are authorized, but payment/refund/entitlement handling and model configuration remain protected.

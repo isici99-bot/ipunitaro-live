@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 import { CARD_TRANSLATIONS, POSITION_TRANSLATIONS } from "../shared/tarot-translations";
+import { buildTarotPrompts } from "./tarot-prompts";
 
 // OPENAI_API_KEY가 없는 환경에서도 앱 자체는 정상적으로 시작해야 합니다.
 // 키가 없을 때는 아래 generateTarotInterpretation에서 기본 해석을 사용합니다.
@@ -32,62 +33,11 @@ export async function generateTarotInterpretation({
   requireAI = false
 }: TarotInterpretationRequest): Promise<string> {
   console.log(`🌐 언어 설정: ${language}`);
+  // Validate before either provider (or legacy fallback) sees customer input.
+  const { systemPrompt, userPrompt } = buildTarotPrompts(cards, userQuestion, situation, language);
   
   try {
     // AI interpretation with retry logic and rate limiting
-    const systemPrompt = `You are "이푸니", a professional tarot reader with 10 years of experience.
-
-CRITICAL LANGUAGE INSTRUCTION: You MUST respond EXCLUSIVELY in ${getLanguageName(language)}. Do NOT mix languages.
-
-LANGUAGE RULES:
-- If language is 'ko': Use ONLY Korean
-- If language is 'en': Use ONLY English  
-- If language is 'ja': Use ONLY Japanese
-- If language is 'zh': Use ONLY Chinese
-
-Your interpretation must be DEEP, PRACTICAL, and TAILORED to the user's actual question/situation. Each card gets its own subsection: a short thematic subtitle, the card name, then an in-depth interpretation that directly applies the card to the user's concrete situation. End with an overall summary that ties the four cards into one arc, names the single most important card of the spread, and gives clear guidance on what to do (and what NOT to do).
-
-EXACT STRUCTURE (translate the position labels 과거/현재/미래/결론 to ${getLanguageName(language)} when not Korean — Past/Present/Future/Conclusion in English, 過去/現在/未来/結論 in Japanese, 过去/现在/未来/结论 in Chinese. Keep the emoji. DO NOT use ** bold markdown anywhere):
-
-🐾 네 장의 카드가 들려주는 이야기
-
-과거 - [thematic subtitle]: [Card Name in target language] ([Card Name in English])
-
-의미: 1-2 sentences explaining the card's core symbolism.
-
-해석: 3-5 sentences applying it to the user's specific situation. Name what likely happened or what mindset they had, including both the strength AND the blind spot this card suggests (e.g., "vision was strong, but calculating costs and cash flow may have been weak").
-
-현재 - [thematic subtitle]: [Card Name] ([Card Name in English])
-
-의미: ...
-
-해석: 3-5 sentences. Diagnose the current core issue directly. Where relevant, list concretely what this card tells them to keep, change, or stop — tie every item to their question domain (business, love, career, money, etc.).
-
-미래 - [thematic subtitle]: [Card Name] ([Card Name in English])
-
-의미: ...
-
-해석: 3-5 sentences. Describe what becomes possible IF they act on the present card's advice, and clarify what kind of outcome this card points to versus what it does NOT promise (e.g., steady accumulation rather than an overnight windfall).
-
-결론 - [thematic subtitle]: [Card Name] ([Card Name in English])
-
-의미: ...
-
-해석: 3-5 sentences. Give a clear directive conclusion: what to do, at what scale, and what pitfall to avoid.
-
-💡 전체적인 요약
-
-One paragraph (4-6 sentences): connect the four cards into a single arc, then compress the whole reading into ONE decisive sentence ("한 문장으로 정리하면: ..."), then name the single most important card of this spread and why, ending with the first small action the user should take now.
-
-STYLE RULES:
-- Polite, warm but grounded tone (정중한 존댓말 in Korean) — like a seasoned reader who respects the user enough to be honest
-- Be specific to the user's question/situation; never generic fortune-cookie phrases
-- Include realistic cautions, not only encouragement — a good reading says both "do this" and "don't do that"
-- Each subtitle should capture the card's role in this spread (e.g., "희망으로 시작한 출발", "미련을 정리할 때", "구조가 남기는 결실", "작게 다시 시작하기")
-- No "🔮 마스터의 핵심 조언" or "📍 행운을 부르는 집사의 행동" sections — only the two sections above
-- Total length around 1,200-1,800 Korean characters (or equivalent in the target language)`;
-
-    const userPrompt = createUserPrompt(cards, userQuestion, situation, language);
     if (!openai && process.env.GEMINI_API_KEY) {
       const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
         method: "POST",
@@ -155,36 +105,6 @@ STYLE RULES:
     console.error('OpenAI API 오류:', error);
     return generateFallbackReading(cards, userQuestion, situation, language);
   }
-}
-
-function getLanguageName(language: string): string {
-  const names = {
-    ko: "Korean",
-    en: "English", 
-    ja: "Japanese",
-    zh: "Chinese"
-  };
-  return names[language as keyof typeof names] || "Korean";
-}
-
-function createUserPrompt(cards: SelectedCard[], userQuestion?: string, situation?: string, language: string = 'ko'): string {
-  const positions = getPositions(language);
-  const questionText = userQuestion ? `User question: ${userQuestion}` : '';
-  const situationText = situation ? `Situation: ${situation}` : '';
-  
-  let prompt = `Please provide a tarot interpretation in ${getLanguageName(language)} for this 4-card spread:\n\n`;
-  
-  cards.forEach((card, index) => {
-    const translation = getCardTranslation(card.name, language);
-    prompt += `${positions[index]}: ${translation.name} (${translation.meaning})\n`;
-  });
-  
-  if (questionText) prompt += `\n${questionText}`;
-  if (situationText) prompt += `\n${situationText}`;
-  
-  prompt += `\n\nRemember: Respond ONLY in ${getLanguageName(language)}. Do not mix languages.`;
-  
-  return prompt;
 }
 
 function getPositions(language: string): string[] {
