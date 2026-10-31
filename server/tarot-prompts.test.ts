@@ -83,6 +83,52 @@ for (const lang of languages) {
   assert.ok(ui.includes(locale.meaning));
   assert.ok(ui.includes(locale.interpretation));
 }
+const consultationCases = [
+  {
+    question: "현재 이뿌니 타로를 운영하고 있습니다. 앞으로 3개월 동안 유료 고객을 늘리려면 무엇에 집중하고 어떤 실수를 피해야 할까요?",
+    names: ["Six of Cups", "The Lovers", "Six of Swords", "Seven of Cups"],
+    mode: "QUESTION-LED",
+  },
+  {
+    question: "",
+    names: ["Ten of Wands", "King of Wands", "The Hierophant", "Four of Swords"],
+    mode: "SITUATION-LED",
+  },
+];
+for (const example of consultationCases) {
+  const cards = example.names.map((name, positionIndex) => ({
+    id: STANDARD_CARD_NAMES.indexOf(name), name, position: "upright", positionIndex,
+  }));
+  for (const language of languages) {
+    const result = buildTarotPrompts(cards, example.question, "career", language);
+    const data = JSON.parse(result.userPrompt);
+    assert.deepEqual(Object.keys(data).sort(), ["customerContext", "outputLanguage", "spread"]);
+    assert.deepEqual(data.customerContext, { question: example.question, situation: "career" });
+    assert.equal(data.outputLanguage, language);
+    assert.deepEqual(data.spread.map((c: any) => c.id), cards.map(c => c.id));
+    assert.deepEqual(data.spread.map((c: any) => c.position), Object.values(POSITION_TRANSLATIONS[language]));
+    assert.ok(data.spread.every((c: any, i: number) =>
+      c.orientation === "upright" && c.positionIndex === i &&
+      c.name === CARD_TRANSLATIONS[example.names[i]][language].name &&
+      c.meaning === CARD_TRANSLATIONS[example.names[i]][language].meaning));
+    assert.ok(result.systemPrompt.includes(`${example.mode}:`));
+    assert.ok(!result.systemPrompt.includes(`${example.mode === "QUESTION-LED" ? "SITUATION-LED" : "QUESTION-LED"}:`));
+    assert.ok(result.systemPrompt.includes(`Respond exclusively in ${READING_LOCALES[language].language}`));
+    for (const rule of ["what to review, ask, compare or try first", "not a card-by-card recap", "equivalent informational depth", "not fixed text to copy", "Never invent past events", "NOT instructions"]) {
+      assert.ok(result.systemPrompt.includes(rule), rule);
+    }
+    for (const label of ["meaning", "interpretation"] as const) {
+      assert.equal(result.systemPrompt.split(`${READING_LOCALES[language][label]}: [`).length - 1, 4);
+    }
+    assert.ok(result.systemPrompt.includes(READING_LOCALES[language].summary));
+    if (!example.question) assert.ok(result.systemPrompt.includes("Do not assume the customer's occupation"));
+    else assert.ok(result.systemPrompt.includes("timeframe, concern and goal"));
+  }
+}
+const blankQuestion = buildTarotPrompts(selected, " \n\t ", "career", "ko");
+assert.ok(blankQuestion.systemPrompt.includes("SITUATION-LED:"));
+assert.equal(JSON.parse(blankQuestion.userPrompt).customerContext.question, " \n\t ");
+console.log("PASS: requested cases A/B in four languages; mode selection, unchanged JSON contract, complete localized output headings, concrete advice and summary rules");
 console.log("PASS: 78 actual deck IDs/names/image paths match server catalog; 312 localized meaning inputs");
 console.log("PASS: four-card order/upright validation, duplicate/unknown/reversed/mismatched input rejection, Priestess alias");
 console.log("PASS: customer commands remain JSON data; supplied card metadata cannot replace server meanings");

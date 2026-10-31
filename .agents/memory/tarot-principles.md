@@ -12,3 +12,7 @@ Free one-card content should be tied to the selected upright card, stable on re-
 The user considers the free one-card upright, 78-card, four-language work complete and explicitly says not to modify it during paid four-card quality improvements.
 **Why:** The user wants subsequent work focused on the paid reading (including the same four-card free trial), not further free-page changes.
 **How to apply:** Keep free UI/data untouched unless separately authorized. Paid prompt improvements are authorized, but payment/refund/entitlement handling and model configuration remain protected.
+
+For paid four-card consultations, prioritize accurate card meanings, connection to the customer's question, and practical advice over ornate prose. Situation-only reading is an intentional supported use, not an incomplete question.
+**Why:** The user evaluated real readings as symbolically accurate but too abstract, and wants customers paying 1,900 KRW to receive useful, specific guidance without invented personal facts.
+**How to apply:** Assess both question-led and situation-only cases; do not claim real counseling quality is verified by mock-response tests.

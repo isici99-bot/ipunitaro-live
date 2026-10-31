@@ -8,6 +8,7 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
 import ipuniSummaryImage from "@assets/ipuni_1776779451136.webp";
+import "./reading-results.css";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -42,6 +43,10 @@ export default function ReadingResults({
 
   const { getCurrentTier } = useSubscription();
   const { t, language } = useLanguage();
+  const situationLabels = t('situations');
+  const situationLabel = Object.prototype.hasOwnProperty.call(situationLabels, situation)
+    ? situationLabels[situation]
+    : situation;
 
   // 모든 사용자 동일한 4장 카드 포지션
   const getPositionNames = () => {
@@ -279,7 +284,7 @@ export default function ReadingResults({
               {question ? t('yourQuestion') : t('selectedSituation')}
             </h3>
             <p className="ghibli-text text-blue-700 text-xl font-medium leading-relaxed">
-              {question || situation}
+              {question || situationLabel}
             </p>
           </div>
         </motion.div>
@@ -367,7 +372,7 @@ export default function ReadingResults({
                       </div>
                     </div>
                   </div>
-                  <div className="p-8 text-center bg-gradient-to-b from-amber-50 to-white">
+                  <div className="reading-results-copy p-8 text-center bg-gradient-to-b from-amber-50 to-white">
                     <h3 className="ghibli-text font-bold text-amber-800 mb-3 text-2xl">{getCardTranslation(card.name, language).name}</h3>
                     <p className="ghibli-text text-amber-600 text-lg mb-4 italic">{card.name}</p>
                     <div className="ghibli-card inline-block px-5 py-3 rounded-full bg-amber-100 border border-amber-300 mb-4">
@@ -415,7 +420,7 @@ export default function ReadingResults({
                 </div>
               </div>
             ) : (
-              <div className="prose prose-amber max-w-none">
+              <div className="reading-results-copy prose prose-amber max-w-none">
                 <div className="ghibli-text text-amber-800 leading-relaxed text-xl">
                   {renderInterpretationWithCards(overallReading, selectedCards)}
                 </div>

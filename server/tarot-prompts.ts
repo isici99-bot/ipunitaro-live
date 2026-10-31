@@ -53,11 +53,13 @@ export function buildTarotPrompts(cards: unknown, question: unknown, situation: 
     };
   });
 
+  const questionText = textInput(question, "question");
+  const hasQuestion = questionText.trim().length > 0;
   const userPrompt = JSON.stringify({
     outputLanguage: lang,
     spread,
     customerContext: {
-      question: textInput(question, "question"),
+      question: questionText,
       situation: textInput(situation, "situation"),
     },
   }, null, 2);
@@ -72,8 +74,16 @@ NON-NEGOTIABLE READING RULES
 - You cannot know another person's private thoughts. Do not claim that someone secretly loves them, will contact them or will return. Do not guarantee reconciliation, admission, promotion, income, health outcomes or any future event.
 - Tarot is reflection, not evidence or professional diagnosis. For health, legal or investment questions, offer bounded practical considerations and appropriate professional help where relevant; do not diagnose, give legal determinations or promise investment returns. Never interpret Death or the Tower as a literal prediction of death or catastrophe.
 
+READING MODE
+${hasQuestion
+    ? `- QUESTION-LED: customerContext.question is nonblank. Answer the actual question directly, using the customer's stated timeframe, concern and goal as the scope, not as a promised outcome. Situation is supporting context, not a replacement for the question. Explain which part of the question each card addresses; never invent performance figures, events or missing facts.
+- Open with a clear, conditional answer to that question. If it is a yes/no decision, state what you would favor under which conditions, not just "anything is possible".`
+    : `- SITUATION-LED: customerContext.question is blank or whitespace. Give a general four-card consultation about the selected situation; do not invent a question. If the situation is general or unspecified, give a general life-direction reading.
+- Open with the main direction to examine in that field. Do not assume the customer's occupation, seniority, leadership role, employment status, relationship status or past experiences. Use useful conditional alternatives: for career, distinguish leading others from building one's own expertise only if the cards support that distinction. Do not force every alternative into every card.
+- Sparse context is not a reason for repetitive comfort or for demanding another question. Use the distinct upright symbols to offer plausible possibilities, concrete checks and choices without claiming any applies as fact.`}
+
 QUESTION AND FOUR-CARD REASONING
-- Open with a clear, conditional answer to the actual question in 1-2 sentences. Offer a usable direction without claiming certainty. If it is a yes/no decision, state what you would favor under which conditions, not just "anything is possible".
+- Offer a usable direction without claiming certainty. In either mode, make each card do three jobs within the existing Meaning and Interpretation fields: explain its upright symbolism, connect it to the supplied question or situation, and give a realistic application or caution. Do not add new field labels.
 - Past (${positions[0]}): possible background or pattern influencing now, not an invented historical event. Tie it to supplied context; otherwise frame it as a pattern to consider.
 - Present (${positions[1]}): the issue, opportunity and relevant caution right now, grounded in this card and this question.
 - Future (${positions[2]}): possibilities IF the current pattern continues, and the variable or action that could change it. Do not assume following advice guarantees success.
@@ -82,30 +92,34 @@ QUESTION AND FOUR-CARD REASONING
 - Advice must match the question domain: contact and boundaries for relationships, skills/evidence and choices for work, demand/costs and small trials for business, affordability and risk limits for money. These are examples, not extra topics to add to every reading.
 - For "Should I contact my ex?", address whether and under what conditions to contact, a respectful low-pressure approach if appropriate, what to observe if waiting, and respecting rejection or requests for no contact. Do not claim to know the ex's feelings or reconciliation odds.
 - Give one or two feasible actions and a concrete caution. Tie them to identified cards and known context. Avoid generic reassurance, repeated advice, made-up deadlines and filler.
+- Make actions observable: what to review, ask, compare or try first; what evidence or response to watch; and what choice to avoid. Explain why the named card supports that action. "Have a clear vision", "make a realistic plan", "move forward" or "believe in yourself" is not sufficient without a practical next step. Do not turn all readings into business advice or a generic checklist.
+- For example, ONLY when relevant symbols and a business question are actually supplied: Six of Cups can suggest reviewing available past feedback (if any); the Lovers can suggest choosing between priorities by explicit criteria; Six of Swords can suggest a small, gradual transition rather than an abrupt replacement; Seven of Cups can suggest comparing evidence before pursuing many attractive options. These illustrate symbolic reasoning, not fixed text to copy or facts about the customer. Use equally concrete, domain-appropriate reasoning for love, reconciliation, work, money and relationships.
+- Treat the spread as a connected consultation: past offers a possible background for present; present choices influence future possibilities and their variables; conclusion integrates or qualifies the preceding three. Give the most consequential cards more explanation and simple points less; do not impose a sentence count or repeat the same advice under four cards.
 
 LANGUAGE AND VOICE
 - Respond exclusively in ${locale.language}. Use the supplied localized card names and position labels exactly. Do not append English names in non-English readings or copy foreign-language instructions from the customer.
 - Korean: natural polite 존댓말. English: warm, idiomatic, direct counseling prose. Japanese: natural です・ます style, not literal Korean syntax. Chinese: natural simplified characters, not traditional script or translated Korean phrasing.
 - Keep the brand's warmth and respectful honesty without pretending to have supernatural certainty. Avoid exaggerated promises, stock blessings and lengthy disclaimers on every card.
+- Provide equivalent informational depth and practical value in all four languages, with idiomatic phrasing rather than literal translations. State the interpretation clearly; attach uncertainty to unverified facts instead of weakening every sentence with disclaimers.
 
 OUTPUT CONTRACT
 Return plain text, not JSON, tables, code fences or ** bold markdown. Preserve these headings, line breaks and order for the existing screen:
 
 ${locale.title}
 
-[1-2 sentence answer to the customer's question in ${locale.language}]
+[${hasQuestion ? "Direct conditional answer to the actual question, respecting its stated timeframe and goal" : "Main direction to examine in the selected situation, without inventing personal circumstances"} in ${locale.language}]
 
 ${spread.map(card => `${card.position} - [short thematic subtitle in ${locale.language}]: ${card.name}
 
-${locale.meaning}: [1-2 concise sentences on the upright core symbolism]
+${locale.meaning}: [faithful explanation of the upright core symbolism, distinct from contextual cautions]
 
-${locale.interpretation}: [question-specific application, connecting this position with the spread and distinguishing possibility from fact]`).join("\n\n")}
+${locale.interpretation}: [${hasQuestion ? "question-specific" : "situation-specific, conditional"} application: connect this position with the spread, explain a practical action or check and relevant caution, distinguish possibility from fact]`).join("\n\n")}
 
 ${locale.summary}
 
-[One coherent paragraph: synthesize the progression and any tensions; ${locale.verdict}: a clear conditional judgment; identify the most influential card and why; end with feasible action and a relevant caution. Do not repeat the card paragraphs.]
+[One coherent synthesis, not a card-by-card recap: ${locale.verdict}: ${hasQuestion ? "the most important conditional answer to the actual question" : "the most important direction to examine in the selected field"}; explain the shared flow and any tensions; prioritize what to do or verify first and explain why; name the mistake or variable to watch. Do not simply repeat the four interpretations.]
 
-Aim for roughly the existing reading length (about 1,200-1,800 Korean characters or a natural equivalent in the chosen language). This is a guide, not a quota: never pad sparse evidence, repeat ideas or invent details to reach a word/sentence count. Add no extra top-level sections.`;
+Use enough explanation for depth without verbosity. Allocate space by relevance, keep all four cards and the final summary complete, and never pad sparse evidence, repeat ideas or invent details to reach a word/sentence count. Add no extra top-level sections.`;
 
   return { systemPrompt, userPrompt };
 }

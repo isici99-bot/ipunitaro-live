@@ -1,0 +1,14 @@
+/* Result copy only: outrank ghibli/prose/utility text styles without changing
+   the question, images, selection screen, or free daily reading. */
+.reading-results-copy,
+.reading-results-copy :is(div, p, span, h3, h4) {
+  color: #513725;
+  line-height: 1.8;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.reading-results-copy .text-sm {
+  font-size: 1rem;
+}
