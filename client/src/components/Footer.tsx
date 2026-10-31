@@ -8,7 +8,15 @@ export const Footer: React.FC = () => {
   const { language } = useLanguage();
   const [location] = useLocation();
   const isDaily = location === "/daily-fortune";
-  const copy = DAILY_FOOTER_COPY[isDaily ? dailyLanguage(language) : "ko"];
+  const isReading = location === "/" || location === "/tarot-reading";
+  const localized = DAILY_FOOTER_COPY[isDaily || isReading ? dailyLanguage(language) : "ko"];
+  const copy = isReading ? {
+    ...localized,
+    company: DAILY_FOOTER_COPY.ko.company,
+    owner: DAILY_FOOTER_COPY.ko.owner,
+    address: DAILY_FOOTER_COPY.ko.address,
+    ecommerceNumber: DAILY_FOOTER_COPY.ko.ecommerceNumber,
+  } : localized;
 
   return (
     <footer className="bg-gradient-to-b from-amber-50/50 to-orange-50/50 dark:from-gray-900 dark:to-gray-800 border-t border-amber-200/30 dark:border-gray-700 mt-auto">
@@ -66,7 +74,7 @@ export const Footer: React.FC = () => {
             
             <div className="mt-4 pt-4 border-t border-amber-200/30 dark:border-gray-700">
               <p className="text-xs text-gray-600 dark:text-gray-400">
-                © {new Date().getFullYear()} ipunitaro.com. {isDaily ? copy.rights : "All rights reserved."}
+                © {new Date().getFullYear()} ipunitaro.com. {isDaily || isReading ? copy.rights : "All rights reserved."}
               </p>
             </div>
           </div>

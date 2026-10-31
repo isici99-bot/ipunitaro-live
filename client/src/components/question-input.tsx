@@ -13,6 +13,7 @@ interface QuestionInputProps {
 export default function QuestionInput({ onSubmit }: QuestionInputProps) {
   const [question, setQuestion] = React.useState('');
   const [selectedSituation, setSelectedSituation] = React.useState('');
+  const questionRef = React.useRef<HTMLTextAreaElement>(null);
   const { t, language } = useLanguage();
 
   const getSituationLabel = (id: string) => {
@@ -75,13 +76,13 @@ export default function QuestionInput({ onSubmit }: QuestionInputProps) {
 
   const handleQuestionSubmit = () => {
     if (question.trim()) {
-      onSubmit(question, selectedSituation || 'general');
+      onSubmit(questionRef.current?.value ?? question, selectedSituation || 'general');
     }
   };
 
   const handleSituationSelect = (situationId: string) => {
     setSelectedSituation(situationId);
-    onSubmit('', situationId);
+    onSubmit(questionRef.current?.value ?? question, situationId);
   };
 
   return (
@@ -121,6 +122,7 @@ export default function QuestionInput({ onSubmit }: QuestionInputProps) {
                 '구체적인 질문이 있으신가요?'}
           </h3>
           <Textarea
+            ref={questionRef}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder={t('questionPlaceholder')}

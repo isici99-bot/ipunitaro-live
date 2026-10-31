@@ -1,3 +1,4 @@
+import { READING_UI_COPY } from "@/lib/reading-ui-copy";
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = React.useState(() => getRandomWelcomeCard());
   const { remainingReadings, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [modalImage, setModalImage] = React.useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -160,7 +161,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
             </Button>
             <p className="ghibli-text text-amber-700/80 text-sm mt-3" data-testid="text-credit-usage-notice">
-              🪙 4카드 리딩 <strong>1회권 1개</strong> 사용 · 일일 단일카드는 무료
+              🪙 {READING_UI_COPY[language].notice}
             </p>
           </motion.div>
           
@@ -198,7 +199,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                     className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
                     data-testid="button-credit-history"
                   >
-                    💳 구매 내역
+                    💳 {READING_UI_COPY[language].history}
                   </button>
                   <button
                     onClick={() => setShowUpgradeModal(true)}
@@ -219,7 +220,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
                     className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
                     data-testid="button-credit-history"
                   >
-                    💳 구매 내역
+                    💳 {READING_UI_COPY[language].history}
                   </button>
                   <button
                     onClick={() => setLocation('/gallery')}

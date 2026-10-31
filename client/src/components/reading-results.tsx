@@ -296,7 +296,7 @@ export default function ReadingResults({
         </h2>
         <div className="ghibli-card inline-block px-8 py-4 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
           <p className="ghibli-text text-amber-600 text-lg">
-            {language === 'ko' ? `${selectedCards.length}${t('discovermessages')}` : `Discover the warm messages from ${selectedCards.length} ${t('discovermessages')}`}
+            {`${selectedCards.length}${language === 'en' ? ' ' : ''}${t('discovermessages')}`}
           </p>
         </div>
       </motion.div>

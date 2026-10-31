@@ -13,6 +13,7 @@ import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReadi
 import { useToast } from "@/hooks/use-toast";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
+import { READING_UI_COPY } from "@/lib/reading-ui-copy";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
@@ -167,8 +168,8 @@ export default function TarotReading() {
     } catch (error) {
       // AI 해석 생성 실패 시 기본 해석 사용
       toast({
-        title: "해석 생성 실패",
-        description: "같은 카드로 다시 시도하면 저장된 결과를 복구하거나 해석을 다시 생성합니다. 중복 차감하지 않습니다.",
+        title: READING_UI_COPY[language].failed,
+        description: READING_UI_COPY[language].retry,
         variant: "destructive",
       });
       
