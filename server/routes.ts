@@ -1,6 +1,5 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { generateTarotInterpretation } from "./openai-tarot";
 import { storage } from "./storage";
 import { insertCreditTransactionSchema } from "@shared/schema";
 import { registerPaidReading } from "./paid-reading";
@@ -377,33 +376,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 클라이언트 오류 자동 보고 라우트 등록
   registerClientErrorRoute(app);
 
-  // Generate enhanced AI tarot interpretation
-  app.post("/api/tarot/ai-interpretation", async (req, res) => {
-    try {
-      const { cards, userQuestion, situation, isSubscribed = false, language = 'ko' } = req.body;
-      
-      // 언어 설정 디버그 로그
-      console.log('🌐 언어 설정:', language);
-      
-      if (!cards || !Array.isArray(cards) || cards.length < 3) {
-        return res.status(400).json({ 
-          error: "최소 3장의 카드 정보가 필요합니다." 
-        });
-      }
-
-      const aiInterpretation = await generateTarotInterpretation({
-        cards,
-        userQuestion,
-        situation,
-        isSubscribed,
-        language
-      });
-      res.json({ interpretation: aiInterpretation });
-    } catch (error) {
-      // AI 타로 해석 생성 오류 - 기본 해석 사용
-      res.status(500).json({ message: "AI 타로 해석을 생성할 수 없습니다." });
-    }
-  });
+  // Four-card AI requests are handled only by registerPaidReading above.
 
   // 글로벌 결제 처리 (엑심베이, 페이레터 등 통합)
   app.post("/api/global-payment/process", async (req, res) => {

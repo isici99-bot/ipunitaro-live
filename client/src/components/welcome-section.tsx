@@ -1,4 +1,4 @@
-import { READING_UI_COPY } from "@/lib/reading-ui-copy";
+import { READING_UI_COPY, readingPolicyText } from "@/lib/reading-ui-copy";
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,7 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = React.useState(() => getRandomWelcomeCard());
-  const { remainingReadings, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
+  const { verifiedAccount, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
   const { t, language } = useLanguage();
   const [modalImage, setModalImage] = React.useState<{
     isOpen: boolean;
@@ -161,7 +161,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
             </Button>
             <p className="ghibli-text text-amber-700/80 text-sm mt-3" data-testid="text-credit-usage-notice">
-              🪙 {READING_UI_COPY[language].notice}
+              🪙 {READING_UI_COPY[language].policy}
             </p>
           </motion.div>
           
@@ -191,7 +191,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             {!hasGalleryAccess() ? (
               <>
                 <p className="ghibli-text text-amber-700 text-sm">
-                  💫 {t('freeLimit').replace('0', remainingReadings.toString())}
+                  💫 {readingPolicyText(language, verifiedAccount)}
                 </p>
                 <div className="mt-2 flex gap-2 justify-center flex-wrap">
                   <button

@@ -11,7 +11,7 @@ import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
-import { useSubscription } from "@/hooks/useSubscription";
+import { useSubscription, accountCanRead } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 import { READING_UI_COPY } from "@/lib/reading-ui-copy";
 
@@ -27,7 +27,8 @@ export default function TarotReading() {
   const [, setLocation] = useLocation();
 
   const { toast } = useToast();
-  const { subscription, canUseService, refreshAccount, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const { subscription, verifiedAccount, accountReady, canUseService, refreshAccount, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
+  const starting = React.useRef(false);
   const requestId = React.useRef(crypto.randomUUID());
   const inFlight = React.useRef(false);
   React.useEffect(() => {
@@ -60,10 +61,18 @@ export default function TarotReading() {
 
     setCurrentStep('question');
     window.history.replaceState({}, '', window.location.pathname);
-  }, [subscription.credits, subscription.dailyReadingsUsed]);
+  }, [verifiedAccount, accountReady]);
 
-  const startReading = () => {
-    if (!canUseService()) {
+  const startReading = async () => {
+    if (starting.current) return;
+    starting.current = true;
+    const account = await refreshAccount();
+    starting.current = false;
+    if (!account) {
+      toast({ title: t('error'), description: READING_UI_COPY[language].accountUnavailable, variant: "destructive" });
+      return;
+    }
+    if (!accountCanRead(account)) {
       setShowUpgradeModal(true);
       return;
     }
@@ -127,7 +136,7 @@ export default function TarotReading() {
         }),
       });
       if (!response.ok) {
-        throw new Error("Failed to generate AI interpretation");
+        throw Object.assign(new Error("Failed to generate AI interpretation"), { status: response.status });
       }
       return response.json();
     },
@@ -166,10 +175,16 @@ export default function TarotReading() {
       await refreshAccount();
       window.dispatchEvent(new Event("reading-account-updated"));
     } catch (error) {
+      const status = (error as { status?: number }).status;
+      if (status === 402) {
+        await refreshAccount();
+        setShowUpgradeModal(true);
+      }
       // AI 해석 생성 실패 시 기본 해석 사용
       toast({
         title: READING_UI_COPY[language].failed,
-        description: READING_UI_COPY[language].retry,
+        description: status === 402 ? READING_UI_COPY[language].ticketRequired :
+          status === 429 ? READING_UI_COPY[language].busy : READING_UI_COPY[language].retry,
         variant: "destructive",
       });
       

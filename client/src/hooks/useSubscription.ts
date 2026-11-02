@@ -1,5 +1,16 @@
 import * as React from 'react';
 
+export interface ReadingAccount {
+  credits: number;
+  dailyReadingsUsed: number;
+  freeReadingAvailable: boolean;
+  promotion: { active: boolean; startAt: string | null; endAt: string | null };
+}
+export const accountCanRead = (account: ReadingAccount | null) =>
+  !!account && (account.credits > 0 || (account.freeReadingAvailable &&
+    account.promotion.active && !!account.promotion.startAt && !!account.promotion.endAt &&
+    Date.now() >= Date.parse(account.promotion.startAt) && Date.now() < Date.parse(account.promotion.endAt)));
+
 interface SubscriptionStatus {
   dailyReadingsUsed: number;
   maxDailyReadings: number;
@@ -31,24 +42,32 @@ export const useSubscription = () => {
 
   const [showUpgradeModal, setShowUpgradeModal] = React.useState(false);
   const [accountReady, setAccountReady] = React.useState(false);
+  const [verifiedAccount, setVerifiedAccount] = React.useState<ReadingAccount | null>(null);
   const refreshAccount = React.useCallback(async () => {
     try {
       const r = await fetch("/api/reading/account");
       if (!r.ok) throw new Error("account unavailable");
       const data = await r.json();
+      if (!Number.isInteger(data.credits) || data.credits < 0 ||
+          typeof data.freeReadingAvailable !== "boolean" || !data.promotion ||
+          typeof data.promotion.active !== "boolean") throw new Error("invalid account");
+      setVerifiedAccount(data);
       setSubscription(prev => ({ ...prev, credits: data.credits, dailyReadingsUsed: data.dailyReadingsUsed,
-        isSubscribed: false, subscriptionType: "free", maxDailyReadings: 1 }));
+        isSubscribed: false, subscriptionType: "free", maxDailyReadings: data.promotion.active ? 1 : 0 }));
       setAccountReady(true);
-    } catch { setAccountReady(false); }
+      return data as ReadingAccount;
+    } catch { setAccountReady(false); setVerifiedAccount(null); return null; }
   }, []);
   React.useEffect(() => {
     void refreshAccount();
     const refresh = () => { void refreshAccount(); };
     window.addEventListener("reading-account-updated", refresh);
     window.addEventListener("focus", refresh);
+    const interval = window.setInterval(refresh, 60000);
     return () => {
       window.removeEventListener("reading-account-updated", refresh);
       window.removeEventListener("focus", refresh);
+      window.clearInterval(interval);
     };
   }, [refreshAccount]);
 
@@ -135,19 +154,7 @@ export const useSubscription = () => {
   }, []);
 
   const canUseService = () => {
-    if (!accountReady) return false;
-    // 구독 사용자는 무제한
-    if (subscription.isSubscribed && subscription.subscriptionType === 'subscribed') {
-      return true;
-    }
-    
-    // 크레딧이 있는 경우
-    if (subscription.credits > 0) {
-      return true;
-    }
-    
-    // 무료 사용자는 하루 1회 제한
-    return subscription.dailyReadingsUsed < subscription.maxDailyReadings;
+    return accountReady && accountCanRead(verifiedAccount);
   };
 
   const useReading = () => {
@@ -286,9 +293,12 @@ export const useSubscription = () => {
     return refundInfo;
   };
 
-  const remainingReadings = subscription.maxDailyReadings - subscription.dailyReadingsUsed;
+  const remainingReadings = verifiedAccount?.freeReadingAvailable &&
+    verifiedAccount.promotion.active && Date.now() < Date.parse(verifiedAccount.promotion.endAt || "") ? 1 : 0;
 
   return {
+    verifiedAccount,
+    accountReady,
     subscription,
     refreshAccount,
     canUseService,

@@ -1,26 +1,91 @@
 export const READING_UI_COPY = {
   ko: {
     history: "구매 내역",
-    notice: "4카드 리딩은 이용권 1개 사용 · 일일 단일카드는 무료",
+    notice: "1장 타로 무제한 무료 · 4장 AI 리딩 1회 1,900원 · 프로모션 기간에는 하루 1회 무료",
+    accountUnavailable: "이용 가능 여부를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    ticketRequired: "무료 혜택이 없거나 오늘의 무료 횟수를 사용했습니다. 보유 이용권을 확인하거나 1회 리딩을 구매해 주세요.",
+    busy: "리딩이 진행 중이거나 요청이 너무 많습니다. 잠시 후 같은 카드로 다시 시도해 주세요.",
+    policy: "1장 타로 무제한 무료 · 4장 AI 리딩 1회 1,900원",
+    checking: "이용 가능 여부 확인 중",
+    campaign: "15일 한정 프로모션",
+    daily: "하루 1회 무료 · 추가 리딩은 이용권 1개(1,900원)",
+    available: "오늘 무료 1회 이용 가능 · 구매 이용권보다 먼저 적용",
+    used: "오늘 무료 이용 완료 · 다음 리딩은 보유 이용권 또는 1,900원 결제",
+    period: "기간(KST, 종료 시각부터 유료)",
+    tickets: "보유 이용권",
     failed: "해석 생성 실패",
     retry: "같은 카드로 다시 시도하면 저장된 결과를 복구하거나 해석을 다시 생성합니다. 중복 차감하지 않습니다.",
   },
   en: {
     history: "Purchase history",
-    notice: "A four-card reading uses one ticket · Daily single-card readings are free",
+    notice: "Unlimited free one-card readings · Four-card AI reading: ₩1,900 · One free daily during the promotion",
+    accountUnavailable: "Unable to check availability. Please try again shortly.",
+    ticketRequired: "No free reading is available. Check your tickets or purchase one reading.",
+    busy: "A reading is in progress or too many requests were made. Wait a little and retry with the same cards.",
+    policy: "Unlimited free one-card readings · Four-card AI reading: ₩1,900",
+    checking: "Checking availability",
+    campaign: "15-day limited promotion",
+    daily: "One free reading daily · Additional readings: one ticket (₩1,900)",
+    available: "One free reading available today · Used before purchased tickets",
+    used: "Today's free reading used · Next reading requires a ticket or a ₩1,900 purchase",
+    period: "Period (KST; paid from the end time)",
+    tickets: "Available tickets",
     failed: "Unable to generate your reading",
     retry: "Retry with the same cards to recover a saved reading or generate it again. You will not be charged twice.",
   },
   ja: {
     history: "購入履歴",
-    notice: "4枚のリーディングにはチケットを1枚使用します。一日一枚のリーディングは無料です。",
+    notice: "1枚引きは何度でも無料 · 4枚AIリーディングは1回1,900ウォン · キャンペーン期間中は1日1回無料",
+    accountUnavailable: "利用状況を確認できませんでした。しばらくしてから再試行してください。",
+    ticketRequired: "無料枠は利用できません。お持ちのチケットを確認するか、1回分をご購入ください。",
+    busy: "処理中、またはリクエストが多すぎます。少し待って同じカードで再試行してください。",
+    policy: "1枚引きは何度でも無料 · 4枚AIリーディングは1回1,900ウォン",
+    checking: "利用状況を確認中",
+    campaign: "15日間限定キャンペーン",
+    daily: "1日1回無料 · 追加はチケット1枚（1,900ウォン）",
+    available: "本日無料で1回利用可能 · 購入済みチケットより優先",
+    used: "本日の無料枠は利用済み · 次回はチケットまたは1,900ウォンのお支払いが必要です",
+    period: "期間（韓国時間・終了時刻から有料）",
+    tickets: "保有チケット",
     failed: "リーディングを作成できませんでした",
     retry: "同じカードで再試行すると、保存済みの結果を復元するか、解釈を再生成します。チケットが二重に消費されることはありません。",
   },
   zh: {
     history: "购买记录",
-    notice: "四张牌解读使用一张次数券，每日单张牌解读免费。",
+    notice: "单张牌无限次免费 · 四张牌AI解读每次1,900韩元 · 活动期间每天免费一次",
+    accountUnavailable: "暂时无法确认使用资格，请稍后重试。",
+    ticketRequired: "当前没有免费次数。请查看已有次数券或购买一次解读。",
+    busy: "解读正在进行或请求过于频繁，请稍后使用相同的牌重试。",
+    policy: "单张牌无限次免费 · 四张牌AI解读每次1,900韩元",
+    checking: "正在确认使用资格",
+    campaign: "限时15天活动",
+    daily: "每天免费一次 · 额外解读使用一张次数券（1,900韩元）",
+    available: "今天可免费使用一次 · 优先于已购买的次数券",
+    used: "今日免费次数已用完 · 下次需要次数券或支付1,900韩元",
+    period: "活动时间（韩国时间；结束时刻起付费）",
+    tickets: "已有次数券",
     failed: "暂时无法生成解读",
     retry: "请使用相同的牌重试，以恢复已保存的结果或重新生成解读。不会重复扣除次数。",
   },
 } as const;
+
+// Dates come from the server; no client-side campaign start or countdown.
+export function readingPolicyText(language: keyof typeof READING_UI_COPY, account: {
+  credits: number; freeReadingAvailable: boolean;
+  promotion: { active: boolean; startAt: string | null; endAt: string | null };
+} | null, now = Date.now()) {
+  const copy = READING_UI_COPY[language];
+  if (!account) return `${copy.policy} · ${copy.checking}`;
+  const { promotion } = account;
+  const lines = [copy.policy, `${copy.tickets}: ${account.credits}`];
+  if (promotion.startAt && promotion.endAt) {
+    const date = (iso: string) => new Date(iso).toLocaleString(
+      { ko: "ko-KR", en: "en-GB", ja: "ja-JP", zh: "zh-CN" }[language],
+      { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    lines.push(`${copy.campaign} · ${copy.period}: ${date(promotion.startAt)} — ${date(promotion.endAt)}`);
+    if (promotion.active && now >= Date.parse(promotion.startAt) && now < Date.parse(promotion.endAt)) {
+      lines.push(copy.daily, account.freeReadingAvailable ? copy.available : copy.used);
+    }
+  }
+  return lines.join(" · ");
+}

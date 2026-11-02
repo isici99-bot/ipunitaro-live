@@ -3,6 +3,7 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { pool } from "./db";
 import { generateTarotInterpretation } from "./openai-tarot";
 import { registerPaypalReading } from "./paypal-reading";
+import { readingPromotion } from "./reading-promotion";
 
 const sign = (value: string) => {
   if (!process.env.SESSION_SECRET) throw new Error("구매 세션 설정이 필요합니다.");
@@ -27,7 +28,7 @@ function orderValid(order: string, user: string) {
   if (order.length !== 55 || order[32] !== "_") return false;
   return /^[a-f0-9]{32}$/.test(id || "") && equal(mac || "", sign(`${user}:${id}`).slice(0, 22));
 }
-const koreanDay = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+const koreanDay = (now = Date.now()) => new Date(now).toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
 const wrapped = (fn: (req: Request, res: Response) => Promise<any>) =>
   async (req: Request, res: Response) => {
     res.setHeader("Cache-Control", "no-store");
@@ -58,11 +59,18 @@ async function balance(client: any, user: string) {
 async function account(user: string) {
   await ensureUser(user);
   const credits = await balance(pool, user);
-  const r = await pool.query("SELECT 1 FROM credit_transactions WHERE user_id=$1 AND type='free' AND description=$2 LIMIT 1", [user, `free:${koreanDay()}`]);
-  return { credits, dailyReadingsUsed: r.rowCount ? 1 : 0 };
+  const now = Date.now();
+  const r = await pool.query("SELECT 1 FROM credit_transactions WHERE user_id=$1 AND type='free' AND description=$2 LIMIT 1", [user, `free:${koreanDay(now)}`]);
+  const promotion = readingPromotion(now);
+  return { credits, dailyReadingsUsed: r.rowCount ? 1 : 0, promotion,
+    freeReadingAvailable: promotion.active && !r.rowCount };
 }
 
 export function registerPaidReading(app: Express, generate = generateTarotInterpretation) {
+  // Best-effort per-process protection, keyed by the existing signed buyer cookie,
+  // never by IP. Database row locks remain the cross-process entitlement guard.
+  const activeReadings = new Set<string>();
+  const attempts = new Map<string, { count: number; until: number }>();
   registerPaypalReading(app, { buyer, sign, orderValid, wrapped, ensureUser, balance });
   app.get("/api/reading/account", wrapped(async (req, res) => res.json(await account(buyer(req, res)))));
   app.get("/api/user/credits", wrapped(async (req, res) => res.json(await account(buyer(req, res)))));
@@ -147,6 +155,12 @@ export function registerPaidReading(app: Express, generate = generateTarotInterp
         typeof userQuestion !== "string" || userQuestion.length > 2000) {
       return res.status(400).json({ message: "질문과 카드 4장을 확인해 주세요." });
     }
+    if (activeReadings.has(user)) {
+      res.setHeader("Retry-After", "3");
+      return res.status(429).json({ code: "READING_BUSY" });
+    }
+    activeReadings.add(user);
+    try {
     await ensureUser(user);
     const client = await pool.connect();
     try {
@@ -161,28 +175,42 @@ export function registerPaidReading(app: Express, generate = generateTarotInterp
         return res.json({ interpretation: old.rows[0].interpretation, readingId: old.rows[0].id });
       }
       const remaining = await balance(client, user);
-      const free = await client.query("SELECT 1 FROM credit_transactions WHERE user_id=$1 AND type='free' AND description=$2 LIMIT 1", [user, `free:${koreanDay()}`]);
-      if (!remaining && free.rowCount) {
+      const now = Date.now();
+      const day = koreanDay(now);
+      const promotion = readingPromotion(now);
+      const free = await client.query("SELECT 1 FROM credit_transactions WHERE user_id=$1 AND type='free' AND description=$2 LIMIT 1", [user, `free:${day}`]);
+      const useFree = promotion.active && !free.rowCount;
+      if (!useFree && remaining < 1) {
         await client.query("ROLLBACK");
-        return res.status(402).json({ message: "오늘의 무료 리딩을 사용했습니다. 리딩 이용권을 구매해 주세요." });
+        return res.status(402).json({ code: "READING_TICKET_REQUIRED" });
       }
+      for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+      const window = attempts.get(user) || { count: 0, until: now + 60000 };
+      if (window.count >= 5 || (!attempts.has(user) && attempts.size >= 10000)) {
+        await client.query("ROLLBACK");
+        res.setHeader("Retry-After", String(Math.max(1, Math.ceil((window.until - now) / 1000))));
+        return res.status(429).json({ code: "READING_RATE_LIMIT" });
+      }
+      window.count++;
+      attempts.set(user, window);
       const interpretation = await generate({
         cards, userQuestion, situation, language, isSubscribed: false, requireAI: true,
       });
       const saved = await client.query(`INSERT INTO tarot_readings (user_id,cards,interpretation,situation,created_at)
         VALUES ($1,$2,$3,$4,$5) RETURNING id`,
         [user, JSON.stringify(cards), interpretation, String(situation || "general").slice(0, 200), new Date().toISOString()]);
-      if (remaining) {
+      if (!useFree) {
         await client.query(`INSERT INTO credit_transactions (user_id,type,amount,balance_after,description,reading_id,payment_id)
           VALUES ($1,'usage',1,$2,'타로 리딩 완료',$3,$4)`, [user, remaining - 1, saved.rows[0].id, marker]);
         await client.query("UPDATE users SET credits=$2,updated_at=now() WHERE id=$1", [user, remaining - 1]);
       } else {
         await client.query(`INSERT INTO credit_transactions (user_id,type,amount,balance_after,description,reading_id,payment_id)
-          VALUES ($1,'free',0,0,$2,$3,$4)`, [user, `free:${koreanDay()}`, saved.rows[0].id, marker]);
+          VALUES ($1,'free',0,$2,$3,$4,$5)`, [user, remaining, `free:${day}`, saved.rows[0].id, marker]);
       }
       await client.query("COMMIT");
       res.json({ interpretation, readingId: saved.rows[0].id });
     } catch (e) { await client.query("ROLLBACK"); throw e; }
     finally { client.release(); }
+    } finally { activeReadings.delete(user); }
   }));
 }

@@ -10,6 +10,10 @@ The domestic product is only a single one-time reading (타로 리딩 1회, ₩1
 **Why:** Live-key availability, review approval, deployed configuration, and successful payment/fulfillment are separate checks.
 **How to apply:** Use the existing domestic Toss integration; do not claim sales readiness solely from the key dashboard or a successful build.
 
+**Four-card promotion policy:** A single site-wide 15-day campaign, using Korean calendar days, allows one free four-card AI reading per anonymous buyer per day. Use that free opportunity before purchased tickets. Outside the campaign, new four-card readings require a purchased ticket. Free one-card readings stay unlimited, static and AI-free.
+**Why:** The user approved a limited advertising promotion rather than permanent daily free AI usage. They have not selected its actual start date.
+**How to apply:** Leave the promotion inactive until the user explicitly supplies a start date. Do not invent an advertising date. Preserve existing anonymous cookies, purchase history and ticket balances. New analytics, admin screens and cookie-loss recovery are excluded unless separately approved.
+
 **Subscriptions fully removed (2026-08-11):** Toss review rejected due to visible subscription plans. All subscription UI/routes redirect home, server blocks `/api/subscription*` and `type:'subscription'` with 410, global-payment endpoint now forces the server-defined ₩1,900 product (never trust client amount), legacy localStorage `subscribed` state is invalidated on load. Do not reintroduce subscription exposure while under card review.
 
 **Overseas PayPal scope:** The user finalized USD $1.99 for the same single tarot reading, through Toss Payments with PayPal MID `ipunit6rik` and UI variantKey `ipuni-paypal`. Preserve domestic ₩1,900 payments. No separate premium product or subscription.
