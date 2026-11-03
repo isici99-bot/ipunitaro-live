@@ -6,6 +6,7 @@ export const translations = {
     welcomeSubtitle: "신비로운 고양이 이푸니와 함께하는 타로 여행",
     startReading: "마법의 여행 시작하기",
     singleCardReading: "한 장 카드 리딩",
+    freeSingleCardButton: "무료로 타로 1장 뽑기",
     cardGallery: "카드 갤러리 둘러보기",
     
     // 타로 리딩
@@ -42,7 +43,7 @@ export const translations = {
     submitQuestion: "질문하고 타로 보기",
     
     // 버튼
-    startJourney: "마법의 여행 시작하기",
+    startJourney: "AI 4장 리딩 · ₩1,900",
     
     // 공통
     loading: "로딩 중...",
@@ -138,6 +139,7 @@ export const translations = {
     welcomeSubtitle: "Mystical Tarot Journey with Cat Ipuni",
     startReading: "Start Magical Journey",
     singleCardReading: "Single Card Reading",
+    freeSingleCardButton: "Draw a Free Tarot Card",
     cardGallery: "Explore Card Gallery",
     
     // Tarot reading
@@ -151,7 +153,7 @@ export const translations = {
     submitQuestion: "Ask and get tarot reading",
     
     // Buttons
-    startJourney: "Start Magical Journey",
+    startJourney: "AI 4-Card Reading · ₩1,900",
     submitCards: "Submit Cards",
     cardPositions: {
       past: "Past",
@@ -267,6 +269,7 @@ export const translations = {
     welcomeSubtitle: "猫イプニとの神秘的なタロットの旅",
     startReading: "魔法の旅を始める",
     singleCardReading: "ワンカードリーディング",
+    freeSingleCardButton: "無料でタロットを1枚引く",
     cardGallery: "カードギャラリーを見る",
     
     // タロットリーディング
@@ -280,7 +283,7 @@ export const translations = {
     submitQuestion: "質問してタロット占い",
     
     // ボタン
-    startJourney: "魔法の旅を始める",
+    startJourney: "AI 4枚リーディング · ₩1,900",
     submitCards: "カードを提出",
     cardPositions: {
       past: "過去",
@@ -396,6 +399,7 @@ export const translations = {
     welcomeSubtitle: "与神秘猫咪伊普尼的塔罗之旅",
     startReading: "开始魔法之旅",
     singleCardReading: "单卡占卜",
+    freeSingleCardButton: "免费抽一张塔罗牌",
     cardGallery: "浏览卡牌画廊",
     
     // 塔罗占卜
@@ -409,7 +413,7 @@ export const translations = {
     submitQuestion: "提问并占卜",
     
     // 按钮
-    startJourney: "开始魔法之旅",
+    startJourney: "AI 四张牌解读 · ₩1,900",
     submitCards: "提交卡牌",
     cardPositions: {
       past: "过去",

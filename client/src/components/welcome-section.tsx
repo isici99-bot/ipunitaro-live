@@ -156,7 +156,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           >
             <Button 
               onClick={onStartReading}
-              className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden"
+              className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden max-w-full h-auto whitespace-normal"
             >
               <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
             </Button>
@@ -174,9 +174,9 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               <Button
                 onClick={() => setLocation('/daily-fortune')}
                 variant="outline"
-                className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text"
+                className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text max-w-full h-auto whitespace-normal"
               >
-                🔮 {t('singleCardReading')}
+                🔮 {t('freeSingleCardButton')}
               </Button>
             </motion.div>
           </motion.div>
