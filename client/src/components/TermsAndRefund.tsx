@@ -1,9 +1,15 @@
 import * as React from "react";
 import { AlertCircle, CheckCircle } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
+import { READING_UI_COPY } from "@/lib/reading-ui-copy";
 
 export const TermsAndRefund: React.FC = () => {
+  const { language } = useLanguage();
   return (
     <div className="bg-amber-50/50 dark:bg-gray-800/50 border border-amber-200 dark:border-gray-700 rounded-lg p-6 space-y-6 text-sm">
+      <p className="text-gray-700 dark:text-gray-300" data-testid="generative-ai-disclosure">
+        {READING_UI_COPY[language].aiDisclosure}
+      </p>
       {/* 서비스 제공 기간 */}
       <div data-testid="service-period">
         <h3 className="font-semibold text-amber-900 dark:text-amber-100 mb-2 flex items-center gap-2">

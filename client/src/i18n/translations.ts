@@ -43,7 +43,7 @@ export const translations = {
     submitQuestion: "질문하고 타로 보기",
     
     // 버튼
-    startJourney: "AI 4장 리딩 · ₩1,900",
+    startJourney: "4장 타로 리딩 · ₩1,900",
     
     // 공통
     loading: "로딩 중...",
@@ -153,7 +153,7 @@ export const translations = {
     submitQuestion: "Ask and get tarot reading",
     
     // Buttons
-    startJourney: "AI 4-Card Reading · ₩1,900",
+    startJourney: "4-Card Tarot Reading · ₩1,900",
     submitCards: "Submit Cards",
     cardPositions: {
       past: "Past",
@@ -283,7 +283,7 @@ export const translations = {
     submitQuestion: "質問してタロット占い",
     
     // ボタン
-    startJourney: "AI 4枚リーディング · ₩1,900",
+    startJourney: "4枚タロットリーディング · ₩1,900",
     submitCards: "カードを提出",
     cardPositions: {
       past: "過去",
@@ -413,7 +413,7 @@ export const translations = {
     submitQuestion: "提问并占卜",
     
     // 按钮
-    startJourney: "AI 四张牌解读 · ₩1,900",
+    startJourney: "四张塔罗牌解读 · ₩1,900",
     submitCards: "提交卡牌",
     cardPositions: {
       past: "过去",

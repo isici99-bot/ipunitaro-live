@@ -48,9 +48,9 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
                  language === 'ja' ? '4カードスプレッド' :
                  language === 'zh' ? '4张牌摊位' : '4카드 스프레드';
         case '기본 해석':
-          return language === 'en' ? 'AI reading tailored to your question and situation' :
-                 language === 'ja' ? '質問・状況に合わせたAI解釈' :
-                 language === 'zh' ? '针对问题与情境的AI个性化解读' : '질문·상황별 AI 맞춤 해석';
+          return language === 'en' ? 'A special interpretation tailored to your question and situation' :
+                 language === 'ja' ? '質問・状況に合わせた特別な解釈' :
+                 language === 'zh' ? '针对问题与情境的专属解读' : '질문·상황에 맞춘 특별한 해석';
         case '갤러리 접근':
           return language === 'en' ? 'Gallery Access' :
                  language === 'ja' ? 'ギャラリーアクセス' :

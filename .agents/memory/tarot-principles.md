@@ -16,3 +16,7 @@ The user considers the free one-card upright, 78-card, four-language work comple
 For paid four-card consultations, prioritize accurate card meanings, connection to the customer's question, and practical advice over ornate prose. Situation-only reading is an intentional supported use, not an incomplete question.
 **Why:** The user evaluated real readings as symbolically accurate but too abstract, and wants customers paying 1,900 KRW to receive useful, specific guidance without invented personal facts.
 **How to apply:** Assess both question-led and situation-only cases; do not claim real counseling quality is verified by mock-response tests.
+
+Customer-facing promotional wording should describe tarot readings without emphasizing “AI”; retain explicit generative-AI disclosure before purchase and on generated results.
+**Why:** The user requested less technical marketing without concealing AI use or removing legal notices.
+**How to apply:** Keep marketing and disclosure separate across Korean, English, Japanese and Chinese. Wording changes do not authorize model, prompt, entitlement or payment changes.

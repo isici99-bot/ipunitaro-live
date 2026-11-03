@@ -9,6 +9,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
 import ipuniSummaryImage from "@assets/ipuni_1776779451136.webp";
 import "./reading-results.css";
+import { READING_UI_COPY } from "@/lib/reading-ui-copy";
 
 interface ReadingResultsProps {
   selectedCards: SelectedCard[];
@@ -424,6 +425,9 @@ export default function ReadingResults({
                 <div className="ghibli-text text-amber-800 leading-relaxed text-xl">
                   {renderInterpretationWithCards(overallReading, selectedCards)}
                 </div>
+                <p className="text-sm text-gray-600 mt-4" data-testid="reading-ai-disclosure">
+                  {READING_UI_COPY[language].aiDisclosure}
+                </p>
               </div>
             )}
             
