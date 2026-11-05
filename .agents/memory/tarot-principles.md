@@ -17,6 +17,6 @@ For paid four-card consultations, prioritize accurate card meanings, connection 
 **Why:** The user evaluated real readings as symbolically accurate but too abstract, and wants customers paying 1,900 KRW to receive useful, specific guidance without invented personal facts.
 **How to apply:** Assess both question-led and situation-only cases; do not claim real counseling quality is verified by mock-response tests.
 
-Customer-facing promotional wording should describe tarot readings without emphasizing “AI”; retain explicit generative-AI disclosure before purchase and on generated results.
-**Why:** The user requested less technical marketing without concealing AI use or removing legal notices.
-**How to apply:** Keep marketing and disclosure separate across Korean, English, Japanese and Chinese. Wording changes do not authorize model, prompt, entitlement or payment changes.
+Retain explicit generative-AI disclosure before purchase and on generated results. The user subsequently supplied homepage conversion copy explicitly mentioning AI in its subtitle and price; use that homepage wording rather than applying the earlier no-AI-marketing direction there.
+**Why:** The latest homepage request prioritizes explaining question-specific AI interpretation while preserving legal transparency.
+**How to apply:** Apply the approved homepage copy in Korean, English, Japanese and Chinese without extending it to other screens. Wording changes do not authorize model, prompt, entitlement or payment changes.

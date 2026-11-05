@@ -9,6 +9,8 @@ import { useSubscription } from '../hooks/useSubscription';
 import { useLanguage } from '../hooks/useLanguage';
 import { LanguageSelector } from './language-selector';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
+import { HOMEPAGE_COPY } from "@/lib/homepage-copy";
+import HomepageReadingExample from "./homepage-reading-example";
 
 // 랜덤 카드 선택 함수
 function getRandomWelcomeCard() {
@@ -26,6 +28,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
   const [randomCard, setRandomCard] = React.useState(() => getRandomWelcomeCard());
   const { verifiedAccount, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
   const { t, language } = useLanguage();
+  const copy = HOMEPAGE_COPY[language];
   const [modalImage, setModalImage] = React.useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -100,55 +103,40 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
   };
 
   return (
-    <div className="text-center py-16 px-4 relative z-10">
-      <LanguageSelector />
+    <div className="text-center pt-2 pb-12 px-2 sm:px-4 relative z-10">
+      <div className="mb-3 flex justify-end [&>div]:static md:mb-0 md:[&>div]:fixed">
+        <LanguageSelector />
+      </div>
       <div className="max-w-4xl mx-auto">
-        <motion.h1 
-          className="ghibli-title text-3xl md:text-5xl lg:text-7xl font-bold mb-4 text-amber-700 glow-pulse"
+        <motion.p
+          className="ghibli-title text-lg md:text-2xl font-bold mb-3 text-amber-700"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
           ✨ {t('appTitle')} ✨
-        </motion.h1>
+        </motion.p>
         
 
         
-        {/* Random Tarot Card Display */}
-        <motion.div
-          className="mb-8 flex justify-center"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.0, delay: 0.5 }}
-        >
-          <div className="relative cursor-pointer group" onClick={handleImageClick}>
-            <img
-              src={randomCard.imageUrl}
-              alt={randomCard.nameKo}
-              className="w-48 h-auto rounded-2xl shadow-2xl ghibli-card hover:scale-105 hover:-translate-y-2 transition-transform duration-300"
-            />
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
-                <div className="text-white text-2xl">🔍</div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        <h1 className="ghibli-title mx-auto max-w-2xl text-2xl font-bold leading-snug text-amber-800 md:text-4xl">
+          {copy.title}
+        </h1>
         
         <motion.p 
-          className="ghibli-text text-amber-700/80 mb-8 max-w-2xl mx-auto leading-relaxed text-sm md:text-base lg:text-lg"
+          className="text-amber-800/90 mt-4 mb-5 max-w-xl mx-auto leading-relaxed text-sm md:text-base"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
+          transition={{ duration: 0.4 }}
         >
-          {t('welcomeSubtitle')} 🌸
+          {copy.subtitle}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 1.1 }}
-          className="mb-12 space-y-6"
+          transition={{ duration: 0.3 }}
+          className="mb-8 space-y-4"
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
@@ -156,30 +144,42 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
           >
             <Button 
               onClick={onStartReading}
-              className="ghibli-button text-white font-medium py-6 px-12 rounded-full text-xl shadow-lg border-0 ghibli-text relative overflow-hidden max-w-full h-auto whitespace-normal"
+              className="ghibli-button text-emerald-950 font-bold py-4 px-5 rounded-full text-base md:text-lg shadow-lg border-0 relative overflow-hidden w-full sm:w-auto max-w-full h-auto whitespace-normal"
             >
-              <span className="relative z-10">🌟 {t('startJourney')} 🌟</span>
+              <span className="relative z-10">{copy.primary}</span>
             </Button>
-            <p className="ghibli-text text-amber-700/80 text-sm mt-3" data-testid="text-credit-usage-notice">
-              🪙 {READING_UI_COPY[language].policy}
+            <p className="text-amber-800 text-xs sm:text-sm leading-relaxed mt-3" data-testid="text-credit-usage-notice">
+              {copy.price}
             </p>
           </motion.div>
           
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.3 }}
+            transition={{ duration: 0.3 }}
           >
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Button
                 onClick={() => setLocation('/daily-fortune')}
                 variant="outline"
-                className="ghibli-button bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-4 px-8 rounded-full text-lg shadow-md ghibli-text max-w-full h-auto whitespace-normal"
+                className="bg-gradient-to-r from-pink-100 to-purple-100 text-purple-800 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-3 px-6 rounded-full text-sm shadow-sm max-w-full h-auto whitespace-normal"
               >
-                🔮 {t('freeSingleCardButton')}
+                {copy.secondary}
               </Button>
             </motion.div>
           </motion.div>
+
+          {/* Artwork remains interactive and rotates through the existing deck. */}
+          <div className="pt-5 pb-2">
+            <button type="button" className="group relative inline-block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700" onClick={handleImageClick} aria-label={`${copy.artHint}: ${randomCard.nameKo}`}>
+              <img
+                src={randomCard.imageUrl}
+                alt={randomCard.nameKo}
+                className="w-36 md:w-48 h-auto rounded-2xl shadow-2xl ghibli-card group-hover:scale-105 group-hover:-translate-y-2 transition-transform duration-300"
+              />
+            </button>
+            <p className="mt-3 text-xs leading-relaxed text-amber-800/80">{copy.artHint}</p>
+          </div>
 
           {/* Subscription Status Display */}
           <motion.div
@@ -233,6 +233,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             )}
           </motion.div>
         </motion.div>
+        <HomepageReadingExample language={language} />
       </div>
 
       {/* Image Modal */}
