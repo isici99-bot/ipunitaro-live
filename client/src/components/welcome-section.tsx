@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
 import HybridSubscriptionModal from './hybrid-subscription-modal';
-import { useSubscription } from '../hooks/useSubscription';
+import { accountCanRead, useSubscription } from '../hooks/useSubscription';
 import { useLanguage } from '../hooks/useLanguage';
 import { LanguageSelector } from './language-selector';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
@@ -146,7 +146,7 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               onClick={onStartReading}
               className="ghibli-button text-emerald-950 font-bold py-4 px-5 rounded-full text-base md:text-lg shadow-lg border-0 relative overflow-hidden w-full sm:w-auto max-w-full h-auto whitespace-normal"
             >
-              <span className="relative z-10">{copy.primary}</span>
+              <span className="relative z-10">{!verifiedAccount ? READING_UI_COPY[language].checking : accountCanRead(verifiedAccount) ? copy.primary : copy.purchase}</span>
             </Button>
             <p className="text-amber-800 text-xs sm:text-sm leading-relaxed mt-3" data-testid="text-credit-usage-notice">
               {copy.price}
