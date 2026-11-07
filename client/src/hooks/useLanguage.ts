@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { createPrivateLogger } from "@shared/private-logger";
+const console = createPrivateLogger("browser");
 import { translations, Language } from '../i18n/translations';
 
 // 브라우저 언어 감지

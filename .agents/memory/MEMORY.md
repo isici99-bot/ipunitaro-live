@@ -3,5 +3,6 @@
 - [Tarot operating principles](tarot-principles.md) — standard 78 cards, upright only; preserve brand assets and distinguish cautions from reversed core meanings.
 - [Browser test isolation](browser-test-isolation.md) — verify route precedence before navigation; account reads are not side-effect-free.
 - [Analytics privacy](analytics-privacy.md) — opt-in only; live collection requires stream/privacy review; purchase measurement awaits separate approval.
+- [Logging privacy](logging-privacy.md) — no free-form payloads/errors in logs; verify with synthetic data, never inspect historical customer logs without approval.
 - Dev workflow (tsx) does not hot-reload server code — restart the workflow after editing server files.
 - server/openai-tarot-broken.ts has a pre-existing, ignorable tsc error; filter it out when type-checking.

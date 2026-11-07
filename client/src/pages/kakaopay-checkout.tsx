@@ -1,4 +1,6 @@
 import * as React from "react";
+import { createPrivateLogger } from "@shared/private-logger";
+const console = createPrivateLogger("browser");
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { apiRequest } from "@/lib/queryClient";

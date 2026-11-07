@@ -1,4 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from "react";
+import { createPrivateLogger } from "@shared/private-logger";
+const console = createPrivateLogger("browser");
 
 interface Props {
   children: ReactNode;
@@ -44,11 +46,7 @@ class ErrorBoundary extends Component<Props, State> {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          message: error.message,
-          stack: (error.stack || '').slice(0, 2000),
-          componentStack: (errorInfo.componentStack || '').slice(0, 2000),
-          url: window.location.href,
-          userAgent: navigator.userAgent,
+          type: "render_error",
         }),
       }).catch(() => {});
     } catch (e) {

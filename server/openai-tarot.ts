@@ -1,6 +1,8 @@
 import OpenAI from "openai";
 import { CARD_TRANSLATIONS, POSITION_TRANSLATIONS } from "../shared/tarot-translations";
 import { buildTarotPrompts } from "./tarot-prompts";
+import { createPrivateLogger } from "../shared/private-logger";
+const console = createPrivateLogger("reading");
 
 // OPENAI_API_KEY가 없는 환경에서도 앱 자체는 정상적으로 시작해야 합니다.
 // 키가 없을 때는 아래 generateTarotInterpretation에서 기본 해석을 사용합니다.

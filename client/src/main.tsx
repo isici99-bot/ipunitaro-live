@@ -1,4 +1,6 @@
 import * as React from "react";
+import { createPrivateLogger } from "@shared/private-logger";
+const console = createPrivateLogger("browser");
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import TestApp from "./test-app";

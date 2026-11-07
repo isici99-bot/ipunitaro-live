@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { createPrivateLogger } from "@shared/private-logger";
+const console = createPrivateLogger("browser");
 import { loadStripe } from '@stripe/stripe-js';
 import {
   Elements,

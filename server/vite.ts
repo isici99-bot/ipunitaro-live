@@ -32,7 +32,7 @@ export async function setupVite(app: Express, server: Server) {
     customLogger: {
       ...viteLogger,
       error: (msg, options) => {
-        viteLogger.error(msg, options);
+        viteLogger.error("Development middleware error (details omitted for privacy)");
         process.exit(1);
       },
     },

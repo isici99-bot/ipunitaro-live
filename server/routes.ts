@@ -1,4 +1,6 @@
 import type { Express } from "express";
+import { createPrivateLogger } from "../shared/private-logger";
+const console = createPrivateLogger("payments");
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertCreditTransactionSchema } from "@shared/schema";
@@ -80,14 +82,7 @@ export function registerClientErrorRoute(app: Express) {
       }
     }
     try {
-      const { message, stack, componentStack, url, userAgent } = req.body || {};
-      console.error("🔴 [클라이언트 오류 보고]", JSON.stringify({
-        message: String(message || '').slice(0, 500),
-        url: String(url || '').slice(0, 300),
-        userAgent: String(userAgent || '').slice(0, 200),
-        stack: String(stack || '').slice(0, 1500),
-        componentStack: String(componentStack || '').slice(0, 1000),
-      }));
+      console.error("client_error");
     } catch (e) {
       // 무시
     }

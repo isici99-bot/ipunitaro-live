@@ -1,5 +1,7 @@
 import { users, tarotReadings, creditTransactions, paymentSessions, type User, type UpsertUser, type TarotReading, type InsertTarotReading, type CreditTransaction, type InsertCreditTransaction, type InsertPaymentSession } from "@shared/schema";
 import { db } from "./db";
+import { createPrivateLogger } from "../shared/private-logger";
+const console = createPrivateLogger("storage");
 import { eq, desc, and, SQL, sql } from "drizzle-orm";
 
 export interface IStorage {
