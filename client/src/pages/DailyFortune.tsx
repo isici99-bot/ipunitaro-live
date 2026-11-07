@@ -9,6 +9,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { getDailyCardContent } from "@/lib/daily-fortune-message";
 import { DAILY_COPY, dailyLanguage } from "@/lib/daily-fortune-copy";
 import "./daily-fortune.css";
+import { trackAnalyticsAction } from "@/lib/analytics";
 
 export function DailyFortune() {
   const [selectedCard, setSelectedCard] = React.useState<TarotCard | null>(null);
@@ -22,6 +23,7 @@ export function DailyFortune() {
   const reading = selectedCard ? getDailyCardContent(selectedCard, lang) : null;
 
   const drawCard = () => {
+    trackAnalyticsAction("free_reading_start", lang);
     // 오늘의 운세는 무료로 제공 - 구독 체크 없이 바로 실행
     const randomIndex = Math.floor(Math.random() * TAROT_CARDS.length);
     const card = TAROT_CARDS[randomIndex];
@@ -31,6 +33,12 @@ export function DailyFortune() {
     setCardPosition(position);
     setIsRevealed(true);
   };
+
+  React.useEffect(() => {
+    if (isRevealed && selectedCard && reading) {
+      trackAnalyticsAction("free_reading_complete", lang);
+    }
+  }, [isRevealed, selectedCard]);
 
 
 

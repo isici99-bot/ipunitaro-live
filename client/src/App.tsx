@@ -57,12 +57,17 @@ function Router() {
   );
 }
 
+import AnalyticsConsent from "@/components/analytics-consent";
+import AnalyticsObserver from "@/components/analytics-observer";
+
 function App() {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <div className="flex flex-col min-h-screen">
           <Toaster />
+          <AnalyticsObserver />
+          <AnalyticsConsent />
           <div className="flex-1">
             <Router />
           </div>

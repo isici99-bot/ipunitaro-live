@@ -2,6 +2,7 @@ import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/useLanguage";
+import { trackAnalyticsAction } from "@/lib/analytics";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -25,6 +26,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
 
   // 글로벌 결제 처리 함수
   const handlePurchase = (option: PricingOption) => {
+    trackAnalyticsAction("purchase_click", language);
     if (language !== 'ko') {
       window.location.href = "/global-checkout";
       return;
