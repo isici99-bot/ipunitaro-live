@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useLocation } from "wouter";
 import { getAnalyticsConsent, setAnalyticsConsent } from "@/lib/analytics";
 
 type Consent = "granted" | "denied" | null;
@@ -60,6 +61,7 @@ const COPY = {
 };
 
 export default function AnalyticsConsent() {
+  const [pathname] = useLocation();
   const { language } = useLanguage();
   const copy = COPY[language] ?? COPY.ko;
   const [consent, setConsent] = useState<Consent>(() => getAnalyticsConsent());
@@ -70,7 +72,9 @@ export default function AnalyticsConsent() {
   const panelId = useId();
   const titleId = useId();
   const descriptionId = useId();
-  const visible = consent === null || expanded;
+  // Keep the homepage uncluttered; consent is still required for analytics.
+  // Visitors can explicitly open settings without being auto-enrolled.
+  const visible = expanded || (consent === null && pathname !== "/");
   const actionClass = "min-h-[44px] flex-1 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-950 transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-amber-700 dark:bg-gray-800 dark:text-amber-100 dark:hover:bg-gray-700";
 
   useEffect(() => {

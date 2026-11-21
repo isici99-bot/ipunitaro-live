@@ -10,7 +10,6 @@ import { useLanguage } from '../hooks/useLanguage';
 import { LanguageSelector } from './language-selector';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 import { HOMEPAGE_COPY } from "@/lib/homepage-copy";
-import HomepageReadingExample from "./homepage-reading-example";
 
 // 랜덤 카드 선택 함수
 function getRandomWelcomeCard() {
@@ -233,7 +232,6 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
             )}
           </motion.div>
         </motion.div>
-        <HomepageReadingExample language={language} />
       </div>
 
       {/* Image Modal */}
