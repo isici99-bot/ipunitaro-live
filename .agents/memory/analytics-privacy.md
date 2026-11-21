@@ -9,3 +9,7 @@ GA4 must remain optional, with no tag execution or transmissions before affirmat
 Purchase completion measurement is deferred until server approval and event deduplication design are separately approved.
 **Why:** The user authorized initial funnel events only, not revenue reporting.
 **How to apply:** Do not add purchase events to success-page visits or infer sales from checkout clicks.
+
+Do not display the optional visit-statistics banner or floating analytics-settings control on any page.
+**Why:** The user repeated that these interrupt tarot use and requested their removal everywhere, not only on the homepage.
+**How to apply:** Keep live analytics locked and never treat removal of the consent UI as consent. Obtain separate approval before introducing another consent interface or enabling collection.
