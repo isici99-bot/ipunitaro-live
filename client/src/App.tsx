@@ -1,5 +1,7 @@
 import * as React from "react";
-import { Switch, Route, Redirect } from "wouter";
+import { Switch, Route, Redirect, Router as WouterRouter } from "wouter";
+import { useLocalizedLocation } from "@/hooks/useLocalizedLocation";
+import SeoHead from "@/components/seo-head";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -65,11 +67,14 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <div className="flex flex-col min-h-screen">
           <Toaster />
-          <AnalyticsObserver />
-          <div className="flex-1">
-            <Router />
-          </div>
-          <Footer />
+          <WouterRouter hook={useLocalizedLocation}>
+            <AnalyticsObserver />
+            <SeoHead />
+            <div className="flex-1">
+              <Router />
+            </div>
+            <Footer />
+          </WouterRouter>
         </div>
       </QueryClientProvider>
     </ErrorBoundary>

@@ -71,6 +71,19 @@ export const Footer: React.FC = () => {
                 {copy.policy}
               </a>
             </div>
+
+            {/* 카드 의미 사전 (SEO 내부 링크). 한국어·영어 사전만 제공합니다. */}
+            {(language === "ko" || language === "en") && (
+              <div className="mt-3">
+                <a
+                  href={language === "ko" ? "/cards/" : "/en/cards/"}
+                  className="text-amber-700 dark:text-amber-400 hover:underline font-medium"
+                  data-testid="link-card-dictionary"
+                >
+                  {language === "ko" ? "타로 카드 78장 의미 사전" : "All 78 tarot card meanings"}
+                </a>
+              </div>
+            )}
             
             <div className="mt-4 pt-4 border-t border-amber-200/30 dark:border-gray-700">
               <p className="text-xs text-gray-600 dark:text-gray-400">

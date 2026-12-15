@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
 import { SelectedCard } from "@shared/schema";
 import ImageModal from "./image-modal";
+import ShareReading from "./share-reading";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getCardTranslation, POSITION_TRANSLATIONS } from "@shared/tarot-translations";
@@ -483,7 +484,17 @@ export default function ReadingResults({
           </motion.div>
 
           <div className="flex flex-col items-center space-y-4">
-            
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="w-full rounded-2xl bg-white/70 border border-amber-200 p-6"
+              data-testid="share-block"
+            >
+              <ShareReading cardName={selectedCards[0] ? getCardTranslation(selectedCards[0].name, language).name : undefined} />
+            </motion.div>
+
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}

@@ -4,6 +4,7 @@ import { pool } from "./db";
 import { generateTarotInterpretation } from "./openai-tarot";
 import { registerPaypalReading } from "./paypal-reading";
 import { readingPromotion } from "./reading-promotion";
+import { FOUR_CARD_READING } from "@shared/products";
 
 const sign = (value: string) => {
   if (!process.env.SESSION_SECRET) throw new Error("구매 세션 설정이 필요합니다.");
@@ -95,15 +96,15 @@ export function registerPaidReading(app: Express, generate = generateTarotInterp
     const user = buyer(req, res);
     await ensureUser(user); // Never start payment if storage is unavailable.
     const id = randomUUID().replaceAll("-", "");
-    res.json({ orderId: `${id}_${sign(`${user}:${id}`).slice(0, 22)}`, amount: 1900,
-      orderName: "이푸니타로 타로 리딩 1회", clientKey: process.env.VITE_TOSS_CLIENT_KEY });
+    res.json({ orderId: `${id}_${sign(`${user}:${id}`).slice(0, 22)}`, amount: FOUR_CARD_READING.priceKrw,
+      orderName: `이푸니타로 ${FOUR_CARD_READING.name.ko}`, clientKey: process.env.VITE_TOSS_CLIENT_KEY });
   }));
 
   app.post("/api/toss/confirm", wrapped(async (req, res) => {
     const user = buyer(req, res);
     const { paymentKey, orderId, amount } = req.body;
     if (typeof paymentKey !== "string" || paymentKey.length > 200 ||
-        typeof orderId !== "string" || !orderValid(orderId, user) || amount !== 1900) {
+        typeof orderId !== "string" || !orderValid(orderId, user) || amount !== FOUR_CARD_READING.priceKrw) {
       return res.status(400).json({ message: "주문 정보 또는 구매 브라우저가 일치하지 않습니다. 재결제하지 말고 고객센터로 문의해 주세요." });
     }
     const secret = process.env.TOSS_SECRET_KEY;
@@ -131,11 +132,12 @@ export function registerPaidReading(app: Express, generate = generateTarotInterp
           payment = await reply.json();
         }
         if (!reply.ok || payment.status !== "DONE" || payment.orderId !== orderId ||
-            payment.paymentKey !== paymentKey || payment.totalAmount !== 1900) throw new Error("Payment not confirmed");
+            payment.paymentKey !== paymentKey || payment.totalAmount !== FOUR_CARD_READING.priceKrw) throw new Error("Payment not confirmed");
         await client.query(`INSERT INTO credit_transactions
           (user_id,type,amount,balance_after,description,package_code,payment_id,payment_amount,payment_currency)
-          VALUES ($1,'charge',1,$2,'Toss 타로 리딩 1회','SINGLE_1',$3,1900,'KRW')`,
-          [user, (await balance(client, user)) + 1, paymentKey]);
+          VALUES ($1,'charge',1,$2,$3,$4,$5,$6,'KRW')`,
+          [user, (await balance(client, user)) + 1, `Toss ${FOUR_CARD_READING.name.ko}`,
+            FOUR_CARD_READING.code, paymentKey, FOUR_CARD_READING.priceKrw]);
       }
       const remaining = await balance(client, user);
       await client.query("UPDATE users SET credits=$2,updated_at=now() WHERE id=$1", [user, remaining]);
@@ -184,7 +186,7 @@ export function registerPaidReading(app: Express, generate = generateTarotInterp
         await client.query("ROLLBACK");
         return res.status(402).json({ code: "READING_TICKET_REQUIRED" });
       }
-      for (const [key, value] of attempts) if (value.until <= now) attempts.delete(key);
+      for (const [key, value] of Array.from(attempts)) if (value.until <= now) attempts.delete(key);
       const window = attempts.get(user) || { count: 0, until: now + 60000 };
       if (window.count >= 5 || (!attempts.has(user) && attempts.size >= 10000)) {
         await client.query("ROLLBACK");

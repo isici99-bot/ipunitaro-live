@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { CreditCard, Smartphone, Wallet } from "lucide-react";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
+import { FOUR_CARD_READING } from "@shared/products";
 
 declare global {
   interface Window {
@@ -47,9 +48,9 @@ export default function TossCheckout() {
     }
     // 일회성 상품으로 정규화 (서버 검증 코드 SINGLE_1)
     if (parsed && !parsed.code) {
-      parsed = { code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 };
+      parsed = { code: FOUR_CARD_READING.code, name: FOUR_CARD_READING.name.ko, price: FOUR_CARD_READING.priceKrw, credits: FOUR_CARD_READING.credits };
     }
-    setPkg({ code: "SINGLE_1", name: "타로 리딩 1회", price: 1900, credits: 1 });
+    setPkg({ code: FOUR_CARD_READING.code, name: FOUR_CARD_READING.name.ko, price: FOUR_CARD_READING.priceKrw, credits: FOUR_CARD_READING.credits });
 
     // 이전 페이지에서 선택한 결제수단이 있으면 미리 선택
     const preferred = localStorage.getItem("toss_preferred_method");

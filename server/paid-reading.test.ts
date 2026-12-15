@@ -61,7 +61,7 @@ try {
   const a = await session(), b = await session();
   const order = await (await post(a, "/api/toss/order")).json();
   assert.ok(order.orderId);
-  const payment = { paymentKey: `test_internal_${Date.now()}`, orderId: order.orderId, amount: 1900 };
+  const payment = { paymentKey: `test_internal_${Date.now()}`, orderId: order.orderId, amount: 2900 };
   assert.equal((await post(b, "/api/toss/confirm", payment)).status, 400);
   assert.equal((await post(a, "/api/toss/confirm", { ...payment, amount: 1 })).status, 400);
   assert.equal(confirms, 0);
@@ -99,7 +99,7 @@ try {
     assert.equal((await post(a, "/api/paypal/confirm", { ...foreignPayment, amount: bad })).status, 400);
   }
   assert.equal((await post(b, "/api/paypal/confirm", foreignPayment)).status, 400);
-  assert.equal((await post(a, "/api/toss/confirm", { ...foreignPayment, amount: 1900 })).status, 400);
+  assert.equal((await post(a, "/api/toss/confirm", { ...foreignPayment, amount: 2900 })).status, 400);
   assert.equal((await post(a, "/api/paypal/confirm", { ...payment, amount: 1.99 })).status, 400);
   for (const invalid of [
     { totalAmount: 1 }, { currency: "KRW" }, { mId: "wrong" },

@@ -8,6 +8,8 @@ import ImageModal from "@/components/image-modal";
 import { useLanguage } from "@/hooks/useLanguage";
 import { getDailyCardContent } from "@/lib/daily-fortune-message";
 import { DAILY_COPY, dailyLanguage } from "@/lib/daily-fortune-copy";
+import { FUNNEL_COPY } from "@/lib/funnel-copy";
+import ShareReading from "@/components/share-reading";
 import "./daily-fortune.css";
 import { trackAnalyticsAction } from "@/lib/analytics";
 
@@ -20,6 +22,7 @@ export function DailyFortune() {
   const { t, language } = useLanguage();
   const lang = dailyLanguage(language);
   const copy = DAILY_COPY[lang];
+  const funnel = FUNNEL_COPY[lang];
   const reading = selectedCard ? getDailyCardContent(selectedCard, lang) : null;
 
   const drawCard = () => {
@@ -168,6 +171,49 @@ export function DailyFortune() {
                 </div>
               </motion.div>
             )}
+
+            {/* 4장 리딩 업셀 */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.75 }}
+              className="ghibli-card bg-gradient-to-br from-amber-50 via-rose-50 to-purple-50 border-2 border-amber-200 rounded-2xl p-7 text-center"
+              data-testid="upsell-four-card"
+            >
+              <p className="ghibli-text text-xs font-bold tracking-wide text-purple-700 mb-2">
+                ✨ {funnel.upsell.eyebrow}
+              </p>
+              <h3 className="ghibli-title text-xl md:text-2xl font-bold text-amber-800 mb-3">
+                {funnel.upsell.title}
+              </h3>
+              <p className="ghibli-text text-amber-700 leading-relaxed mb-5">
+                {funnel.upsell.body}
+              </p>
+              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                <Button
+                  onClick={() => {
+                    trackAnalyticsAction("upsell_click", lang);
+                    setLocation("/?startReading=1");
+                  }}
+                  className="ghibli-button text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg border-0"
+                  data-testid="button-upsell-four-card"
+                >
+                  🔮 {funnel.upsell.cta} →
+                </Button>
+              </motion.div>
+              <p className="ghibli-text text-xs text-amber-700/80 mt-3">{funnel.upsell.priceNote}</p>
+            </motion.div>
+
+            {/* 공유 */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.85 }}
+              className="rounded-2xl bg-white/70 border border-amber-200 p-6"
+              data-testid="share-block"
+            >
+              <ShareReading cardName={reading?.name} />
+            </motion.div>
 
             {/* 액션 버튼들 */}
             <motion.div

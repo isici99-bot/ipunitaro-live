@@ -1,0 +1,19 @@
+# robots.txt for ipunitaro.com
+User-agent: *
+Allow: /
+
+# 결제·계정·API는 검색 노출 대상이 아닙니다.
+Disallow: /api/
+Disallow: /kakaopay-checkout
+Disallow: /kakaopay/
+Disallow: /toss-checkout
+Disallow: /toss/
+Disallow: /global-checkout
+Disallow: /payment-success
+Disallow: /paypal-
+Disallow: /credit-history
+
+# 언어별 URL을 정식 주소로 사용합니다. (lang 파라미터 중복 방지)
+Disallow: /*?lang=
+
+Sitemap: https://ipunitaro.com/sitemap.xml

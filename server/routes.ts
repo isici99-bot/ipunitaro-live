@@ -4,6 +4,7 @@ const console = createPrivateLogger("payments");
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertCreditTransactionSchema } from "@shared/schema";
+import { FOUR_CARD_READING } from "@shared/products";
 import { registerPaidReading } from "./paid-reading";
 
 // 결제 API 설정
@@ -385,12 +386,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const { paymentMethod, language, currency } = req.body;
 
-      // 서버측 상품 강제: 단건 상품(₩1,900)만 판매 (클라이언트 금액/상품 정보 신뢰하지 않음)
+      // 서버측 상품 강제: 단건 상품(₩2,900)만 판매 (클라이언트 금액/상품 정보 신뢰하지 않음)
       if (req.body?.packageInfo?.type === 'subscription' || req.body?.type === 'subscription') {
         return res.status(410).json({ message: '구독 서비스가 종료되었습니다. 단건 결제만 이용 가능합니다.' });
       }
-      const amount = 1900; // KRW 고정
-      const packageInfo = { id: 'credit-1', type: 'credit', name: '타로 리딩 1회', price: amount };
+      const amount = FOUR_CARD_READING.priceKrw; // KRW 고정
+      const packageInfo = { id: 'credit-1', type: 'credit', name: FOUR_CARD_READING.name.ko, price: amount };
 
       console.log(`🌍 글로벌 결제 요청: ${paymentMethod}, ${currency} (서버 고정 ₩${amount}), 언어: ${language}`);
       
@@ -485,8 +486,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { amount, price, tier, type = 'credit', itemName, name } = req.body;
 
       // 서버측 상품 화이트리스트 (클라이언트 금액을 신뢰하지 않음)
-      // 구독 서비스 종료: 단건 결제(₩1,900)만 허용
-      const ONE_TIME_PRODUCT = { amount: 1900, name: '타로 리딩 1회' };
+      // 구독 서비스 종료: 단건 결제(₩2,900)만 허용
+      const ONE_TIME_PRODUCT = { amount: FOUR_CARD_READING.priceKrw, name: FOUR_CARD_READING.name.ko };
 
       if (type === 'subscription') {
         return res.status(410).json({ message: '구독 서비스가 종료되었습니다. 단건 결제만 이용 가능합니다.' });
@@ -741,7 +742,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 서버측 신뢰 가능한 상품 정의 (일회성 결제 상품)
   // 충전형(포인트) 상품 없음 - 결제 즉시 서비스가 확정되는 일회성 상품만 판매
   const TOSS_PACKAGES: Record<string, { price: number; credits: number; name: string }> = {
-    SINGLE_1: { price: 1900, credits: 1, name: "타로 리딩 1회" },
+    SINGLE_1: { price: FOUR_CARD_READING.priceKrw, credits: FOUR_CARD_READING.credits, name: FOUR_CARD_READING.name.ko },
   };
 
   // Toss Payments 결제 승인 (PG 승인 후 활성화)

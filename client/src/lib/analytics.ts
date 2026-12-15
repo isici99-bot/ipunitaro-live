@@ -8,7 +8,7 @@ export const GA_STREAM_PRIVACY_REVIEWED = false;
 const consentKey = "ipuni-analytics-consent-v1";
 type Consent = "granted" | "denied" | null;
 type Language = "ko" | "en" | "ja" | "zh";
-type Action = "free_reading_start" | "free_reading_complete" | "purchase_click";
+type Action = "free_reading_start" | "free_reading_complete" | "purchase_click" | "share_click" | "upsell_click";
 const disableKey = `ga-disable-${GA_MEASUREMENT_ID}`;
 let choice: Consent | undefined;
 let initialized = false;
@@ -124,7 +124,7 @@ function emit(name: string, path: string, language: Language, purchase = false) 
       send_to: GA_MEASUREMENT_ID, page_location: safePage(path),
       page_referrer: "", page_title: "IPUNI TARO", language: lang,
       ...(purchase ? { currency: path === "/global-checkout" || (name === "purchase_click" && lang !== "ko") ? "USD" : "KRW",
-        value: path === "/global-checkout" || (name === "purchase_click" && lang !== "ko") ? 1.99 : 1900,
+        value: path === "/global-checkout" || (name === "purchase_click" && lang !== "ko") ? 1.99 : 2900,
         payment_route: path === "/global-checkout" || (name === "purchase_click" && lang !== "ko") ? "toss_paypal" : "toss_domestic" } : {}),
     });
     return true;
@@ -152,7 +152,7 @@ export function trackAnalyticsPage(path: string, language: Language) {
 }
 
 export function trackAnalyticsAction(action: Action, language: Language) {
-  if (!["free_reading_start", "free_reading_complete", "purchase_click"].includes(action)) return;
+  if (!["free_reading_start", "free_reading_complete", "purchase_click", "share_click", "upsell_click"].includes(action)) return;
   const now = Date.now();
   if (now - (actionTimes.get(action) ?? -Infinity) < 1000) return;
   if (emit(action, location.pathname, language, action === "purchase_click")) {

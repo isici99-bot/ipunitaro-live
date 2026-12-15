@@ -7,6 +7,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
+import { FOUR_CARD_READING } from "@shared/products";
 
 interface KakaoPayCheckoutProps {}
 
@@ -62,8 +63,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         const fallbackPackage = {
           id: 'fallback',
           type: 'credit',
-          name: '타로 리딩 1회',
-          price: 1900,
+          name: FOUR_CARD_READING.name.ko,
+          price: FOUR_CARD_READING.priceKrw,
           value: '리딩 1회 이용',
           features: ['타로 리딩 1회'],
           color: 'from-green-100 to-emerald-100'
@@ -80,8 +81,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       const fallbackPackage = {
         id: 'fallback',
         type: 'credit',
-        name: '타로 리딩 1회',
-        price: 1900,
+        name: FOUR_CARD_READING.name.ko,
+        price: FOUR_CARD_READING.priceKrw,
         value: '리딩 1회 이용',
         features: ['타로 리딩 1회'],
         color: 'from-green-100 to-emerald-100'

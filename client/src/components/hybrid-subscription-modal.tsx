@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/useLanguage";
 import { trackAnalyticsAction } from "@/lib/analytics";
+import { FOUR_CARD_READING, formatKrw } from "@shared/products";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
@@ -66,10 +67,10 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const creditOption: PricingOption = {
     id: 'credit-1',
     type: 'credit',
-    name: language === 'en' ? 'Single Tarot Reading' :
-          language === 'ja' ? 'タロットリーディング1回' :
-          language === 'zh' ? '塔罗占卜1次' : '타로 리딩 1회',
-    price: 1900,
+    name: language === 'en' ? 'Four-card Tarot Reading' :
+          language === 'ja' ? '4枚タロットリーディング1回' :
+          language === 'zh' ? '四张塔罗解读一次' : FOUR_CARD_READING.name.ko,
+    price: FOUR_CARD_READING.priceKrw,
     value: language === 'en' ? '1 Full Reading' :
            language === 'ja' ? 'リーディング1回分' :
            language === 'zh' ? '完整占卜1次' : '리딩 1회 이용',
@@ -80,8 +81,8 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
 
   // International single-reading price is fixed in USD, not converted.
   const formatPrice = (krw: number): string => {
-    if (language !== 'ko') return 'USD $1.99';
-    return `₩${krw.toLocaleString()}`;
+    if (language !== 'ko') return `USD $${FOUR_CARD_READING.priceUsd.toFixed(2)}`;
+    return formatKrw(krw);
   };
 
   return (

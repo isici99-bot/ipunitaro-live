@@ -3,6 +3,7 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { canonicalDomainRedirect } from "./canonical-domain";
 import { requestLogging, requestErrorLogging } from "./request-logging";
+import { registerLocaleHtml } from "./locale-html";
 
 const app = express();
 app.use(canonicalDomainRedirect);
@@ -41,6 +42,10 @@ app.use(express.urlencoded({ extended: false }));
       next();
     });
     
+    // 언어별 주소(/en, /ja, /zh)는 서버에서 언어·canonical·hreflang이 들어간
+    // HTML로 응답합니다. 정적 파일(카드 페이지 등)이 있으면 그쪽이 우선입니다.
+    registerLocaleHtml(app);
+
     serveStatic(app);
   }
 

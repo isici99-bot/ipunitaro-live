@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { FOUR_CARD_READING } from "@shared/products";
 
 function syncTossReadingCredit(paymentKey: string, creditsAdded: number) {
   const storageKey = "subscription_status";
@@ -37,8 +38,8 @@ function syncTossReadingCredit(paymentKey: string, creditsAdded: number) {
       {
         id: transactionId,
         type: "credit",
-        name: "타로 리딩 1회",
-        price: 1900,
+        name: FOUR_CARD_READING.name.ko,
+        price: FOUR_CARD_READING.priceKrw,
         purchaseDate: new Date().toISOString(),
       },
     ];
