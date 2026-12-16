@@ -1,8 +1,10 @@
 import { apiRequest } from "@/lib/queryClient";
+import { getEnabledProduct, type ProductCode } from "@shared/products";
 
 export interface PayPalOrder {
   orderId: string;
-  amount: 1.99;
+  productCode: ProductCode;
+  amount: number;
   currency: "USD";
   orderName: string;
   clientKey: string;
@@ -87,29 +89,33 @@ export function paymentError(error: unknown, fallback: string): string {
   return error.message.slice(0, 400) || fallback;
 }
 
-export async function createPayPalOrder(): Promise<PayPalOrder> {
-  const response = await apiRequest("POST", "/api/paypal/order", {});
+export async function createPayPalOrder(productCode: ProductCode): Promise<PayPalOrder> {
+  const product = getEnabledProduct(productCode);
+  if (!product) throw new Error("This product is not available for purchase.");
+  const response = await apiRequest("POST", "/api/paypal/order", { productCode });
   const order: PayPalOrder = await response.json();
-  if (order.amount !== 1.99 || order.currency !== "USD" || order.variantKey !== "ipuni-paypal" ||
+  if (order.productCode !== productCode || order.amount !== product.priceUsd ||
+      order.currency !== "USD" || order.variantKey !== "ipuni-paypal" ||
       !order.orderId || !order.orderName || !order.clientKey || !order.customerKey) {
     throw new Error("The payment configuration is unavailable. Please reload to try again.");
   }
   return order;
 }
 
-interface Confirmation { success: true; creditsAdded: number; balance: number }
+interface Confirmation { success: true; productCode: ProductCode; creditsAdded: number; balance: number }
 const confirmations = new Map<string, Promise<Confirmation>>();
 
 // A single request survives StrictMode's effect replay and route remounts.
 // Reloading the same URL deliberately retries; the server must be idempotent.
-export function confirmPayPalPayment(paymentKey: string, orderId: string, amount: number) {
-  const key = JSON.stringify([paymentKey, orderId, amount]);
+export function confirmPayPalPayment(paymentKey: string, orderId: string, amount: number, productCode: ProductCode) {
+  const key = JSON.stringify([paymentKey, orderId, amount, productCode]);
   let request = confirmations.get(key);
   if (!request) {
-    request = apiRequest("POST", "/api/paypal/confirm", { paymentKey, orderId, amount })
+    request = apiRequest("POST", "/api/paypal/confirm", { paymentKey, orderId, amount, productCode })
       .then(async response => {
         const result = await response.json();
-        if (result.success !== true || result.creditsAdded !== 1 || !Number.isFinite(result.balance)) {
+        if (result.success !== true || result.creditsAdded !== 1 || !Number.isFinite(result.balance) ||
+            (result.productCode !== undefined && result.productCode !== productCode)) {
           throw new Error(result.message || "We could not verify this payment.");
         }
         window.dispatchEvent(new Event("reading-account-updated"));

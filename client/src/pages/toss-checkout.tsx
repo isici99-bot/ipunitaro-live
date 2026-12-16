@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { CreditCard, Smartphone, Wallet } from "lucide-react";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
-import { FOUR_CARD_READING } from "@shared/products";
+import { FOUR_CARD_READING, DEEP_READING, PRODUCTS, getEnabledProduct, isProductCode, type ProductCode } from "@shared/products";
 
 declare global {
   interface Window {
@@ -38,7 +38,7 @@ export default function TossCheckout() {
 
   React.useEffect(() => {
     const stored = localStorage.getItem("checkout_package");
-    let parsed = null;
+    let parsed: any = null;
     if (stored) {
       try {
         parsed = JSON.parse(stored);
@@ -46,11 +46,21 @@ export default function TossCheckout() {
         console.warn("checkout_package 데이터 손상, 기본 패키지 사용");
       }
     }
-    // 일회성 상품으로 정규화 (서버 검증 코드 SINGLE_1)
-    if (parsed && !parsed.code) {
-      parsed = { code: FOUR_CARD_READING.code, name: FOUR_CARD_READING.name.ko, price: FOUR_CARD_READING.priceKrw, credits: FOUR_CARD_READING.credits };
-    }
-    setPkg({ code: FOUR_CARD_READING.code, name: FOUR_CARD_READING.name.ko, price: FOUR_CARD_READING.priceKrw, credits: FOUR_CARD_READING.credits });
+    // 상품 코드는 shared/products.ts 정의로 정규화합니다. 서버가 결제 금액과
+    // 상품 코드를 다시 검증하므로 클라이언트의 가격을 신뢰하지 않습니다.
+    const rawCode = parsed?.productCode ?? parsed?.code;
+    const product = rawCode && isProductCode(rawCode) ? getEnabledProduct(rawCode) : FOUR_CARD_READING;
+    const chosen = product ?? FOUR_CARD_READING;
+    const deep = chosen.code === DEEP_READING.code;
+    setPkg({
+      code: chosen.code,
+      productCode: chosen.code,
+      name: chosen.name.ko,
+      price: chosen.priceKrw,
+      priceUsd: chosen.priceUsd,
+      credits: chosen.credits,
+      description: deep ? "7장 심층 스프레드 · 핵심 답변 · 흐름과 충돌 분석 · 실전 가이드" : "4장 스프레드 · 질문 맞춤 해석 · 전체 요약",
+    });
 
     // 이전 페이지에서 선택한 결제수단이 있으면 미리 선택
     const preferred = localStorage.getItem("toss_preferred_method");
@@ -77,12 +87,16 @@ export default function TossCheckout() {
 
     setIsLoading(true);
     try {
-      const response = await fetch("/api/toss/order", { method: "POST" });
+      const response = await fetch("/api/toss/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productCode: pkg.code as ProductCode }),
+      });
       const order = await response.json();
       if (!response.ok) throw new Error(order.message);
       const orderId = order.orderId;
       localStorage.setItem("toss_order_id", orderId);
-      localStorage.setItem("toss_package", JSON.stringify(pkg));
+      localStorage.setItem("toss_package", JSON.stringify({ ...pkg, code: order.productCode || pkg.code }));
 
       const tossPayments = domesticToss(order.clientKey);
       await tossPayments.requestPayment("카드", {
@@ -130,6 +144,9 @@ export default function TossCheckout() {
               <span className="text-gray-700">이용 횟수</span>
               <span className="font-medium" data-testid="text-package-credits">🪙 {pkg.credits}개</span>
             </div>
+            {pkg.description && (
+              <p className="text-xs text-gray-600 mb-2">{pkg.description}</p>
+            )}
             <div className="flex justify-between items-center pt-3 border-t border-amber-300">
               <span className="text-gray-900 font-bold">결제 금액</span>
               <span className="text-2xl font-bold text-amber-700" data-testid="text-package-price">

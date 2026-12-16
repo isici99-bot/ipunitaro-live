@@ -4,7 +4,7 @@ const console = createPrivateLogger("payments");
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertCreditTransactionSchema } from "@shared/schema";
-import { FOUR_CARD_READING } from "@shared/products";
+import { FOUR_CARD_READING, DEEP_READING, getEnabledProduct, resolveProductCode } from "@shared/products";
 import { registerPaidReading } from "./paid-reading";
 
 // 결제 API 설정
@@ -483,18 +483,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log('🔗 결제 콜백 도메인:', callbackDomain);
 
       // 프론트엔드에서 보내는 필드 이름 매핑
-      const { amount, price, tier, type = 'credit', itemName, name } = req.body;
-
-      // 서버측 상품 화이트리스트 (클라이언트 금액을 신뢰하지 않음)
-      // 구독 서비스 종료: 단건 결제(₩2,900)만 허용
-      const ONE_TIME_PRODUCT = { amount: FOUR_CARD_READING.priceKrw, name: FOUR_CARD_READING.name.ko };
+      const { type = 'credit' } = req.body;
 
       if (type === 'subscription') {
         return res.status(410).json({ message: '구독 서비스가 종료되었습니다. 단건 결제만 이용 가능합니다.' });
       }
+      // 서버측 상품 화이트리스트: 클라이언트 금액/상품명을 신뢰하지 않고
+      // shared/products.ts의 SINGLE_1 / DEEP_1 정의로 금액과 상품명을 강제합니다.
+      const productInput = req.body?.productCode ?? req.body?.code ?? req.body?.packageInfo?.code ?? req.body?.packageInfo?.productCode;
+      const productCode = resolveProductCode(productInput);
+      const product = productCode ? getEnabledProduct(productCode) : undefined;
+      if (!product) {
+        return res.status(400).json({ message: '유효하지 않은 상품입니다.' });
+      }
       // 일회성 결제: 금액/상품명을 서버 정의 값으로 강제
-      const validAmount: number = ONE_TIME_PRODUCT.amount;
-      const finalItemName: string = ONE_TIME_PRODUCT.name;
+      const validAmount: number = product.priceKrw;
+      const finalItemName: string = product.name.ko;
       const orderId = `ORDER_${Date.now()}`;
       
       // 테스트 모드: 카카오페이 신규 API는 리다이렉트 없이 JSON 응답
@@ -504,7 +508,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         partnerUserId: `USER_${Date.now()}`,
         itemName: finalItemName,
         amount: validAmount,
-        type: type || 'credit'
+        type: type || 'credit',
+        planCode: product.code,
       };
 
       if (!KAKAO_ADMIN_KEY || KAKAO_ADMIN_KEY === 'TEST_KEY') {
@@ -572,7 +577,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         partnerUserId: requestBody.partner_user_id,
         itemName: finalItemName,
         amount: validAmount,
-        type: type || 'credit'
+        type: type || 'credit',
+        planCode: product.code,
       });
       
       console.log('카카오페이 결제 준비 성공 - 전체 응답:', JSON.stringify(data, null, 2));
@@ -619,8 +625,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           tid: finalTid,
           status: 'SUCCESS',
           approved_at: new Date().toISOString(),
+          item_name: sessionData?.itemName,
+          product_code: sessionData?.planCode || 'SINGLE_1',
           amount: {
-            total: sessionData?.amount || 900,
+            total: sessionData?.amount || 2900,
             tax_free: 0,
             vat: 0
           }
@@ -674,7 +682,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       console.log('카카오페이 결제 승인 성공:', data.tid);
-      res.json(data);
+      // Echo the server-verified product/session totals alongside the PG response.
+      res.json({
+        ...data,
+        item_name: data.item_name || sessionData.itemName,
+        product_code: sessionData.planCode || 'SINGLE_1',
+        amount: { total: sessionData.amount, ...(data.amount || {}) },
+      });
     } catch (error: any) {
       console.error('카카오페이 결제 승인 오류:', error);
       res.status(500).json({ 
@@ -743,6 +757,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 충전형(포인트) 상품 없음 - 결제 즉시 서비스가 확정되는 일회성 상품만 판매
   const TOSS_PACKAGES: Record<string, { price: number; credits: number; name: string }> = {
     SINGLE_1: { price: FOUR_CARD_READING.priceKrw, credits: FOUR_CARD_READING.credits, name: FOUR_CARD_READING.name.ko },
+    DEEP_1: { price: DEEP_READING.priceKrw, credits: DEEP_READING.credits, name: DEEP_READING.name.ko },
   };
 
   // Toss Payments 결제 승인 (PG 승인 후 활성화)

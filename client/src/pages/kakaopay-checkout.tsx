@@ -7,7 +7,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
-import { FOUR_CARD_READING } from "@shared/products";
+import { FOUR_CARD_READING, getEnabledProduct, isProductCode, type ProductCode } from "@shared/products";
 
 interface KakaoPayCheckoutProps {}
 
@@ -33,12 +33,27 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     // localStorage에서 패키지 정보 가져오기 (1차 시도)
     const localPackageData = localStorage.getItem('checkout_package');
     
+    const normalize = (parsed: any) => {
+      const rawCode = parsed?.productCode ?? parsed?.code;
+      const product = rawCode && isProductCode(rawCode) ? getEnabledProduct(rawCode) : FOUR_CARD_READING;
+      const chosen = product ?? FOUR_CARD_READING;
+      return {
+        ...parsed,
+        code: chosen.code,
+        productCode: chosen.code,
+        name: chosen.name.ko,
+        price: chosen.priceKrw,
+        priceUsd: chosen.priceUsd,
+        value: parsed?.value || (chosen.code === 'DEEP_1' ? '7장 심층 스프레드 · 리딩 1회' : '리딩 1회 이용'),
+      };
+    };
+
     if (localPackageData) {
       try {
         const parsed = JSON.parse(localPackageData);
         console.log('Package from localStorage:', parsed);
-        setPackageInfo(parsed);
-        // 사용 후 삭제
+        setPackageInfo(normalize(parsed));
+        // 사용 후 삭제 (다음 단계로 넘어갈 때 packageInfo를 다시 저장합니다)
         localStorage.removeItem('checkout_package');
         return;
       } catch (error) {
@@ -61,10 +76,13 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         
         // 파싱 실패 시 기본값 설정
         const fallbackPackage = {
-          id: 'fallback',
+          id: 'credit-1',
+          code: FOUR_CARD_READING.code,
+          productCode: FOUR_CARD_READING.code,
           type: 'credit',
           name: FOUR_CARD_READING.name.ko,
           price: FOUR_CARD_READING.priceKrw,
+          priceUsd: FOUR_CARD_READING.priceUsd,
           value: '리딩 1회 이용',
           features: ['타로 리딩 1회'],
           color: 'from-green-100 to-emerald-100'
@@ -79,10 +97,13 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     } else {
       // 패키지 정보가 없으면 기본 패키지 설정
       const fallbackPackage = {
-        id: 'fallback',
+        id: 'credit-1',
+        code: FOUR_CARD_READING.code,
+        productCode: FOUR_CARD_READING.code,
         type: 'credit',
         name: FOUR_CARD_READING.name.ko,
         price: FOUR_CARD_READING.priceKrw,
+        priceUsd: FOUR_CARD_READING.priceUsd,
         value: '리딩 1회 이용',
         features: ['타로 리딩 1회'],
         color: 'from-green-100 to-emerald-100'
@@ -107,7 +128,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
     setProcessingStep('결제 준비 중...');
     
     try {
-      // 결제 방법별 처리
+      // 결제 방법별 처리: 선택한 상품(4장/심층)을 토스 결제 페이지로 그대로 전달
+      localStorage.setItem("checkout_package", JSON.stringify(packageInfo));
       localStorage.setItem("toss_preferred_method", { kakaopay: "카카오페이", naverpay: "네이버페이", tosspay: "토스페이", card: "카드" }[method]);
       setLocation("/toss-checkout");
     } catch (error: any) {
@@ -131,7 +153,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       const response = await fetch('/api/kakaopay/ready', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(packageInfo),
+        body: JSON.stringify({ ...packageInfo, productCode: packageInfo.productCode ?? packageInfo.code ?? 'SINGLE_1' }),
         credentials: 'include'
       });
       console.log('✅ 3. API 응답 받음, response.ok:', response.ok);

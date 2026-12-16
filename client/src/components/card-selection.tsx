@@ -4,31 +4,39 @@ import { Button } from "@/components/ui/button";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
+import { deepUiCopy } from "@shared/deep-reading";
+import { DEEP_READING, type ProductCode } from "@shared/products";
 
 interface CardSelectionProps {
   shuffledDeck: TarotCard[];
   selectedCards: SelectedCard[];
   onSelectCard: (card: TarotCard, index: number) => void;
   onRevealCards: () => void;
+  maxCards?: number;
+  productCode?: ProductCode;
 }
 
 export default function CardSelection({ 
   shuffledDeck, 
   selectedCards, 
   onSelectCard, 
-  onRevealCards 
+  onRevealCards,
+  maxCards = 4,
+  productCode = "SINGLE_1",
 }: CardSelectionProps) {
   const [flippedCards, setFlippedCards] = React.useState<Set<number>>(new Set());
   const { getCurrentTier } = useSubscription();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const deep = productCode === DEEP_READING.code;
+  const deepCopy = deepUiCopy(language);
 
-  // 모든 사용자에게 4장 고정
+  // 4장 리딩은 4장, 심층 리딩은 7장 고정
   const getMaxCards = () => {
-    return 4;
+    return maxCards;
   };
 
-  // 9장의 카드만 표시 (shuffledDeck이 없을 경우 빈 배열 처리)
-  const displayCards = shuffledDeck ? shuffledDeck.slice(0, 9) : [];
+  // 4장은 9장, 7장 심층은 12장의 카드를 표시 (shuffledDeck이 없을 경우 빈 배열 처리)
+  const displayCards = shuffledDeck ? shuffledDeck.slice(0, deep ? 12 : 9) : [];
   
   // shuffledDeck이 없거나 비어있는 경우 로딩 상태 표시
   if (!shuffledDeck || shuffledDeck.length === 0) {
@@ -73,8 +81,11 @@ export default function CardSelection({
         className="text-center mb-2"
       >
         <h2 className="ghibli-title text-2xl md:text-3xl font-bold text-amber-700 mb-4 leading-relaxed">
-          {t('selectCardsInstruction')} ✨
+          {(deep ? deepCopy.selectInstruction : t('selectCardsInstruction'))} ✨
         </h2>
+        {deep && (
+          <p className="ghibli-text text-purple-700 text-sm mb-3">{deepCopy.modeNote}</p>
+        )}
         <div className="ghibli-card inline-block px-6 py-3 rounded-full border-2 border-amber-200 bg-white/90 backdrop-blur-sm">
           <p className="ghibli-text text-amber-600 font-medium">
             {t('selectedCount')}: {selectedCards.length}/{getMaxCards()}{t('maxCards')}
@@ -184,7 +195,7 @@ export default function CardSelection({
             className="ghibli-button ghibli-text text-white font-bold py-4 md:py-6 px-6 md:px-12 rounded-full text-lg md:text-xl shadow-xl border-0 relative overflow-hidden group"
           >
             <span className="relative z-10 flex items-center gap-2">
-              🌸 {t('submitCards')} 🌸
+              🌸 {deep ? deepCopy.submitCards : t('submitCards')} 🌸
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-rose-300 to-amber-300 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
           </Button>

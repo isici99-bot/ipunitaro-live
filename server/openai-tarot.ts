@@ -1,6 +1,7 @@
 import OpenAI from "openai";
 import { CARD_TRANSLATIONS, POSITION_TRANSLATIONS } from "../shared/tarot-translations";
-import { buildTarotPrompts } from "./tarot-prompts";
+import { buildTarotPrompts, buildDeepTarotPrompts } from "./tarot-prompts";
+import { DEEP_HEADINGS, DEEP_POSITIONS, DEEP_POSITION_KEYS, type DeepLanguage } from "../shared/deep-reading";
 import { createPrivateLogger } from "../shared/private-logger";
 const console = createPrivateLogger("reading");
 
@@ -24,6 +25,8 @@ interface TarotInterpretationRequest {
   isSubscribed: boolean;
   language: string;
   requireAI?: boolean;
+  /** SINGLE_1 (four cards) or DEEP_1 (seven cards). Defaults to SINGLE_1. */
+  productCode?: "SINGLE_1" | "DEEP_1";
 }
 
 export async function generateTarotInterpretation({
@@ -32,11 +35,15 @@ export async function generateTarotInterpretation({
   situation,
   isSubscribed,
   language = 'ko',
-  requireAI = false
+  requireAI = false,
+  productCode = 'SINGLE_1'
 }: TarotInterpretationRequest): Promise<string> {
   console.log(`🌐 언어 설정: ${language}`);
+  const deep = productCode === 'DEEP_1';
   // Validate before either provider (or legacy fallback) sees customer input.
-  const { systemPrompt, userPrompt } = buildTarotPrompts(cards, userQuestion, situation, language);
+  const { systemPrompt, userPrompt } = deep
+    ? buildDeepTarotPrompts(cards, userQuestion, situation, language)
+    : buildTarotPrompts(cards, userQuestion, situation, language);
   
   try {
     // AI interpretation with retry logic and rate limiting
@@ -47,9 +54,9 @@ export async function generateTarotInterpretation({
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-          generationConfig: { maxOutputTokens: 5000 },
+          generationConfig: { maxOutputTokens: deep ? 6500 : 5000 },
         }),
-        signal: AbortSignal.timeout(60000),
+        signal: AbortSignal.timeout(deep ? 120000 : 60000),
       });
       if (!response.ok) throw new Error("AI service unavailable");
       const data = await response.json();
@@ -61,7 +68,9 @@ export async function generateTarotInterpretation({
     if (!openai) {
       if (requireAI) throw new Error("AI service not configured");
       console.warn('OPENAI_API_KEY 없음: 기본 타로 해석을 사용합니다.');
-      return generateFallbackReading(cards, userQuestion, situation, language);
+      return deep
+        ? generateDeepFallbackReading(cards, userQuestion, situation, language)
+        : generateFallbackReading(cards, userQuestion, situation, language);
     }
     
     // Try with retry logic for rate limit errors
@@ -75,8 +84,8 @@ export async function generateTarotInterpretation({
             { role: "user", content: userPrompt }
           ],
           temperature: 0.8,
-          max_tokens: 3000,
-        }, { timeout: 60000, maxRetries: 0 });
+          max_tokens: deep ? 5000 : 3000,
+        }, { timeout: deep ? 120000 : 60000, maxRetries: 0 });
 
         const result = completion.choices[0]?.message?.content;
         if (result) {
@@ -101,11 +110,15 @@ export async function generateTarotInterpretation({
     }
     
     if (requireAI) throw new Error("AI service unavailable");
-    return generateFallbackReading(cards, userQuestion, situation, language);
+    return deep
+      ? generateDeepFallbackReading(cards, userQuestion, situation, language)
+      : generateFallbackReading(cards, userQuestion, situation, language);
   } catch (error) {
     if (requireAI) throw error;
     console.error('OpenAI API 오류:', error);
-    return generateFallbackReading(cards, userQuestion, situation, language);
+    return deep
+      ? generateDeepFallbackReading(cards, userQuestion, situation, language)
+      : generateFallbackReading(cards, userQuestion, situation, language);
   }
 }
 
@@ -139,6 +152,79 @@ function generateFallbackReading(cards: SelectedCard[], userQuestion?: string, s
   interpretation += buildSummary(cards, language);
 
   return interpretation;
+}
+
+// Offline fallback for the seven-card deep reading. Paid readings require AI,
+// so this is only a last-resort safety net for non-required callers.
+function generateDeepFallbackReading(cards: SelectedCard[], userQuestion?: string, situation?: string, language: string = 'ko'): string {
+  const lang: DeepLanguage = (language in DEEP_HEADINGS ? language : 'ko') as DeepLanguage;
+  const headings = DEEP_HEADINGS[lang];
+  const positions = DEEP_POSITIONS[lang];
+  const translations = cards.map(card => getCardTranslation(card.name, language));
+  const names = translations.map(t => t.name);
+  const meanings = translations.map(t => t.meaning);
+  const lines: string[] = [headings.title, '', headings.verdict];
+  const verdicts = {
+    ko: `${userQuestion ? `“${userQuestion.trim()}”에 대해 일곱 장은 ${names[0]}의 흐름 속에서 ${names[3]}을 넘고 ${names[4]}을 실천하는 방향을 가리킵니다.` : `${situation || '현재 상황'}에서는 ${names[0]}의 중심 흐름을 살피고 ${names[4]}의 방향으로 움직이는 것이 좋습니다.`} 다만 아래 카드 흐름과 충돌을 함께 확인해 주세요.`,
+    en: `${userQuestion ? `For “${userQuestion.trim()},” the seven cards point toward moving through the current ${names[0]} flow, meeting ${names[3]} directly, and acting through ${names[4]}.` : `In this situation, examine the central ${names[0]} current and move in the direction of ${names[4]}.`} Weigh this together with the card flow and tensions below.`,
+    ja: `${userQuestion ? `「${userQuestion.trim()}」について、七枚は${names[0]}の流れの中で${names[3]}に向き合い、${names[4]}の方向へ進むことを示しています。` : `今の状況では${names[0]}という中心の流れを見つめ、${names[4]}の方向へ進むのがよいでしょう。`}下のカードの流れと葛藤も合わせて確認してください。`,
+    zh: `${userQuestion ? `关于“${userQuestion.trim()}”，七张牌指向在${names[0]}的当前流向中直面${names[3]}，并朝${names[4]}的方向行动。` : `在当前情境中，请审视${names[0]}这一核心流向，并朝${names[4]}的方向行动。`}请结合下方的牌面流向与冲突一并参考。`,
+  };
+  lines.push(verdicts[lang]);
+  lines.push('');
+  cards.forEach((card, index) => {
+    const key = DEEP_POSITION_KEYS[index];
+    const position = positions[key];
+    const translation = translations[index];
+    const meaning = buildCardMeaning(card, translation, language);
+    const story = {
+      ko: `이 위치에서는 ${translation.meaning}의 의미를 지금의 흐름에 연결해 살펴보세요. 실제 해당 여부는 스스로 확인하는 것이 좋습니다.`,
+      en: `In this position, connect the meaning of ${translation.meaning} to your current flow and check what genuinely applies to you.`,
+      ja: `この位置では、${translation.meaning}の意味を今の流れに結びつけて確認してみてください。`,
+      zh: `在这个位置，请把${translation.meaning}的含义与当前的流向联系起来，并确认哪些真正适用于自己。`,
+    }[lang];
+    lines.push(`${position} - ${translation.keywords[0] || translation.name}: ${translation.name}`);
+    lines.push('');
+    lines.push(`${headings.meaning}: ${meaning}`);
+    lines.push(`${headings.interpretation}: ${story}`);
+    lines.push('');
+  });
+  lines.push(headings.flow);
+  lines.push({
+    ko: `${names[0]}과 ${names[3]}의 긴장을 먼저 살펴보세요. ${names[4]}이 이 긴장을 다루는 실마리를 줍니다.`,
+    en: `Look first at the tension between ${names[0]} and ${names[3]}. ${names[4]} offers a clue for working with it.`,
+    ja: `まず${names[0]}と${names[3]}の緊張を見てみましょう。${names[4]}がそれを扱う手がかりになります。`,
+    zh: `先看看${names[0]}与${names[3]}之间的张力，${names[4]}提供了处理它的线索。`,
+  }[lang]);
+  lines.push('');
+  lines.push(headings.guide);
+  lines.push(`${headings.doNow}: ${{
+    ko: `가장 먼저 ${names[4]}이 가리키는 관찰 가능한 행동 하나를 오늘 안에 해보세요.`,
+    en: `Do one observable action tied to ${names[4]} today.`,
+    ja: `今日中に${names[4]}が示す観察可能な行動をひとつ実行してください。`,
+    zh: `今天先做一件与${names[4]}相关的可观察行动。`,
+  }[lang]}`);
+  lines.push(`${headings.avoid}: ${{
+    ko: `${names[5]}의 흐름에 해당할 수 있는 충동적 결정을 피하세요.`,
+    en: `Avoid impulsive decisions that match the ${names[5]} pattern.`,
+    ja: `${names[5]}の流れに当てはまりうる衝動的な判断を避けてください。`,
+    zh: `避免可能符合${names[5]}流向的冲动决定。`,
+  }[lang]}`);
+  lines.push(`${headings.watch}: ${{
+    ko: `상대나 상황의 실제 반응, 그리고 ${names[6]}의 흐름이 변하는 신호를 지켜보세요.`,
+    en: `Watch the actual responses of others and signs that the ${names[6]} current is shifting.`,
+    ja: `相手や状況の実際の反応、そして${names[6]}の流れが変わる兆しを見守ってください。`,
+    zh: `注意观察对方的实际反应，以及${names[6]}流向发生变化的信号。`,
+  }[lang]}`);
+  lines.push('');
+  lines.push(headings.outcome);
+  lines.push({
+    ko: `행동을 실천하고 주의를 지키면 ${meanings[6]}의 방향으로 흐름이 이어질 수 있습니다. 다만 이는 확정된 예언이 아닌 조건부 전망입니다.`,
+    en: `If you take the action and respect the caution, the flow may move toward ${meanings[6]}. This is a conditional outlook, not a guaranteed prediction.`,
+    ja: `行動を実践し注意を守れば、${meanings[6]}の方向へ流れが進む可能性があります。これは確実な予言ではなく条件付きの見通しです。`,
+    zh: `如果落实行动并遵守注意事项，流向可能朝${meanings[6]}发展。这是有条件的展望，并非确定的预言。`,
+  }[lang]);
+  return lines.join('\n');
 }
 
 function getFallbackLabels(language: string) {

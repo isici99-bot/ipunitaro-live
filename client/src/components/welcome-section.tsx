@@ -10,6 +10,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { LanguageSelector } from './language-selector';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 import { HOMEPAGE_COPY } from "@/lib/homepage-copy";
+import { deepUiCopy } from "@shared/deep-reading";
 
 // 랜덤 카드 선택 함수
 function getRandomWelcomeCard() {
@@ -20,14 +21,17 @@ function getRandomWelcomeCard() {
 
 interface WelcomeSectionProps {
   onStartReading: () => void;
+  onStartDeep?: () => void;
 }
 
-export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) {
+export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = React.useState(() => getRandomWelcomeCard());
   const { verifiedAccount, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
   const { t, language } = useLanguage();
   const copy = HOMEPAGE_COPY[language];
+  const deepCopy = deepUiCopy(language);
+  const deepTickets = verifiedAccount?.deepCredits ?? 0;
   const [modalImage, setModalImage] = React.useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -151,6 +155,29 @@ export default function WelcomeSection({ onStartReading }: WelcomeSectionProps) 
               {copy.price}
             </p>
           </motion.div>
+
+          {deepTickets > 0 && onStartDeep && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <Button
+                onClick={onStartDeep}
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-4 px-6 rounded-full text-base shadow-lg border-0 max-w-full h-auto whitespace-normal"
+                data-testid="button-start-deep-reading"
+              >
+                🔮 {language === 'en' ? `Start deep reading (${deepTickets})` :
+                     language === 'ja' ? `深掘りリーディングを始める (${deepTickets})` :
+                     language === 'zh' ? `开始深度解读 (${deepTickets})` :
+                     `심층 리딩 시작하기 (${deepTickets}회)`}
+              </Button>
+              <p className="text-purple-800 text-xs sm:text-sm leading-relaxed mt-2">
+                {deepCopy.modeNote}
+              </p>
+            </motion.div>
+          )}
           
           <motion.div
             initial={{ opacity: 1 }}

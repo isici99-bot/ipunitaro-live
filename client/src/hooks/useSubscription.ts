@@ -2,14 +2,21 @@ import * as React from 'react';
 
 export interface ReadingAccount {
   credits: number;
+  deepCredits?: number;
+  totalCredits?: number;
   dailyReadingsUsed: number;
   freeReadingAvailable: boolean;
   promotion: { active: boolean; startAt: string | null; endAt: string | null };
 }
+// Standard 4-card availability: a SINGLE_1 ticket, or the daily free 4-card promo.
 export const accountCanRead = (account: ReadingAccount | null) =>
   !!account && (account.credits > 0 || (account.freeReadingAvailable &&
     account.promotion.active && !!account.promotion.startAt && !!account.promotion.endAt &&
     Date.now() >= Date.parse(account.promotion.startAt) && Date.now() < Date.parse(account.promotion.endAt)));
+// Deep 7-card reading is paid-only and consumes a DEEP_1 ticket; it never uses
+// the free daily four-card reading or a SINGLE_1 ticket.
+export const accountCanReadDeep = (account: ReadingAccount | null) =>
+  !!account && (account.deepCredits ?? 0) > 0;
 
 interface SubscriptionStatus {
   dailyReadingsUsed: number;
@@ -18,6 +25,7 @@ interface SubscriptionStatus {
   subscriptionType: 'free' | 'subscribed';
   subscriptionExpiryDate?: string;
   credits: number;
+  deepCredits?: number;
   purchaseHistory: PurchaseRecord[];
 }
 
@@ -49,10 +57,12 @@ export const useSubscription = () => {
       if (!r.ok) throw new Error("account unavailable");
       const data = await r.json();
       if (!Number.isInteger(data.credits) || data.credits < 0 ||
+          (data.deepCredits !== undefined && (!Number.isInteger(data.deepCredits) || data.deepCredits < 0)) ||
           typeof data.freeReadingAvailable !== "boolean" || !data.promotion ||
           typeof data.promotion.active !== "boolean") throw new Error("invalid account");
       setVerifiedAccount(data);
-      setSubscription(prev => ({ ...prev, credits: data.credits, dailyReadingsUsed: data.dailyReadingsUsed,
+      setSubscription(prev => ({ ...prev, credits: data.credits, deepCredits: data.deepCredits ?? 0,
+        dailyReadingsUsed: data.dailyReadingsUsed,
         isSubscribed: false, subscriptionType: "free", maxDailyReadings: data.promotion.active ? 1 : 0 }));
       setAccountReady(true);
       return data as ReadingAccount;

@@ -172,7 +172,7 @@ export function DailyFortune() {
               </motion.div>
             )}
 
-            {/* 4장 리딩 업셀 */}
+            {/* 유료 리딩 업셀: 4장 맞춤 리딩 + 7장 심층 리딩 */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -202,6 +202,28 @@ export function DailyFortune() {
                 </Button>
               </motion.div>
               <p className="ghibli-text text-xs text-amber-700/80 mt-3">{funnel.upsell.priceNote}</p>
+
+              <div className="mt-6 pt-6 border-t border-purple-200/70">
+                <h3 className="ghibli-title text-xl md:text-2xl font-bold text-purple-800 mb-2">
+                  {funnel.upsell.deepTitle}
+                </h3>
+                <p className="ghibli-text text-purple-800/80 leading-relaxed mb-4">
+                  {funnel.upsell.deepBody}
+                </p>
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+                  <Button
+                    onClick={() => {
+                      trackAnalyticsAction("upsell_click", lang);
+                      setLocation("/?startReading=1&product=DEEP_1");
+                    }}
+                    className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg border-0"
+                    data-testid="button-upsell-deep"
+                  >
+                    🔮 {funnel.upsell.deepCta} →
+                  </Button>
+                </motion.div>
+                <p className="ghibli-text text-xs text-purple-900/70 mt-3">{funnel.upsell.deepPriceNote}</p>
+              </div>
             </motion.div>
 
             {/* 공유 */}

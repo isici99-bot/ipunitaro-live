@@ -19,10 +19,15 @@ function query(sql, p = [], target = state) {
     return rows([]);
   }
   if (sql.includes("count(*) FILTER")) {
+    const code = p[1] || "SINGLE_1";
     const tx = target.tx.filter(t => t.user === p[0]);
-    return rows([{ purchased: tx.filter(t => t.type === "charge").length,
-      expired: tx.filter(t => t.type === "charge" && t.expired).length,
-      used: tx.filter(t => t.type === "usage").length }]);
+    const isCharge = t => t.type === "charge" &&
+      (t.package_code === code || (code === "SINGLE_1" && (!t.package_code || !["SINGLE_1", "DEEP_1"].includes(t.package_code))));
+    const isUsage = t => t.type === "usage" &&
+      (t.package_code === code || (code === "SINGLE_1" && !t.package_code));
+    return rows([{ purchased: tx.filter(isCharge).length,
+      expired: tx.filter(t => isCharge(t) && t.expired).length,
+      used: tx.filter(isUsage).length }]);
   }
   if (sql.startsWith("SELECT 1 FROM credit_transactions")) {
     return rows(target.tx.filter(t => t.user === p[0] && t.type === "free" && t.description === p[1]).slice(0, 1));
@@ -30,10 +35,11 @@ function query(sql, p = [], target = state) {
   if (sql.startsWith("SELECT id FROM users") || sql.includes("pg_advisory_xact_lock")) return rows([]);
   if (sql.startsWith("SELECT r.id,r.interpretation")) {
     const tx = target.tx.find(t => t.user === p[0] && t.payment === p[1]);
-    return rows(tx ? target.readings.filter(r => r.id === tx.reading) : []);
+    return rows(tx ? target.readings.filter(r => r.id === tx.reading)
+      .map(r => ({ ...r, package_code: tx.package_code })) : []);
   }
-  if (sql.startsWith("SELECT user_id FROM credit_transactions")) {
-    return rows(target.tx.filter(t => t.payment === p[0]).map(t => ({ user_id: t.user })));
+  if (sql.startsWith("SELECT user_id")) {
+    return rows(target.tx.filter(t => t.payment === p[0]).map(t => ({ user_id: t.user, package_code: t.package_code })));
   }
   if (sql.startsWith("INSERT INTO tarot_readings")) {
     const r = { id: target.readings.length + 1, user: p[0], interpretation: p[2] };
@@ -41,9 +47,9 @@ function query(sql, p = [], target = state) {
     return rows([r]);
   }
   if (sql.includes("INSERT INTO credit_transactions")) {
-    if (sql.includes("'usage'")) target.tx.push({ user: p[0], type: "usage", balance: p[1], reading: p[2], payment: p[3] });
-    else if (sql.includes("'free'")) target.tx.push({ user: p[0], type: "free", balance: p[1], description: p[2], reading: p[3], payment: p[4] });
-    else if (sql.includes("'charge'")) target.tx.push({ user: p[0], type: "charge", balance: p[1], payment: p[2] });
+    if (sql.includes("'usage'")) target.tx.push({ user: p[0], type: "usage", balance: p[1], description: p[2], package_code: p[3], reading: p[4], payment: p[5] });
+    else if (sql.includes("'free'")) target.tx.push({ user: p[0], type: "free", balance: p[1], description: p[2], package_code: p[3], reading: p[4], payment: p[5] });
+    else if (sql.includes("'charge'")) target.tx.push({ user: p[0], type: "charge", balance: p[1], description: p[2], package_code: p[3], payment: p[4], payment_amount: p[5] });
     else throw new Error("Unexpected transaction");
     return rows([]);
   }
@@ -118,7 +124,7 @@ try {
   const create = async () => (await account()).cookieValue;
   const reading = (cookie, id = randomUUID()) => request("post", "/api/tarot/ai-interpretation", cookie,
     { requestId: id, cards: [{}, {}, {}, {}], userQuestion: "", situation: "career", language: "ko" });
-  const charge = cookie => state.tx.push({ user: identity(cookie), type: "charge", payment: randomUUID() });
+  const charge = cookie => state.tx.push({ user: identity(cookie), type: "charge", package_code: "SINGLE_1", payment: randomUUID() });
   const a = await create();
   assert.equal((await account(a)).body.freeReadingAvailable, false);
   assert.equal((await reading(a)).statusCode, 402);
@@ -176,15 +182,15 @@ try {
   // Existing domestic approval logic, with strictly local provider replies.
   const buyer = await create();
   const order = (await request("post", "/api/toss/order", buyer)).body;
-  assert.equal(order.amount, 1900);
-  const payment = { paymentKey: "offline-payment", orderId: order.orderId, amount: 1900 };
+  assert.equal(order.amount, 2900);
+  const payment = { paymentKey: "offline-payment", orderId: order.orderId, amount: 2900 };
   assert.equal((await request("post", "/api/toss/confirm", buyer, { ...payment, amount: 1 })).statusCode, 400);
   let paymentCalls = 0, approved = false;
   globalThis.fetch = async url => {
     assert.match(String(url), /^https:\/\/api\.tosspayments\.com\/v1\/payments\//);
     paymentCalls++;
     return { ok: approved, json: async () => approved ?
-      { status: "DONE", orderId: payment.orderId, paymentKey: payment.paymentKey, totalAmount: 1900 } :
+      { status: "DONE", orderId: payment.orderId, paymentKey: payment.paymentKey, totalAmount: 2900 } :
       { status: "ABORTED" } };
   };
   assert.equal((await request("post", "/api/toss/confirm", buyer, payment)).statusCode, 503);

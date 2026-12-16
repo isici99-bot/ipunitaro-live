@@ -5,6 +5,17 @@ import { Globe } from "lucide-react";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
 import { Button } from "@/components/ui/button";
 import { createPayPalOrder, loadPayPalSdk, paymentError, type PayPalOrder, type PayPalWidgets, type AgreementWidget } from "@/lib/paypal";
+import { FOUR_CARD_READING, DEEP_READING, getEnabledProduct, isProductCode, type ProductCode } from "@shared/products";
+
+function selectedProductCode(): ProductCode {
+  try {
+    const stored = localStorage.getItem("checkout_package");
+    const parsed = stored ? JSON.parse(stored) : null;
+    const raw = parsed?.productCode ?? parsed?.code;
+    if (raw && isProductCode(raw) && getEnabledProduct(raw)) return raw;
+  } catch { /* fall back to the four-card reading */ }
+  return FOUR_CARD_READING.code;
+}
 
 // ISO-3166 country choices: the buyer supplies their actual location, never
 // inferred from language or replaced with a fabricated shipping address.
@@ -13,6 +24,13 @@ const regionNames = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNa
 const countries = countryCodes.map(code => ({ code, name: regionNames?.of(code) || code })).sort((a, b) => a.name.localeCompare(b.name));
 
 export default function GlobalCheckout() {
+  const [productCode] = React.useState<ProductCode>(() => selectedProductCode());
+  const product = getEnabledProduct(productCode) ?? FOUR_CARD_READING;
+  const deep = product.code === DEEP_READING.code;
+  const productTitle = deep ? "Ipuni Tarot - Deep Reading (7 cards)" : "Ipuni Tarot - One Reading";
+  const productDescription = deep
+    ? "One seven-card deep tarot reading with Executive Verdict, card flow analysis and an action guide"
+    : "One four-card digital tarot reading";
   const [ready, setReady] = React.useState(false);
   // V2 emits changes only, not the initially rendered agreement status.
   // Until a change arrives, let requestPayment validate the widget's own
@@ -40,11 +58,11 @@ export default function GlobalCheckout() {
     const setup = (async () => {
       await previousTeardown;
       if (cancelled) return;
-      orderRequest.current ??= createPayPalOrder();
+      orderRequest.current ??= createPayPalOrder(product.code);
       const [order, factory] = await Promise.all([orderRequest.current, loadPayPalSdk()]);
       if (cancelled) return;
       const widgets = factory(order.clientKey).widgets({ customerKey: order.customerKey });
-      await widgets.setAmount({ currency: "USD", value: 1.99 });
+      await widgets.setAmount({ currency: "USD", value: product.priceUsd });
       if (cancelled) return;
       methods = await widgets.renderPaymentMethods({ selector: `#${methodsId}`, variantKey: order.variantKey });
       if (cancelled) return;
@@ -73,7 +91,7 @@ export default function GlobalCheckout() {
         await Promise.allSettled([methods?.destroy(), agreement?.destroy()]);
       });
     };
-  }, [methodsId, agreementId]);
+  }, [methodsId, agreementId, product.code, product.priceUsd]);
 
   const pay = async () => {
     if (paying.current || !ready || agreed === false || !country || !instance.current) return;
@@ -89,7 +107,7 @@ export default function GlobalCheckout() {
         failUrl: `${window.location.origin}/paypal-fail`,
         foreignEasyPay: {
           country,
-          products: [{ name: order.orderName, quantity: 1, unitAmount: 1.99, currency: "USD", description: "One four-card digital tarot reading" }],
+          products: [{ name: order.orderName, quantity: 1, unitAmount: product.priceUsd, currency: "USD", description: productDescription }],
           // PayPal STC Gaming/Digital Goods pack exempts sender profile fields
           // for guest checkout. No account identity or shipping is invented.
         },
@@ -118,14 +136,25 @@ export default function GlobalCheckout() {
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <section className="bg-white rounded-2xl shadow-lg p-6">
             <h2 className="text-xl font-semibold text-gray-800 mb-4 ghibli-title">Order Summary</h2>
-            <div className="p-4 rounded-xl bg-gradient-to-r from-green-100 to-emerald-100 mb-4">
-              <h3 className="font-semibold text-gray-800 ghibli-text">Ipuni Tarot - One Reading</h3>
-              <p className="text-sm text-gray-600 mt-1">One four-card digital tarot reading</p>
-              <p className="text-2xl font-bold text-gray-800 mt-2" data-testid="paypal-price">USD $1.99</p>
+            <div className={`p-4 rounded-xl mb-4 bg-gradient-to-r ${deep ? "from-purple-100 to-indigo-100" : "from-green-100 to-emerald-100"}`}>
+              <h3 className="font-semibold text-gray-800 ghibli-text">{productTitle}</h3>
+              <p className="text-sm text-gray-600 mt-1">{productDescription}</p>
+              <p className="text-2xl font-bold text-gray-800 mt-2" data-testid="paypal-price">USD ${product.priceUsd.toFixed(2)}</p>
             </div>
             <ul className="space-y-2 text-sm text-gray-600">
-              <li>Four cards and your personal interpretation</li>
-              <li>The same Ipuni reading — no premium tier</li>
+              {deep ? (
+                <>
+                  <li>Seven cards: Core Situation, Hidden Influence, External Flow, Obstacle, Recommended Action, What to Avoid, Overall Outcome</li>
+                  <li>Executive Verdict, card flow and conflict analysis, and a practical action guide</li>
+                  <li>Copy, save as text, or share your full reading</li>
+                </>
+              ) : (
+                <>
+                  <li>Four cards and your personal interpretation</li>
+                  <li>Past, present, future and conclusion with an overall summary</li>
+                  <li>Gallery access</li>
+                </>
+              )}
               <li>One payment, one reading. No subscription.</li>
               <li>No membership required. Delivered on this site.</li>
             </ul>
@@ -144,7 +173,7 @@ export default function GlobalCheckout() {
             {error && <div role="alert" className="my-4 rounded-xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-800 break-words">{error}</div>}
             {setupFailed ? <Button onClick={() => window.location.reload()} variant="outline" className="w-full">Reload checkout</Button> : <>
               <Button onClick={pay} disabled={!ready || agreed === false || !country || busy} className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white mt-4" data-testid="button-paypal-pay">
-                {busy ? "Opening PayPal…" : "Pay USD $1.99 with PayPal"}
+                {busy ? "Opening PayPal…" : `Pay USD $${product.priceUsd.toFixed(2)} with PayPal`}
               </Button>
               <p className="text-xs text-gray-500 mt-3">Choose your country and accept the required terms to continue. Your reading is available after payment is confirmed.</p>
             </>}

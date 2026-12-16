@@ -134,6 +134,58 @@ try {
   assert.equal((await post(a, "/api/tarot/ai-interpretation", foreignReading)).status, 200);
   assert.equal((await getAccount(a)).credits, 0);
   console.log("PASS: PayPal fixed USD price, domestic separation, ownership, amount/currency/MID/provider/status validation, recovery, concurrent idempotency, USD cents storage, same reading fulfillment and AI rollback");
+
+  // ---- DEEP_1 (9,900원 / USD 9.99, 7-card deep reading) ----
+  const deepOrder = await (await post(a, "/api/toss/order", { productCode: "DEEP_1" })).json();
+  assert.equal(deepOrder.productCode, "DEEP_1");
+  assert.equal(deepOrder.amount, 9900);
+  assert.match(deepOrder.orderName, /심층/);
+  const deepPayment = { paymentKey: `test_deep_${Date.now()}`, orderId: deepOrder.orderId, amount: 9900, productCode: "DEEP_1" };
+  // A deep order cannot be confirmed as the 2,900원 product, and a 4-card order cannot be confirmed as DEEP_1.
+  assert.equal((await post(a, "/api/toss/confirm", { ...deepPayment, productCode: "SINGLE_1", amount: 2900 })).status, 400);
+  assert.equal((await post(a, "/api/toss/confirm", { ...deepPayment, amount: 2900 })).status, 400);
+  const singleOrder2 = await (await post(a, "/api/toss/order", {})).json();
+  assert.equal((await post(a, "/api/toss/confirm", { paymentKey: `test_deep_swap_${Date.now()}`, orderId: singleOrder2.orderId, amount: 9900, productCode: "DEEP_1" })).status, 400);
+  assert.equal((await post(a, "/api/toss/confirm", deepPayment)).status, 200);
+  const deepAccount = await getAccount(a);
+  assert.equal(deepAccount.credits, 0);
+  assert.equal(deepAccount.deepCredits, 1);
+  const deepCards = Array.from({ length: 7 }, (_, i) => ({ name: `Card ${i}`, nameKo: `카드${i}`, uprightMeaning: "의미", keywords: ["키워드"] }));
+  const fourCards = deepCards.slice(0, 4);
+  const deepReading = { requestId: crypto.randomUUID(), userQuestion: "심층 질문", cards: deepCards, productCode: "DEEP_1" };
+  // Card count must match the product, and a DEEP_1 ticket cannot pay for a 4-card reading.
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", { ...deepReading, cards: fourCards })).status, 400);
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", { ...reading, requestId: crypto.randomUUID() })).status, 402);
+  aiFail = true;
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", deepReading)).status, 503);
+  assert.equal((await getAccount(a)).deepCredits, 1);
+  aiFail = false;
+  const deepReplies = await Promise.all([
+    post(a, "/api/tarot/ai-interpretation", deepReading), post(a, "/api/tarot/ai-interpretation", deepReading),
+  ]);
+  assert.deepEqual(deepReplies.map(r => r.status), [200, 200]);
+  assert.equal((await deepReplies[0].json()).productCode, "DEEP_1");
+  assert.equal((await getAccount(a)).deepCredits, 0);
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", { ...deepReading, requestId: crypto.randomUUID() })).status, 402);
+  // The same requestId cannot be replayed as a different product.
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", { ...deepReading, productCode: "SINGLE_1", cards: fourCards })).status, 409);
+  console.log("PASS: DEEP_1 Toss price/product binding, entitlement separation, 7-card validation, duplicate replay, AI rollback");
+
+  const deepPaypalOrder = await (await post(a, "/api/paypal/order", { productCode: "DEEP_1" })).json();
+  assert.equal(deepPaypalOrder.productCode, "DEEP_1");
+  assert.equal(deepPaypalOrder.amount, 9.99);
+  assert.equal(deepPaypalOrder.currency, "USD");
+  const deepPaypalPayment = { paymentKey: `test_paypal_deep_${Date.now()}`, orderId: deepPaypalOrder.orderId, amount: 9.99, productCode: "DEEP_1" };
+  assert.equal((await post(a, "/api/paypal/confirm", { ...deepPaypalPayment, productCode: "SINGLE_1", amount: 1.99 })).status, 400);
+  assert.equal((await post(a, "/api/paypal/confirm", { ...deepPaypalPayment, amount: 1.99 })).status, 400);
+  assert.equal((await post(a, "/api/paypal/confirm", deepPaypalPayment)).status, 200);
+  const deepLedger = await pool.query("SELECT payment_amount,payment_currency,package_code FROM credit_transactions WHERE payment_id=$1", [deepPaypalPayment.paymentKey]);
+  assert.equal(deepLedger.rowCount, 1);
+  assert.deepEqual(deepLedger.rows[0], { payment_amount: 999, payment_currency: "USD", package_code: "DEEP_1" });
+  assert.equal((await getAccount(a)).deepCredits, 1);
+  assert.equal((await post(a, "/api/tarot/ai-interpretation", { ...deepReading, requestId: crypto.randomUUID() })).status, 200);
+  assert.equal((await getAccount(a)).deepCredits, 0);
+  console.log("PASS: DEEP_1 PayPal USD 9.99 price binding, USD 999 cents ledger, deep entitlement and 7-card fulfillment");
 } finally {
   globalThis.fetch = originalFetch;
   for (const user of users) {

@@ -52,7 +52,7 @@ export const creditTransactions = pgTable(
     amount: integer("amount").notNull(), // Charged or deducted credits (always positive)
     balanceAfter: integer("balance_after").notNull(), // Balance after transaction
     description: text("description"), // Transaction description
-    packageCode: varchar("package_code"), // Package identifier (e.g., 'BASIC_10', 'PREMIUM_50')
+    packageCode: varchar("package_code"), // Product code entitlement: 'SINGLE_1' (4-card) or 'DEEP_1' (7-card deep). NULL = legacy SINGLE_1.
     readingId: integer("reading_id").references(() => tarotReadings.id, { onDelete: 'set null' }), // For usage transactions
     paymentId: varchar("payment_id"), // KakaoPay/Adyen payment ID
     paymentAmount: integer("payment_amount"), // Payment amount in currency smallest unit
@@ -211,7 +211,8 @@ export interface TarotCard {
 
 export interface SelectedCard extends TarotCard {
   position: 'upright' | 'reversed';
-  positionIndex: number; // 0: current, 1: obstacle, 2: advice, 3: future
+  /** 0-3 for SINGLE_1 (past/present/future/conclusion), 0-6 for DEEP_1 deep spread. */
+  positionIndex: number;
 }
 
 export interface ReadingResult {

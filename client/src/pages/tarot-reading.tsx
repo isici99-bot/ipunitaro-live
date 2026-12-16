@@ -11,9 +11,10 @@ import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
-import { useSubscription, accountCanRead } from "@/hooks/useSubscription";
+import { useSubscription, accountCanRead, accountCanReadDeep } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 import { READING_UI_COPY } from "@/lib/reading-ui-copy";
+import { getEnabledProduct, FOUR_CARD_READING, DEEP_READING, type ProductCode } from "@shared/products";
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
@@ -24,7 +25,10 @@ export default function TarotReading() {
   const [aiInterpretation, setAiInterpretation] = React.useState<string>('');
   const [question, setQuestion] = React.useState<string>('');
   const [situation, setSituation] = React.useState<string>('');
+  const [productCode, setProductCode] = React.useState<ProductCode>('SINGLE_1');
   const [, setLocation] = useLocation();
+  const currentProduct = getEnabledProduct(productCode) ?? FOUR_CARD_READING;
+  const isDeep = currentProduct.code === DEEP_READING.code;
 
   const { toast } = useToast();
   const { subscription, verifiedAccount, accountReady, canUseService, refreshAccount, showUpgradeModal, setShowUpgradeModal, getCurrentTier } = useSubscription();
@@ -36,6 +40,7 @@ export default function TarotReading() {
       const pending = JSON.parse(sessionStorage.getItem("pending-reading") || "null");
       if (pending) {
         requestId.current = pending.requestId;
+        setProductCode(pending.productCode === 'DEEP_1' ? 'DEEP_1' : 'SINGLE_1');
         setSelectedCards(pending.cards);
         setQuestion(pending.question);
         setSituation(pending.situation);
@@ -44,6 +49,7 @@ export default function TarotReading() {
       } else {
         const saved = JSON.parse(sessionStorage.getItem("completed-reading") || "null");
         if (saved) {
+          setProductCode(saved.productCode === 'DEEP_1' ? 'DEEP_1' : 'SINGLE_1');
           setSelectedCards(saved.cards);
           setQuestion(saved.question);
           setSituation(saved.situation);
@@ -55,15 +61,7 @@ export default function TarotReading() {
   }, []);
   const { t, language } = useLanguage();
 
-  React.useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('startReading') !== '1' || !canUseService()) return;
-
-    setCurrentStep('question');
-    window.history.replaceState({}, '', window.location.pathname);
-  }, [verifiedAccount, accountReady]);
-
-  const startReading = async () => {
+  const startReading = async (code: ProductCode = 'SINGLE_1') => {
     if (starting.current) return;
     starting.current = true;
     const account = await refreshAccount();
@@ -72,13 +70,28 @@ export default function TarotReading() {
       toast({ title: t('error'), description: READING_UI_COPY[language].accountUnavailable, variant: "destructive" });
       return;
     }
-    if (!accountCanRead(account)) {
+    const canRead = code === 'DEEP_1' ? accountCanReadDeep(account) : accountCanRead(account);
+    if (!canRead) {
+      setProductCode(code);
       setShowUpgradeModal(true);
       return;
     }
-    
+    setProductCode(code);
     setCurrentStep('question');
   };
+
+  // /?startReading=1 (4장) 또는 /?startReading=1&product=DEEP_1 (7장 심층)
+  const startRequestHandled = React.useRef(false);
+  React.useEffect(() => {
+    if (startRequestHandled.current) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('startReading') !== '1') return;
+    if (!accountReady) return;
+    startRequestHandled.current = true;
+    const requested: ProductCode = params.get('product') === 'DEEP_1' ? 'DEEP_1' : 'SINGLE_1';
+    window.history.replaceState({}, '', window.location.pathname);
+    void startReading(requested);
+  }, [verifiedAccount, accountReady]);
 
   const handleQuestionSubmit = (inputQuestion: string, inputSituation: string) => {
     setQuestion(inputQuestion);
@@ -100,7 +113,7 @@ export default function TarotReading() {
   };
 
   const selectCard = (card: TarotCard, index: number) => {
-    if (selectedCards.length >= 4) return; // 4장 고정
+    if (selectedCards.length >= currentProduct.cardCount) return; // 4장 또는 7장 고정
     
     const position = generateRandomPosition();
     
@@ -132,7 +145,8 @@ export default function TarotReading() {
           situation: situation || 'general',
           userQuestion: question,
           isSubscribed: subscriptionStatus,
-          language: language
+          language: language,
+          productCode,
         }),
       });
       if (!response.ok) {
@@ -145,7 +159,7 @@ export default function TarotReading() {
   const revealCards = async () => {
     if (inFlight.current) return;
     inFlight.current = true;
-    sessionStorage.setItem("pending-reading", JSON.stringify({ requestId: requestId.current, cards: selectedCards, question, situation }));
+    sessionStorage.setItem("pending-reading", JSON.stringify({ requestId: requestId.current, cards: selectedCards, question, situation, productCode }));
     
     setCurrentStep('results');
     
@@ -170,7 +184,7 @@ export default function TarotReading() {
       
       // Set AI interpretation for display
       setAiInterpretation(aiResult.interpretation);
-      sessionStorage.setItem("completed-reading", JSON.stringify({ cards: selectedCards, question, situation, interpretation: aiResult.interpretation }));
+      sessionStorage.setItem("completed-reading", JSON.stringify({ cards: selectedCards, question, situation, interpretation: aiResult.interpretation, productCode: aiResult.productCode || productCode }));
       sessionStorage.removeItem("pending-reading");
       await refreshAccount();
       window.dispatchEvent(new Event("reading-account-updated"));
@@ -197,14 +211,16 @@ export default function TarotReading() {
 
   const resetReading = () => {
     sessionStorage.removeItem("completed-reading");
+    sessionStorage.removeItem("pending-reading");
     requestId.current = crypto.randomUUID();
+    setProductCode('SINGLE_1');
     setCurrentStep('welcome');
     setSelectedCards([]);
     setShuffledDeck([]);
     setAiInterpretation('');
   };
 
-  const overallReading = selectedCards.length === 4 ? generateOverallReading(selectedCards) : '';
+  const overallReading = !isDeep && selectedCards.length === 4 ? generateOverallReading(selectedCards) : '';
 
   return (
     <div className="min-h-screen relative overflow-hidden">
@@ -266,7 +282,7 @@ export default function TarotReading() {
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5 }}
             >
-              <WelcomeSection onStartReading={startReading} />
+              <WelcomeSection onStartReading={() => startReading('SINGLE_1')} onStartDeep={() => startReading('DEEP_1')} />
             </motion.div>
           )}
 
@@ -295,6 +311,8 @@ export default function TarotReading() {
                 selectedCards={selectedCards}
                 onSelectCard={selectCard}
                 onRevealCards={revealCards}
+                maxCards={currentProduct.cardCount}
+                productCode={currentProduct.code}
               />
             </motion.div>
           )}
@@ -314,6 +332,7 @@ export default function TarotReading() {
                 isLoadingAI={aiInterpretationMutation.isPending}
                 question={question}
                 situation={situation}
+                productCode={productCode}
               />
             </motion.div>
           )}

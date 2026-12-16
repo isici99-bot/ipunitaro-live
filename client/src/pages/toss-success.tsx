@@ -3,9 +3,10 @@ import { useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Loader2, XCircle } from "lucide-react";
-import { FOUR_CARD_READING } from "@shared/products";
+import { FOUR_CARD_READING, DEEP_READING, getEnabledProduct, isProductCode, type ProductCode } from "@shared/products";
 
-function syncTossReadingCredit(paymentKey: string, creditsAdded: number) {
+function syncTossReadingCredit(paymentKey: string, creditsAdded: number, productCode: ProductCode) {
+  const product = getEnabledProduct(productCode) ?? FOUR_CARD_READING;
   const storageKey = "subscription_status";
   const transactionId = `toss:${paymentKey}`;
 
@@ -38,8 +39,8 @@ function syncTossReadingCredit(paymentKey: string, creditsAdded: number) {
       {
         id: transactionId,
         type: "credit",
-        name: FOUR_CARD_READING.name.ko,
-        price: FOUR_CARD_READING.priceKrw,
+        name: product.name.ko,
+        price: product.priceKrw,
         purchaseDate: new Date().toISOString(),
       },
     ];
@@ -57,6 +58,7 @@ export default function TossSuccess() {
   const [status, setStatus] = React.useState<"loading" | "success" | "error">("loading");
   const [result, setResult] = React.useState<any>(null);
   const [errorMsg, setErrorMsg] = React.useState<string>("");
+  const [productCode, setProductCode] = React.useState<ProductCode>("SINGLE_1");
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -70,13 +72,16 @@ export default function TossSuccess() {
       return;
     }
 
-    let pkg = null;
+    let pkg: any = null;
     try {
       const pkgRaw = localStorage.getItem("toss_package");
       pkg = pkgRaw ? JSON.parse(pkgRaw) : null;
     } catch (e) {
       console.warn("toss_package 데이터 손상, 무시하고 진행");
     }
+    const storedCode = pkg?.productCode ?? pkg?.code;
+    const chosenCode: ProductCode = storedCode && isProductCode(storedCode) ? storedCode : "SINGLE_1";
+    setProductCode(chosenCode);
 
     fetch("/api/toss/confirm", {
       method: "POST",
@@ -85,7 +90,8 @@ export default function TossSuccess() {
         paymentKey,
         orderId,
         amount: Number(amount),
-        packageCode: "SINGLE_1",
+        productCode: chosenCode,
+        packageCode: chosenCode,
       }),
     })
       .then(async (r) => {
@@ -93,6 +99,9 @@ export default function TossSuccess() {
         if (!r.ok || !data.success) {
           throw new Error(data.message || "결제 승인에 실패했습니다.");
         }
+        const confirmedCode: ProductCode = data.productCode && isProductCode(data.productCode) ? data.productCode : chosenCode;
+        setProductCode(confirmedCode);
+        syncTossReadingCredit(paymentKey, data.creditsAdded, confirmedCode);
         window.dispatchEvent(new Event("reading-account-updated"));
         setResult(data);
         setStatus("success");
@@ -124,11 +133,15 @@ export default function TossSuccess() {
           <>
             <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" data-testid="icon-success" />
             <h1 className="text-2xl font-bold text-gray-900 mb-2">결제 완료!</h1>
-            <p className="text-gray-600 mb-6">결제가 정상적으로 완료되었습니다. 지금 바로 리딩을 이용하실 수 있어요.</p>
+            <p className="text-gray-600 mb-6">
+              {productCode === DEEP_READING.code
+                ? "결제가 정상적으로 완료되었습니다. 지금 바로 7장 심층 리딩을 시작해 보세요."
+                : "결제가 정상적으로 완료되었습니다. 지금 바로 리딩을 이용하실 수 있어요."}
+            </p>
             {result?.creditsAdded && (
               <div className="bg-amber-50 rounded-xl p-4 mb-6 border border-amber-200">
                 <p className="text-amber-700 font-bold text-lg" data-testid="text-credits-added">
-                  🪙 타로 리딩 {result.creditsAdded}회 이용권
+                  🪙 {(getEnabledProduct(productCode) ?? FOUR_CARD_READING).name.ko} 이용권 {result.creditsAdded}회
                 </p>
                 {result.balance != null && (
                   <p className="text-gray-700 text-sm mt-1">
@@ -138,11 +151,11 @@ export default function TossSuccess() {
               </div>
             )}
             <Button
-              onClick={() => setLocation("/?startReading=1")}
+              onClick={() => setLocation(productCode === DEEP_READING.code ? "/?startReading=1&product=DEEP_1" : "/?startReading=1")}
               data-testid="button-start-paid-reading"
-              className="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white"
+              className={`w-full text-white ${productCode === DEEP_READING.code ? "bg-gradient-to-r from-purple-600 to-indigo-600" : "bg-gradient-to-r from-amber-500 to-orange-500"}`}
             >
-              🐾 타로 보러 가기
+              {productCode === DEEP_READING.code ? "🐾 심층 리딩 시작하기" : "🐾 타로 보러 가기"}
             </Button>
           </>
         )}
