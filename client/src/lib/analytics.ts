@@ -1,10 +1,10 @@
 // Basic consent mode: no Google script or request before affirmative consent.
 // Development is an in-memory mock only; never loads Google.
 export const GA_MEASUREMENT_ID = "G-QX2NFWHQY5";
-// Fail closed until the owner confirms GA4 Enhanced Measurement and automatic
-// user-provided-data collection are disabled in this stream. No live activation
-// is approved in this phase; development still exercises the local event queue.
-export const GA_STREAM_PRIVACY_REVIEWED = false;
+// Live activation approved by the owner (2026-12-17). Enhanced Measurement and
+// automatic user-provided-data collection must stay disabled in this stream:
+// the tag is still requested only after a visitor affirmatively opts in.
+export const GA_STREAM_PRIVACY_REVIEWED = true;
 const consentKey = "ipuni-analytics-consent-v1";
 type Consent = "granted" | "denied" | null;
 type Language = "ko" | "en" | "ja" | "zh";

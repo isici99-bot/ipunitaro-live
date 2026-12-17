@@ -4,7 +4,7 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 
 const source = readFileSync("client/src/lib/analytics.ts", "utf8");
-function fixture({ prod = false, reviewed = false, host = "ipunitaro.com" } = {}) {
+function fixture({ prod = false, reviewed = true, host = "ipunitaro.com" } = {}) {
   const storage = () => {
     const map = new Map();
     return { getItem: k => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), removeItem: k => map.delete(k) };
@@ -23,7 +23,7 @@ function fixture({ prod = false, reviewed = false, host = "ipunitaro.com" } = {}
     URL, URLSearchParams, Event, Date, console,
   };
   const code = buildSync({
-    stdin: { contents: reviewed ? source.replace("GA_STREAM_PRIVACY_REVIEWED = false", "GA_STREAM_PRIVACY_REVIEWED = true") : source, loader: "ts" },
+    stdin: { contents: reviewed ? source : source.replace("GA_STREAM_PRIVACY_REVIEWED = true", "GA_STREAM_PRIVACY_REVIEWED = false"), loader: "ts" },
     bundle: true, write: false, format: "cjs", define: { "import.meta.env.PROD": String(prod) },
   }).outputFiles[0].text;
   vm.runInNewContext(code, context);
@@ -71,7 +71,8 @@ for (const lang of ["ko", "en", "ja", "zh"]) {
   f.api.trackAnalyticsPage("/", lang);
   assert.equal(f.events().length, 1);
 }
-const locked = fixture({ prod: true });
+// A release build must stay silent while the review flag is still off.
+const locked = fixture({ prod: true, reviewed: false });
 locked.api.setAnalyticsConsent("granted");
 locked.api.trackAnalyticsPage("/", "ko");
 assert.equal(locked.scripts.length, 0);
