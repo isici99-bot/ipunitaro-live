@@ -5,6 +5,20 @@ import { getAnalyticsConsent, setAnalyticsConsent } from "@/lib/analytics";
 
 type Consent = "granted" | "denied" | null;
 
+// Small bottom banner: appears until the visitor stores a choice, then stays out
+// of the way. There is no floating settings button (removed at the owner's
+// request); the footer "분석 설정" link reopens the same panel so a stored
+// choice can still be changed at any time.
+export const ANALYTICS_SETTINGS_EVENT = "ipuni-analytics-settings-open";
+
+export function openAnalyticsSettings() {
+  window.dispatchEvent(new Event(ANALYTICS_SETTINGS_EVENT));
+}
+
+// Payment screens keep the banner out of the checkout flow; the footer link
+// still opens the panel there.
+const PAYMENT_ROUTE = /^\/(?:kakaopay-checkout|global-checkout|toss-checkout|payment-success|paypal-success|paypal-fail|kakaopay\/|toss\/)/;
+
 const COPY = {
   ko: {
     title: "선택적 방문 통계",
@@ -12,7 +26,7 @@ const COPY = {
     allow: "허용",
     reject: "거절",
     settings: "분석 설정",
-    close: "설정 닫기",
+    close: "닫기",
     current: "현재 선택",
     granted: "허용됨",
     denied: "거절됨",
@@ -25,7 +39,7 @@ const COPY = {
     allow: "Allow",
     reject: "Reject",
     settings: "Analytics settings",
-    close: "Close settings",
+    close: "Close",
     current: "Current choice",
     granted: "Allowed",
     denied: "Rejected",
@@ -38,7 +52,7 @@ const COPY = {
     allow: "許可",
     reject: "拒否",
     settings: "アクセス解析の設定",
-    close: "設定を閉じる",
+    close: "閉じる",
     current: "現在の選択",
     granted: "許可済み",
     denied: "拒否済み",
@@ -51,7 +65,7 @@ const COPY = {
     allow: "允许",
     reject: "拒绝",
     settings: "分析设置",
-    close: "关闭设置",
+    close: "关闭",
     current: "当前选择",
     granted: "已允许",
     denied: "已拒绝",
@@ -67,20 +81,24 @@ export default function AnalyticsConsent() {
   const [consent, setConsent] = useState<Consent>(() => getAnalyticsConsent());
   const [expanded, setExpanded] = useState(false);
   const [error, setError] = useState(false);
-  const settingsRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const panelId = useId();
   const titleId = useId();
   const descriptionId = useId();
-  // Keep the homepage uncluttered; consent is still required for analytics.
-  // Visitors can explicitly open settings without being auto-enrolled.
-  const visible = expanded || (consent === null && pathname !== "/");
+  // First visit (no stored choice) shows the banner on every page a reading can
+  // start from; after a choice it only reappears when the footer link asks.
+  const visible = expanded || (consent === null && !PAYMENT_ROUTE.test(pathname));
   const actionClass = "min-h-[44px] flex-1 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-950 transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-amber-700 dark:bg-gray-800 dark:text-amber-100 dark:hover:bg-gray-700";
 
   useEffect(() => {
     const syncConsent = () => setConsent(getAnalyticsConsent());
+    const openSettings = () => setExpanded(true);
     window.addEventListener("analytics-consent-changed", syncConsent);
-    return () => window.removeEventListener("analytics-consent-changed", syncConsent);
+    window.addEventListener(ANALYTICS_SETTINGS_EVENT, openSettings);
+    return () => {
+      window.removeEventListener("analytics-consent-changed", syncConsent);
+      window.removeEventListener(ANALYTICS_SETTINGS_EVENT, openSettings);
+    };
   }, []);
 
   useEffect(() => {
@@ -88,8 +106,8 @@ export default function AnalyticsConsent() {
   }, [expanded]);
 
   const closeSettings = () => {
+    setError(false);
     setExpanded(false);
-    settingsRef.current?.focus();
   };
 
   const choose = (choice: Exclude<Consent, null>) => {
@@ -97,68 +115,67 @@ export default function AnalyticsConsent() {
       setAnalyticsConsent(choice);
       setConsent(getAnalyticsConsent());
       setError(false);
-      closeSettings();
+      setExpanded(false);
     } catch {
       setError(true);
     }
   };
 
+  if (!visible) return null;
+
   return (
     <aside
       aria-label={copy.settings}
       lang={language}
-      className="pointer-events-none fixed bottom-3 left-3 right-3 z-50 flex flex-col items-end gap-2 sm:bottom-4 sm:left-auto sm:right-4 sm:w-[380px]"
+      className="pointer-events-none fixed inset-x-3 z-50 flex justify-center sm:inset-x-auto sm:right-4 sm:w-[380px] sm:justify-end"
       style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >
-      {visible && (
-        <section
-          id={panelId}
-          ref={panelRef}
-          tabIndex={-1}
-          aria-labelledby={titleId}
-          aria-describedby={descriptionId}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && expanded) {
-              event.stopPropagation();
-              closeSettings();
-            }
-          }}
-          className="pointer-events-auto max-h-[65dvh] w-full overflow-y-auto rounded-2xl border border-amber-200 bg-orange-50 p-4 text-amber-950 shadow-lg shadow-amber-950/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:border-amber-800 dark:bg-gray-900 dark:text-amber-100"
-        >
-          <h2 id={titleId} className="text-sm font-semibold tracking-wide">
+      <section
+        id={panelId}
+        ref={panelRef}
+        tabIndex={-1}
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && consent !== null) {
+            event.stopPropagation();
+            closeSettings();
+          }
+        }}
+        className="pointer-events-auto max-h-[60dvh] w-full overflow-y-auto rounded-2xl border border-amber-200 bg-orange-50 p-4 text-amber-950 shadow-lg shadow-amber-950/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-700 dark:border-amber-800 dark:bg-gray-900 dark:text-amber-100"
+      >
+        <div className="flex items-start gap-2">
+          <h2 id={titleId} className="flex-1 text-sm font-semibold tracking-wide">
             {copy.title}
           </h2>
-          <p id={descriptionId} className="mt-2 text-xs leading-relaxed text-amber-950/80 dark:text-amber-100/80">
-            {copy.description}
-          </p>
+          {consent !== null && (
+            <button
+              type="button"
+              onClick={closeSettings}
+              className="-mr-1 -mt-2 min-h-[44px] rounded-lg px-2 text-xs font-medium text-amber-900 underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:text-amber-100"
+            >
+              {copy.close}
+            </button>
+          )}
+        </div>
+        <p id={descriptionId} className="mt-2 text-xs leading-relaxed text-amber-950/80 dark:text-amber-100/80">
+          {copy.description}
+        </p>
+        {consent !== null && (
           <p role="status" aria-live="polite" className="mt-2 text-xs font-medium">
-            {copy.current}: {consent === "granted" ? copy.granted : consent === "denied" ? copy.denied : copy.unset}
+            {copy.current}: {consent === "granted" ? copy.granted : copy.denied}
           </p>
-          {error && <p role="alert" className="mt-2 text-xs text-red-800 dark:text-red-300">{copy.error}</p>}
-          <div className="mt-3 flex gap-2">
-            <button type="button" className={actionClass} onClick={() => choose("granted")}>
-              {copy.allow}
-            </button>
-            <button type="button" className={actionClass} onClick={() => choose("denied")}>
-              {copy.reject}
-            </button>
-          </div>
-        </section>
-      )}
-      <button
-        ref={settingsRef}
-        type="button"
-        aria-expanded={visible}
-        aria-controls={visible ? panelId : undefined}
-        onClick={() => {
-          setError(false);
-          if (expanded) closeSettings();
-          else setExpanded(true);
-        }}
-        className="pointer-events-auto min-h-[44px] max-w-full rounded-full border border-amber-200 bg-orange-50 px-4 py-2 text-xs font-medium text-amber-900 shadow-sm transition-colors hover:bg-amber-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:border-amber-800 dark:bg-gray-900 dark:text-amber-100 dark:hover:bg-gray-800"
-      >
-        {expanded && consent !== null ? copy.close : copy.settings}
-      </button>
+        )}
+        {error && <p role="alert" className="mt-2 text-xs text-red-800 dark:text-red-300">{copy.error}</p>}
+        <div className="mt-3 flex gap-2">
+          <button type="button" className={actionClass} onClick={() => choose("granted")}>
+            {copy.allow}
+          </button>
+          <button type="button" className={actionClass} onClick={() => choose("denied")}>
+            {copy.reject}
+          </button>
+        </div>
+      </section>
     </aside>
   );
 }

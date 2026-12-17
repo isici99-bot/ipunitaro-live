@@ -106,4 +106,15 @@ for (const language of ["ko", "en", "ja", "zh"]) {
   assert.deepEqual(calls, [["purchase_click", language]]);
   assert.equal(fakeWindow.location.href, language === "ko" ? "/kakaopay-checkout" : "/global-checkout");
 }
-console.log("PASS: consent, four languages, sanitization, deduplication, currencies, no purchase, development/production privacy gates. Zero network/DB calls.");
+// The consent banner must stay mounted (GA4 loads only after a choice) and must
+// ask first-time visitors on the homepage too, not only on inner pages.
+const appSource = readFileSync("client/src/App.tsx", "utf8");
+assert.match(appSource, /<AnalyticsConsent \/>/);
+const consentSource = readFileSync("client/src/components/analytics-consent.tsx", "utf8");
+for (const language of ["ko", "en", "ja", "zh"]) {
+  assert.match(consentSource, new RegExp(`\\n  ${language}: \\{`));
+}
+assert(!consentSource.includes('pathname !== "/"'));
+assert(consentSource.includes("ANALYTICS_SETTINGS_EVENT"));
+assert(readFileSync("client/src/components/Footer.tsx", "utf8").includes("openAnalyticsSettings"));
+console.log("PASS: consent, four languages, sanitization, deduplication, currencies, no purchase, development/production privacy gates, consent banner mounted. Zero network/DB calls.");

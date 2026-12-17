@@ -60,6 +60,7 @@ function Router() {
 }
 
 import AnalyticsObserver from "@/components/analytics-observer";
+import AnalyticsConsent from "@/components/analytics-consent";
 
 function App() {
   return (
@@ -69,6 +70,7 @@ function App() {
           <Toaster />
           <WouterRouter hook={useLocalizedLocation}>
             <AnalyticsObserver />
+            <AnalyticsConsent />
             <SeoHead />
             <div className="flex-1">
               <Router />

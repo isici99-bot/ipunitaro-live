@@ -3,6 +3,14 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { useLocation } from "wouter";
 import { DAILY_FOOTER_COPY } from "@/lib/daily-footer-copy";
 import { dailyLanguage } from "@/lib/daily-fortune-copy";
+import { openAnalyticsSettings } from "@/components/analytics-consent";
+
+const CONSENT_SETTINGS_LABEL: Record<string, string> = {
+  ko: "분석 설정",
+  en: "Analytics settings",
+  ja: "アクセス解析の設定",
+  zh: "分析设置",
+};
 
 export const Footer: React.FC = () => {
   const { language } = useLanguage();
@@ -62,7 +70,7 @@ export const Footer: React.FC = () => {
               <p>{copy.contactEmail} isici99@ipuni.com</p>
             </div>
 
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
               <a
                 href="/refund-policy"
                 className="text-amber-700 dark:text-amber-400 hover:underline font-medium"
@@ -70,6 +78,15 @@ export const Footer: React.FC = () => {
               >
                 {copy.policy}
               </a>
+              {/* 방문 통계 동의 배너를 다시 여는 자리 (플로팅 버튼 없이) */}
+              <button
+                type="button"
+                onClick={openAnalyticsSettings}
+                className="text-amber-700 dark:text-amber-400 hover:underline font-medium"
+                data-testid="link-analytics-settings"
+              >
+                {CONSENT_SETTINGS_LABEL[language] ?? CONSENT_SETTINGS_LABEL.ko}
+              </button>
             </div>
 
             {/* 카드 의미 사전 (SEO 내부 링크). 한국어·영어 사전만 제공합니다. */}
