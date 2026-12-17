@@ -137,7 +137,7 @@ export default function AnalyticsConsent() {
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         onKeyDown={(event) => {
-          if (event.key === "Escape" && consent !== null) {
+          if (event.key === "Escape" && expanded) {
             event.stopPropagation();
             closeSettings();
           }
@@ -148,7 +148,7 @@ export default function AnalyticsConsent() {
           <h2 id={titleId} className="flex-1 text-sm font-semibold tracking-wide">
             {copy.title}
           </h2>
-          {consent !== null && (
+          {expanded && (
             <button
               type="button"
               onClick={closeSettings}
@@ -161,9 +161,9 @@ export default function AnalyticsConsent() {
         <p id={descriptionId} className="mt-2 text-xs leading-relaxed text-amber-950/80 dark:text-amber-100/80">
           {copy.description}
         </p>
-        {consent !== null && (
+        {(expanded || consent !== null) && (
           <p role="status" aria-live="polite" className="mt-2 text-xs font-medium">
-            {copy.current}: {consent === "granted" ? copy.granted : copy.denied}
+            {copy.current}: {consent === "granted" ? copy.granted : consent === "denied" ? copy.denied : copy.unset}
           </p>
         )}
         {error && <p role="alert" className="mt-2 text-xs text-red-800 dark:text-red-300">{copy.error}</p>}
