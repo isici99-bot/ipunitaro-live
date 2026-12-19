@@ -67,7 +67,7 @@ export const DEEP_READING: ProductDefinition = {
   usdCents: 999,
   enabled: true,
   name: {
-    ko: "심층 타로 리딩 1회",
+    ko: "7장 심층 타로 리딩 1회",
     en: "Deep tarot reading (one reading)",
     ja: "深掘りタロットリーディング1回",
     zh: "深度塔罗解读一次",
