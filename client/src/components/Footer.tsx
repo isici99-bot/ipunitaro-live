@@ -1,8 +1,8 @@
 import * as React from "react";
 import { useLanguage } from "@/hooks/useLanguage";
-import { useLocation } from "wouter";
 import { DAILY_FOOTER_COPY } from "@/lib/daily-footer-copy";
 import { dailyLanguage } from "@/lib/daily-fortune-copy";
+import { withLocale } from "@/lib/locale";
 import { openAnalyticsSettings } from "@/components/analytics-consent";
 
 const CONSENT_SETTINGS_LABEL: Record<string, string> = {
@@ -14,17 +14,10 @@ const CONSENT_SETTINGS_LABEL: Record<string, string> = {
 
 export const Footer: React.FC = () => {
   const { language } = useLanguage();
-  const [location] = useLocation();
-  const isDaily = location === "/daily-fortune";
-  const isReading = location === "/" || location === "/tarot-reading";
-  const localized = DAILY_FOOTER_COPY[isDaily || isReading ? dailyLanguage(language) : "ko"];
-  const copy = isReading ? {
-    ...localized,
-    company: DAILY_FOOTER_COPY.ko.company,
-    owner: DAILY_FOOTER_COPY.ko.owner,
-    address: DAILY_FOOTER_COPY.ko.address,
-    ecommerceNumber: DAILY_FOOTER_COPY.ko.ecommerceNumber,
-  } : localized;
+  // Keep the footer in the page language on every route, including checkout,
+  // refund policy and the localized home page.
+  const copy = DAILY_FOOTER_COPY[dailyLanguage(language)];
+  const policyHref = withLocale("/refund-policy", language);
 
   return (
     <footer className="bg-gradient-to-b from-amber-50/50 to-orange-50/50 dark:from-gray-900 dark:to-gray-800 border-t border-amber-200/30 dark:border-gray-700 mt-auto">
@@ -72,7 +65,7 @@ export const Footer: React.FC = () => {
 
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
               <a
-                href="/refund-policy"
+                href={policyHref}
                 className="text-amber-700 dark:text-amber-400 hover:underline font-medium"
                 data-testid="link-refund-policy"
               >
@@ -104,7 +97,7 @@ export const Footer: React.FC = () => {
             
             <div className="mt-4 pt-4 border-t border-amber-200/30 dark:border-gray-700">
               <p className="text-xs text-gray-600 dark:text-gray-400">
-                © {new Date().getFullYear()} ipunitaro.com. {isDaily || isReading ? copy.rights : "All rights reserved."}
+                © {new Date().getFullYear()} ipunitaro.com. {copy.rights}
               </p>
             </div>
           </div>

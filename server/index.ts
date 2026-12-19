@@ -4,9 +4,11 @@ import { setupVite, serveStatic, log } from "./vite";
 import { canonicalDomainRedirect } from "./canonical-domain";
 import { requestLogging, requestErrorLogging } from "./request-logging";
 import { registerLocaleHtml } from "./locale-html";
+import { responseCompression } from "./compression";
 
 const app = express();
 app.use(canonicalDomainRedirect);
+app.use(responseCompression());
 app.use(requestLogging(log));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));

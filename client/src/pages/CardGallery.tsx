@@ -5,6 +5,7 @@ import { TarotCard } from '@shared/schema';
 import ImageModal from '@/components/image-modal';
 import { useLanguage } from '@/hooks/useLanguage';
 import { getCardTranslation } from '@shared/tarot-translations';
+import { localeHome } from '@/lib/locale';
 
 interface GallerySection {
   title: string;
@@ -14,9 +15,17 @@ interface GallerySection {
   icon: string;
 }
 
+const CHIP_LABELS: Record<string, { major: (n: number) => string; cups: (n: number) => string; pentacles: (n: number) => string; swords: (n: number) => string; wands: (n: number) => string }> = {
+  ko: { major: n => `${n}장 메이저 아르카나`, cups: n => `${n}장 컵`, pentacles: n => `${n}장 펜타클`, swords: n => `${n}장 소드`, wands: n => `${n}장 완드` },
+  en: { major: n => `${n} Major Arcana`, cups: n => `${n} Cups`, pentacles: n => `${n} Pentacles`, swords: n => `${n} Swords`, wands: n => `${n} Wands` },
+  ja: { major: n => `メジャーアルカナ ${n}枚`, cups: n => `カップ ${n}枚`, pentacles: n => `ペンタクル ${n}枚`, swords: n => `ソード ${n}枚`, wands: n => `ワンド ${n}枚` },
+  zh: { major: n => `大阿卡纳 ${n}张`, cups: n => `圣杯 ${n}张`, pentacles: n => `星币 ${n}张`, swords: n => `宝剑 ${n}张`, wands: n => `权杖 ${n}张` },
+};
+
 export function CardGallery() {
   const [selectedCard, setSelectedCard] = React.useState<TarotCard | null>(null);
   const { t, language } = useLanguage();
+  const chipLabels = CHIP_LABELS[language] ?? CHIP_LABELS.ko;
 
   // 카드들을 타입과 슈트별로 분류
   const majorArcana = COMPLETE_TAROT_DECK.filter(card => card.type === "major");
@@ -89,23 +98,23 @@ export function CardGallery() {
             <div className="flex flex-wrap justify-center gap-4 text-sm">
               <div className="flex items-center gap-2">
                 <span className="text-purple-600">✨</span>
-                <span className="text-amber-800">{majorArcana.length}장 메이저 아르카나</span>
+                <span className="text-amber-800">{chipLabels.major(majorArcana.length)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-blue-600">💧</span>
-                <span className="text-amber-800">{cups.length}장 컵</span>
+                <span className="text-amber-800">{chipLabels.cups(cups.length)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-green-600">💰</span>
-                <span className="text-amber-800">{pentacles.length}장 펜타클</span>
+                <span className="text-amber-800">{chipLabels.pentacles(pentacles.length)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-gray-600">⚔️</span>
-                <span className="text-amber-800">{swords.length}장 소드</span>
+                <span className="text-amber-800">{chipLabels.swords(swords.length)}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-red-600">🔥</span>
-                <span className="text-amber-800">{wands.length}장 완드</span>
+                <span className="text-amber-800">{chipLabels.wands(wands.length)}</span>
               </div>
             </div>
           </div>
@@ -151,7 +160,8 @@ export function CardGallery() {
                       <div className="relative">
                         <img
                           src={card.imageUrl}
-                          alt={card.nameKo}
+                          alt={getCardTranslation(card.name, language).name}
+                          loading="lazy"
                           className="w-full aspect-[3/4] object-cover rounded-xl mb-3"
                         />
                         
@@ -185,7 +195,7 @@ export function CardGallery() {
           transition={{ delay: 1 }}
           className="text-center mt-12"
         >
-          <a href="/" className="inline-flex items-center text-amber-700 hover:text-amber-900 transition-colors text-lg">
+          <a href={localeHome(language as "ko" | "en" | "ja" | "zh")} className="inline-flex items-center text-amber-700 hover:text-amber-900 transition-colors text-lg">
             ← {t('backToReading')}
           </a>
         </motion.div>

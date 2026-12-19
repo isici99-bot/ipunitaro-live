@@ -58,7 +58,7 @@ export default function ImageModal({ isOpen, onClose, imageUrl, card, cardName, 
             <div className="bg-white rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src={imageUrl}
-                alt={card ? (language === 'ko' ? card.nameKo : card.name) : cardName || "타로 카드"}
+                alt={card ? (language === 'ko' ? card.nameKo : card.name) : cardName || (language === 'ko' ? "타로 카드" : language === 'ja' ? "タロットカード" : language === 'zh' ? "塔罗牌" : "Tarot card")}
                 className="w-full h-auto max-h-[70vh] object-contain"
               />
               

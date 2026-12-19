@@ -20,7 +20,7 @@ function call(host: string, path = "/", method = "GET", forwarded?: string) {
   });
 }
 try {
-  for (const host of ["ipunitarot.com", "www.ipunitarot.com", "IPUNITAROT.COM:443"]) {
+  for (const host of ["ipunitarot.com", "www.ipunitarot.com", "IPUNITAROT.COM:443", "www.ipunitaro.com", "WWW.IPUNITARO.COM:443"]) {
     for (const method of ["GET", "HEAD"]) {
       for (const path of ["/", "/refund-policy?utm_source=test&a=1&a=2", "/cards/%ED%83%80%EB%A1%9C?q=a%2Bb&empty="]) {
         const r = await call(host, path, method);
@@ -44,7 +44,7 @@ try {
   for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
     assert.equal((await call("ipunitarot.com", "/?x=1", method)).status, 204); checked++;
   }
-  for (const host of ["ipunitaro.com", "www.ipunitaro.com", "localhost:5000", "ipunitarot.com.evil.example"]) {
+  for (const host of ["ipunitaro.com", "localhost:5000", "ipunitarot.com.evil.example", "www.ipunitaro.com.evil.example"]) {
     assert.equal((await call(host, "/", "GET", "ipunitarot.com")).status, 204); checked++;
   }
   console.log(`PASS: ${checked} cases; exact path/query, 301 GET/HEAD, no loop, method/endpoint exclusions, host isolation.`);

@@ -116,16 +116,35 @@ function ready(path: string) {
   return true;
 }
 
+// The purchase modal stores the selected product before navigating to checkout.
+// Use its own price so the deep $9.99 reading is not reported as $1.99.
+function storedCheckoutPrice(): { usd: number | null; krw: number | null } {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("checkout_package") || "null");
+    const usd = Number(parsed?.priceUsd);
+    const krw = Number(parsed?.price);
+    return {
+      usd: Number.isFinite(usd) && usd > 0 && usd < 1000 ? usd : null,
+      krw: Number.isFinite(krw) && krw > 0 && krw < 1000000 ? krw : null,
+    };
+  } catch {
+    return { usd: null, krw: null };
+  }
+}
+
 function emit(name: string, path: string, language: Language, purchase = false) {
   try {
     if (!ready(path)) return false;
     const lang = ["ko", "en", "ja", "zh"].includes(language) ? language : "ko";
+    const globalPayment = path === "/global-checkout" || (name === "purchase_click" && lang !== "ko");
+    const stored = purchase ? storedCheckoutPrice() : null;
+    const value = globalPayment ? (stored?.usd ?? 1.99) : (stored?.krw ?? 2900);
     queue("event", name, {
       send_to: GA_MEASUREMENT_ID, page_location: safePage(path),
       page_referrer: "", page_title: "IPUNI TARO", language: lang,
-      ...(purchase ? { currency: path === "/global-checkout" || (name === "purchase_click" && lang !== "ko") ? "USD" : "KRW",
-        value: path === "/global-checkout" || (name === "purchase_click" && lang !== "ko") ? 1.99 : 2900,
-        payment_route: path === "/global-checkout" || (name === "purchase_click" && lang !== "ko") ? "toss_paypal" : "toss_domestic" } : {}),
+      ...(purchase ? { currency: globalPayment ? "USD" : "KRW",
+        value,
+        payment_route: globalPayment ? "toss_paypal" : "toss_domestic" } : {}),
     });
     return true;
   } catch { return false; }

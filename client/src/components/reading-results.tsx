@@ -622,7 +622,7 @@ export default function ReadingResults({
                   >
                     <img
                       src={card.imageUrl}
-                      alt={card.nameKo}
+                      alt={getCardTranslation(card.name, language).name}
                       className="w-full h-full object-cover rounded-t-xl group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                     />

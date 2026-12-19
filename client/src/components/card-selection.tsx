@@ -5,6 +5,7 @@ import { TarotCard, SelectedCard } from "@shared/schema";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useLanguage } from "@/hooks/useLanguage";
 import { deepUiCopy } from "@shared/deep-reading";
+import { getCardTranslation } from "@shared/tarot-translations";
 import { DEEP_READING, type ProductCode } from "@shared/products";
 
 interface CardSelectionProps {
@@ -160,7 +161,7 @@ export default function CardSelection({
                     >
                       <img
                         src={card.imageUrl}
-                        alt={card.nameKo}
+                        alt={getCardTranslation(card.name, language).name}
                         className="w-full h-full object-cover rounded-xl"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>

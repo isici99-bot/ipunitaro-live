@@ -19,30 +19,42 @@ const SITE = "https://ipunitaro.com";
 
 type Locale = "ko" | "en" | "ja" | "zh";
 
-const LOCALE_META: Record<Locale, { title: string; description: string; ogLocale: string }> = {
+const LOCALE_META: Record<Locale, { title: string; description: string; ogLocale: string; siteName: string; keywords: string; author: string }> = {
   ko: {
     title: "이푸니타로 - 고양이 타로 리딩 | 무료 1장 타로, 4장 리딩",
     description:
       "고양이 이푸니와 함께하는 타로. 무료로 1장을 뽑아 오늘의 메시지를 확인하고, 질문에 맞춘 4장 리딩으로 과거·현재·미래·결론을 살펴보세요. 한국어·영어·일본어·중국어 지원.",
     ogLocale: "ko_KR",
+    siteName: "이푸니타로",
+    keywords: "타로, 타로카드, 운세, 점술, 이푸니, 고양이타로, 지브리, AI타로, 타로리딩, 무료타로",
+    author: "석우타로",
   },
   en: {
     title: "Ipunitaro - tarot with Ipuni the cat | free one-card draw and four-card reading",
     description:
       "Tarot with Ipuni the cat. Draw one card free for today's message, then explore past, present, future and conclusion with a four-card reading tuned to your question.",
     ogLocale: "en_US",
+    siteName: "Ipunitaro",
+    keywords: "tarot, tarot cards, free tarot reading, AI tarot, cat tarot, Ipunitaro",
+    author: "Seokwoo Tarot",
   },
   ja: {
     title: "イプニタロ - 猫のタロット占い | 無料1枚引きと4枚リーディング",
     description:
       "猫のイプニと一緒に引くタロット。無料の1枚引きで今日のメッセージを見て、質問に合わせた4枚リーディングで過去・現在・未来・結論を読み解きます。",
     ogLocale: "ja_JP",
+    siteName: "イプニタロ",
+    keywords: "タロット, タロットカード, 無料タロット, AIタロット, 猫タロット, イプニタロ",
+    author: "Seokwoo Tarot",
   },
   zh: {
     title: "伊普尼塔罗 - 猫咪塔罗占卜 | 免费单张与四张解读",
     description:
       "与猫咪伊普尼一起抽塔罗。免费抽一张看今日信息，再用四张牌解读过去、现在、未来与结论。",
     ogLocale: "zh_CN",
+    siteName: "伊普尼塔罗",
+    keywords: "塔罗, 塔罗牌, 免费塔罗, AI塔罗, 猫咪塔罗, 伊普尼塔罗",
+    author: "Seokwoo Tarot",
   },
 };
 
@@ -104,6 +116,11 @@ export function localizeHtml(html: string, locale: Locale, barePath?: string): s
   replaceContent(/<meta name="twitter:title"[^>]*>/i, meta.title);
   replaceContent(/<meta name="twitter:description"[^>]*>/i, meta.description);
   replaceContent(/<meta name="twitter:url"[^>]*>/i, canonical);
+  replaceContent(/<meta name="keywords"[^>]*>/i, meta.keywords);
+  replaceContent(/<meta name="author"[^>]*>/i, meta.author);
+  replaceContent(/<meta property="og:site_name"[^>]*>/i, meta.siteName);
+  replaceContent(/<meta name="application-name"[^>]*>/i, meta.siteName);
+  replaceContent(/<meta name="apple-mobile-web-app-title"[^>]*>/i, meta.siteName);
 
   // Canonical: replace the whole tag so a stale value cannot survive.
   const canonicalTag = `<link rel="canonical" href="${canonical}">`;

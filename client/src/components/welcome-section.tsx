@@ -11,6 +11,7 @@ import { LanguageSelector } from './language-selector';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 import { HOMEPAGE_COPY } from "@/lib/homepage-copy";
 import { deepUiCopy } from "@shared/deep-reading";
+import { getCardTranslation } from "@shared/tarot-translations";
 
 // 랜덤 카드 선택 함수
 function getRandomWelcomeCard() {
@@ -92,12 +93,13 @@ export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeS
     return () => clearInterval(interval);
   }, []);
 
+  const cardTranslation = getCardTranslation(randomCard.name, language);
   const handleImageClick = () => {
     setModalImage({
       isOpen: true,
       imageUrl: randomCard.imageUrl,
-      cardName: randomCard.nameKo,
-      cardMeaning: randomCard.uprightMeaning
+      cardName: cardTranslation.name,
+      cardMeaning: cardTranslation.meaning
     });
   };
 
@@ -197,10 +199,10 @@ export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeS
 
           {/* Artwork remains interactive and rotates through the existing deck. */}
           <div className="pt-5 pb-2">
-            <button type="button" className="group relative inline-block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700" onClick={handleImageClick} aria-label={`${copy.artHint}: ${randomCard.nameKo}`}>
+            <button type="button" className="group relative inline-block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700" onClick={handleImageClick} aria-label={`${copy.artHint}: ${cardTranslation.name}`}>
               <img
                 src={randomCard.imageUrl}
-                alt={randomCard.nameKo}
+                alt={cardTranslation.name}
                 className="w-36 md:w-48 h-auto rounded-2xl shadow-2xl ghibli-card group-hover:scale-105 group-hover:-translate-y-2 transition-transform duration-300"
               />
             </button>

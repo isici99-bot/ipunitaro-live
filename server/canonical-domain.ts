@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 
-const sourceHosts = new Set(["ipunitarot.com", "www.ipunitarot.com"]);
+const sourceHosts = new Set(["ipunitarot.com", "www.ipunitarot.com", "www.ipunitaro.com"]);
 const excludedPath = /^\/(?:api|webhooks?|auth|oauth|login|logout|signin|signout|sign-in|sign-out|callback|callbacks|toss|kakaopay|paypal|stripe|payment|payments|checkout|global-checkout|subscription|\.well-known|verify|verification|domain-verification|acme-challenge|assets)(?:[\/_.-]|$)/i;
 const verificationFile = /^\/(?:google|naver|bing|BingSiteAuth|yandex|facebook)[^/]*\.(?:html|xml|txt)$/i;
 const callbackParameters = /^(?:paymentKey|orderId|pg_token|PayerID|token|code|state|authResultCode|authResultMsg)$/i;

@@ -18,6 +18,13 @@ import { getEnabledProduct, FOUR_CARD_READING, DEEP_READING, type ProductCode } 
 
 type AppStep = 'welcome' | 'question' | 'selection' | 'results';
 
+const APP_NAME: Record<string, string> = {
+  ko: "이푸니타로",
+  en: "Ipunitaro",
+  ja: "イプニタロ",
+  zh: "伊普尼塔罗",
+};
+
 export default function TarotReading() {
   const [currentStep, setCurrentStep] = React.useState<AppStep>('welcome');
   const [selectedCards, setSelectedCards] = React.useState<SelectedCard[]>([]);
@@ -266,7 +273,7 @@ export default function TarotReading() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            이푸니타로
+            {APP_NAME[language] ?? "Ipunitaro"}
           </motion.p>
         </div>
       </header>

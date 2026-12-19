@@ -89,9 +89,12 @@ export function readingPolicyText(language: keyof typeof READING_UI_COPY, accoun
   const copy = READING_UI_COPY[language];
   if (!account) return `${copy.policy} · ${copy.checking}`;
   const { promotion } = account;
+  const ticketParts: string[] = [];
+  if (account.credits > 0) ticketParts.push(`${copy.standardTickets}: ${account.credits}`);
+  if (account.deepCredits !== undefined && account.deepCredits > 0) ticketParts.push(`${copy.deepTickets}: ${account.deepCredits}`);
   const lines = [
     copy.policy,
-    `${copy.standardTickets}: ${account.credits}${account.deepCredits !== undefined ? ` · ${copy.deepTickets}: ${account.deepCredits}` : ""}`,
+    ...(ticketParts.length ? [ticketParts.join(" · ")] : []),
   ];
   if (promotion.startAt && promotion.endAt) {
     const date = (iso: string) => new Date(iso).toLocaleString(

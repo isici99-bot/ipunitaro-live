@@ -34,6 +34,7 @@ const COPY: Record<ProductLanguage, {
   deepBadge: string;
   ctaFour: string;
   ctaDeep: string;
+  cardNote: string;
   footnote: string;
 }> = {
   ko: {
@@ -57,6 +58,7 @@ const COPY: Record<ProductLanguage, {
     deepBadge: "프리미엄 심층",
     ctaFour: "4장 리딩 결제하기",
     ctaDeep: "심층 리딩 결제하기",
+    cardNote: "",
     footnote: "1회 결제 = 리딩 1회 이용. 이용권은 구매한 상품의 리딩에만 사용됩니다.",
   },
   en: {
@@ -80,6 +82,7 @@ const COPY: Record<ProductLanguage, {
     deepBadge: "Premium deep",
     ctaFour: "Continue with PayPal",
     ctaDeep: "Continue with PayPal",
+    cardNote: "Pay with card or PayPal — no PayPal account needed",
     footnote: "One payment = one reading. Each ticket works only for the product you bought.",
   },
   ja: {
@@ -103,6 +106,7 @@ const COPY: Record<ProductLanguage, {
     deepBadge: "プレミアム深掘り",
     ctaFour: "PayPalで支払う",
     ctaDeep: "PayPalで支払う",
+    cardNote: "クレジットカードまたはPayPalで支払い可能 — PayPalアカウント不要",
     footnote: "1回の決済で1回のリーディング。チケットは購入した商品のリーディングにのみ使用できます。",
   },
   zh: {
@@ -126,6 +130,7 @@ const COPY: Record<ProductLanguage, {
     deepBadge: "高级深度",
     ctaFour: "使用 PayPal 付款",
     ctaDeep: "使用 PayPal 付款",
+    cardNote: "可使用银行卡或 PayPal 付款 — 无需 PayPal 账户",
     footnote: "一次付费一次解读，次数券仅适用于所购买商品的解读。",
   },
 };
@@ -138,9 +143,10 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   const copy = COPY[lang];
 
   const handlePurchase = (option: PricingOption) => {
-    trackAnalyticsAction("purchase_click", language);
     // 결제 금액/상품은 서버가 shared/products.ts 기준으로 다시 검증합니다.
+    // Store the choice before analytics reads it for the actual GA4 value.
     localStorage.setItem('checkout_package', JSON.stringify(option));
+    trackAnalyticsAction("purchase_click", language);
 
     if (language === 'ko') {
       window.location.href = `/kakaopay-checkout`;
@@ -275,6 +281,11 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
               <div className="text-center text-sm text-gray-600">
                 {copy.footnote}
               </div>
+              {copy.cardNote && (
+                <p className="mt-2 text-center text-xs font-medium text-blue-700" data-testid="text-card-payment-note">
+                  {copy.cardNote}
+                </p>
+              )}
             </div>
           </motion.div>
         </motion.div>

@@ -57,23 +57,47 @@ const PAGE_COPY: Record<string, { ko: { title: string; description: string }; en
   },
   "/gallery": {
     ko: {
-      title: "타로 카드 갤러리 78장 - 카드 의미 한눈에 보기 | 이푸니타로",
+      title: "타로 카드 갤러리 78장 + 이푸니 - 카드 의미 한눈에 보기 | 이푸니타로",
       description:
-        "메이저 아르카나 22장과 마이너 아르카나 56장을 슈트별로 정리한 타로 카드 갤러리입니다. 카드를 눌러 키워드와 의미를 확인하세요.",
+        "메이저 아르카나 22장과 마이너 아르카나 56장, 그리고 이푸니를 슈트별로 정리한 타로 카드 갤러리입니다. 카드를 눌러 키워드와 의미를 확인하세요.",
     },
     en: {
-      title: "Tarot card gallery - all 78 cards | Ipunitaro",
+      title: "Tarot card gallery - 78 cards + Ipuni | Ipunitaro",
       description:
-        "All 22 Major Arcana and 56 Minor Arcana cards by suit, with keywords and meanings for each card.",
+        "All 22 Major Arcana and 56 Minor Arcana cards by suit, plus Ipuni the cat, with keywords and meanings for each card.",
     },
     ja: {
-      title: "タロットカードギャラリー 78枚 | イプニタロ",
-      description: "大アルカナ22枚と小アルカナ56枚をスート別にまとめたタロットカードギャラリーです。",
+      title: "タロットカードギャラリー 78枚＋イプニ | イプニタロ",
+      description: "大アルカナ22枚と小アルカナ56枚、さらにイプニをスート別にまとめたタロットカードギャラリーです。",
     },
     zh: {
-      title: "塔罗牌图鉴 78张 | 伊普尼塔罗",
-      description: "按花色整理的大阿尔卡纳22张与小阿尔卡纳56张塔罗牌图鉴，可查看每张牌的关键词与含义。",
+      title: "塔罗牌图鉴 78张＋伊普尼 | 伊普尼塔罗",
+      description: "按花色整理的大阿卡纳22张、小阿卡纳56张以及伊普尼猫塔罗牌图鉴，可查看每张牌的关键词与含义。",
     },
+  },
+  "/refund-policy": {
+    ko: { title: "이용약관 및 환불규정 | 이푸니타로", description: "이푸니타로 서비스 제공 기간, 취소 및 환불 규정을 안내합니다." },
+    en: { title: "Terms of Service and Refund Policy | Ipunitaro", description: "Service period, cancellation and refund policy for Ipunitaro tarot readings." },
+    ja: { title: "利用規約・返金規定 | イプニタロ", description: "イプニタロのサービス提供期間、キャンセル・返金規定をご案内します。" },
+    zh: { title: "服务条款与退款政策 | 伊普尼塔罗", description: "伊普尼塔罗的服务提供期限、取消与退款政策。" },
+  },
+  "/global-checkout": {
+    ko: { title: "Checkout - Ipuni Tarot", description: "Ipuni Tarot checkout." },
+    en: { title: "Checkout - Ipuni Tarot", description: "Complete your Ipuni Tarot reading purchase securely with PayPal." },
+    ja: { title: "Checkout - Ipuni Tarot", description: "PayPalで安全にイプニタロのリーディングをご購入ください。" },
+    zh: { title: "Checkout - Ipuni Tarot", description: "使用 PayPal 安全完成伊普尼塔罗解读购买。" },
+  },
+  "/paypal-fail": {
+    ko: { title: "결제 취소 - Ipuni Tarot", description: "결제가 완료되지 않았습니다." },
+    en: { title: "Payment not completed - Ipunitaro", description: "The payment was cancelled or could not be completed." },
+    ja: { title: "決済未完了 - イプニタロ", description: "決済がキャンセルされたか完了しませんでした。" },
+    zh: { title: "支付未完成 - 伊普尼塔罗", description: "支付已取消或未能完成。" },
+  },
+  "/paypal-success": {
+    ko: { title: "결제 확인 - Ipuni Tarot", description: "결제를 확인하고 있습니다." },
+    en: { title: "Payment confirmation - Ipunitaro", description: "Confirming your payment." },
+    ja: { title: "決済確認 - イプニタロ", description: "決済を確認しています。" },
+    zh: { title: "支付确认 - 伊普尼塔罗", description: "正在确认您的支付。" },
   },
 };
 
