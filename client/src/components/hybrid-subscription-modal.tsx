@@ -4,33 +4,20 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/useLanguage";
 import { trackAnalyticsAction } from "@/lib/analytics";
 import {
-  FOUR_CARD_READING, DEEP_READING, formatKrw, type ProductCode, type ProductLanguage,
+  FOUR_CARD_READING, DEEP_READING, formatKrw, type ProductLanguage,
 } from "@shared/products";
+import { buildCheckoutPackage, productLanguage, type CheckoutPackage } from "@/lib/checkout-package";
 
 interface HybridSubscriptionModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-interface PricingOption {
-  id: string;
-  code: ProductCode;
-  productCode: ProductCode;
-  type: 'credit';
-  name: string;
-  price: number;
-  priceUsd: number;
-  value: string;
-  features: string[];
-  color: string;
-  popular?: boolean;
-}
+type PricingOption = CheckoutPackage;
 
 const COPY: Record<ProductLanguage, {
   heading: string;
   subheading: string;
-  four: { name: string; value: string; features: string[] };
-  deep: { name: string; value: string; features: string[] };
   deepBadge: string;
   ctaFour: string;
   ctaDeep: string;
@@ -40,21 +27,6 @@ const COPY: Record<ProductLanguage, {
   ko: {
     heading: "원하는 리딩을 선택하세요",
     subheading: "필요할 때마다 1회씩 결제 · 정기결제 없음",
-    four: {
-      name: FOUR_CARD_READING.name.ko,
-      value: "리딩 1회 이용",
-      features: ["4장 스프레드 (과거·현재·미래·결론)", "질문·상황에 맞춘 해석과 전체 요약", "카드 갤러리 접근"],
-    },
-    deep: {
-      name: DEEP_READING.name.ko,
-      value: "7장 심층 스프레드 · 리딩 1회",
-      features: [
-        "7장 심층 스프레드 (현재 핵심부터 종합 전망까지)",
-        "핵심 답변(Executive Verdict)과 조건부 결론",
-        "카드 흐름·충돌 분석 + 실전 행동 가이드",
-        "전체 내용 복사·텍스트 저장·공유",
-      ],
-    },
     deepBadge: "프리미엄 심층",
     ctaFour: "4장 리딩 결제하기",
     ctaDeep: "심층 리딩 결제하기",
@@ -64,21 +36,6 @@ const COPY: Record<ProductLanguage, {
   en: {
     heading: "Choose your reading",
     subheading: "Pay once when you need one · No subscription",
-    four: {
-      name: FOUR_CARD_READING.name.en,
-      value: "One reading",
-      features: ["4-card spread (past, present, future, conclusion)", "Question-specific interpretation and overall summary", "Gallery access"],
-    },
-    deep: {
-      name: DEEP_READING.name.en,
-      value: "7-card deep spread · one reading",
-      features: [
-        "7-card deep spread (Core Situation through Overall Outcome)",
-        "Executive Verdict with a conditional conclusion",
-        "Card flow and conflict analysis + practical action guide",
-        "Copy, save as text, or share the full reading",
-      ],
-    },
     deepBadge: "Premium deep",
     ctaFour: "Continue with PayPal",
     ctaDeep: "Continue with PayPal",
@@ -88,21 +45,6 @@ const COPY: Record<ProductLanguage, {
   ja: {
     heading: "リーディングをお選びください",
     subheading: "必要なときだけ1回ずつ決済 · 定期購読なし",
-    four: {
-      name: FOUR_CARD_READING.name.ja,
-      value: "リーディング1回分",
-      features: ["4枚スプレッド（過去・現在・未来・結論）", "質問・状況に合わせた解釈と全体のまとめ", "カードギャラリー閲覧"],
-    },
-    deep: {
-      name: DEEP_READING.name.ja,
-      value: "7枚深層スプレッド · 1回分",
-      features: [
-        "7枚の深層スプレッド（現在の核心から総合的な見通しまで）",
-        "核心の答え（Executive Verdict）と条件付きの結論",
-        "カードの流れ・葛藤の分析＋実践アクションガイド",
-        "全文のコピー・テキスト保存・共有",
-      ],
-    },
     deepBadge: "プレミアム深掘り",
     ctaFour: "PayPalで支払う",
     ctaDeep: "PayPalで支払う",
@@ -112,21 +54,6 @@ const COPY: Record<ProductLanguage, {
   zh: {
     heading: "选择你想要的解读",
     subheading: "需要时单次付费 · 无自动续费",
-    four: {
-      name: FOUR_CARD_READING.name.zh,
-      value: "解读1次",
-      features: ["4张牌阵（过去·现在·未来·结论）", "针对问题与情境的解读及整体总结", "可访问牌面图库"],
-    },
-    deep: {
-      name: DEEP_READING.name.zh,
-      value: "7张深度牌阵 · 1次",
-      features: [
-        "7张深度牌阵（从当前核心到综合展望）",
-        "核心答案（Executive Verdict）与条件性结论",
-        "牌面流向与冲突分析 + 实战行动指南",
-        "复制全部内容·保存为文本·分享",
-      ],
-    },
     deepBadge: "高级深度",
     ctaFour: "使用 PayPal 付款",
     ctaDeep: "使用 PayPal 付款",
@@ -138,8 +65,7 @@ const COPY: Record<ProductLanguage, {
 // 단건 결제 전용 구매 모달 (구독 상품 없음) — 4장 리딩과 7장 심층 리딩을 비교 선택
 const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpen, onClose }) => {
   const { language } = useLanguage();
-  const lang = (["ko", "en", "ja", "zh"] as const).includes(language as ProductLanguage)
-    ? language as ProductLanguage : "ko";
+  const lang = productLanguage(language);
   const copy = COPY[lang];
 
   const handlePurchase = (option: PricingOption) => {
@@ -161,31 +87,8 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
   };
 
   const options: PricingOption[] = [
-    {
-      id: 'credit-1',
-      code: FOUR_CARD_READING.code,
-      productCode: FOUR_CARD_READING.code,
-      type: 'credit',
-      name: copy.four.name,
-      price: FOUR_CARD_READING.priceKrw,
-      priceUsd: FOUR_CARD_READING.priceUsd,
-      value: copy.four.value,
-      features: copy.four.features,
-      color: 'from-green-100 to-emerald-100',
-    },
-    {
-      id: 'deep-1',
-      code: DEEP_READING.code,
-      productCode: DEEP_READING.code,
-      type: 'credit',
-      name: copy.deep.name,
-      price: DEEP_READING.priceKrw,
-      priceUsd: DEEP_READING.priceUsd,
-      value: copy.deep.value,
-      features: copy.deep.features,
-      color: 'from-purple-100 to-indigo-100',
-      popular: true,
-    },
+    buildCheckoutPackage(FOUR_CARD_READING.code, lang),
+    buildCheckoutPackage(DEEP_READING.code, lang),
   ];
 
   return (
@@ -224,7 +127,7 @@ const HybridSubscriptionModal: React.FC<HybridSubscriptionModalProps> = ({ isOpe
               <h2 className="ghibli-title text-2xl font-bold text-blue-800 mb-2">
                 {copy.heading}
               </h2>
-              <p className="ghibli-text text-gray-600">{copy.subheading}</p>
+              <p className="ghibli-text text-gray-600 text-balance">{copy.subheading}</p>
             </div>
 
             {/* Product comparison */}

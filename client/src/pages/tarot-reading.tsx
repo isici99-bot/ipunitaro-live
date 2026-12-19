@@ -1,6 +1,6 @@
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import WelcomeSection from "@/components/welcome-section";
@@ -8,6 +8,8 @@ import QuestionInput from "@/components/question-input";
 import CardSelection from "@/components/card-selection";
 import ReadingResults from "@/components/reading-results";
 import HybridSubscriptionModal from "@/components/hybrid-subscription-modal";
+import { LanguageSelector } from "@/components/language-selector";
+import { localeHome } from "@/lib/locale";
 import { TarotCard, SelectedCard } from "@shared/schema";
 import { TAROT_CARDS, shuffleCards, generateRandomPosition, generateOverallReading } from "@/lib/tarot-cards";
 import { useToast } from "@/hooks/use-toast";
@@ -255,26 +257,20 @@ export default function TarotReading() {
         ))}
       </div>
       
-      {/* Header */}
-      <header className="text-center py-8 relative z-10">
-        <div className="container mx-auto px-4">
-          <motion.h1 
-            className="ghibli-title text-3xl md:text-4xl font-bold text-amber-700 glow-pulse mb-4"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+      {/* 상단 바: 로고 1회 + 간결한 언어 선택 드롭다운 */}
+      <header className="relative z-30">
+        <div className="container mx-auto flex items-center justify-between gap-3 px-4 pt-4 pb-1">
+          <Link
+            href={localeHome(language)}
+            className="inline-flex items-center gap-2 rounded-full pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700"
+            data-testid="link-home-logo"
           >
-            ✨ ipunitaro.com ✨
-          </motion.h1>
-          
-          <motion.p 
-            className="ghibli-text text-lg text-amber-600 mb-6"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            {APP_NAME[language] ?? "Ipunitaro"}
-          </motion.p>
+            <img src="/ipuni-new-192.png" alt="" className="h-9 w-9 rounded-full object-cover shadow-sm" />
+            <span className="ghibli-title text-lg md:text-xl font-bold text-amber-800">
+              {APP_NAME[language] ?? "Ipunitaro"}
+            </span>
+          </Link>
+          <LanguageSelector />
         </div>
       </header>
 

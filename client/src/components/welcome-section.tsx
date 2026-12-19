@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
 import ImageModal from "./image-modal";
 import HybridSubscriptionModal from './hybrid-subscription-modal';
+import HomepageReadingExample from "./homepage-reading-example";
 import { accountCanRead, useSubscription } from '../hooks/useSubscription';
 import { useLanguage } from '../hooks/useLanguage';
-import { LanguageSelector } from './language-selector';
 import { TAROT_CARDS } from "@/lib/tarot-cards";
 import { HOMEPAGE_COPY } from "@/lib/homepage-copy";
 import { deepUiCopy } from "@shared/deep-reading";
@@ -28,11 +28,14 @@ interface WelcomeSectionProps {
 export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeSectionProps) {
   const [, setLocation] = useLocation();
   const [randomCard, setRandomCard] = React.useState(() => getRandomWelcomeCard());
-  const { verifiedAccount, showUpgradeModal, setShowUpgradeModal, hasGalleryAccess } = useSubscription();
-  const { t, language } = useLanguage();
+  const { verifiedAccount, subscription, showUpgradeModal, setShowUpgradeModal } = useSubscription();
+  const { language } = useLanguage();
   const copy = HOMEPAGE_COPY[language];
   const deepCopy = deepUiCopy(language);
   const deepTickets = verifiedAccount?.deepCredits ?? 0;
+  const canRead = accountCanRead(verifiedAccount);
+  // 구매 기록이나 잔액이 실제로 있는 경우에만 구매 내역 상자를 보여 줍니다.
+  const hasRecord = (verifiedAccount?.credits ?? 0) > 0 || deepTickets > 0 || (subscription.purchaseHistory?.length ?? 0) > 0;
   const [modalImage, setModalImage] = React.useState<{
     isOpen: boolean;
     imageUrl: string;
@@ -108,22 +111,8 @@ export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeS
   };
 
   return (
-    <div className="text-center pt-2 pb-12 px-2 sm:px-4 relative z-10">
-      <div className="mb-3 flex justify-end [&>div]:static md:mb-0 md:[&>div]:fixed">
-        <LanguageSelector />
-      </div>
+    <div className="text-center pt-1 pb-12 px-2 sm:px-4 relative z-10">
       <div className="max-w-4xl mx-auto">
-        <motion.p
-          className="ghibli-title text-lg md:text-2xl font-bold mb-3 text-amber-700"
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-        >
-          ✨ {t('appTitle')} ✨
-        </motion.p>
-        
-
-        
         <h1 className="ghibli-title mx-auto max-w-2xl text-2xl font-bold leading-snug text-amber-800 md:text-4xl">
           {copy.title}
         </h1>
@@ -137,26 +126,48 @@ export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeS
           {copy.subtitle}
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3 }}
-          className="mb-8 space-y-4"
-        >
-          <motion.div
-            whileHover={{ scale: 1.05, y: -5 }}
-            whileTap={{ scale: 0.95 }}
-          >
+        <div className="mb-8 space-y-3">
+          {/* 무료 1장 뽑기가 첫 방문자의 대표 행동입니다. */}
+          <motion.div whileHover={{ scale: 1.03, y: -3 }} whileTap={{ scale: 0.97 }}>
             <Button 
-              onClick={onStartReading}
-              className="ghibli-button text-emerald-950 font-bold py-4 px-5 rounded-full text-base md:text-lg shadow-lg border-0 relative overflow-hidden w-full sm:w-auto max-w-full h-auto whitespace-normal"
+              onClick={() => setLocation('/daily-fortune')}
+              className="ghibli-button text-emerald-950 font-bold py-4 px-6 rounded-full text-base md:text-lg shadow-lg border-0 relative overflow-hidden w-full sm:w-auto max-w-full h-auto whitespace-normal"
+              data-testid="button-free-draw"
             >
-              <span className="relative z-10">{!verifiedAccount ? READING_UI_COPY[language].checking : accountCanRead(verifiedAccount) ? copy.primary : copy.purchase}</span>
+              <span className="relative z-10">{copy.freeCta}</span>
             </Button>
-            <p className="text-amber-800 text-xs sm:text-sm leading-relaxed mt-3" data-testid="text-credit-usage-notice">
-              {copy.price}
-            </p>
           </motion.div>
+
+          {/* 유료 리딩은 한 줄 텍스트 링크로 낮춥니다. */}
+          <p>
+            <button
+              type="button"
+              onClick={() => setShowUpgradeModal(true)}
+              className="text-xs sm:text-sm font-medium text-amber-800 underline decoration-amber-300 underline-offset-4 hover:text-amber-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+              data-testid="button-paid-reading-link"
+            >
+              {copy.paidLink}
+            </button>
+          </p>
+
+          {/* 보유 이용권이 있을 때만 보이는 리딩 시작 버튼 */}
+          {canRead && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Button
+                onClick={onStartReading}
+                variant="outline"
+                className="rounded-full border-amber-300 bg-white/80 text-amber-800 hover:bg-amber-50 font-medium py-3 px-6 text-sm shadow-sm max-w-full h-auto whitespace-normal"
+                data-testid="button-start-reading"
+              >
+                {copy.primary}
+              </Button>
+            </motion.div>
+          )}
 
           {deepTickets > 0 && onStartDeep && (
             <motion.div
@@ -180,25 +191,9 @@ export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeS
               </p>
             </motion.div>
           )}
-          
-          <motion.div
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Button
-                onClick={() => setLocation('/daily-fortune')}
-                variant="outline"
-                className="bg-gradient-to-r from-pink-100 to-purple-100 text-purple-800 border-purple-300 hover:from-pink-200 hover:to-purple-200 font-medium py-3 px-6 rounded-full text-sm shadow-sm max-w-full h-auto whitespace-normal"
-              >
-                {copy.secondary}
-              </Button>
-            </motion.div>
-          </motion.div>
 
           {/* Artwork remains interactive and rotates through the existing deck. */}
-          <div className="pt-5 pb-2">
+          <div className="pt-4 pb-2">
             <button type="button" className="group relative inline-block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700" onClick={handleImageClick} aria-label={`${copy.artHint}: ${cardTranslation.name}`}>
               <img
                 src={randomCard.imageUrl}
@@ -209,59 +204,32 @@ export default function WelcomeSection({ onStartReading, onStartDeep }: WelcomeS
             <p className="mt-3 text-xs leading-relaxed text-amber-800/80">{copy.artHint}</p>
           </div>
 
-          {/* Subscription Status Display */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.5 }}
-            className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
-          >
-            {!hasGalleryAccess() ? (
-              <>
-                <p className="ghibli-text text-amber-700 text-sm">
-                  💫 {readingPolicyText(language, verifiedAccount)}
-                </p>
-                <div className="mt-2 flex gap-2 justify-center flex-wrap">
-                  <button
-                    onClick={() => setLocation('/credit-history')}
-                    className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
-                    data-testid="button-credit-history"
-                  >
-                    💳 {READING_UI_COPY[language].history}
-                  </button>
-                  <button
-                    onClick={() => setShowUpgradeModal(true)}
-                    className="px-4 py-2 bg-purple-500 text-white rounded-full text-sm font-bold hover:bg-purple-600 transition-colors"
-                  >
-                    {t('unlimitedMagicalFeatures')}
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <p className="ghibli-text text-amber-700 text-sm">
-                  💎 {t('premiumActive')}
-                </p>
-                <div className="mt-2 flex gap-2 justify-center flex-wrap">
-                  <button
-                    onClick={() => setLocation('/credit-history')}
-                    className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
-                    data-testid="button-credit-history"
-                  >
-                    💳 {READING_UI_COPY[language].history}
-                  </button>
-                  <button
-                    onClick={() => setLocation('/gallery')}
-                    className="px-4 py-2 bg-emerald-500 text-white rounded-full text-sm font-bold hover:bg-emerald-600 transition-colors"
-                  >
-                    {t('viewGallery')} 🎨
-                  </button>
-                </div>
-              </>
-            )}
-          </motion.div>
-        </motion.div>
+          {/* 실제 구매 기록·잔액이 있는 방문자에게만 구매 내역을 노출합니다. */}
+          {hasRecord && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mt-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border border-amber-200"
+            >
+              <p className="ghibli-text text-amber-700 text-sm">
+                💫 {readingPolicyText(language, verifiedAccount)}
+              </p>
+              <div className="mt-2 flex gap-2 justify-center flex-wrap">
+                <button
+                  onClick={() => setLocation('/credit-history')}
+                  className="px-4 py-2 bg-blue-500 text-white rounded-full text-sm font-bold hover:bg-blue-600 transition-colors"
+                  data-testid="button-credit-history"
+                >
+                  💳 {READING_UI_COPY[language].history}
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </div>
       </div>
+
+      <HomepageReadingExample language={language as keyof typeof HOMEPAGE_COPY} />
 
       {/* Image Modal */}
       <ImageModal

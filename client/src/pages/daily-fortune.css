@@ -8,6 +8,12 @@
   line-break: auto;
 }
 
+/* Korean wraps at word boundaries (no one-syllable orphan lines); overflow-wrap
+   still protects against very long unbreakable strings. */
+.daily-fortune-page:lang(ko) {
+  word-break: keep-all;
+}
+
 .daily-fortune-page:lang(en) {
   --daily-body-font: Georgia, "Times New Roman", serif;
   --daily-title-font: Georgia, "Times New Roman", serif;
@@ -36,7 +42,10 @@
 
 .daily-fortune-page :is(p, h1, h2, h3, h4, button, [role="dialog"]) {
   overflow-wrap: anywhere;
-  word-break: normal;
+}
+
+.daily-fortune-page:lang(ko) :is(p, h1, h2, h3, h4, li, span, button, a, [role="dialog"]) {
+  word-break: keep-all;
 }
 
 .daily-fortune-page :is(.ghibli-text, .ghibli-serif) {
@@ -70,7 +79,10 @@
   overflow: visible;
   white-space: normal;
   overflow-wrap: anywhere;
-  word-break: normal;
+}
+
+.daily-fortune-page:lang(ko) .daily-reading-body {
+  word-break: keep-all;
 }
 
 .daily-fortune-page .daily-reading-body .ghibli-title {

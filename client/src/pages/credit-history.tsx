@@ -75,9 +75,9 @@ const CreditHistory: React.FC<CreditHistoryProps> = () => {
               </button>
             </Link>
           </div>
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-800 ghibli-title">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 ghibli-title">
                 {language === 'en' ? 'Purchase History' :
                  language === 'ja' ? '購入履歴' :
                  language === 'zh' ? '购买记录' : '구매 내역'}
@@ -88,8 +88,8 @@ const CreditHistory: React.FC<CreditHistoryProps> = () => {
                  language === 'zh' ? '查看购买记录和剩余次数' : '구매 내역 및 남은 이용 횟수 확인'}
               </p>
             </div>
-            <div className="text-right">
-              <div className="flex items-center gap-2 text-gray-600 text-sm mb-1">
+            <div className="shrink-0 text-right">
+              <div className="flex items-center justify-end gap-2 text-gray-600 text-sm mb-1 whitespace-nowrap">
                 <Coins className="w-4 h-4" />
                 <span>
                   {language === 'en' ? 'Current Balance' :
@@ -147,7 +147,7 @@ const CreditHistory: React.FC<CreditHistoryProps> = () => {
                     }`}>
                       {transaction.type === 'charge' ? '+' : '-'}{transaction.amount}
                     </div>
-                    <div className="text-sm text-gray-500 mt-1">
+                    <div className="text-sm text-gray-500 mt-1 whitespace-nowrap">
                       {language === 'en' ? 'Balance' :
                        language === 'ja' ? '残高' :
                        language === 'zh' ? '余额' : '잔액'}: {transaction.balanceAfter}

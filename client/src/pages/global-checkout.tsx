@@ -17,7 +17,7 @@ type CheckoutCopy = {
   fourDesc: string;
   deepTitle: string;
   deepDesc: string;
-  fourFeatures: [string, string, string];
+  fourFeatures: [string, string];
   deepFeatures: [string, string, string];
   onePayment: string;
   noMembership: string;
@@ -51,9 +51,9 @@ const COPY: Record<"ko" | "en" | "ja" | "zh", CheckoutCopy> = {
     fourTitle: "이푸니타로 - 4장 리딩 1회",
     fourDesc: "4장 디지털 타로 리딩 1회",
     deepTitle: "이푸니타로 - 심층 리딩 (7장)",
-    deepDesc: "핵심 답변(Executive Verdict), 카드 흐름 분석, 실천 행동 가이드가 포함된 7장 심층 타로 리딩 1회",
-    fourFeatures: ["4장 카드와 맞춤 해석", "과거·현재·미래·결론과 전체 요약", "갤러리 이용"],
-    deepFeatures: ["7장: 현재 핵심, 숨은 영향, 외부 흐름, 장애물, 권장 행동, 피해야 할 것, 전체 결과", "핵심 답변(Executive Verdict), 카드 흐름·충돌 분석, 실천 행동 가이드", "전체 리딩 복사·텍스트 저장·공유"],
+    deepDesc: "핵심 답변, 카드 흐름 분석, 실천 행동 가이드가 포함된 7장 심층 타로 리딩 1회",
+    fourFeatures: ["4장 카드와 맞춤 해석", "과거·현재·미래·결론과 전체 요약"],
+    deepFeatures: ["7장: 현재 핵심, 숨은 영향, 외부 흐름, 장애물, 권장 행동, 피해야 할 것, 전체 결과", "핵심 답변, 카드 흐름·충돌 분석, 실천 행동 가이드", "전체 리딩 복사·텍스트 저장·공유"],
     onePayment: "1회 결제, 1회 리딩. 정기결제 없음.",
     noMembership: "회원가입 불필요. 이 사이트에서 제공됩니다.",
     detailsLabel: "포함 내용 보기",
@@ -85,7 +85,7 @@ const COPY: Record<"ko" | "en" | "ja" | "zh", CheckoutCopy> = {
     fourDesc: "One four-card digital tarot reading",
     deepTitle: "Ipuni Tarot - Deep Reading (7 cards)",
     deepDesc: "One seven-card deep tarot reading with Executive Verdict, card flow analysis and an action guide",
-    fourFeatures: ["Four cards and your personal interpretation", "Past, present, future and conclusion with an overall summary", "Gallery access"],
+    fourFeatures: ["Four cards and your personal interpretation", "Past, present, future and conclusion with an overall summary"],
     deepFeatures: ["Seven cards: Core Situation, Hidden Influence, External Flow, Obstacle, Recommended Action, What to Avoid, Overall Outcome", "Executive Verdict, card flow and conflict analysis, and a practical action guide", "Copy, save as text, or share your full reading"],
     onePayment: "One payment, one reading. No subscription.",
     noMembership: "No membership required. Delivered on this site.",
@@ -117,9 +117,9 @@ const COPY: Record<"ko" | "en" | "ja" | "zh", CheckoutCopy> = {
     fourTitle: "イプニタロ - 4枚リーディング1回",
     fourDesc: "4枚のデジタルタロットリーディング1回",
     deepTitle: "イプニタロ - 深掘りリーディング（7枚）",
-    deepDesc: "核心の答え（Executive Verdict）、カードの流れ分析、実践アクションガイド付きの7枚深掘りタロットリーディング1回",
-    fourFeatures: ["4枚のカードとあなた専用の解釈", "過去・現在・未来・結論と全体のまとめ", "ギャラリー閲覧"],
-    deepFeatures: ["7枚：現在の核心、隠れた影響、外部の流れ、障害、推奨される行動、避けるべきこと、全体的な結果", "核心の答え（Executive Verdict）、カードの流れと葛藤の分析、実践アクションガイド", "全文をコピー・テキスト保存・共有"],
+    deepDesc: "核心の答え、カードの流れ分析、実践アクションガイド付きの7枚深掘りタロットリーディング1回",
+    fourFeatures: ["4枚のカードとあなた専用の解釈", "過去・現在・未来・結論と全体のまとめ"],
+    deepFeatures: ["7枚：現在の核心、隠れた影響、外部の流れ、障害、推奨される行動、避けるべきこと、全体的な結果", "核心の答え、カードの流れと葛藤の分析、実践アクションガイド", "全文をコピー・テキスト保存・共有"],
     onePayment: "1回の決済で1回のリーディング。定期購読なし。",
     noMembership: "会員登録不要。このサイトで提供されます。",
     detailsLabel: "内容を見る",
@@ -150,9 +150,9 @@ const COPY: Record<"ko" | "en" | "ja" | "zh", CheckoutCopy> = {
     fourTitle: "伊普尼塔罗 - 四张牌解读一次",
     fourDesc: "一次四张牌数字塔罗解读",
     deepTitle: "伊普尼塔罗 - 深度解读（7张）",
-    deepDesc: "一次七张牌深度塔罗解读，包含核心答案（Executive Verdict）、牌面流向分析与行动指南",
-    fourFeatures: ["四张牌与专属解读", "过去、现在、未来、结论及整体总结", "可访问画廊"],
-    deepFeatures: ["七张牌：当前核心、隐藏影响、外部流向、障碍、建议行动、应避免之事、整体结果", "核心答案（Executive Verdict）、牌面流向与冲突分析、实用行动指南", "复制、保存为文本或分享完整解读"],
+    deepDesc: "一次七张牌深度塔罗解读，包含核心答案、牌面流向分析与行动指南",
+    fourFeatures: ["四张牌与专属解读", "过去、现在、未来、结论及整体总结"],
+    deepFeatures: ["七张牌：当前核心、隐藏影响、外部流向、障碍、建议行动、应避免之事、整体结果", "核心答案、牌面流向与冲突分析、实用行动指南", "复制、保存为文本或分享完整解读"],
     onePayment: "一次支付，一次解读。无订阅。",
     noMembership: "无需注册会员，在本网站即可使用。",
     detailsLabel: "查看包含内容",
@@ -222,6 +222,14 @@ export default function GlobalCheckout() {
   const methodsId = `paypal-methods-${uniqueId}`;
   const agreementId = `paypal-agreement-${uniqueId}`;
 
+  // Toss SDK errors can arrive in Korean (e.g. "알 수 없는 에러가 발생했습니다.").
+  // On non-Korean pages show the page's own localized message instead.
+  const errorText = React.useCallback((err: unknown, fallback: string) => {
+    const message = paymentError(err, fallback);
+    if (language !== "ko" && /[\uac00-\ud7a3]/.test(message)) return fallback;
+    return message;
+  }, [language]);
+
   React.useEffect(() => {
     mounted.current = true;
     let cancelled = false;
@@ -253,7 +261,7 @@ export default function GlobalCheckout() {
         instance.current = null;
         setReady(false);
         setSetupFailed(true);
-        setError(paymentError(err, copy.errorPrepare));
+        setError(errorText(err, copy.errorPrepare));
       }
     });
     return () => {
@@ -266,7 +274,7 @@ export default function GlobalCheckout() {
         await Promise.allSettled([methods?.destroy(), agreement?.destroy()]);
       });
     };
-  }, [methodsId, agreementId, product.code, product.priceUsd, copy.errorPrepare]);
+  }, [methodsId, agreementId, product.code, product.priceUsd, copy.errorPrepare, errorText]);
 
   const pay = async () => {
     if (paying.current || !ready || agreed === false || !country || !instance.current) return;
@@ -293,7 +301,7 @@ export default function GlobalCheckout() {
       paying.current = false;
       if (mounted.current) {
         setBusy(false);
-        setError(paymentError(err, copy.errorOpen));
+        setError(errorText(err, copy.errorOpen));
       }
     } finally {
       if (!paying.current && mounted.current) setBusy(false);

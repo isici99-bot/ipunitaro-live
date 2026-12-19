@@ -42,6 +42,22 @@
     @apply border-border;
   }
 
+  /* Korean wraps at word boundaries so a syllable never sits alone on a line
+     (e.g. "정기결제 없/음", "상품 내/용"). Other languages keep their default
+     word breaking. overflow-wrap only steps in for long unbreakable strings. */
+  html:lang(ko) body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* Mobile consent banner is fixed at the top (74px). The banner sets
+     --ipuni-banner-h while visible; this keeps the page header below it. */
+  @media (max-width: 639px) {
+    body {
+      padding-top: var(--ipuni-banner-h, 0px);
+    }
+  }
+
   body {
     @apply antialiased;
     font-family: 'Gowun Batang', '궁서', serif;

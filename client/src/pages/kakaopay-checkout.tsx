@@ -8,8 +8,44 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { TermsAndRefund } from "@/components/TermsAndRefund";
 import { FOUR_CARD_READING, getEnabledProduct, isProductCode, type ProductCode } from "@shared/products";
+import { CHECKOUT_PACKAGE_COPY, productLanguage } from "@/lib/checkout-package";
 
 interface KakaoPayCheckoutProps {}
+
+const PAGE_COPY = {
+  ko: {
+    loading: "결제 페이지를 불러오는 중입니다...",
+    cardButton: "신용카드로 결제하기",
+    cancel: "취소",
+    secureNote: "선택한 결제 수단을 통해 안전하게 결제해주세요",
+    flowHint: "결제 → 질문 작성 → 카드 선택 → 해석 바로 확인",
+    deviceNote: "결제한 기기·브라우저에서만 이용 가능",
+  },
+  en: {
+    loading: "Loading checkout…",
+    cardButton: "Pay with credit card",
+    cancel: "Cancel",
+    secureNote: "Pay securely with the method you choose",
+    flowHint: "Pay → Write your question → Pick cards → See your reading",
+    deviceNote: "Use your reading in the same device and browser you paid with",
+  },
+  ja: {
+    loading: "決済ページを読み込んでいます…",
+    cardButton: "クレジットカードで支払う",
+    cancel: "キャンセル",
+    secureNote: "選択した支払い方法で安全にお支払いください",
+    flowHint: "支払い → 質問を書く → カードを選ぶ → すぐに結果を見る",
+    deviceNote: "決済した端末とブラウザでのみご利用いただけます",
+  },
+  zh: {
+    loading: "正在加载结账页面…",
+    cardButton: "使用信用卡付款",
+    cancel: "取消",
+    secureNote: "请通过所选支付方式安全付款",
+    flowHint: "付款 → 填写问题 → 选择卡牌 → 立即查看解读",
+    deviceNote: "仅可在付款时使用的设备和浏览器上查看解读",
+  },
+} as const;
 
 const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   const [, setLocation] = useLocation();
@@ -17,7 +53,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
   const [processingStep, setProcessingStep] = React.useState<string>('');
   const { toast } = useToast();
   const [packageInfo, setPackageInfo] = React.useState<any>(null);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const page = PAGE_COPY[productLanguage(language)];
 
   React.useEffect(() => {
     // 이미 결제 진행 중인지 확인 (모바일 리다이렉트 대응)
@@ -37,6 +74,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       const rawCode = parsed?.productCode ?? parsed?.code;
       const product = rawCode && isProductCode(rawCode) ? getEnabledProduct(rawCode) : FOUR_CARD_READING;
       const chosen = product ?? FOUR_CARD_READING;
+      const copy = CHECKOUT_PACKAGE_COPY[productLanguage(language)];
       return {
         ...parsed,
         code: chosen.code,
@@ -44,7 +82,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         name: chosen.name.ko,
         price: chosen.priceKrw,
         priceUsd: chosen.priceUsd,
-        value: parsed?.value || (chosen.code === 'DEEP_1' ? '7장 심층 스프레드 · 리딩 1회' : '리딩 1회 이용'),
+        // 상품 내용은 저장된 문구 대신 상품 기준으로 구체적으로 표시합니다.
+        value: chosen.code === 'DEEP_1' ? copy.deepValue : copy.fourValue,
       };
     };
 
@@ -70,7 +109,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         const decoded = decodeURIComponent(packageData);
         const parsed = JSON.parse(decoded);
         console.log('Package from URL:', parsed);
-        setPackageInfo(parsed);
+        setPackageInfo(normalize(parsed));
       } catch (error) {
         console.error('URL 패키지 정보 파싱 오류:', error);
         
@@ -83,7 +122,7 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
           name: FOUR_CARD_READING.name.ko,
           price: FOUR_CARD_READING.priceKrw,
           priceUsd: FOUR_CARD_READING.priceUsd,
-          value: '리딩 1회 이용',
+          value: CHECKOUT_PACKAGE_COPY[productLanguage(language)].fourValue,
           features: ['타로 리딩 1회'],
           color: 'from-green-100 to-emerald-100'
         };
@@ -104,13 +143,13 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
         name: FOUR_CARD_READING.name.ko,
         price: FOUR_CARD_READING.priceKrw,
         priceUsd: FOUR_CARD_READING.priceUsd,
-        value: '리딩 1회 이용',
+        value: CHECKOUT_PACKAGE_COPY[productLanguage(language)].fourValue,
         features: ['타로 리딩 1회'],
         color: 'from-green-100 to-emerald-100'
       };
       setPackageInfo(fallbackPackage);
     }
-  }, [toast]);
+  }, [toast, language]);
 
   // 통합 결제 처리 함수
   const handlePaymentMethod = async (method: 'kakaopay' | 'naverpay' | 'tosspay' | 'card') => {
@@ -237,61 +276,57 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
       <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
         <div className="text-center">
           <div className="animate-spin w-8 h-8 border-4 border-amber-500 border-t-transparent rounded-full mx-auto"></div>
-          <p className="mt-4 text-amber-700">결제 페이지를 불러오는 중입니다...</p>
+          <p className="mt-4 text-amber-700">{page.loading}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-100 flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white rounded-3xl shadow-2xl p-5 sm:p-8 w-full max-w-md mx-auto my-3 sm:my-8">
         {/* 헤더 */}
-        <div className="text-center mb-8">
-          <h1 className="ghibli-title text-3xl font-bold text-amber-800 mb-2">
+        <div className="text-center mb-4 sm:mb-6">
+          <h1 className="ghibli-title text-2xl sm:text-3xl font-bold text-amber-800 mb-1 sm:mb-2">
             💰 {t('paymentTitle')}
           </h1>
-          <p className="ghibli-text text-gray-600">
+          <p className="ghibli-text text-sm sm:text-base text-gray-600">
             {t('paymentSubtitle')}
           </p>
         </div>
 
         {/* 주문 정보 */}
-        <div className="bg-amber-50 rounded-2xl p-6 mb-6">
-          <h2 className="ghibli-serif font-bold text-lg text-amber-800 mb-4">{t('orderInfo')}</h2>
+        <div className="bg-amber-50 rounded-2xl p-4 sm:p-5 mb-4 sm:mb-5">
+          <h2 className="ghibli-serif font-bold text-base sm:text-lg text-amber-800 mb-2 sm:mb-3">{t('orderInfo')}</h2>
           
-          <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <span className="ghibli-text text-gray-600">{t('productName')}</span>
-              <span className="ghibli-serif font-semibold text-amber-800">{packageInfo.name}</span>
+          <div className="space-y-2 sm:space-y-3 text-sm sm:text-base">
+            <div className="flex justify-between items-start gap-3">
+              <span className="ghibli-text shrink-0 text-gray-600">{t('productName')}</span>
+              <span className="ghibli-serif min-w-0 text-right font-semibold text-amber-800">{packageInfo.name}</span>
             </div>
             
-            <div className="flex justify-between items-center">
-              <span className="ghibli-text text-gray-600">{t('productContent')}</span>
-              <span className="ghibli-text text-amber-700">{packageInfo.value || packageInfo.description || '타로 리딩'}</span>
+            <div className="flex justify-between items-start gap-3">
+              <span className="ghibli-text shrink-0 text-gray-600">{t('productContent')}</span>
+              <span className="ghibli-text min-w-0 text-right text-amber-700" data-testid="text-order-product-content">{packageInfo.value || packageInfo.description || '타로 리딩'}</span>
             </div>
             
-            <div className="border-t border-amber-200 pt-3">
+            <div className="border-t border-amber-200 pt-2 sm:pt-3">
               <div className="flex justify-between items-center">
-                <span className="ghibli-serif font-bold text-lg text-amber-800">{t('paymentAmount')}</span>
+                <span className="ghibli-serif font-bold text-base sm:text-lg text-amber-800">{t('paymentAmount')}</span>
                 <span className="ghibli-serif font-bold text-xl text-amber-900">₩{packageInfo.price.toLocaleString()}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 이용약관 및 환불규정 */}
-        <div className="mb-6">
-          <TermsAndRefund />
-        </div>
-
-        {/* 결제 방법 선택 */}
-        <div className="space-y-3">
+        {/* 결제 방법 선택 — 주문 요약 바로 아래, 첫 화면 안에 배치 */}
+        <div className="space-y-2.5 sm:space-y-3" data-testid="payment-methods">
           {/* 카카오페이 */}
           <button
             onClick={handleKakaoPayment}
             disabled={isLoading}
-            className="w-full py-4 bg-yellow-400 hover:bg-yellow-500 text-black font-bold rounded-2xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed transition-transform hover:scale-102 active:scale-98"
+            className="w-full py-3.5 sm:py-4 bg-yellow-400 hover:bg-yellow-500 text-black font-bold rounded-2xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed transition-transform hover:scale-102 active:scale-98"
+            data-testid="button-pay-kakaopay"
           >
             {isLoading ? (
               <>
@@ -310,7 +345,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
           <button
             onClick={() => handlePaymentMethod('naverpay')}
             disabled={isLoading}
-            className="w-full py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
+            className="w-full py-3.5 sm:py-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
+            data-testid="button-pay-naverpay"
           >
             <div className="text-2xl">📱</div>
             {t('naverPayButton')}
@@ -320,7 +356,8 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
           <button
             onClick={() => handlePaymentMethod('tosspay')}
             disabled={isLoading}
-            className="w-full py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
+            className="w-full py-3.5 sm:py-4 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
+            data-testid="button-pay-tosspay"
           >
             <div className="text-2xl">💎</div>
             {t('tossPayButton')}
@@ -330,25 +367,37 @@ const KakaoPayCheckout: React.FC<KakaoPayCheckoutProps> = () => {
           <button
             onClick={() => handlePaymentMethod('card')}
             disabled={isLoading}
-            className="w-full py-4 bg-gray-700 hover:bg-gray-800 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
+            className="w-full py-3.5 sm:py-4 bg-gray-700 hover:bg-gray-800 text-white font-bold rounded-2xl flex items-center justify-center gap-3 transition-transform hover:scale-102 active:scale-98"
+            data-testid="button-pay-card"
           >
             <div className="text-2xl">💳</div>
-            신용카드로 결제하기
+            {page.cardButton}
           </button>
+        </div>
+
+        {/* 결제 흐름 · 기기 안내 */}
+        <div className="mt-3 sm:mt-4 space-y-1 text-center">
+          <p className="ghibli-text text-xs sm:text-sm font-medium text-amber-800" data-testid="text-checkout-flow">{page.flowHint}</p>
+          <p className="text-xs text-gray-500" data-testid="text-device-note">🔒 {page.deviceNote}</p>
+        </div>
+
+        {/* 3줄 핵심 요약 + 환불 규정 전문 접기 */}
+        <div className="mt-4 sm:mt-5">
+          <TermsAndRefund collapsible />
         </div>
 
         {/* 취소 버튼 */}
         <button
           onClick={() => setLocation('/')}
-          className="w-full mt-4 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-2xl transition-transform hover:scale-102 active:scale-98"
+          className="w-full mt-3 sm:mt-4 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-2xl transition-transform hover:scale-102 active:scale-98"
         >
-          취소
+          {page.cancel}
         </button>
 
         {/* 안내 문구 */}
-        <div className="mt-6 text-center">
-          <p className="ghibli-text text-sm text-gray-500">
-            선택한 결제 수단을 통해 안전하게 결제해주세요
+        <div className="mt-4 text-center">
+          <p className="ghibli-text text-xs sm:text-sm text-gray-500">
+            {page.secureNote}
           </p>
         </div>
       </div>

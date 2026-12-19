@@ -11,6 +11,8 @@ interface ShareReadingProps {
   cardName?: string;
   /** Path to share; defaults to the current page so a friend lands on the free draw. */
   path?: string;
+  /** Hide the heading and tighten the buttons for the free-card result. */
+  compact?: boolean;
 }
 
 function currentUrl(path?: string) {
@@ -21,7 +23,7 @@ function currentUrl(path?: string) {
   }
 }
 
-export default function ShareReading({ cardName, path }: ShareReadingProps) {
+export default function ShareReading({ cardName, path, compact = false }: ShareReadingProps) {
   const { language } = useLanguage();
   const lang = (["ko", "en", "ja", "zh"] as const).includes(language as FunnelLanguage)
     ? (language as FunnelLanguage)
@@ -63,26 +65,33 @@ export default function ShareReading({ cardName, path }: ShareReadingProps) {
 
   const xHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(currentUrl(path))}`;
 
+  const buttonClass = compact
+    ? "rounded-full border-amber-300 bg-white/80 px-3 py-1.5 text-xs sm:text-sm text-amber-800 hover:bg-amber-50 h-auto"
+    : "rounded-full border-amber-300 bg-white/80 text-amber-800 hover:bg-amber-50";
+  const linkClass = compact
+    ? "inline-flex items-center rounded-full border border-amber-300 bg-white/80 px-3 py-1.5 text-xs sm:text-sm text-amber-800 hover:bg-amber-50"
+    : "inline-flex items-center rounded-full border border-amber-300 bg-white/80 px-4 py-2 text-sm text-amber-800 hover:bg-amber-50";
+
   return (
     <div className="text-center">
-      <h3 className="ghibli-title text-lg font-bold text-amber-800 mb-3">{copy.title}</h3>
+      {!compact && <h3 className="ghibli-title text-lg font-bold text-amber-800 mb-3">{copy.title}</h3>}
       <div className="flex flex-wrap items-center justify-center gap-2">
         <Button
           onClick={handleNativeShare}
           variant="outline"
-          className="rounded-full border-amber-300 bg-white/80 text-amber-800 hover:bg-amber-50"
+          className={buttonClass}
           data-testid="button-share"
         >
-          <Share2 className="w-4 h-4 mr-2" />
+          <Share2 className="w-4 h-4 mr-1.5" />
           {copy.native}
         </Button>
         <Button
           onClick={handleCopy}
           variant="outline"
-          className="rounded-full border-amber-300 bg-white/80 text-amber-800 hover:bg-amber-50"
+          className={buttonClass}
           data-testid="button-copy-link"
         >
-          <Link2 className="w-4 h-4 mr-2" />
+          <Link2 className="w-4 h-4 mr-1.5" />
           {copied ? copy.copied : copy.copy}
         </Button>
         <a
@@ -90,7 +99,7 @@ export default function ShareReading({ cardName, path }: ShareReadingProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackAnalyticsAction("share_click", language)}
-          className="inline-flex items-center rounded-full border border-amber-300 bg-white/80 px-4 py-2 text-sm text-amber-800 hover:bg-amber-50"
+          className={linkClass}
           data-testid="link-share-x"
         >
           {copy.x}

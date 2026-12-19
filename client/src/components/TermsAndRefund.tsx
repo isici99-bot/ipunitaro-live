@@ -9,6 +9,7 @@ type Copy = {
   summaryTitle: string;
   summary: [string, string, string];
   summaryLink: string;
+  detailsLabel: string;
   serviceTitle: string;
   serviceBody: string;
   refundTitle: string;
@@ -30,6 +31,7 @@ const COPY: Record<keyof typeof READING_UI_COPY, Copy> = {
       "환불 문의: isici99@ipuni.com · 02-2612-2062 (영업일 3~5일 처리)",
     ],
     summaryLink: "전체 약관·환불규정 보기",
+    detailsLabel: "환불 규정 전문 보기",
     serviceTitle: "서비스 제공 기간",
     serviceBody: "1회 결제 상품: 결제 즉시 타로 리딩 1회 서비스가 제공되며, 미이용 시 구매일로부터 1년 이내 이용 가능합니다.",
     refundTitle: "취소 및 환불 규정",
@@ -57,6 +59,7 @@ const COPY: Record<keyof typeof READING_UI_COPY, Copy> = {
       "Contact: isici99@ipuni.com · 02-2612-2062 (refunds take 3–5 business days)",
     ],
     summaryLink: "Read the full terms and refund policy",
+    detailsLabel: "View the full refund policy",
     serviceTitle: "Service period",
     serviceBody: "One-time purchase: one tarot reading is provided immediately after payment. If unused, it remains available for 1 year from the purchase date.",
     refundTitle: "Cancellation and refund policy",
@@ -84,6 +87,7 @@ const COPY: Record<keyof typeof READING_UI_COPY, Copy> = {
       "お問い合わせ: isici99@ipuni.com · 02-2612-2062（返金処理：営業日3〜5日）",
     ],
     summaryLink: "利用規約・返金規定の全文を見る",
+    detailsLabel: "返金規定の全文を見る",
     serviceTitle: "サービス提供期間",
     serviceBody: "1回決済商品：決済後すぐにタロットリーディング1回分が提供され、未使用の場合は購入日から1年間ご利用いただけます。",
     refundTitle: "キャンセル・返金規定",
@@ -111,6 +115,7 @@ const COPY: Record<keyof typeof READING_UI_COPY, Copy> = {
       "联系方式: isici99@ipuni.com · 02-2612-2062（退款处理：3–5个工作日）",
     ],
     summaryLink: "查看完整条款与退款政策",
+    detailsLabel: "查看完整退款政策",
     serviceTitle: "服务提供期限",
     serviceBody: "单次购买商品：支付后立即提供一次塔罗解读服务；未使用时可在购买日起1年内使用。",
     refundTitle: "取消与退款政策",
@@ -132,34 +137,26 @@ const COPY: Record<keyof typeof READING_UI_COPY, Copy> = {
   },
 };
 
-export const TermsAndRefund: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
+export const TermsAndRefund: React.FC<{ compact?: boolean; collapsible?: boolean }> = ({ compact = false, collapsible = false }) => {
   const { language } = useLanguage();
   const copy = COPY[language] ?? COPY.ko;
   const policyHref = withLocale("/refund-policy", language);
   const aiDisclosure = READING_UI_COPY[language].aiDisclosure;
 
-  if (compact) {
-    return (
-      <div className="bg-amber-50/70 dark:bg-gray-800/50 border border-amber-200 dark:border-gray-700 rounded-xl p-4 text-xs sm:text-sm" data-testid="checkout-policy-summary">
-        <h2 className="font-semibold text-amber-900 dark:text-amber-100 mb-2 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          {copy.summaryTitle}
-        </h2>
-        <ul className="space-y-1 text-gray-700 dark:text-gray-300">
-          {copy.summary.map((line) => <li key={line}>• {line}</li>)}
-        </ul>
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Link href={policyHref} className="font-medium text-amber-800 underline hover:text-amber-950 dark:text-amber-300" data-testid="link-checkout-refund-policy">
-            {copy.summaryLink}
-          </Link>
-          <span className="text-[11px] text-gray-500 dark:text-gray-400">{aiDisclosure}</span>
-        </div>
-      </div>
-    );
-  }
+  const summaryBlock = (
+    <>
+      <h2 className="font-semibold text-amber-900 dark:text-amber-100 mb-2 flex items-center gap-2">
+        <AlertCircle className="w-4 h-4 shrink-0" />
+        {copy.summaryTitle}
+      </h2>
+      <ul className="space-y-1 text-gray-700 dark:text-gray-300">
+        {copy.summary.map((line) => <li key={line}>• {line}</li>)}
+      </ul>
+    </>
+  );
 
-  return (
-    <div className="bg-amber-50/50 dark:bg-gray-800/50 border border-amber-200 dark:border-gray-700 rounded-lg p-6 space-y-6 text-sm">
+  const fullPolicy = (
+    <>
       <p className="text-gray-700 dark:text-gray-300" data-testid="generative-ai-disclosure">
         {aiDisclosure}
       </p>
@@ -203,11 +200,55 @@ export const TermsAndRefund: React.FC<{ compact?: boolean }> = ({ compact = fals
       </div>
 
       {/* 전자상거래법 고지 */}
-      <div className="pt-4 border-t border-amber-200 dark:border-gray-600">
+      <div className="pt-3 border-t border-amber-200 dark:border-gray-600">
         <p className="text-xs text-gray-600 dark:text-gray-400">
           {copy.legal}
         </p>
       </div>
+    </>
+  );
+
+  if (collapsible) {
+    return (
+      <div className="bg-amber-50/70 dark:bg-gray-800/50 border border-amber-200 dark:border-gray-700 rounded-xl p-4 text-xs sm:text-sm" data-testid="checkout-policy-summary">
+        {summaryBlock}
+        <details className="group mt-3" data-testid="checkout-policy-details">
+          <summary
+            className="cursor-pointer list-none font-medium text-amber-800 underline underline-offset-2 hover:text-amber-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 [&::-webkit-details-marker]:hidden dark:text-amber-300"
+            data-testid="checkout-policy-details-toggle"
+          >
+            {copy.detailsLabel} <span className="inline-block transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+          </summary>
+          <div className="mt-3 space-y-4 border-t border-amber-200/70 pt-3 text-xs sm:text-sm dark:border-gray-700">
+            {fullPolicy}
+          </div>
+        </details>
+        <div className="mt-2">
+          <Link href={policyHref} className="font-medium text-amber-800 underline hover:text-amber-950 dark:text-amber-300" data-testid="link-checkout-refund-policy">
+            {copy.summaryLink}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (compact) {
+    return (
+      <div className="bg-amber-50/70 dark:bg-gray-800/50 border border-amber-200 dark:border-gray-700 rounded-xl p-4 text-xs sm:text-sm" data-testid="checkout-policy-summary">
+        {summaryBlock}
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Link href={policyHref} className="font-medium text-amber-800 underline hover:text-amber-950 dark:text-amber-300" data-testid="link-checkout-refund-policy">
+            {copy.summaryLink}
+          </Link>
+          <span className="text-[11px] text-gray-500 dark:text-gray-400">{aiDisclosure}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-amber-50/50 dark:bg-gray-800/50 border border-amber-200 dark:border-gray-700 rounded-lg p-6 space-y-6 text-sm">
+      {fullPolicy}
     </div>
   );
 };

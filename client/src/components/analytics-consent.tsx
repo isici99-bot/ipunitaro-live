@@ -117,6 +117,32 @@ export default function AnalyticsConsent() {
     if (expanded) panelRef.current?.focus();
   }, [expanded]);
 
+  // On phones the banner is fixed at the top. Publish its real height so the
+  // page content (logo, language menu, first CTA) sits below it, not under it.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!visible) {
+      root.style.removeProperty("--ipuni-banner-h");
+      return;
+    }
+    const el = panelRef.current;
+    const update = () => {
+      const isMobile = window.matchMedia("(max-width: 639px)").matches;
+      const height = isMobile && el ? Math.ceil(el.getBoundingClientRect().height) : 0;
+      if (height > 0) root.style.setProperty("--ipuni-banner-h", `${height}px`);
+      else root.style.removeProperty("--ipuni-banner-h");
+    };
+    update();
+    const observer = typeof ResizeObserver !== "undefined" && el ? new ResizeObserver(update) : null;
+    if (observer && el) observer.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", update);
+      root.style.removeProperty("--ipuni-banner-h");
+    };
+  }, [visible, expanded]);
+
   const closeSettings = () => {
     setError(false);
     setExpanded(false);
